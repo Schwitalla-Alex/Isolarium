@@ -485,3 +485,6 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Persoenliche, rechnerspezifische Hinweise fuer Claude Code (nie versionieren)
+CLAUDE.local.md

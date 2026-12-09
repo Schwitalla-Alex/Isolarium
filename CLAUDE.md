@@ -35,8 +35,11 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
 
 ## Git
 
-- Ein Remote auf GitHub ist erlaubt. **Push nur nach ausdrücklicher Freigabe** des
-  Benutzers – nie selbstständig `git push`.
+- Öffentliches Repository: https://github.com/Schwitalla-Alex/Isolarium (Remote `origin`),
+  Haupt-Branch **`main`**.
+- **Push nur nach ausdrücklicher Freigabe** des Benutzers – nie selbstständig `git push`.
+- Persönliche, rechnerspezifische Hinweise stehen in `CLAUDE.local.md` (in der `.gitignore`,
+  wird nie versioniert). Solche Angaben nie in versionierte Dateien schreiben.
 - **Commits selbstständig** nach jedem abgeschlossenen, lauffähigen Arbeitsschritt (Projekt
   baut, Tests laufen). Lieber viele kleine Commits als einen großen. Nachrichten kurz und auf
   Deutsch, z. B. „VM-Liste mit Statusanzeige ergänzt“.
