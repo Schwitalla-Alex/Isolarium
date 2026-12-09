@@ -1,0 +1,128 @@
+# Isolarium
+
+A Windows desktop app (WPF, .NET 10) that makes Hyper-V and Windows Sandbox easier to set up
+and use on your own PC: create and manage virtual machines, checkpoints and sandbox profiles,
+import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX system image.
+
+> **Note:** The user interface is currently in **German** only. Code comments and the design
+> notes in `docs/` are German as well. Contributions for an English UI are welcome.
+
+<!-- Screenshots: add images under docs/images/ and reference them here, e.g.
+![Overview](docs/images/overview.png)
+Start the app with --screenshot so that computer and user name show neutral placeholders. -->
+
+## Features
+
+- **Overview** – one list with VMs, sandbox profiles and system images, sorted by type and
+  name, with a filter (all / VMs / sandboxes / images). VMs show generation, processors,
+  assigned memory, CPU load and uptime. The details of the selected entry (including the
+  checkpoint tree of a VM) are shown on the right. The list refreshes every 3 seconds (F5 for
+  a manual refresh).
+- **New VM** – name, location, generation 1 or 2, static or dynamic memory, processors, disk
+  (new VHDX, existing VHDX or none), network switch, ISO installation media, Secure Boot
+  (Windows or Linux template), virtual TPM and automatic checkpoints. All input is validated
+  immediately, including whether your account can write to the chosen folder. One button
+  applies Windows 11 defaults.
+- **VM actions** – start, shut down, turn off, pause, resume, connect (`vmconnect.exe`) and
+  delete. Deleting asks for confirmation and removes disk files (including `*.avhdx`) only if
+  you explicitly tick the box.
+- **Checkpoints** – show as a tree, create, apply and delete (with confirmation).
+- **Import a Hyper-V export** – either copy with a new ID into the default Hyper-V folders, or
+  register in place. `Compare-VM` checks the export first; missing switches can be mapped or
+  left unconnected, and name clashes get a suggested new name.
+- **Import from VirtualBox/VMware** – `.vbox`, `.vmx`, `.ovf`, `.ova`, `.vdi`, `.vmdk`, `.vhd`.
+  The dialog reads name, memory, processors, firmware, guest OS and disks, runs a checklist
+  (snapshots, running source VM, free space, generation, guest tools) and converts the disks
+  to dynamic VHDX. Source files are only read. Afterwards the "New VM" dialog opens prefilled,
+  **without network**. `.vdi`/`.vmdk` need **qemu-img** (part of QEMU, not bundled); the app
+  offers to install it with `winget`.
+- **Windows Sandbox profiles** – stored as `.wsb` files, editable in a dialog: shared folders
+  and whole drives (read-only by default, write access only per entry), network, memory,
+  clipboard, printer, microphone, camera, vGPU and a logon command. Network drives are mapped
+  through their UNC path. Existing `.wsb` files can be added after a checklist.
+- **Pre-start check for sandboxes** – runs on every change, on device notifications and every
+  10 seconds without freezing the UI. Errors (missing path, disconnected network drive,
+  unreachable server, memory above the installed amount, settings locked by group policy …)
+  block the start; warnings (write access to network or USB drives …) ask for confirmation.
+  Only one sandbox runs at a time; the status bar shows it and offers "stop" and "open window".
+- **System image** – creates a VHDX copy of the running Windows with Sysinternals Disk2vhd.
+  The app checks Disk2vhd's Authenticode signature, BitLocker, target folder, file system,
+  free space and administrator rights, preselects the right volumes and shows the estimated
+  progress. A VM created from the image gets generation 2, TPM and **no network** (it has the
+  same computer name and domain membership as the host). Disk2vhd is not bundled; the app
+  offers to install it with `winget`.
+- **Readable errors** – messages explain the cause; "show details" adds the technical text and
+  matching Hyper-V event log entries, "copy" puts everything on the clipboard.
+- **Privilege check at startup** – without administrator rights or membership in
+  "Hyper-V Administrators" the app offers to restart elevated.
+- Light and dark Windows theme (WPF Fluent).
+
+## Requirements
+
+- Windows 11 with Hyper-V enabled (including the Hyper-V management tools)
+- [.NET 10 SDK](https://dotnet.microsoft.com/download) to build (`global.json` pins SDK 10)
+- For sandboxes: Windows Sandbox, preferably the new version with the `wsb.exe` command line.
+  Without `wsb.exe` the app starts the sandbox through a temporary `.wsb` file; it can then
+  only be closed from the sandbox window.
+- Administrator rights **or** membership in the local group "Hyper-V Administrators". The
+  group is recommended, then the app runs without a UAC prompt:
+
+  ```powershell
+  # In an elevated PowerShell; sign out and back in afterwards
+  Add-LocalGroupMember -SID 'S-1-5-32-578' -Member "$env:USERDOMAIN\$env:USERNAME"
+  ```
+
+`scripts\Test-HyperV.ps1` checks whether Hyper-V is ready.
+
+## Build and run
+
+```powershell
+dotnet build Isolarium.slnx
+dotnet test Isolarium.slnx
+dotnet run --project src\Isolarium.App
+```
+
+In Visual Studio open `Isolarium.slnx`, set `Isolarium.App` as startup project and press F5.
+The executable is `src\Isolarium.App\bin\Debug\net10.0-windows\Isolarium.exe`.
+
+### Screenshot mode
+
+```powershell
+Isolarium.exe --screenshot
+```
+
+Shows the placeholders "PC01" and "Benutzer" instead of the real computer and user name (status
+bar, overview header, suggested image file name), so screenshots can be published without
+editing.
+
+## Data folder
+
+All app data lives in `%LOCALAPPDATA%\Isolarium`: sandbox profiles (`Sandbox\Profile`),
+`Sandbox\laufend.json`, the image list `systemabbilder.json`, the settings `systemabbild.json`
+and `uebernahme.json`, the system image run folders and the error logs (`Logs`). Temporary
+files go to `%TEMP%\Isolarium`. Delete the folder to reset the app.
+
+## Project structure
+
+```
+src\Isolarium.App          WPF UI (views, view models, dialogs), MVVM with CommunityToolkit.Mvvm
+src\Isolarium.Core         Models, interfaces (IHyperVService …), validation, data folder – no WPF
+src\Isolarium.HyperV       Hyper-V access through the Hyper-V cmdlets in an embedded PowerShell 7
+src\Isolarium.Sandbox      Windows Sandbox via wsb.exe (configuration, profiles, checks, start, status)
+src\Isolarium.SystemImage  System image with Disk2vhd: checks, volume selection, signature, helper process
+src\Isolarium.Migration    VM import (.vbox/.vmx/.ovf/.ova readers, disk headers, checklist, conversion)
+tests\Isolarium.Tests      xUnit tests with fakes – never touch the real Hyper-V
+docs\                      Design decisions and pitfalls (German)
+```
+
+Why Hyper-V is accessed through PowerShell rather than WMI is explained in
+[docs/Entscheidungen.md](docs/Entscheidungen.md).
+
+## Contributing and security
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE). Disk2vhd (Sysinternals) and qemu-img (QEMU)
+are optional external tools under their own licenses and are not shipped with Isolarium.

@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Modelle und Interfaces, bewusst ohne WPF-Abhängigkeit -->
+  <PropertyGroup>
+    <RootNamespace>Isolarium.Core</RootNamespace>
+  </PropertyGroup>
+
+</Project>

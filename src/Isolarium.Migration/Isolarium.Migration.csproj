@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Übernahme fremder VMs (VirtualBox, VMware, OVF/OVA): Konfiguration lesen, prüfen,
+       Festplatten mit qemu-img bzw. Convert-VHD in VHDX umwandeln. Ohne WPF. -->
+  <PropertyGroup>
+    <RootNamespace>Isolarium.Migration</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Isolarium.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
+  </ItemGroup>
+
+</Project>

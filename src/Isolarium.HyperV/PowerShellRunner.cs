@@ -1,0 +1,155 @@
+using System.Management.Automation;
+using System.Management.Automation.Runspaces;
+using Isolarium.Core;
+using Microsoft.PowerShell;
+
+namespace Isolarium.HyperV;
+
+/// <summary>
+/// Führt PowerShell-Skripte im eingebetteten PowerShell 7 aus – immer im Hintergrund,
+/// mit einem Pool vorbereiteter Runspaces, in denen das Hyper-V-Modul geladen ist.
+/// </summary>
+public sealed class PowerShellRunner : IDisposable
+{
+    private readonly Lazy<RunspacePool> _pool;
+
+    public PowerShellRunner(IEnumerable<SessionStateFunctionEntry>? functions = null)
+    {
+        var functionList = functions?.ToList() ?? [];
+        _pool = new Lazy<RunspacePool>(() => CreatePool(functionList), LazyThreadSafetyMode.ExecutionAndPublication);
+    }
+
+    private static RunspacePool CreatePool(IReadOnlyList<SessionStateFunctionEntry> functions)
+    {
+        var state = InitialSessionState.CreateDefault2();
+        state.ExecutionPolicy = ExecutionPolicy.Bypass; // gilt nur für diese eingebettete Sitzung
+        state.ThreadOptions = PSThreadOptions.ReuseThread;
+        state.ImportPSModule("Hyper-V");
+
+        // Jeder Fehler bricht das Skript ab, damit kein halber Zustand unbemerkt bleibt.
+        state.Variables.Add(new SessionStateVariableEntry("ErrorActionPreference", ActionPreference.Stop, "Fehler brechen ab"));
+        state.Variables.Add(new SessionStateVariableEntry("ProgressPreference", ActionPreference.SilentlyContinue, "Keine Fortschrittsanzeige"));
+        state.Variables.Add(new SessionStateVariableEntry("ConfirmPreference", ConfirmImpact.None, "Keine Rückfragen"));
+
+        foreach (var function in functions)
+            state.Commands.Add(function);
+
+        var pool = RunspaceFactory.CreateRunspacePool(state);
+        pool.SetMinRunspaces(1);
+        pool.SetMaxRunspaces(4);
+        pool.Open();
+        return pool;
+    }
+
+    /// <summary>Öffnet den Runspace-Pool vorab, damit der erste echte Aufruf schnell ist.</summary>
+    public Task WarmUpAsync() => Task.Run(() => _ = _pool.Value);
+
+    /// <summary>
+    /// Führt ein Skript aus. Fehler werden als <see cref="HyperVException"/> mit
+    /// <paramref name="errorContext"/> als Einleitung gemeldet.
+    /// </summary>
+    public Task<IReadOnlyList<PSObject>> InvokeAsync(
+        string script,
+        IReadOnlyDictionary<string, object?>? parameters,
+        string errorContext,
+        CancellationToken cancellationToken = default) =>
+        Task.Run(() => Invoke(script, parameters, errorContext, cancellationToken), cancellationToken);
+
+    private IReadOnlyList<PSObject> Invoke(
+        string script,
+        IReadOnlyDictionary<string, object?>? parameters,
+        string errorContext,
+        CancellationToken cancellationToken)
+    {
+        RunspacePool pool;
+        try
+        {
+            pool = _pool.Value;
+        }
+        catch (Exception ex)
+        {
+            throw new HyperVException(
+                $"{errorContext} Die eingebettete PowerShell konnte nicht gestartet werden.", ex)
+            {
+                TechnicalDetails = ex.Message,
+            };
+        }
+
+        using var ps = PowerShell.Create();
+        ps.RunspacePool = pool;
+        ps.AddScript(script, useLocalScope: true);
+        if (parameters is not null)
+        {
+            foreach (var (name, value) in parameters)
+                ps.AddParameter(name, value);
+        }
+
+        using var registration = cancellationToken.Register(() =>
+        {
+            try { ps.BeginStop(null, null); } catch { /* bereits beendet */ }
+        });
+
+        try
+        {
+            var results = ps.Invoke();
+
+            if (ps.Streams.Error.Count > 0)
+                throw ToException(errorContext, ps.Streams.Error[0], null);
+
+            return results;
+        }
+        catch (PipelineStoppedException) when (cancellationToken.IsCancellationRequested)
+        {
+            throw new OperationCanceledException(cancellationToken);
+        }
+        catch (RuntimeException ex)
+        {
+            throw ToException(errorContext, ex.ErrorRecord, ex);
+        }
+    }
+
+    private static HyperVException ToException(string context, ErrorRecord record, Exception? inner)
+    {
+        var message = record.ErrorDetails?.Message ?? record.Exception?.Message;
+        var info = new PowerShellErrorInfo(
+            record.CategoryInfo.Category.ToString(),
+            record.Exception?.GetType().Name,
+            message,
+            BuildDetails(record, message));
+        return HyperVErrorTranslator.Translate(context, info, inner ?? record.Exception);
+    }
+
+    /// <summary>Vollständiger technischer Text: Meldung, Fehler-ID, Befehl, Ausnahmekette.</summary>
+    private static string BuildDetails(ErrorRecord record, string? message)
+    {
+        var text = new System.Text.StringBuilder();
+        text.AppendLine($"Meldung: {message}");
+        text.AppendLine($"Fehler-ID: {record.FullyQualifiedErrorId}");
+        text.AppendLine($"Kategorie: {record.CategoryInfo}");
+        if (record.InvocationInfo?.MyCommand?.Name is { Length: > 0 } command)
+            text.AppendLine($"Befehl: {command}");
+        if (record.ErrorDetails?.RecommendedAction is { Length: > 0 } recommended)
+            text.AppendLine($"Empfehlung: {recommended}");
+
+        text.AppendLine("Ausnahmen:");
+        for (var ex = record.Exception; ex is not null; ex = ex.InnerException)
+        {
+            text.Append($"  {ex.GetType().FullName}: {ex.Message}");
+            // Hyper-V-Ausnahmen haben weitere aufschlussreiche Eigenschaften (Vorgang, Fehlercode).
+            foreach (var name in new[] { "Operation", "ErrorCode" })
+            {
+                if (ex.GetType().GetProperty(name)?.GetValue(ex) is { } value)
+                    text.Append($" | {name}={value}");
+            }
+            text.AppendLine();
+        }
+
+        return text.ToString().TrimEnd();
+    }
+
+    public void Dispose()
+    {
+        if (_pool.IsValueCreated)
+            _pool.Value.Dispose();
+    }
+}

@@ -1,0 +1,37 @@
+<Window x:Class="Isolarium.App.Startup.PrivilegeWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Isolarium – Fehlende Berechtigung"
+        Width="560" SizeToContent="Height"
+        ResizeMode="NoResize" WindowStartupLocation="CenterScreen"
+        ShowInTaskbar="True">
+    <StackPanel Margin="24">
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBlock Text="&#xE7BA;" Style="{StaticResource IconText}" FontSize="28"
+                       Foreground="{DynamicResource SystemFillColorCautionBrush}" VerticalAlignment="Center" />
+            <TextBlock Text="Keine Berechtigung für Hyper-V" Style="{StaticResource TitleText}"
+                       Margin="12,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+            Um virtuelle Maschinen anzuzeigen und zu steuern, braucht Isolarium
+            <Bold>Administratorrechte</Bold> oder Ihr Benutzerkonto muss Mitglied der Gruppe
+            <Bold>„Hyper-V-Administratoren“</Bold> sein.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Margin="0,0,0,12">
+            Sie können die Anwendung jetzt als Administrator neu starten.
+            Windows fragt dann nach Ihrer Zustimmung.
+        </TextBlock>
+        <TextBlock TextWrapping="Wrap" Style="{StaticResource SecondaryText}" Margin="0,0,0,20">
+            Tipp: Wenn Sie gerade erst in die Gruppe „Hyper-V-Administratoren“ aufgenommen wurden,
+            melden Sie sich einmal bei Windows ab und wieder an – erst dann gilt die Mitgliedschaft.
+        </TextBlock>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Als Administrator neu starten" Style="{StaticResource AccentButton}"
+                    Click="OnRestartClick" IsDefault="True" Margin="0,0,8,0" />
+            <Button Content="Trotzdem fortfahren" Click="OnContinueClick" Margin="0,0,8,0" />
+            <Button Content="Beenden" Click="OnExitClick" IsCancel="True" />
+        </StackPanel>
+    </StackPanel>
+</Window>

@@ -1,0 +1,389 @@
+# Entscheidungen
+
+## Hyper-V-Zugriff: PowerShell-Cmdlets statt WMI
+
+**Entscheidung:** Der Zugriff auf Hyper-V läuft über die Hyper-V-Cmdlets im
+eingebetteten PowerShell 7 (`Microsoft.PowerShell.SDK` 7.6.x, das ist die letzte Reihe
+für .NET 10; 7.7 setzt .NET 11 voraus).
+
+**Geprüft:**
+
+- *WMI* (`root\virtualization\v2`) ist schlank und schnell. Eine VM anzulegen ist
+  darüber aber sehr aufwendig: eingebettete Einstellungsobjekte für
+  `Msvm_VirtualSystemManagementService`, VHDX über `Msvm_ImageManagementService`,
+  Laufwerke und Netzwerkkarten einzeln zuordnen. Das virtuelle TPM braucht einen
+  Schlüsselschutz (`Set-VMKeyProtector -NewLocalKeyProtector`), der über den HGS-Client
+  läuft und per WMI praktisch nicht erreichbar ist.
+- *PowerShell-Cmdlets* decken alle Funktionen mit wenig, gut lesbarem Code ab.
+  Das Hyper-V-Modul (2.0.0.0) lädt im eingebetteten PowerShell 7.6 nativ, also ohne
+  Kompatibilitätsschicht.
+
+**Folgen:**
+
+- Die Anwendung ist größer (PowerShell-Laufzeit).
+- Der erste Aufruf dauert etwa 2,5 s (Runspace und Modul laden). Danach liegen Abfragen
+  bei etwa 20 bis 40 ms. Ein Pool aus bis zu 4 Runspaces erlaubt parallele Aufrufe,
+  sodass die automatische Aktualisierung neben laufenden Aktionen weiterläuft.
+- Werte werden immer als Parameter übergeben, nie in Skripttext eingesetzt.
+- Achtung bei `Stop-VM -Force`: Fehlt im Gast der Integrationsdienst zum
+  Herunterfahren, schaltet das Cmdlet die VM hart aus. „Herunterfahren“ prüft den
+  Dienst deshalb vorher (Id `9F8233AC-BE49-4C79-8EE3-E7E1985B2077`).
+
+## Rechte
+
+Das Manifest verlangt keine Erhöhung (`asInvoker`). Mitglieder der Gruppe
+„Hyper-V-Administratoren“ (SID `S-1-5-32-578`) brauchen keine UAC-Abfrage. Fehlen beide
+Rechte, bietet die App einen Neustart als Administrator an.
+
+## Speicherort neuer VMs
+
+Mitglieder der „Hyper-V-Administratoren“ haben keine Rechte auf
+`C:\ProgramData\Microsoft\Windows\Hyper-V`. `New-VM -Path <dieser Ordner>` scheitert
+deshalb ohne Admin-Rechte: VMMS legt den Unterordner im Namen des Benutzers an (Ereignis
+13000, „Zugriff verweigert“), das Cmdlet meldet nur „Fehler beim Erstellen eines neuen
+virtuellen Computers“. Lösung:
+
+- Beim Standardspeicherort wird `-Path` weggelassen; VMMS legt die Konfiguration selbst
+  ab. Die neue VHDX kommt in den Standard-Festplattenordner des Hosts
+  (`Virtual Hard Disks`), auf den die Gruppe Vollzugriff hat.
+- Bei eigenen Ordnern prüft die Eingabeprüfung vorab mit einer Testdatei, ob das Konto
+  dort schreiben darf.
+- Weil das ErrorRecord den eigentlichen Grund nicht enthält, liest der Dienst nach einem
+  Fehler die Warnungen und Fehler aus `Hyper-V-VMMS-Admin` und `Hyper-V-Worker-Admin`
+  seit Beginn der Aktion (die Einträge erscheinen etwa eine Sekunde verzögert, daher bis
+  zu sechs Versuche) und hängt sie an die Details an.
+
+## Windows Sandbox
+
+**Entscheidung:** Eigenes Projekt `Isolarium.Sandbox`, Steuerung über die Befehlszeile
+`wsb.exe` der neuen Windows-Sandbox-Version. In der Oberfläche ist die Sandbox kein eigener
+Bereich mit Navigation (wie ursprünglich vorgesehen), sondern ein Button neben „Neue VM“
+und eine Anzeige in der Statusleiste – so ist sie ohne Umschalten erreichbar.
+
+**Beobachtet und berücksichtigt:**
+
+- `wsb start --raw --config "<XML>"` startet die Sandbox **ohne Fenster** und gibt nur die
+  ID zurück (`{"Id": "…"}`). Das Fenster öffnet erst `wsb connect --id <ID>`.
+- `wsb connect` beendet sich sofort, das gestartete Fenster (`WindowsSandboxRemoteSession`)
+  erbt aber die umgeleiteten Ausgabe-Handles. Wer auf das Ende der Ausgabe wartet, wartet bis
+  zum Schließen des Fensters. Der Prozessaufruf wartet deshalb auf das Prozessende und liest
+  restliche Ausgaben nur noch höchstens 2 s lang.
+- Es läuft nur eine Sandbox gleichzeitig. Ein zweiter Start scheitert mit
+  `0x800401F6 (CO_E_APPSINGLEUSE)`, Exitcode 246. Die App prüft vorher mit `wsb list --raw`
+  und meldet es verständlich.
+- **Schließen des Fensters beendet die Sandbox nicht.** Sie läuft im Hintergrund weiter
+  (`wsb list` zeigt sie weiter an, `vmmemWindowsSandbox` belegt weiter Speicher). Die
+  Statusleiste erkennt das am fehlenden Prozess `WindowsSandboxRemoteSession` und bietet
+  „Fenster öffnen“ und „Beenden“ an.
+- Eine ungültige Konfiguration lehnt `wsb start` mit Exitcode 64 ab.
+- `wsb exec --id <ID> -r ExistingLogin -c "…"` braucht eine angemeldete Sitzung, also ein
+  verbundenes Fenster. Nach einem Start ohne Fenster scheitert es mit 0x80070520 („Eine
+  angegebene Anmeldesitzung ist nicht vorhanden“). Für Prüfungen in der Sandbox
+  `-r System` verwenden. Die Ausgabe des Befehls kommt nicht zurück, nur „Prozess beendet
+  mit Code: N“, deshalb Ergebnisse über Exitcodes melden.
+- Ausgaben von `wsb.exe` sind in der OEM-Codepage (850), nicht UTF-8.
+- Ersatzweg ohne `wsb.exe`: temporäre `.wsb`-Datei öffnen. Ob eine Sandbox läuft, ist dann
+  nur am Prozess `vmmemWindowsSandbox` erkennbar.
+
+## Sandbox: Freigaben, Profile und Prüfungen
+
+**Getestet (nur lesend, nichts auf Laufwerken oder Servern verändert):**
+
+- Laufwerksbuchstabe eines verbundenen Netzlaufwerks als HostFolder: Start scheitert mit
+  „Das System kann den angegebenen Pfad nicht finden“ (0x80070003). Windows Sandbox sieht
+  die Netzlaufwerke des Benutzers nicht.
+- UNC-Pfad (`\\server\freigabe`) als HostFolder: funktioniert, Inhalt in der Sandbox
+  lesbar, **auch mit `Networking=Disable`**. Die Freigabe bindet der Rechner selbst ein.
+- Ganzes Laufwerk (`C:\`) als Ordner auf dem Desktop (`…\Desktop\Laufwerk C (Windows)`):
+  funktioniert.
+- Virtuelles Laufwerk (z. B. Google Drive): Start scheitert mit „Zugriff verweigert“
+  (0x80070005).
+- Getrenntes Netzlaufwerk: `Directory.Exists` antwortet sofort mit „nicht vorhanden“.
+  Der UNC-Pfad eines nicht erreichbaren Servers braucht dagegen etwa 2,7 s.
+
+**Entscheidungen:**
+
+- Netzlaufwerke werden normal angeboten und über ihren UNC-Pfad eingebunden. Der
+  ursprünglich geplante Notweg („UNC-Pfad nach dem Start in der Sandbox öffnen“) ist nicht
+  nötig. Die Prüfung „Netzlaufwerk gewählt, aber Internet aus“ entfällt, weil sie nach dem
+  Test falsch wäre.
+- Neue Freigaben sind immer nur lesbar. Schreibzugriff gibt es nur per Häkchen. Bei
+  Netzlaufwerken und USB-Datenträgern erscheint dann eine Warnung, zusätzlich immer
+  „X Freigaben mit Schreibzugriff“.
+- Profile sind `.wsb`-Dateien, damit sie auch ohne die App startbar sind. Was `.wsb` nicht
+  abbildet (Laufwerksbuchstabe, Art und Bezeichnung des Laufwerks), steht als JSON in einem
+  Kommentar am Dateianfang. „-“ wird dort maskiert, weil „--“ in XML-Kommentaren verboten
+  ist. Fremde `.wsb`-Dateien ohne diesen Kommentar werden aus den Elementen gelesen; ohne
+  `ReadOnly`-Angabe sicherheitshalber nur lesbar.
+- Fehler sperren den Start, Warnungen nicht.
+- Angehakte, aber fehlende Geräte (Mikrofon, Kamera, Drucker) und eine nicht teilbare
+  Grafikkarte (vGPU) sind **Fehler**. Die
+  Sandbox würde zwar starten, das Gerät fehlt darin aber stillschweigend – man merkt es erst,
+  wenn man es in der Sandbox braucht. Wer das Häkchen setzt, will das Gerät; also entweder
+  anschließen oder das Häkchen entfernen. Ist die vGPU-Unterstützung nicht abfragbar
+  (`null`, z. B. ohne Rechte), gibt es weiterhin keine Meldung.
+- Damit ein angeschlossenes Gerät den Fehler schnell aufhebt, liest die Ermittlung die
+  Geräte bei jeder Prüfung neu, solange ein angehaktes Gerät fehlt (statt des
+  Minuten-Zwischenspeichers). Nicht jedes Gerät löst `WM_DEVICECHANGE` aus, z. B. ein neu
+  eingerichteter Netzwerkdrucker; spätestens der 10-s-Takt findet es dann.
+- Die Prüfung trennt Ermitteln (`SandboxEnvironmentProbe`, mit Zeitlimit) und Bewerten
+  (`SandboxChecker`, reine Logik). So sind alle Prüfungen ohne echte Laufwerke testbar.
+- Gegen Einfrieren: Jede Pfadabfrage läuft im Hintergrund mit 3 s Zeitlimit und gilt danach
+  als „nicht erreichbar“. Hängt eine Abfrage noch, startet für denselben Pfad keine neue. Es
+  läuft nie mehr als eine Prüfung; Änderungen währenddessen lösen genau eine weitere aus.
+  Nicht erreichbare Server werden nur alle 30 s neu gefragt, sofort nur mit „Erneut prüfen“.
+  Gemessen bei hängendem Server: längste Reaktion des Dialogs 81 ms.
+- USB-Sticks erkennt der Dialog über die Windows-Meldung `WM_DEVICECHANGE`. Geräte
+  (Mikrofon, Kamera, Drucker, vGPU) werden nur nach solchen Meldungen oder einmal pro Minute
+  neu gelesen – außer ein angehaktes Gerät fehlt (siehe oben). Ein 10-s-Takt prüft freien Arbeitsspeicher, die laufende Sandbox und die
+  Netzlaufwerke.
+- Gruppenrichtlinien: `HKLM\SOFTWARE\Policies\Microsoft\Windows\Sandbox`, Wertnamen
+  laut `WindowsSandbox.admx` (`AllowNetworking`, `AllowMappedFolders`,
+  `AllowWriteToMappedFolders`, `AllowClipboardRedirection`, `AllowPrinterRedirection`,
+  `AllowAudioInput`, `AllowVideoInput`, `AllowVGPU`). 0 bedeutet gesperrt.
+- Ermittlung ohne Administratorrechte:
+  - Laufwerke über `GetDriveType`/`WNetGetConnection`, getrennte Netzlaufwerke aus
+    `HKCU\Network`;
+  - USB-Festplatten und virtuelle Laufwerke über `MSFT_Disk`/`MSFT_Partition`;
+  - Mikrofon über die MMDevices-Registry, Kamera und Drucker über WMI;
+  - vGPU über `Msvm_PartitionableGpu`.
+
+## Systemabbild mit Disk2vhd
+
+**Entscheidung:** Sysinternals **Disk2vhd**, gestartet mit seiner **eigenen Oberfläche**.
+Eigenes Projekt `Isolarium.SystemImage`.
+
+**Geprüfte Werkzeuge:**
+
+- *Disk2vhd* – kopiert das laufende System über Volumenschattenkopien in eine VHDX mit frei
+  wählbarem Namen, die direkt als Festplatte einer Gen-2-VM taugt. Gewählt.
+- *wbadmin* – Ziel muss ein ganzes Laufwerk oder eine Freigabe sein, der Dateiname ist nicht
+  wählbar, es entsteht eine `WindowsImageBackup`-Struktur; zudem veraltet. Verworfen.
+- *DISM /Capture-Image* – erfasst kein laufendes System und erzeugt ein WIM. Verworfen.
+
+**Warum die Disk2vhd-Oberfläche und nicht die Befehlszeile:** Laut Microsoft-Dokumentation
+kennt die Befehlszeile nur `disk2vhd <[Laufwerk: …]|*> <vhdfile>`. Die EFI- und die
+Wiederherstellungspartition haben keinen Laufwerksbuchstaben; ob „*“ sie mitnimmt, ist nicht
+dokumentiert, und „*“ würde auch Hersteller-Partitionen (Wiederherstellungsabbilder des
+Herstellers) und virtuelle Laufwerke (z. B. Google Drive) einschließen. Fortschritts-
+ausgabe und weitere Schalter sind ebenfalls nicht dokumentiert. Deshalb wählt der Benutzer
+die Volumes in Disk2vhd selbst; die App zeigt vorher, welche anzuhaken sind – ermittelt aus
+`MSFT_Partition` (GPT-Typ, IsSystem/IsBoot) und `Win32_Volume`, nicht fest eingetragen.
+
+**Ablauf mit erhöhten Rechten:**
+
+- Die App läuft ohne Administratorrechte. Nur ein Hilfsprozess – die eigene
+  `Isolarium.exe --systemabbild-helfer <Laufordner> <disk2vhd> <Ziel>` – wird per
+  `runas` (UAC) erhöht gestartet. Er öffnet die Disk2vhd-Programmdatei mit Freigabe „nur
+  lesen“ (kein Austausch zwischen Prüfung und Start), prüft die **Authenticode-Signatur**
+  (WinVerifyTrust, Signierer „O=Microsoft Corporation“, Kette endet bei einer
+  Microsoft-Stammzertifizierungsstelle) und startet Disk2vhd nur, wenn sie gültig ist.
+- Austausch über `%LOCALAPPDATA%\Isolarium\Systemabbild\<Lauf>\`: `status.json`
+  schreibt der Hilfsprozess, die Datei `abbrechen` legt die App an. Ein Prozess ohne
+  Administratorrechte kann einen erhöhten Prozess nicht beenden – daher die Datei. Beim
+  Abbruch beendet der Hilfsprozess Disk2vhd und löscht die in diesem Lauf entstandene,
+  unvollständige VHDX.
+- Der Fortschritt ist eine Schätzung: Größe der wachsenden VHDX im Verhältnis zum belegten
+  Platz der angehakten Volumes (höchstens 99 %, bis Disk2vhd beendet ist).
+- Kein `-accepteula`: Die Lizenzbedingungen bestätigt der Benutzer selbst.
+
+**Weitere Punkte:**
+
+- BitLocker-Zustand ohne Administratorrechte über die Shell-Eigenschaft
+  `System.Volume.BitLockerProtection` (0/2 aus, 1/6/8 an, 3 verschlüsselt gerade,
+  4 entschlüsselt gerade, 5 angehalten). „Angehalten“ gilt als Fehler, weil die Daten
+  weiterhin verschlüsselt sind.
+- Verbundene Netzlaufwerke sind als Ziel gesperrt: Der erhöhte Prozess sieht deren
+  Laufwerksbuchstaben nicht. UNC-Pfade sind erlaubt.
+- App-Ausführungsaliase (0 Byte, z. B. aus dem Store) lassen sich nicht auf ihre Signatur
+  prüfen; gesucht wird deshalb nur nach echten Dateien (PATH, winget-Links und -Pakete,
+  selbst gewählter Pfad in `%LOCALAPPDATA%\Isolarium\systemabbild.json`).
+- Die Signaturprüfung prüft nur eingebettete Signaturen. Windows-Dateien, die nur über einen
+  Katalog signiert sind (z. B. `charmap.exe`), fallen deshalb durch – gewollt, denn Disk2vhd
+  ist eingebettet signiert. Gegenprobe: `git.exe` (fremder Signierer) wird abgelehnt,
+  `dotnet.exe` (Microsoft) angenommen.
+- Ob eine UAC-Abfrage kommt, liest die App ohne Administratorrechte aus
+  `GetTokenInformation(TokenElevationType)`: 3 („Limited“) heißt, der Benutzer ist
+  Administrator, die App läuft aber eingeschränkt – es folgt eine Zustimmungsabfrage.
+- Disk2vhd gibt es bei winget nicht einzeln, nur in `Microsoft.Sysinternals.Suite`.
+- Hinweis aus der Disk2vhd-Dokumentation: Die VHDX nicht auf dem Quellrechner einbinden,
+  bevor die VM davon gestartet hat – sonst kann die Startkonfiguration nicht mehr passen.
+- Die VM aus dem Abbild wird ohne Netzwerkkarte angelegt („Kein Netzwerk“), weil sie
+  denselben Computernamen und dieselbe Domänenmitgliedschaft hat.
+
+## Hauptfenster: gemeinsame Übersicht und Menü „+ Neu“
+
+- **„+ Neu ▾“ statt Hamburger-Menü:** Ein Akzent-Button ganz links in der Leiste mit „Neue VM“,
+  „Neue Sandbox“, „Neues Systemabbild“ und „Vorhandenes Abbild hinzufügen“. Ein Hamburger-Menü
+  hätte die wichtigsten Befehle versteckt; das Neu-Menü ist sichtbar und folgt dem bekannten
+  Muster (Outlook, Explorer). Die Leiste rechts davon enthält nur Aktionen für den ausgewählten
+  Eintrag.
+- **Eine Liste für alles, was die App anlegt:** VMs, Sandbox-Profile und Systemabbilder stehen
+  in einer Liste mit Spalte „Typ“ und Filter. Gemeinsamer Basistyp `EntryItemViewModel` mit je
+  einer Ableitung; die Aktionen für Sandboxen und Abbilder liegen in `SandboxEntryActions` und
+  `SystemImageEntryActions`, das Bereichs-ViewModel verteilt nur nach Typ. Statt einer
+  `ICollectionView` gleicht `EntryListSync` eine sichtbare Sammlung ab, weil eine
+  `ICollectionView` Änderungen aus Hintergrund-Threads (Tests, Timer) nicht verträgt.
+- **Profile trotz Prüffehlern speicherbar:** Wer ein Profil vorbereitet, während z. B. der
+  USB-Stick noch nicht steckt, soll es trotzdem speichern können. Gesperrt ist nur das Starten;
+  ein Hinweis im Dialog erklärt das. „Speichern und starten“ verlangt dagegen eine aktuelle
+  Prüfung ohne Fehler.
+- **Laufend-Liste** (`Sandbox\laufend.json`): `wsb list` nennt nur IDs, nicht das Profil. Die App
+  merkt sich beim Start Profil und ID. „Läuft“ gilt nur, wenn die gemerkte ID zu der von `wsb`
+  passt, sonst wird der Eintrag verworfen – außer in den ersten 30 Sekunden nach dem Start, weil
+  `wsb` die neue Sandbox kurz noch nicht meldet. Eine außerhalb der App gestartete Sandbox sperrt
+  das Starten ebenfalls („außerhalb dieser App gestartet“).
+- **Abbild-Liste** (`systemabbilder.json`): Die App merkt sich nur den Pfad und wann er
+  eingetragen wurde; Größe und Datum kommen beim Aktualisieren von der Datei. Drei Zustände
+  (Vorhanden, Datei fehlt, Laufwerk fehlt), damit ein abgezogenes USB-Laufwerk nicht wie eine
+  gelöschte Datei aussieht. „Eintrag entfernen“ fragt nicht nach, weil keine Datei betroffen ist;
+  „Löschen“ fragt mit Pfad und Größe nach und verweigert, wenn eine VM die Datei benutzt. Die
+  Abfrage läuft im Hintergrund mit 3 s Zeitlimit je Pfad, damit ein hängendes Netzlaufwerk die
+  Liste nicht einfriert. Eine kaputte JSON-Datei wird als `.defekt` beiseitegelegt.
+- Gesperrte Buttons zeigen ihren Tooltip trotzdem (`ToolTipService.ShowOnDisabled`); der Text
+  kommt aus dem ViewModel und nennt den Grund.
+
+## Menü „+ Neu“ nach Typ, vorhandene .wsb-Profile
+
+- **Untermenüs je Typ** (Virtuelle Maschine, Sandbox, Systemabbild): Mit sieben Einträgen wurde
+  die flache Liste unübersichtlich. Zugriffstasten (`_V`, `_H` …) und `AutomationProperties.Name`
+  an jedem Eintrag halten das Menü per Tastatur und Bildschirmleser bedienbar.
+- **Prüfliste gemeinsam:** `CheckResult`/`CheckStatus` liegen jetzt in `Isolarium.Core.Checks`,
+  `CheckItemViewModel` in `App\Controls`. Die Darstellung kommt aus einer impliziten
+  `DataTemplate` in `Themes\Styles.xaml` (nicht in `DataTemplates.xaml`, weil sie den Stil
+  `CheckGlyph` per `StaticResource` braucht und das über getrennte Wörterbücher nicht zuverlässig
+  auflöst). Neue Dialoge brauchen nur `<ItemsControl ItemsSource="{Binding Checks}" />`.
+- **.wsb hinzufügen = kopieren:** Das Original bleibt unverändert; nur die Kopie im Profilordner
+  wird später bearbeitet. Element-Namen liest die App ohne Rücksicht auf Groß-/Kleinschreibung
+  (Microsoft dokumentiert `vGPU`, die App schreibt `VGpu`). Einstellungen, die der Profil-Dialog
+  nicht kennt (z. B. `ProtectedClient`), gehen beim späteren Speichern verloren – darauf weist
+  die Prüfliste als Warnung hin. Dateien über 1 MB werden nicht gelesen.
+
+## Hyper-V-Export importieren und fremde VMs übernehmen
+
+- **Eigenes Projekt `Isolarium.Migration`:** Leser, Prüfung und Umwandlung ohne WPF. Die
+  Ermittlung (Dateien, Sperren, Platz – `ForeignVmProbe`) ist von der Bewertung
+  (`ForeignVmChecker`, reine Logik) getrennt, damit sich alle Fälle ohne Dateien testen lassen.
+- **qemu-img statt VBoxManage:** VBoxManage schreibt kein VHDX (nur VHD, danach zweiter Schritt
+  mit doppeltem Platzbedarf) und trägt die Platte in die Medienliste von VirtualBox ein – das
+  verändert die Quellumgebung. qemu-img liest VDI, VMDK (auch streamOptimized aus OVA) und VHD und
+  schreibt dynamische VHDX direkt (`convert -p -f <fmt> -O vhdx -o subformat=dynamic`).
+  Angeboten wird das winget-Paket `SoftwareFreedomConservancy.QEMU` (aktuelle Builds);
+  `cloudbase.qemu-img` ist von 2015 und wird bewusst nicht angeboten. qemu-img liegt nach der
+  Installation unter `C:\Program Files\qemu` und **nicht** im PATH – die Suche schaut dort nach.
+  `.vhd` wandelt das Bordmittel Convert-VHD um. Hyper-V nimmt die VHDX von qemu-img an
+  (geprüft mit Get-VHD und als Platte einer Gen-1- und einer Gen-2-VM).
+- **Quelle nur lesen:** Alle Dateien werden nur lesend und mit `FileShare.ReadWrite|Delete`
+  geöffnet. Sperren erkennt die App durch Öffnen mit `FileShare.Read` (Fehler 32/33), dazu
+  VMware-`*.lck`-Ordner, `*.vmss` und den `stateFile` von VirtualBox. Snapshots und
+  Differenzplatten sind ein Fehler: qemu-img würde nur den Stand umwandeln, den die gewählte Datei
+  beschreibt; zusammenführen soll man in der alten Software.
+- **OVA:** erst `tar -tf`; Einträge mit `..`, absoluten Pfaden oder `:` werden abgelehnt. Dann
+  `tar -xf -C` in einen eigenen Ordner unter `%TEMP%\Isolarium`, der nach Analyse bzw.
+  Umwandlung gelöscht wird (`DeleteTempFolder` löscht nur unterhalb von `%TEMP%`).
+- **Abbruch:** Der Prozessbaum von qemu-img wird beendet, danach werden **alle** Zieldateien
+  dieses Laufs gelöscht (mit kurzer Wiederholung, solange eine Datei noch gesperrt ist).
+- **Vorgaben für „Neue VM“:** immer „Kein Netzwerk“ (eine fremde VM soll nicht unbeabsichtigt
+  ins Netzwerk) und kein Installationsmedium. Secure Boot bei Linux mit der Vorlage „Microsoft
+  UEFI CA“, sonst Windows; bei unbekanntem Gast ein Hinweis. Weitere Platten hängt CreateVm nach
+  der Startplatte an (Gen 1: eigener SCSI-Controller, Gen 2: derselbe SCSI-Controller). Die
+  umgewandelten VHDX kommen in die Abbild-Liste, auch wenn „Neue VM“ abgebrochen wird.
+- **Import ohne Abbruch:** Import-VM lässt sich nicht sauber abbrechen (halb kopierte Dateien,
+  halb registrierte VM). Deshalb gibt es nur eine Laufanzeige mit „bitte nicht schließen“; das
+  Fenster lässt sich währenddessen nicht schließen.
+- **Compare-VM-Bericht ist ein lebendes Objekt:** Er lässt sich nicht zwischen zwei
+  PowerShell-Aufrufen aufheben. Das Import-Skript ruft Compare-VM deshalb noch einmal auf,
+  wendet die Auswahl je Netzwerkkarte an (`keep:`, `connect:<Switch>`, `remove:`), prüft mit
+  `Compare-VM -CompatibilityReport` erneut und importiert erst, wenn keine Meldung bleibt. Ein
+  neuer Name wird nach dem Import mit Rename-VM gesetzt.
+
+**Stolperfallen (gefunden beim echten Test mit TEST-VMs):**
+
+- PowerShell unterscheidet bei Variablen **keine Groß-/Kleinschreibung**: `$adapters = …` im
+  Skript überschrieb den Parameter `$Adapters`, die Auswahl „Kein Netzwerk“ kam nie an. Der Test
+  `HyperVScriptsTests` prüft jetzt alle Skripte auf Zuweisungen an Parameternamen.
+- Compare-VM liefert in `Incompatibilities[].Source` **eigene Kopien** der Adapter-Objekte;
+  `IndexOf` und `-eq` finden sie nicht, nur der Vergleich der `Id`. Bei fehlendem Switch
+  (Meldung 33012) ist `SwitchName` am Adapter **leer**; der Name steht nur im Meldungstext.
+- Entfernen (`Remove-VMNetworkAdapter`) und Umhängen (`Connect-VMNetworkAdapter`) wirken am
+  geplanten VM-Objekt des Berichts und beseitigen die Meldung 33012 (geprüft).
+- Hyper-V-Meldungen sind lokalisiert: Die doppelte ID beim Registrieren heißt auf Deutsch
+  „… bereits ein virtueller Computer mit diesem Bezeichner vorhanden“. Die Erkennung sucht
+  deshalb nach „Bezeichner“ und „identifier“.
+- In einer `.vbox` ohne `<Firmware>` ist die Firmware BIOS (VirtualBox-Vorgabe), nicht
+  „unbekannt“. Unbekannt ist sie nur bei einer einzelnen Platte ohne Konfiguration und bei OVF
+  ohne Firmware-Angabe.
+- Im App-Projekt gibt es jetzt den Namensraum `Isolarium.App.Features.Migration`; ein
+  unqualifiziertes `Migration.GuestOsFamily` löst darin auf. Im App-Code daher
+  `global::Isolarium.Migration…` bzw. `using Isolarium.Migration;` verwenden.
+
+## Oberfläche
+
+Das WPF-Fluent-Design (`Application.ThemeMode="System"`) ist in .NET 10 noch als
+experimentell markiert (Warnung WPF0001, im App-Projekt unterdrückt). Es liefert ohne
+Fremdpaket ein modernes Aussehen, das dem hellen oder dunklen Windows-Design folgt.
+
+**Stolperfallen (gefunden beim Testen):**
+
+- `ProgressBar.Value` bindet standardmäßig in beide Richtungen. Bei einer schreibgeschützten
+  Eigenschaft stürzt die Bindung ab („unerwarteter Fehler“) – daher `Mode=OneWay`.
+- Mit dem Fluent-Design zeigt eine `ListView` mit `GridView` statt der Spalten nur den
+  Klassennamen des Eintrags (die Fluent-Vorlage für `ListViewItem` enthält keinen
+  `GridViewRowPresenter`). Tabellen deshalb als `DataGrid` mit `IsReadOnly="True"` und
+  durchsichtigen Hintergründen (`Background`, `RowBackground`, `AlternatingRowBackground`),
+  sonst sind die Zeilen im dunklen Design weiß.
+- Symbole der Schrift Segoe Fluent Icons im C#-Code als Escape schreiben (`"\uE7BA"`), nicht
+  als Zeichen – die Zeichen sind im Editor unsichtbar.
+- Einträge einer `ItemsControl` sagen Bildschirmleser mit `ToString()` an – die
+  Eintrags-ViewModels überschreiben es deshalb.
+- Ordnerauswahl (`OpenFolderDialog`): Wird im Dialog ein Ordner neu angelegt und umbenannt
+  und dann gleich „Ordner auswählen“ geklickt, liefert Windows manchmal noch den alten Namen
+  („…\Neuer Ordner“), den es nicht mehr gibt (Diagnose mit `IFileDialogEvents`: Die Auswahl im Dialog zeigt
+  erst nach einer Verzögerung den neuen Namen).
+  Die App korrigiert das in `FilePickerService.PickFolder`: Gibt es den gelieferten Ordner nicht,
+  wird der eine Unterordner genommen, der angelegt wurde, während der Dialog offen war. Ist das
+  nicht eindeutig, erscheint ein Hinweis, und der Dialog öffnet sich im übergeordneten Ordner neu.
+  Das gilt für alle Ordnerauswahlen der App (Speicherort „Neue VM“, Sandbox-Freigabe, Zielordner
+  des Systemabbilds). Die Hintergrund-Timer der App waren nicht die Ursache.
+  Sonderfall: Liegt im Ordner schon ein alter „Neuer Ordner“ (bzw. „New folder“, auch mit
+  „(2)“), ist der veraltete Pfad gültig. Wurde während des Dialogs genau ein neuer Ordner
+  angelegt und ist der gelieferte Ordner älter und trägt den Standardnamen, nimmt die App
+  ebenfalls den neuen Ordner.
+- Absturz beim „Durchsuchen …“ im Systemabbild-Dialog (Ereignisanzeige: .NET
+  Runtime 1026): `InvalidComObjectException` in `WindowsSystemInfo.GetBitLockerState`. Die
+  BitLocker-Abfrage läuft über `Shell.Application` in einem eigenen STA-Thread. Zwei Prüfungen
+  liefen gleichzeitig (Dialog öffnet, Zielordner ändert sich), und die Shell gibt für dasselbe
+  Laufwerk zwischengespeicherte Objekte zurück. Deren Wrapper gehörte zu einem schon beendeten
+  Thread. Die Ausnahme fing niemand ab, und eine Ausnahme in einem eigenen Thread beendet die
+  App sofort. Behoben: Die Abfragen laufen nacheinander (Sperre), die Shell-Objekte werden sofort
+  freigegeben, und jede Ausnahme im Thread ergibt „BitLocker unbekannt“. Geprüft mit 30
+  parallelen und 30 aufeinanderfolgenden Abfragen.
+- Unerwartete Fehler beenden die App nie mehr kommentarlos. Sie werden in
+  `%LOCALAPPDATA%\Isolarium\Logs\fehler-JJJJ-MM-TT.log` protokolliert (Dateien älter als 30
+  Tage werden beim Start gelöscht) und angezeigt:
+  - Fehler auf der Oberfläche: Meldung, die App läuft weiter.
+  - Nicht abgewartete Tasks: Meldung, die App läuft weiter.
+  - Ausnahmen in eigenen Threads: Meldung mit Hinweis, dass die App beendet wird. Abfangen lässt
+    sich das in .NET nicht mehr, deshalb dürfen eigene Threads selbst keine Ausnahme durchlassen.
+
+## Datenordner und Profilkennung
+
+- Alle Ordnernamen stehen zentral in `Isolarium.Core.AppDataPaths`
+  (`%LOCALAPPDATA%\Isolarium`, `%TEMP%\Isolarium`).
+- Isolarium übernimmt bewusst **keine** Daten aus Vorgängerversionen und startet mit leerem
+  Datenordner. Wer zurücksetzen will, löscht den Ordner.
+- Jede `.wsb` enthält einen Kommentar `<!-- Isolarium-Profil: {json} -->` mit Angaben, die die
+  `.wsb` selbst nicht abbildet (Laufwerksart, Bezeichnung, UNC-Pfad). Kommentare mit anderer
+  Kennung werden ignoriert; dann gelten nur die `.wsb`-Elemente.
+
+## Screenshot-Modus
+
+- Startparameter `--screenshot`: Statt Rechner- und Benutzername zeigt die Oberfläche die
+  Platzhalter „PC01“ und „Benutzer“ (Statusleiste, Kopfzeile der Übersicht, vorgeschlagener
+  Dateiname des Systemabbilds). So lassen sich Screenshots ohne Nachbearbeitung veröffentlichen.
+- Umsetzung: `Isolarium.Core.DisplayIdentity`, als Singleton registriert und optional in
+  `MainWindowViewModel`, `HyperVAreaViewModel` und `WindowsSystemInfo` übergeben (ohne Angabe:
+  echte Namen). Der Schalter wird vor `Host.CreateApplicationBuilder` aus den Argumenten
+  entfernt, weil der .NET-Host `--schlüssel` sonst als Konfigurationswert auslegt.
+- Absichtlich ein Startparameter und keine gespeicherte Einstellung: Er wirkt nur für diesen Lauf
+  und kann nicht versehentlich eingeschaltet bleiben.

@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Isolarium</AssemblyName>
+    <RootNamespace>Isolarium.App</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Fluent-Design (ThemeMode) ist in WPF noch als experimentell markiert -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
+    <ProjectReference Include="..\Isolarium.HyperV\Isolarium.HyperV.csproj" />
+    <ProjectReference Include="..\Isolarium.Migration\Isolarium.Migration.csproj" />
+    <ProjectReference Include="..\Isolarium.Sandbox\Isolarium.Sandbox.csproj" />
+    <ProjectReference Include="..\Isolarium.SystemImage\Isolarium.SystemImage.csproj" />
+  </ItemGroup>
+
+</Project>

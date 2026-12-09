@@ -1,0 +1,56 @@
+name: Bug report
+description: Something does not work as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! The UI is currently German – you may quote messages in German.
+        Please remove personal data (computer names, user names, paths) from logs and screenshots.
+        Security problems: please use private vulnerability reporting instead (see SECURITY.md).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Describe the problem and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open …
+        2. Click …
+        3. See error …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Overview / VM management
+        - Checkpoints
+        - New VM
+        - Import (Hyper-V export, VirtualBox, VMware)
+        - Windows Sandbox
+        - System image (Disk2vhd)
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Error details
+      description: Text from "Details anzeigen" / "Kopieren", or the log from %LOCALAPPDATA%\Isolarium\Logs.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Isolarium version or commit
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version
+      placeholder: e.g. Windows 11 Pro 25H2

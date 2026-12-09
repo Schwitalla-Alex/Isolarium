@@ -1,0 +1,186 @@
+<Window x:Class="Isolarium.App.Features.SystemImage.Views.SystemImageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Isolarium.App.Features.SystemImage.ViewModels"
+        xmlns:img="clr-namespace:Isolarium.SystemImage;assembly=Isolarium.SystemImage"
+        xmlns:controls="clr-namespace:Isolarium.App.Controls"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:SystemImageViewModel}"
+        Title="Systemabbild erstellen"
+        Width="860" Height="860" MinWidth="700" MinHeight="520"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="24,20,24,12">
+                <TextBlock Text="Systemabbild erstellen" Style="{StaticResource TitleText}" Margin="0,0,0,6" />
+                <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,16"
+                           Text="Erstellt mit Sysinternals Disk2vhd eine VHDX-Kopie des laufenden Windows, die später als Festplatte einer Hyper-V-VM dienen kann. Nur der Abbild-Vorgang läuft mit Administratorrechten (UAC-Abfrage)." />
+
+                <!-- Ziel -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12" IsEnabled="{Binding IsPreparing}">
+                    <StackPanel>
+                        <TextBlock Text="Ziel" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="Zielordner" Margin="0,0,0,4" />
+                        <DockPanel>
+                            <Button DockPanel.Dock="Right" Content="Durchsuchen …" Command="{Binding BrowseTargetFolderCommand}" Margin="8,0,0,0" />
+                            <TextBox Text="{Binding TargetFolder, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Zielordner" />
+                        </DockPanel>
+                        <TextBlock Text="Dateiname" Margin="0,12,0,4" />
+                        <TextBox Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Dateiname" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Prüfungen -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,4">
+                            <Button DockPanel.Dock="Right" Command="{Binding RefreshChecksCommand}" IsEnabled="{Binding IsPreparing}">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
+                                    <TextBlock Text="Erneut prüfen" />
+                                </StackPanel>
+                            </Button>
+                            <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="60" Margin="0,0,12,0" VerticalAlignment="Center"
+                                         Visibility="{Binding IsChecking, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Text="Prüfungen vor dem Start" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
+                        </DockPanel>
+
+                        <ItemsControl ItemsSource="{Binding Checks}" AutomationProperties.Name="Prüfungen" Focusable="False" />
+
+                        <TextBlock Text="{Binding CheckSummary}" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap" />
+
+                        <WrapPanel Margin="0,10,0,0" IsEnabled="{Binding IsPreparing}">
+                            <Button Command="{Binding InstallDisk2VhdCommand}" Margin="0,0,8,6"
+                                    Visibility="{Binding IsDisk2VhdMissing, Converter={StaticResource BoolToVisibility}}"
+                                    ToolTip="Sysinternals Suite von Microsoft per winget installieren">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE896;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
+                                    <TextBlock Text="Disk2vhd installieren (winget)" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="Download-Seite öffnen" Command="{Binding OpenDownloadPageCommand}" Margin="0,0,8,6"
+                                    Visibility="{Binding IsDisk2VhdMissing, Converter={StaticResource BoolToVisibility}}" />
+                            <Button Content="Disk2vhd-Pfad wählen …" Command="{Binding ChooseDisk2VhdCommand}" Margin="0,0,8,6" />
+                        </WrapPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Auswahl in Disk2vhd -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="In Disk2vhd auswählen" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{Binding Disk2VhdHint}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        <Button Command="{Binding CopyTargetPathCommand}" HorizontalAlignment="Left" Margin="0,0,0,12">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE8C8;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
+                                <TextBlock Text="Pfad kopieren" />
+                            </StackPanel>
+                        </Button>
+
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="16" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="Anhaken" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                <ItemsControl ItemsSource="{Binding VolumesToInclude}" AutomationProperties.Name="Anhaken" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type img:VolumeChoice}">
+                                            <DockPanel Margin="0,4,0,0">
+                                                <TextBlock DockPanel.Dock="Left" Text="&#xE73E;" Style="{StaticResource IconText}" Margin="0,2,8,0" VerticalAlignment="Top"
+                                                           Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Reason}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="2">
+                                <TextBlock Text="Nicht anhaken" FontWeight="SemiBold" Margin="0,0,0,4" />
+                                <ItemsControl ItemsSource="{Binding VolumesToExclude}" AutomationProperties.Name="Nicht anhaken" Focusable="False">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate DataType="{x:Type img:VolumeChoice}">
+                                            <DockPanel Margin="0,4,0,0">
+                                                <TextBlock DockPanel.Dock="Left" Text="&#xE711;" Style="{StaticResource IconText}" Margin="0,2,8,0" VerticalAlignment="Top"
+                                                           Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding Reason}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
+                                                </StackPanel>
+                                            </DockPanel>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- Fortschritt -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                        Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Fortschritt" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{Binding StateText}" TextWrapping="Wrap" Margin="0,0,0,8" />
+                        <ProgressBar Height="6" Minimum="0" Maximum="100" Value="{Binding ProgressPercent, Mode=OneWay}"
+                                     IsIndeterminate="{Binding IsProgressIndeterminate}" AutomationProperties.Name="Fortschritt" />
+                        <TextBlock Text="{Binding ProgressText}" Style="{StaticResource SecondaryText}" Margin="0,6,0,0" TextWrapping="Wrap" />
+                        <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,6,0,0" TextWrapping="Wrap"
+                                   Text="Der Fortschritt ist eine Schätzung aus der Dateigröße. Disk2vhd zeigt den genauen Stand in seinem eigenen Fenster." />
+                    </StackPanel>
+                </Border>
+
+                <!-- Ergebnis -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                        Visibility="{Binding IsFinished, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Ergebnis" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{Binding ResultText}" TextWrapping="Wrap" />
+                        <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
+                            <Button Command="{Binding CreateVmCommand}" Style="{StaticResource AccentButton}" Margin="0,0,8,0"
+                                    ToolTip="Öffnet „Neue VM“: Generation 2, diese VHDX, TPM an, ohne Netzwerk">
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBlock Text="&#xE710;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
+                                    <TextBlock Text="VM aus diesem Abbild anlegen" />
+                                </StackPanel>
+                            </Button>
+                            <Button Content="VHDX wählen …" Command="{Binding ChooseOtherVhdxCommand}"
+                                    Visibility="{Binding IsSuccess, Converter={StaticResource InverseBoolToVisibility}}" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Border Grid.Row="1" Padding="24,12" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+            <StackPanel>
+                <controls:ErrorBanner Margin="0,0,0,12" Message="{Binding ErrorMessage}" Details="{Binding ErrorDetails}"
+                                      Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}" />
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button Content="Starten" Command="{Binding StartCommand}" Style="{StaticResource AccentButton}" MinWidth="110" Margin="0,0,8,0"
+                            Visibility="{Binding IsPreparing, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Content="Abbrechen" Command="{Binding CancelRunCommand}" Style="{StaticResource DangerButton}" MinWidth="110" Margin="0,0,8,0"
+                            Visibility="{Binding IsRunning, Converter={StaticResource BoolToVisibility}}"
+                            ToolTip="Disk2vhd beenden und die unvollständige Datei löschen" />
+                    <Button Content="Schließen" Command="{Binding CloseCommand}" IsCancel="True" MinWidth="100"
+                            Visibility="{Binding IsRunning, Converter={StaticResource InverseBoolToVisibility}}" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

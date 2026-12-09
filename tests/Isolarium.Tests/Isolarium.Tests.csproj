@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <UseWPF>true</UseWPF>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Isolarium.Core\Isolarium.Core.csproj" />
+    <ProjectReference Include="..\..\src\Isolarium.App\Isolarium.App.csproj" />
+    <!-- Nur für reine Logik (z. B. Fehlerübersetzung); kein Zugriff auf das echte Hyper-V -->
+    <ProjectReference Include="..\..\src\Isolarium.HyperV\Isolarium.HyperV.csproj" />
+    <ProjectReference Include="..\..\src\Isolarium.Migration\Isolarium.Migration.csproj" />
+    <!-- Sandbox-Logik; wsb.exe wird in den Tests durch eine Attrappe ersetzt -->
+    <ProjectReference Include="..\..\src\Isolarium.Sandbox\Isolarium.Sandbox.csproj" />
+    <!-- Systemabbild: Prüfungen mit Attrappen; es wird nie ein echtes Abbild erstellt -->
+    <ProjectReference Include="..\..\src\Isolarium.SystemImage\Isolarium.SystemImage.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+</Project>

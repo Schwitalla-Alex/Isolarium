@@ -1,0 +1,9 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:hvVm="clr-namespace:Isolarium.App.Features.HyperV.ViewModels"
+                    xmlns:hvViews="clr-namespace:Isolarium.App.Features.HyperV.Views">
+    <!-- Zuordnung ViewModel eines Bereichs → Ansicht. Neue Bereiche (z. B. Sandbox) hier eintragen. -->
+    <DataTemplate DataType="{x:Type hvVm:HyperVAreaViewModel}">
+        <hvViews:HyperVView />
+    </DataTemplate>
+</ResourceDictionary>

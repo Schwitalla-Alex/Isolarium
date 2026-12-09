@@ -1,0 +1,172 @@
+using System.Globalization;
+using System.Text.RegularExpressions;
+using Isolarium.Core;
+using Isolarium.Core.Services;
+
+namespace Isolarium.Migration;
+
+/// <summary>Fortschritt der Umwandlung.</summary>
+/// <param name="DiskIndex">Nummer der Platte (ab 1).</param>
+/// <param name="Percent">Gesamtfortschritt 0–100 (nach belegter Größe gewichtet).</param>
+public sealed record ConversionProgress(int DiskIndex, int DiskCount, string DiskName, double Percent);
+
+/// <summary>
+/// Wandelt die Platten der Quelle in dynamisch wachsende VHDX um: VDI/VMDK mit qemu-img, VHD mit
+/// Convert-VHD. Die Quelldateien werden nur gelesen. Bei Abbruch oder Fehler werden alle in diesem
+/// Lauf angelegten Zieldateien gelöscht – es bleibt keine halbe VM zurück.
+/// </summary>
+public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLocator locator, IHyperVService hyperV)
+{
+    /// <summary>Abstand der Größenabfrage bei Convert-VHD (liefert selbst keinen Fortschritt).</summary>
+    public TimeSpan PollInterval { get; init; } = TimeSpan.FromMilliseconds(500);
+
+    /// <summary>So lange wird versucht, eine noch gesperrte Zieldatei nach dem Abbruch zu löschen.</summary>
+    public TimeSpan DeleteRetryTime { get; init; } = TimeSpan.FromSeconds(15);
+
+    /// <summary>Gibt die Pfade der angelegten VHDX-Dateien in Plattenreihenfolge zurück.</summary>
+    public async Task<IReadOnlyList<string>> ConvertAsync(ForeignVmInfo info, ForeignVmRequest request,
+        IProgress<ConversionProgress>? progress, CancellationToken cancellationToken)
+    {
+        var targets = request.TargetPaths(info.Disks.Count);
+        var weights = info.Disks.Select(d => (double)Math.Max(1, d.FileSizeBytes ?? d.CapacityBytes ?? 1)).ToList();
+        var total = weights.Sum();
+        var created = new List<string>();
+
+        try
+        {
+            Directory.CreateDirectory(request.TargetFolder.Trim());
+            var done = 0.0;
+            for (var i = 0; i < info.Disks.Count; i++)
+            {
+                var disk = info.Disks[i];
+                var target = targets[i];
+                if (File.Exists(target))
+                    throw new MigrationException($"„{target}“ gibt es schon und wird nicht überschrieben.");
+
+                var start = done;
+                var index = i + 1;
+                void Report(double diskPercent) =>
+                    progress?.Report(new ConversionProgress(index, info.Disks.Count, disk.FileName,
+                        Math.Clamp((start + weights[index - 1] * diskPercent / 100) / total * 100, 0, 100)));
+
+                Report(0);
+                created.Add(target);
+                if (disk.Format == DiskFormat.Vhd)
+                    await ConvertVhdAsync(disk, target, Report, cancellationToken);
+                else
+                    await ConvertWithQemuAsync(disk, target, Report, cancellationToken);
+                done += weights[i];
+                Report(100);
+            }
+
+            return targets;
+        }
+        catch
+        {
+            await DeleteAllAsync(created);
+            throw;
+        }
+    }
+
+    /// <summary>Format-Name für „qemu-img -f“ (ausdrücklich, damit nichts als Rohdaten erkannt wird).</summary>
+    internal static string QemuFormat(DiskFormat format) => format switch
+    {
+        DiskFormat.Vdi => "vdi",
+        DiskFormat.Vmdk => "vmdk",
+        DiskFormat.Vhd => "vpc",
+        DiskFormat.Vhdx => "vhdx",
+        _ => throw new MigrationException("Unbekanntes Plattenformat."),
+    };
+
+    internal static IReadOnlyList<string> QemuArguments(ForeignDisk disk, string target) =>
+        ["convert", "-p", "-f", QemuFormat(disk.Format), "-O", "vhdx", "-o", "subformat=dynamic", disk.Path, target];
+
+    /// <summary>Fortschrittszeile von „qemu-img convert -p“: „    (42.17/100%)“.</summary>
+    internal static double? ParseQemuProgress(string line) =>
+        QemuProgress().Match(line) is { Success: true } m
+            ? double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture)
+            : null;
+
+    private async Task ConvertWithQemuAsync(ForeignDisk disk, string target, Action<double> report, CancellationToken cancellationToken)
+    {
+        var qemu = locator.Find() ?? throw new MigrationException("qemu-img wurde nicht gefunden.");
+        var result = await tools.RunAsync(qemu, QemuArguments(disk, target), line =>
+        {
+            if (ParseQemuProgress(line) is { } percent)
+                report(percent);
+        }, cancellationToken);
+        if (result.ExitCode != 0)
+            throw new MigrationException($"„{disk.FileName}“ ließ sich nicht umwandeln (qemu-img meldet Fehler {result.ExitCode}).")
+            {
+                TechnicalDetails = result.Combined,
+            };
+    }
+
+    /// <summary>Convert-VHD liefert keinen Fortschritt: Größe der wachsenden Zieldatei im Verhältnis zur Quelle.</summary>
+    private async Task ConvertVhdAsync(ForeignDisk disk, string target, Action<double> report, CancellationToken cancellationToken)
+    {
+        using var polling = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        var expected = Math.Max(1, disk.FileSizeBytes ?? disk.CapacityBytes ?? 1);
+        var poll = Task.Run(async () =>
+        {
+            while (!polling.IsCancellationRequested)
+            {
+                try
+                {
+                    if (File.Exists(target))
+                        report(Math.Min(99, new FileInfo(target).Length * 100.0 / expected));
+                    await Task.Delay(PollInterval, polling.Token);
+                }
+                catch (OperationCanceledException)
+                {
+                    return;
+                }
+                catch (IOException)
+                {
+                    // Datei gerade gesperrt – beim nächsten Mal.
+                }
+            }
+        }, CancellationToken.None);
+
+        try
+        {
+            await hyperV.ConvertVhdAsync(disk.Path, target, cancellationToken);
+        }
+        catch (HyperVException ex)
+        {
+            throw new MigrationException($"„{disk.FileName}“ ließ sich nicht umwandeln: {ex.Message}", ex) { TechnicalDetails = ex.TechnicalDetails };
+        }
+        finally
+        {
+            await polling.CancelAsync();
+            await poll;
+        }
+    }
+
+    /// <summary>Löscht die angelegten Zieldateien; wartet, bis eine noch gesperrte Datei frei ist.</summary>
+    private async Task DeleteAllAsync(IEnumerable<string> files)
+    {
+        foreach (var file in files)
+        {
+            var until = DateTime.UtcNow + DeleteRetryTime;
+            while (true)
+            {
+                try
+                {
+                    if (File.Exists(file))
+                        File.Delete(file);
+                    break;
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    if (DateTime.UtcNow > until)
+                        break; // bleibt liegen; der Dialog nennt die Datei
+                    await Task.Delay(250, CancellationToken.None);
+                }
+            }
+        }
+    }
+
+    [GeneratedRegex(@"\((\d+(?:\.\d+)?)/100%\)")]
+    private static partial Regex QemuProgress();
+}

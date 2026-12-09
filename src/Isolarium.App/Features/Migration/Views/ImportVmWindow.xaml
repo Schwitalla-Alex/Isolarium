@@ -1,0 +1,119 @@
+<Window x:Class="Isolarium.App.Features.Migration.Views.ImportVmWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:vm="clr-namespace:Isolarium.App.Features.Migration.ViewModels"
+        xmlns:controls="clr-namespace:Isolarium.App.Controls"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance vm:ImportVmViewModel}"
+        Title="Hyper-V-Export importieren"
+        Width="800" Height="820" MinWidth="620" MinHeight="480"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel Margin="24,20,24,12" IsEnabled="{Binding IsIdle}">
+                <TextBlock Text="Hyper-V-Export importieren" Style="{StaticResource TitleText}" Margin="0,0,0,6" />
+                <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,16"
+                           Text="Importiert eine VM, die mit „Exportieren“ im Hyper-V-Manager oder mit Export-VM gesichert wurde. Vorher prüft Hyper-V (Compare-VM), ob die VM auf diesem Rechner läuft." />
+
+                <!-- Export -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock Text="Export" Style="{StaticResource SectionHeader}" />
+                        <TextBox Text="{Binding Folder, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Gewählter Ordner" />
+                        <StackPanel Margin="0,8,0,0" Visibility="{Binding HasSeveralEntries, Converter={StaticResource BoolToVisibility}}">
+                            <TextBlock Text="Der Ordner enthält mehrere exportierte VMs – bitte eine wählen:" Margin="0,0,0,4" />
+                            <ComboBox ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}" DisplayMemberPath="DisplayName"
+                                      AutomationProperties.Name="Exportierte VM" />
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Importart -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                        Visibility="{Binding HasEntries, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Art des Imports" Style="{StaticResource SectionHeader}" />
+                        <RadioButton IsChecked="{Binding IsCopy}" GroupName="Mode" AutomationProperties.Name="Kopieren mit neuer ID (empfohlen)">
+                            <TextBlock Text="Kopieren mit neuer ID (empfohlen)" FontWeight="SemiBold" />
+                        </RadioButton>
+                        <TextBlock Margin="28,2,0,10" Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                   Text="Die Dateien werden in die Standardordner von Hyper-V kopiert, die VM bekommt eine neue ID. Der Export bleibt unverändert und kann noch einmal importiert werden." />
+                        <RadioButton IsChecked="{Binding IsRegister}" GroupName="Mode" AutomationProperties.Name="An Ort und Stelle registrieren">
+                            <TextBlock Text="An Ort und Stelle registrieren" FontWeight="SemiBold" />
+                        </RadioButton>
+                        <TextBlock Margin="28,2,0,10" Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
+                                   Text="Nichts wird kopiert: Die VM nutzt die Dateien direkt im Exportordner und behält ihre ID. Schnell und ohne zusätzlichen Platz, aber der Ordner darf danach nicht verschoben oder gelöscht werden." />
+                        <TextBlock Text="{Binding TargetText}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Name und Netzwerk -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                        Visibility="{Binding HasPreview, Converter={StaticResource BoolToVisibility}}">
+                    <StackPanel>
+                        <TextBlock Text="Name und Netzwerk" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="Name der VM" Margin="0,0,0,4" />
+                        <TextBox Text="{Binding VmName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Name der VM" />
+                        <TextBlock Margin="0,4,0,0" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap"
+                                   Visibility="{Binding HasNameConflict, Converter={StaticResource BoolToVisibility}}"
+                                   Text="Den Namen aus dem Export gibt es hier schon – bitte einen anderen Namen wählen (vorgeschlagen ist ein freier)." />
+
+                        <ItemsControl ItemsSource="{Binding Adapters}" Margin="0,12,0,0" Focusable="False" AutomationProperties.Name="Netzwerkkarten">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate DataType="{x:Type vm:ImportAdapterViewModel}">
+                                    <StackPanel Margin="0,0,0,10">
+                                        <TextBlock Text="{Binding Label}" TextWrapping="Wrap" Margin="0,0,0,4" />
+                                        <ComboBox ItemsSource="{Binding Options}" SelectedItem="{Binding Selected}" DisplayMemberPath="DisplayName"
+                                                  AutomationProperties.Name="{Binding Label}" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- Prüfungen -->
+                <Border Style="{StaticResource Card}" Margin="0,0,0,12">
+                    <StackPanel>
+                        <DockPanel Margin="0,0,0,4">
+                            <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="60" VerticalAlignment="Center"
+                                         Visibility="{Binding IsComparing, Converter={StaticResource BoolToVisibility}}" />
+                            <TextBlock Text="Prüfung (Compare-VM)" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
+                        </DockPanel>
+                        <ItemsControl ItemsSource="{Binding Checks}" AutomationProperties.Name="Prüfungen" Focusable="False" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Margin="24,0,24,16">
+            <!-- Laufanzeige: Import-VM lässt sich nicht abbrechen -->
+            <Border Style="{StaticResource Card}" Margin="0,0,0,12"
+                    Visibility="{Binding IsImporting, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel>
+                    <TextBlock Text="VM wird importiert – kann einige Minuten dauern, bitte nicht schließen." FontWeight="SemiBold"
+                               TextWrapping="Wrap" Margin="0,0,0,8" AutomationProperties.LiveSetting="Assertive" />
+                    <ProgressBar IsIndeterminate="True" Height="6" AutomationProperties.Name="Import läuft" />
+                </StackPanel>
+            </Border>
+            <controls:ErrorBanner Margin="0,0,0,12" Message="{Binding ErrorMessage}" Details="{Binding ErrorDetails}"
+                                  Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Command="{Binding ImportCommand}" Style="{StaticResource AccentButton}" MinWidth="110" IsDefault="True" Margin="0,0,8,0">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE896;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
+                        <TextBlock Text="Importieren" />
+                    </StackPanel>
+                </Button>
+                <Button Content="Schließen" Command="{Binding CloseCommand}" MinWidth="110" IsCancel="True" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

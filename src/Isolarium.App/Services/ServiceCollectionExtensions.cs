@@ -1,0 +1,40 @@
+using Isolarium.App.Features.HyperV;
+using Isolarium.App.Features.Migration;
+using Isolarium.App.Features.Sandbox;
+using Isolarium.App.Features.SystemImage;
+using Isolarium.App.Shell;
+using Isolarium.Core.Services;
+using Isolarium.HyperV;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Isolarium.App.Services;
+
+public static class ServiceCollectionExtensions
+{
+    /// <summary>
+    /// Registriert alle Dienste der Anwendung. Jeder Bereich (Hyper-V, später Windows Sandbox)
+    /// meldet sich als <see cref="IFeatureArea"/> an und erscheint dann in der Navigation.
+    /// </summary>
+    public static IServiceCollection AddIsolarium(this IServiceCollection services)
+    {
+        // Gemeinsame Dienste
+        services.AddSingleton<IPrivilegeService, WindowsPrivilegeService>();
+        services.AddSingleton<IFileSystem, PhysicalFileSystem>();
+        services.AddSingleton<IDialogService, DialogService>();
+        services.AddSingleton<IFilePickerService, FilePickerService>();
+
+        // Hauptfenster
+        services.AddSingleton<MainWindowViewModel>();
+        services.AddSingleton<MainWindow>();
+
+        // Bereiche
+        services.AddHyperVArea();
+
+        // Werkzeuge im Hauptfenster
+        services.AddSandbox();
+        services.AddSystemImage();
+        services.AddMigration();
+
+        return services;
+    }
+}

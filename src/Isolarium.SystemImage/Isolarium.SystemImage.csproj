@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Systemabbild (VHDX des laufenden Windows) mit Sysinternals Disk2vhd: Prüfungen,
+       Volume-Auswahl, Signaturprüfung und Ablauf mit erhöhten Rechten. Ohne WPF. -->
+  <PropertyGroup>
+    <RootNamespace>Isolarium.SystemImage</RootNamespace>
+    <AllowUnsafeBlocks>false</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
+  </ItemGroup>
+
+</Project>

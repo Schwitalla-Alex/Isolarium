@@ -1,0 +1,66 @@
+<Window x:Class="Isolarium.App.Shell.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:shell="clr-namespace:Isolarium.App.Shell"
+        mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance shell:MainWindowViewModel}"
+        Title="Isolarium"
+        Width="1280" Height="780" MinWidth="960" MinHeight="560"
+        WindowStartupLocation="CenterScreen">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- Navigation zwischen den Bereichen (erscheint ab dem zweiten Bereich, z. B. Windows Sandbox) -->
+        <ListBox Grid.Column="0" Width="88" Padding="4,8"
+                 ItemsSource="{Binding Areas}"
+                 SelectedItem="{Binding SelectedArea}"
+                 BorderThickness="0,0,1,0"
+                 BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}"
+                 Visibility="{Binding ShowNavigation, Converter={StaticResource BoolToVisibility}}">
+            <ListBox.ItemTemplate>
+                <DataTemplate DataType="{x:Type shell:IFeatureArea}">
+                    <StackPanel Margin="0,6" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding IconGlyph}" Style="{StaticResource IconText}" FontSize="22" HorizontalAlignment="Center" />
+                        <TextBlock Text="{Binding Title}" FontSize="11" Margin="0,4,0,0" HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+
+        <!-- Inhalt des gewählten Bereichs; die Ansicht kommt aus Themes/DataTemplates.xaml -->
+        <ContentControl Grid.Column="1" Content="{Binding SelectedArea}" Focusable="False" />
+
+        <!-- Statusleiste -->
+        <Border Grid.Row="1" Grid.ColumnSpan="2" Padding="12,4"
+                BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
+            <DockPanel LastChildFill="True">
+                <!-- Windows Sandbox: nur sichtbar, solange eine läuft -->
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                            DataContext="{Binding Sandbox}"
+                            Visibility="{Binding Status.IsRunning, Converter={StaticResource BoolToVisibility}}"
+                            AutomationProperties.Name="Windows Sandbox">
+                    <Ellipse Width="8" Height="8" Margin="0,0,6,0" VerticalAlignment="Center"
+                             Fill="{DynamicResource SystemFillColorSuccessBrush}" />
+                    <TextBlock Text="{Binding StatusText}" FontSize="12" VerticalAlignment="Center" ToolTip="{Binding HintText}" />
+                    <TextBlock Text="&#xE946;" Style="{StaticResource IconText}" FontSize="12" Margin="6,0,0,0" VerticalAlignment="Center"
+                               ToolTip="{Binding HintText}" AutomationProperties.Name="{Binding HintText}"
+                               Visibility="{Binding CanReopenWindow, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Content="Fenster öffnen" Command="{Binding OpenWindowCommand}" FontSize="12" Padding="8,1" Margin="10,0,0,0"
+                            Visibility="{Binding CanReopenWindow, Converter={StaticResource BoolToVisibility}}" />
+                    <Button Content="Beenden" Command="{Binding StopCommand}" FontSize="12" Padding="8,1" Margin="6,0,0,0"
+                            ToolTip="Sandbox beenden – alles darin wird verworfen" />
+                </StackPanel>
+                <TextBlock Text="{Binding UserText}" Style="{StaticResource SecondaryText}" FontSize="12" VerticalAlignment="Center" />
+            </DockPanel>
+        </Border>
+    </Grid>
+</Window>

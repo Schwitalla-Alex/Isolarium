@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Hyper-V-Zugriff über die Hyper-V-Cmdlets im eingebetteten PowerShell 7 -->
+  <PropertyGroup>
+    <RootNamespace>Isolarium.HyperV</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.10" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
+  </ItemGroup>
+
+</Project>

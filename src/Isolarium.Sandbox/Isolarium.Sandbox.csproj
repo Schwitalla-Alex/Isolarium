@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Windows Sandbox: Start über wsb.exe, Ersatzweg über eine .wsb-Datei. Ohne WPF. -->
+  <PropertyGroup>
+    <RootNamespace>Isolarium.Sandbox</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Management" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
+  </ItemGroup>
+
+</Project>

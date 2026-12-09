@@ -1,0 +1,7 @@
+Isolarium
+Copyright 2026 Alexander Schwitalla
+
+This product is licensed under the Apache License, Version 2.0 (see the LICENSE file).
+
+Isolarium does not ship any third-party tools. Sysinternals Disk2vhd and qemu-img (QEMU) are
+optional external programs that the user installs separately under their own licenses.
