@@ -250,10 +250,16 @@ public sealed class AddSandboxProfileViewModelTests : IDisposable
     {
         _paths.Hanging.Add(@"\\server\haengt");
         var source = Source("TEST-Netz", @"<Configuration><MappedFolders><MappedFolder><HostFolder>\\server\haengt</HostFolder></MappedFolder></MappedFolders></Configuration>");
-        var vm = new AddSandboxProfileViewModel(_profiles, _paths, source) { PathTimeout = TimeSpan.FromMilliseconds(200) };
+        var vm = new AddSandboxProfileViewModel(_profiles, _paths, source) { PathTimeout = TestTimeouts.Hanging };
 
-        await vm.LoadAsync();
-        _paths.Release();
+        try
+        {
+            await vm.LoadAsync();
+        }
+        finally
+        {
+            _paths.Release(); // auch bei Fehlschlag: sonst blockiert der Pool-Thread bis zu 10 s
+        }
 
         Assert.Contains(vm.Checks, c => c.Title == "Pfad nicht erreichbar");
         Assert.True(vm.AddCommand.CanExecute(null));

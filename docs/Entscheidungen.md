@@ -387,3 +387,25 @@ Fremdpaket ein modernes Aussehen, das dem hellen oder dunklen Windows-Design fol
   entfernt, weil der .NET-Host `--schlüssel` sonst als Konfigurationswert auslegt.
 - Absichtlich ein Startparameter und keine gespeicherte Einstellung: Er wirkt nur für diesen Lauf
   und kann nicht versehentlich eingeschaltet bleiben.
+
+## Tests: keine knappen Zeitlimits
+
+**Fehlerbild:** Ein Testlauf direkt nach einem Build war einmal rot, alle Wiederholungen grün.
+Welcher Test es war, ließ sich nicht mehr feststellen (die Ausgabe zeigte nur die Zusammenfassung).
+
+**Ursache:** Die Sandbox-Prüfung fragt Pfade über `Task.Run(...).WaitAsync(Zeitlimit)` ab. Die
+Tests setzten das Limit auf 200 bzw. 300 ms, obwohl ihre Attrappen sofort antworten. Gemessen
+dauerte so eine Abfrage trotzdem bis zu 47 ms (Thread-Start, JIT); unter Last (Virenscan der frisch
+gebauten DLLs, parallele Testklassen) reicht das Limit nicht mehr, und ein vorhandener Pfad gilt als
+„nicht erreichbar“. Nachgewiesen mit 400 ms künstlicher Verzögerung in der Attrappe: im alten Stand
+11 Fehlschläge (`SandboxEnvironmentProbeTests`, `SandboxProfileViewModelTests`), im neuen keiner.
+
+**Regeln:**
+
+- Zeitlimits in Tests aus `TestTimeouts`: `Generous` (30 s) für alle Tests ohne hängenden Pfad –
+  dort darf das Limit nie entscheiden. `Hanging` (200 ms) nur, wenn ein Pfad absichtlich hängt
+  (`FakePathProbe.Hanging`); dann ist „nicht erreichbar“ immer das richtige Ergebnis.
+- Hängende Attrappen in `finally` freigeben (`Release()`), sonst blockiert ein fehlgeschlagener
+  Test einen Pool-Thread bis zu 10 s und bremst andere Tests aus.
+- Fehlschläge mit `--logger "trx;LogFileName=…"` festhalten; die Konsolenausgabe allein nennt
+  den Test bei normaler Ausführlichkeit nicht zuverlässig.

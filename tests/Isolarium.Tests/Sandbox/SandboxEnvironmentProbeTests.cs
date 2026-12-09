@@ -71,10 +71,12 @@ public class SandboxEnvironmentProbeTests
     private static readonly DriveEntry NetS = new('S', DriveKind.Network, "Team", null, true, false, @"\\fileserver\Team");
     private static readonly SandboxShare ShareS = new() { Path = @"S:\Projekte", DriveKind = DriveKind.Network, NetworkPath = @"\\fileserver\Team\Projekte" };
 
-    private SandboxEnvironmentProbe Create() => new(_sandbox, _drives, _devices, _policy, _memory, _paths, () => _now)
-    {
-        NetworkTimeout = TimeSpan.FromMilliseconds(200),
-    };
+    /// <param name="networkTimeout">Kurz nur für Tests mit hängendem Pfad, sonst großzügig (siehe <see cref="TestTimeouts"/>).</param>
+    private SandboxEnvironmentProbe Create(TimeSpan? networkTimeout = null) =>
+        new(_sandbox, _drives, _devices, _policy, _memory, _paths, () => _now)
+        {
+            NetworkTimeout = networkTimeout ?? TestTimeouts.Generous,
+        };
 
     [Fact]
     public async Task Netzlaufwerk_WirdUeberUncPfadGeprueft()
@@ -112,19 +114,25 @@ public class SandboxEnvironmentProbeTests
     {
         _drives.Drives = [NetS];
         _paths.Hanging.Add(@"\\fileserver\Team\Projekte");
-        var probe = Create();
+        var probe = Create(TestTimeouts.Hanging);
 
-        var sw = Stopwatch.StartNew();
-        var env = await probe.ProbeAsync(new SandboxSettings { Shares = [ShareS] });
-        sw.Stop();
+        try
+        {
+            var sw = Stopwatch.StartNew();
+            var env = await probe.ProbeAsync(new SandboxSettings { Shares = [ShareS] });
+            sw.Stop();
 
-        Assert.Equal(PathState.Unreachable, env.GetPathState(ShareS));
-        Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3), $"Dauer {sw.Elapsed}");
+            Assert.Equal(PathState.Unreachable, env.GetPathState(ShareS));
+            Assert.True(sw.Elapsed < TimeSpan.FromSeconds(3), $"Dauer {sw.Elapsed}");
 
-        // Die erste Abfrage hängt noch: Auch „Erneut prüfen“ startet keine zweite.
-        await probe.ProbeAsync(new SandboxSettings { Shares = [ShareS] }, force: true);
-        Assert.Single(_paths.Calls, p => p == @"\\fileserver\Team\Projekte");
-        _paths.Release();
+            // Die erste Abfrage hängt noch: Auch „Erneut prüfen“ startet keine zweite.
+            await probe.ProbeAsync(new SandboxSettings { Shares = [ShareS] }, force: true);
+            Assert.Single(_paths.Calls, p => p == @"\\fileserver\Team\Projekte");
+        }
+        finally
+        {
+            _paths.Release(); // auch bei Fehlschlag: sonst blockiert der Pool-Thread bis zu 10 s
+        }
     }
 
     [Fact]

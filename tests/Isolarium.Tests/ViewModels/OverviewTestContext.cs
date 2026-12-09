@@ -83,7 +83,7 @@ internal sealed class OverviewTestContext : IDisposable
 
         var probe = new SandboxEnvironmentProbe(Sandbox, Drives, Devices, new FakePolicyReader(), new FakeMemoryInfo(), Paths)
         {
-            NetworkTimeout = TimeSpan.FromMilliseconds(300),
+            NetworkTimeout = TestTimeouts.Generous,
         };
         SandboxStatus = new SandboxStatusViewModel(Sandbox, Dialogs);
         var sandboxes = new SandboxEntryActions(Sandbox, Profiles, Runs, probe, SandboxDialogs, Dialogs);

@@ -60,7 +60,7 @@ public sealed class SandboxProfileViewModelTests : IDisposable
     {
         var probe = new SandboxEnvironmentProbe(_sandbox, _drives, _devices, _policy, _memory, _paths)
         {
-            NetworkTimeout = TimeSpan.FromMilliseconds(300),
+            NetworkTimeout = TestTimeouts.Generous,
         };
         return new SandboxProfileViewModel(_sandbox, probe, _drives, _profiles, _dialogs, _runs, profileName);
     }
