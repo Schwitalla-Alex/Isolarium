@@ -2,8 +2,11 @@ using System.IO;
 using Isolarium.App.Features.HyperV.ViewModels;
 using Isolarium.App.Features.Sandbox.Services;
 using Isolarium.App.Services;
+using Isolarium.App.Resources;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Sandbox;
+using Isolarium.Sandbox.Resources;
 
 namespace Isolarium.App.Features.HyperV.Services;
 
@@ -69,16 +72,15 @@ public sealed class SandboxEntryActions(
     /// <summary>Warum „Starten“ gesperrt ist, weil schon eine Sandbox läuft; null, wenn keine läuft.</summary>
     public static string? AlreadyRunningReason(SandboxStatus status, string? runningProfile) =>
         !status.IsRunning ? null
-        : runningProfile is { } p ? $"Es läuft schon eine Sandbox („{p}“) – erst beenden."
-        : "Es läuft schon eine Sandbox (außerhalb dieser App gestartet) – erst beenden.";
+        : runningProfile is { } p ? Loc.Format(AppStrings.Sandbox_AlreadyRunning_Profile, ("profile", p))
+        : AppStrings.Sandbox_AlreadyRunning_External;
 
     /// <summary>„Neue Sandbox …“: Profil-Dialog; gibt den gespeicherten Namen zurück.</summary>
     public string? NewProfile()
     {
         if (!IsAvailable)
         {
-            dialogs.ShowError("Windows Sandbox",
-                "Windows Sandbox ist auf diesem Rechner nicht installiert. Sie lässt sich unter „Windows-Features aktivieren oder deaktivieren“ einschalten.");
+            dialogs.ShowError("Windows Sandbox", SandboxStrings.Service_NotInstalled);
             return null;
         }
 
@@ -98,10 +100,10 @@ public sealed class SandboxEntryActions(
     /// </summary>
     public async Task<bool> StartAsync(SandboxProfileItemViewModel item)
     {
-        const string title = "Sandbox starten";
+        var title = AppStrings.Sandbox_Start_Title;
         if (item.Settings is not { } settings)
         {
-            dialogs.ShowError(title, $"Das Profil „{item.Name}“ lässt sich nicht lesen: {item.LoadError}");
+            dialogs.ShowError(title, Loc.Format(AppStrings.Sandbox_Start_Unreadable, ("name", item.Name), ("error", item.LoadError ?? "")));
             return false;
         }
 
@@ -111,16 +113,16 @@ public sealed class SandboxEntryActions(
         if (errors.Count > 0)
         {
             if (dialogs.ShowErrorWithChoice(title,
-                    $"Die Sandbox „{item.Name}“ lässt sich so nicht starten:\n\n• " + string.Join("\n• ", errors.Select(c => c.Text)),
-                    "Bearbeiten", "Schließen"))
+                    Loc.Format(AppStrings.Sandbox_Start_Errors, ("name", item.Name), ("list", string.Join("\n• ", errors.Select(c => c.Text)))),
+                    AppStrings.Common_Edit, AppStrings.Common_Close))
                 sandboxDialogs.ShowProfileDialog(item.Name);
             return false;
         }
 
         var warnings = checks.Where(c => !c.IsError).ToList();
         if (warnings.Count > 0 && !dialogs.Confirm(title,
-                $"Hinweise zur Sandbox „{item.Name}“:\n\n• " + string.Join("\n• ", warnings.Select(c => c.Text)) + "\n\nTrotzdem starten?",
-                "Trotzdem starten"))
+                Loc.Format(AppStrings.Sandbox_Start_Warnings, ("name", item.Name), ("list", string.Join("\n• ", warnings.Select(c => c.Text)))),
+                AppStrings.Sandbox_Start_Anyway))
             return false;
 
         // Netzlaufwerke mit dem aktuellen UNC-Pfad freigeben (wie im Profil-Dialog).
@@ -136,7 +138,7 @@ public sealed class SandboxEntryActions(
         }
         catch (HyperVException ex)
         {
-            dialogs.ShowError(title, ex.Message + (ex.TechnicalDetails is { } d ? "\n\nDetails:\n" + d : ""));
+            dialogs.ShowError(title, WithDetails(ex));
             return false;
         }
 
@@ -157,10 +159,9 @@ public sealed class SandboxEntryActions(
     /// <summary>„Ausschalten“: Sandbox beenden (mit Rückfrage). True, wenn beendet.</summary>
     public async Task<bool> StopAsync(SandboxProfileItemViewModel item)
     {
-        if (item.SandboxId is not { } id || !dialogs.Confirm("Sandbox beenden",
-                $"Die Windows Sandbox „{item.Name}“ wird beendet. Alle Programme und Änderungen in der Sandbox gehen dabei verloren.\n\n" +
-                "Freigegebene Ordner auf diesem Rechner bleiben erhalten.",
-                "Beenden", isDangerous: true))
+        if (item.SandboxId is not { } id || !dialogs.Confirm(AppStrings.Sandbox_Stop_Title,
+                Loc.Format(AppStrings.Sandbox_StopProfile_Question, ("name", item.Name)),
+                AppStrings.Shell_Sandbox_Stop, isDangerous: true))
             return false;
         try
         {
@@ -170,7 +171,7 @@ public sealed class SandboxEntryActions(
         }
         catch (HyperVException ex)
         {
-            dialogs.ShowError("Sandbox beenden", ex.Message + (ex.TechnicalDetails is { } d ? "\n\nDetails:\n" + d : ""));
+            dialogs.ShowError(AppStrings.Sandbox_Stop_Title, WithDetails(ex));
             return false;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
@@ -190,16 +191,16 @@ public sealed class SandboxEntryActions(
         }
         catch (HyperVException ex)
         {
-            dialogs.ShowError("Windows Sandbox", ex.Message + (ex.TechnicalDetails is { } d ? "\n\nDetails:\n" + d : ""));
+            dialogs.ShowError("Windows Sandbox", WithDetails(ex));
         }
     }
 
     /// <summary>„Löschen“: Profildatei löschen (mit Rückfrage). True, wenn gelöscht.</summary>
     public bool Delete(SandboxProfileItemViewModel item)
     {
-        if (!dialogs.Confirm("Sandbox-Profil löschen",
-                $"Das Profil „{item.Name}“ wird gelöscht:\n\n{item.FilePath}\n\nDas lässt sich nicht rückgängig machen.",
-                "Löschen", isDangerous: true))
+        if (!dialogs.Confirm(AppStrings.Sandbox_Delete_Title,
+                Loc.Format(AppStrings.Sandbox_Delete_Question, ("name", item.Name), ("path", item.FilePath)),
+                AppStrings.Common_Delete, isDangerous: true))
             return false;
         try
         {
@@ -208,8 +209,12 @@ public sealed class SandboxEntryActions(
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            dialogs.ShowError("Sandbox-Profil löschen", $"Das Profil „{item.Name}“ konnte nicht gelöscht werden: {ex.Message}");
+            dialogs.ShowError(AppStrings.Sandbox_Delete_Title, Loc.Format(AppStrings.Sandbox_Delete_Failed, ("name", item.Name), ("error", ex.Message)));
             return false;
         }
     }
+
+    /// <summary>Meldung mit technischen Angaben (falls vorhanden) für den Fehlerdialog.</summary>
+    public static string WithDetails(HyperVException ex) =>
+        ex.TechnicalDetails is { } d ? Loc.Format(AppStrings.Sandbox_ErrorWithDetails, ("message", ex.Message), ("details", d)) : ex.Message;
 }

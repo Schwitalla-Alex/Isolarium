@@ -1,0 +1,321 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>The sandbox cannot start because Windows Sandbox is not installed on this computer. To fix: turn on "Windows Sandbox" under "Turn Windows features on or off".</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>A new sandbox cannot start because a Windows Sandbox is already running and only one can run at a time. To fix: stop the running sandbox, e.g. with "Stop" in the status bar.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB drive {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Network drive {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD drive {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Drive {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>The shared folder "{path}"</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>the shared folder "{path}"</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Shared folders cannot be used because sharing folders with the sandbox is blocked by your IT department (Group Policy). To fix: remove all shared folders or ask your IT department.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} cannot be shared because the path is not complete. To fix: choose a full path, e.g. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} cannot be shared because this path is already in the list. To fix: remove one of the two entries.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} probably cannot be shared because it is a virtual drive of a program (e.g. Google Drive) – Windows Sandbox usually denies access to it. To fix: share a folder on a real hard disk or a USB drive.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# shared folder with write access} other {# shared folders with write access}}: programs in the sandbox can change or delete files there. To fix: keep "Write access" checked only where the sandbox really needs to write.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} cannot be shared because the USB drive is not plugged in. To fix: plug in the drive – the check then runs again by itself – or remove the entry.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} cannot be shared because network drive {letter}: is not connected. To fix: connect the network drive in File Explorer or remove the entry.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} cannot be shared because drive {letter}: does not exist right now. To fix: connect the CD/DVD drive or remove the entry.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} cannot be shared because drive {letter}: does not exist on this computer. To fix: connect the drive or remove the entry.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} cannot be shared because network drive {letter}: is not connected. To fix: connect the network drive in File Explorer (e.g. via VPN) and then choose "Check again" – or remove the entry.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} cannot be shared because the server path of network drive {letter}: cannot be determined. To fix: add the server path (\\server\share) as a folder instead of the drive letter.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} cannot be shared because there is no disc or media in drive {letter}:. To fix: insert a disc or media or remove the entry.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} cannot be shared because the path does not respond within {seconds, plural, one {# second} other {# seconds}}. To fix: check the network or VPN and then choose "Check again" – or remove the entry.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} cannot be shared because the server "{server}" does not respond within {seconds, plural, one {# second} other {# seconds}}. To fix: check the network or VPN and then choose "Check again" – or remove the entry.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} cannot be shared because "{path}" no longer exists. To fix: remove the entry and select the folder again.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Write access to {what} is not possible because writing to shared folders is blocked by your IT department (Group Policy). To fix: clear "Write access".</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Write access to {what} is not possible because the media can only be read (CD/DVD or write protection). To fix: clear "Write access" or remove the write protection from the media.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Caution, write access to {what}: programs in the sandbox can then change or delete files on the server with your permissions. To fix: clear "Write access" if reading is enough.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Caution, write access to {what}: programs in the sandbox can then change or delete files on the USB drive. To fix: clear "Write access" if reading is enough.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Internet access is not possible because it is blocked by your IT department (Group Policy). To fix: clear "Internet access".</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Memory of {memory} MB is not possible because the sandbox needs at least {minimum} MB. To fix: enter at least {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Memory of {memory} MB is not possible because this computer only has {total} in total. To fix: enter at most {maximum} MB, preferably much less.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Memory of {memory} MB is tight because only {free} is free right now – the computer and the sandbox may become slow. To fix: enter less memory or close programs.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} is not available because it is blocked by your IT department (Group Policy). To fix: clear "{device}".</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Printer</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Graphics card (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Microphone is not available because no microphone was found on this computer. To fix: connect or turn on a microphone or clear "Microphone".</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Camera is not available because no camera was found on this computer. To fix: connect or turn on a camera or clear "Camera".</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Printer is not available because no printer is set up on this computer. To fix: add a printer in Windows Settings or clear "Printer".</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Graphics card (vGPU) is not available because the graphics card of this computer cannot be shared with virtual machines. To fix: clear "Graphics card (vGPU)" – the sandbox then uses software rendering.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>The logon command cannot run because "{path}" is not in any shared folder (this folder does not exist on the desktop of the sandbox). To fix: share the folder containing the file or correct the path.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>The logon command cannot run because the file "{path}" does not exist in the shared folder. To fix: correct the path in the logon command.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>The logon command cannot run because "{path}" is a path on this computer – it is different in the sandbox. To fix: use "{sandboxPath}".</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>The logon command cannot run because "{path}" is not in any shared folder – the sandbox only sees its own files and the shared folders. To fix: share the folder containing the file and use the path in the sandbox ({desktop}\&lt;name of the shared folder&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Logon command</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Unknown entries</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Settings not taken over</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Shared folders</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Write access</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Path missing</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Path not reachable</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>The file is not valid XML (line {line}, column {column}) and therefore cannot be used.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Choose another file or repair the file in a text editor.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>The file is not a Windows Sandbox configuration (top-level element "{element}" instead of "Configuration").</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Choose another file.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Valid Windows Sandbox configuration.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>The settings cannot be read: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>No logon command – nothing is run automatically after the start.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>After the start, the sandbox automatically runs: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Please check whether you trust this command. You can change it later under "Edit".</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>"{name}"</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>"{name}" with unknown value "{value}"</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>"MemoryInMB" with invalid value "{value}"</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>"{name}" in "{parent}"</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>The app does not know these entries: {entries}. Windows Sandbox ignores them or refuses to start.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>They are removed when you edit and save the profile in this app.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox knows {entries}, but this app does not support it. The file is copied unchanged, so the setting takes effect for now.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>The setting is removed when you edit and save the profile in this app.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>All entries are known.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>No folders of this computer are shared.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {One shared folder has no path (HostFolder) and is skipped.} other {# shared folders have no path (HostFolder) and are skipped.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>The sandbox may write to "{path}": programs in the sandbox can change and delete files there.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>If that is not necessary, set it to read-only later under "Edit".</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {One shared folder, read-only.} other {# shared folders, all read-only.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>"{path}" does not exist on this computer. Without the path, the sandbox does not start.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>"{path}" does not respond (e.g. server or network drive not reachable).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Can be adjusted later under "Edit".</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>A Windows Sandbox is already running. Only one can run at a time – please stop the running sandbox first.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>The state of Windows Sandbox could not be queried.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandbox is not installed on this computer. You can turn it on under "Turn Windows features on or off".</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox was started, but its ID is unknown.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Without wsb.exe, the sandbox window cannot be reopened.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>The Windows Sandbox window could not be opened.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Without wsb.exe, the sandbox can only be stopped from its own window.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandbox could not be stopped.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandbox could not be started because it is not allowed to access a shared folder (e.g. a virtual drive such as Google Drive). To fix: remove this shared folder.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandbox could not be started because a shared folder was not found. To fix: choose "Check again" and correct the reported shared folder.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandbox could not be started.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Please enter a name for the profile.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>The name is too long (at most {max} characters).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>The name must not contain any of these characters: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>The profile is damaged and cannot be read.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Hard disk</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/removable drive</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Network drive</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtual drive</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+</root>

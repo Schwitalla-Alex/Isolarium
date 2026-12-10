@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Isolarium.Sandbox.Resources;
 
 namespace Isolarium.Sandbox;
 
@@ -14,9 +15,7 @@ public sealed class WsbSandboxService : ISandboxService
     /// <summary>Arbeitsspeicher-Prozess einer laufenden Sandbox.</summary>
     public const string RunningProcess = "vmmemWindowsSandbox";
 
-    public const string AlreadyRunningMessage =
-        "Es läuft bereits eine Windows Sandbox. Es kann immer nur eine gleichzeitig laufen – " +
-        "bitte beenden Sie zuerst die laufende Sandbox.";
+    public static string AlreadyRunningMessage => SandboxStrings.Service_AlreadyRunning;
 
     /// <summary>Fehlercode von wsb.exe, wenn schon eine Sandbox läuft (CO_E_APPSINGLEUSE).</summary>
     private const string SingleUseCode = "0x800401F6";
@@ -46,7 +45,7 @@ public sealed class WsbSandboxService : ISandboxService
             return running ? new SandboxStatus(true, null, windowOpen) : SandboxStatus.NotRunning;
         }
 
-        var result = await RunWsbAsync(["list", "--raw"], "Der Zustand der Windows Sandbox konnte nicht abgefragt werden.", cancellationToken);
+        var result = await RunWsbAsync(["list", "--raw"], SandboxStrings.Service_StatusFailed, cancellationToken);
         var id = ParseListIds(result.Output).FirstOrDefault();
         return id is null ? SandboxStatus.NotRunning : new SandboxStatus(true, id, windowOpen);
     }
@@ -54,9 +53,7 @@ public sealed class WsbSandboxService : ISandboxService
     public async Task StartAsync(SandboxSettings settings, CancellationToken cancellationToken = default)
     {
         if (Availability == SandboxAvailability.NotInstalled)
-            throw new SandboxException(
-                "Windows Sandbox ist auf diesem Rechner nicht installiert. Sie lässt sich unter " +
-                "„Windows-Features aktivieren oder deaktivieren“ einschalten.");
+            throw new SandboxException(SandboxStrings.Service_NotInstalled);
 
         var status = await GetStatusAsync(cancellationToken);
         if (status.IsRunning)
@@ -84,7 +81,7 @@ public sealed class WsbSandboxService : ISandboxService
         }
 
         var id = ParseStartId(result.Output)
-                 ?? throw new SandboxException("Die Windows Sandbox wurde gestartet, ihre ID ist aber unbekannt.")
+                 ?? throw new SandboxException(SandboxStrings.Service_UnknownId)
                  {
                      TechnicalDetails = result.Combined,
                  };
@@ -96,15 +93,15 @@ public sealed class WsbSandboxService : ISandboxService
     public async Task ConnectAsync(string id, CancellationToken cancellationToken = default)
     {
         if (_wsbPath is null)
-            throw new SandboxException("Ohne wsb.exe lässt sich das Fenster der Sandbox nicht wieder öffnen.");
-        await RunWsbAsync(["connect", "--id", id], "Das Fenster der Windows Sandbox konnte nicht geöffnet werden.", cancellationToken);
+            throw new SandboxException(SandboxStrings.Service_ConnectNeedsWsb);
+        await RunWsbAsync(["connect", "--id", id], SandboxStrings.Service_ConnectFailed, cancellationToken);
     }
 
     public async Task StopAsync(string id, CancellationToken cancellationToken = default)
     {
         if (_wsbPath is null)
-            throw new SandboxException("Ohne wsb.exe lässt sich die Sandbox nur über ihr eigenes Fenster beenden.");
-        await RunWsbAsync(["stop", "--id", id], "Die Windows Sandbox konnte nicht beendet werden.", cancellationToken);
+            throw new SandboxException(SandboxStrings.Service_StopNeedsWsb);
+        await RunWsbAsync(["stop", "--id", id], SandboxStrings.Service_StopFailed, cancellationToken);
     }
 
     private async Task<ProcessResult> RunWsbAsync(string[] arguments, string message, CancellationToken cancellationToken)
@@ -131,12 +128,10 @@ public sealed class WsbSandboxService : ISandboxService
     public static string StartErrorMessage(string output)
     {
         if (output.Contains("0x80070005", StringComparison.OrdinalIgnoreCase))
-            return "Die Windows Sandbox konnte nicht gestartet werden, weil sie auf eine Freigabe nicht zugreifen darf " +
-                   "(z. B. ein virtuelles Laufwerk wie Google Drive). So beheben: diese Freigabe entfernen.";
+            return SandboxStrings.Service_StartAccessDenied;
         if (output.Contains("0x80070003", StringComparison.OrdinalIgnoreCase) || output.Contains("0x80070002", StringComparison.OrdinalIgnoreCase))
-            return "Die Windows Sandbox konnte nicht gestartet werden, weil eine Freigabe nicht gefunden wurde. " +
-                   "So beheben: „Erneut prüfen“ und die gemeldete Freigabe korrigieren.";
-        return "Die Windows Sandbox konnte nicht gestartet werden.";
+            return SandboxStrings.Service_StartNotFound;
+        return SandboxStrings.Service_StartFailed;
     }
 
     /// <summary>Liest die IDs aus „wsb list --raw“ ({"WindowsSandboxEnvironments":[{"Id":"…"}]}).</summary>

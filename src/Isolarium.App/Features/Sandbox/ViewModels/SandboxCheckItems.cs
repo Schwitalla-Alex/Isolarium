@@ -1,6 +1,8 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Isolarium.App.Resources;
+using Isolarium.Core.Localization;
 using Isolarium.Sandbox;
 
 namespace Isolarium.App.Features.Sandbox.ViewModels;
@@ -14,7 +16,7 @@ public sealed class CheckMessageViewModel(SandboxCheck check)
 
     /// <summary>Segoe-Fluent-Symbol: Fehler (ErrorBadge) oder Warnung (Warning).</summary>
     public string Glyph => IsError ? "\uEA39" : "\uE7BA";
-    public string AccessibleName => (IsError ? "Fehler: " : "Warnung: ") + Text;
+    public string AccessibleName => Loc.Format(IsError ? AppStrings.SandboxCheck_ErrorName : AppStrings.SandboxCheck_WarningName, ("text", Text));
 
     /// <summary>Name für Bildschirmleser (Einträge einer ItemsControl).</summary>
     public override string ToString() => AccessibleName;
@@ -65,11 +67,11 @@ public sealed partial class SandboxShareItemViewModel : ObservableObject
         {
             var kind = _share.Kind == ShareKind.Drive
                 ? SandboxShare.KindText(_share.DriveKind)
-                : SandboxShare.IsUncPath(_share.Path) ? "Ordner im Netzwerk"
-                : _share.DriveKind == DriveKind.Network ? "Ordner auf Netzlaufwerk"
-                : _share.DriveKind == DriveKind.Usb ? "Ordner auf USB/Wechseldatenträger"
-                : "Ordner";
-            return string.IsNullOrWhiteSpace(_share.Label) ? kind : $"{kind} · {_share.Label}";
+                : SandboxShare.IsUncPath(_share.Path) ? AppStrings.SandboxShare_Kind_NetworkFolder
+                : _share.DriveKind == DriveKind.Network ? AppStrings.SandboxShare_Kind_NetworkDriveFolder
+                : _share.DriveKind == DriveKind.Usb ? AppStrings.SandboxShare_Kind_UsbFolder
+                : AppStrings.SandboxShare_Kind_Folder;
+            return string.IsNullOrWhiteSpace(_share.Label) ? kind : Loc.Format(AppStrings.SandboxShare_KindWithLabel, ("kind", kind), ("label", _share.Label));
         }
     }
 
@@ -80,7 +82,17 @@ public sealed partial class SandboxShareItemViewModel : ObservableObject
     partial void OnAllowWriteChanged(bool value) => _changed();
 
     [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(DetailText))]
     public partial string DesktopName { get; set; } = "";
+
+    /// <summary>Zeile unter dem Pfad, z. B. „Netzlaufwerk · Team · in der Sandbox auf dem Desktop: „Netzlaufwerk S (Team)““.</summary>
+    public string DetailText => Loc.Format(AppStrings.SandboxProfile_ShareDetail, ("kind", KindText), ("name", DesktopName));
+
+    /// <summary>Name des Häkchens „Schreibzugriff“ für Bildschirmleser.</summary>
+    public string WriteAccessName => Loc.Format(AppStrings.SandboxProfile_WriteAccessFor, ("path", Path));
+
+    /// <summary>Name der Schaltfläche „Entfernen“ für Bildschirmleser.</summary>
+    public string RemoveName => Loc.Format(AppStrings.SandboxProfile_RemoveShareName, ("path", Path));
 
     public ObservableCollection<CheckMessageViewModel> Messages { get; } = [];
 
@@ -103,9 +115,12 @@ public sealed partial class SandboxShareItemViewModel : ObservableObject
     public void UpdateNetworkPath(string? networkPath) => _share = _share with { NetworkPath = networkPath };
 
     /// <summary>Name für Bildschirmleser, z. B. „S:\, Netzlaufwerk · Team, nur lesbar“.</summary>
-    public string AccessibleName =>
-        $"{Path}, {KindText}, {(AllowWrite ? "mit Schreibzugriff" : "nur lesbar")}, in der Sandbox „{DesktopName}“" +
-        (HasError ? ", mit Fehler" : HasWarning ? ", mit Warnung" : "");
+    public string AccessibleName => Loc.Format(
+        HasError ? AppStrings.SandboxShare_AccessibleNameError
+        : HasWarning ? AppStrings.SandboxShare_AccessibleNameWarning
+        : AppStrings.SandboxShare_AccessibleName,
+        ("path", Path), ("kind", KindText), ("access", AllowWrite ? AppStrings.SandboxShare_WriteAccess : AppStrings.SandboxShare_ReadOnly),
+        ("name", DesktopName));
 
     public override string ToString() => AccessibleName;
 

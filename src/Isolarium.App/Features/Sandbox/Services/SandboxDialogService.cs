@@ -1,5 +1,6 @@
 using Isolarium.App.Features.Sandbox.ViewModels;
 using Isolarium.App.Features.Sandbox.Views;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Sandbox;
 
@@ -18,7 +19,7 @@ public sealed class SandboxDialogService(
 {
     public string? AddExistingProfile()
     {
-        var file = filePicker.PickFile("Vorhandenes Sandbox-Profil hinzufügen", "Windows-Sandbox-Konfiguration (*.wsb)|*.wsb", null);
+        var file = filePicker.PickFile(AppStrings.AddSandboxProfile_WindowTitle, AppStrings.AddSandboxProfile_FileFilter, null);
         if (file is null)
             return null;
         var viewModel = new AddSandboxProfileViewModel(profiles, paths, file);
@@ -39,7 +40,7 @@ public sealed class SandboxDialogService(
 /// <summary>Kleine Dialoge des Sandbox-Profil-Dialogs.</summary>
 public sealed class SandboxProfileDialogs(IFilePickerService filePicker, IDialogService dialogs) : ISandboxProfileDialogs
 {
-    public string? PickFolder(string? initialFolder) => filePicker.PickFolder("Ordner für die Sandbox freigeben", initialFolder);
+    public string? PickFolder(string? initialFolder) => filePicker.PickFolder(AppStrings.SandboxProfile_PickFolder, initialFolder);
 
     public DriveEntry? PickDrive(IReadOnlyList<DriveEntry> drives)
     {

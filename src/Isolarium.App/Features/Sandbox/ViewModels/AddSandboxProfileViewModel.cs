@@ -3,7 +3,10 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Controls;
+using Isolarium.App.Resources;
 using Isolarium.Core.Checks;
+using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
 using Isolarium.Sandbox;
 
 namespace Isolarium.App.Features.Sandbox.ViewModels;
@@ -62,12 +65,12 @@ public sealed partial class AddSandboxProfileViewModel : ObservableObject
 
     public bool HasError => ErrorMessage is not null;
 
-    public string Summary => IsChecking ? "Wird geprüft …"
+    public string Summary => IsChecking ? AppStrings.AddSandboxProfile_Checking
         : Report is null ? ""
-        : Report.HasErrors ? "Die Datei lässt sich nicht als Profil verwenden."
+        : Report.HasErrors ? AppStrings.AddSandboxProfile_Unusable
         : Report.Checks.Any(c => c.Status == CheckStatus.Warning)
-            ? "Hinzufügen ist möglich – bitte die Warnungen beachten."
-            : "Alles in Ordnung.";
+            ? AppStrings.AddSandboxProfile_Warnings
+            : AppStrings.AddSandboxProfile_AllOk;
 
     /// <summary>Name, unter dem das Profil gespeichert wurde (nach „Hinzufügen“).</summary>
     public string? SavedName { get; private set; }
@@ -77,7 +80,7 @@ public sealed partial class AddSandboxProfileViewModel : ObservableObject
     private string? ValidateName(string? name) =>
         SandboxProfileStore.ValidateName(name)
         ?? (_profiles.Exists(name!.Trim())
-            ? $"Es gibt schon ein Profil „{name.Trim()}“. Bitte einen anderen Namen eingeben."
+            ? Loc.Format(AppStrings.AddSandboxProfile_NameExists, ("name", name.Trim()))
             : null);
 
     /// <summary>Datei lesen und prüfen (Pfadabfragen im Hintergrund mit Zeitlimit).</summary>
@@ -106,19 +109,19 @@ public sealed partial class AddSandboxProfileViewModel : ObservableObject
         {
             var info = new FileInfo(SourcePath);
             if (info.Length > WsbImportAnalyzer.MaxFileBytes)
-                return Failed($"Die Datei ist mit {Core.Formatting.DisplayFormat.Bytes(info.Length)} viel zu groß für eine .wsb-Datei.");
+                return Failed(Loc.Format(AppStrings.AddSandboxProfile_TooLarge, ("size", DisplayFormat.Bytes(info.Length))));
             text = File.ReadAllText(SourcePath);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return Failed($"Die Datei lässt sich nicht lesen: {ex.Message}");
+            return Failed(Loc.Format(AppStrings.AddSandboxProfile_Unreadable, ("error", ex.Message)));
         }
 
         return WsbImportAnalyzer.Analyze(text, ProbePath);
     }
 
     private static WsbImportReport Failed(string message) =>
-        new(null, [new CheckResult("Datei", CheckStatus.Error, message)], null);
+        new(null, [new CheckResult(AppStrings.AddSandboxProfile_File, CheckStatus.Error, message)], null);
 
     private PathState ProbePath(string path)
     {
@@ -151,7 +154,7 @@ public sealed partial class AddSandboxProfileViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            ErrorMessage = $"Das Profil konnte nicht angelegt werden: {ex.Message}";
+            ErrorMessage = Loc.Format(AppStrings.AddSandboxProfile_CreateFailed, ("error", ex.Message));
         }
     }
 

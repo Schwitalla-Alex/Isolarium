@@ -1,4 +1,5 @@
 using System.Text.Json.Serialization;
+using Isolarium.Sandbox.Resources;
 
 namespace Isolarium.Sandbox;
 
@@ -90,11 +91,11 @@ public sealed record SandboxShare
     /// <summary>Text für die Art der Freigabe (für Liste und Meldungen).</summary>
     public static string KindText(DriveKind kind) => kind switch
     {
-        DriveKind.Fixed => "Festplatte",
-        DriveKind.Usb => "USB/Wechseldatenträger",
-        DriveKind.Optical => "CD/DVD",
-        DriveKind.Network => "Netzlaufwerk",
-        DriveKind.Virtual => "Virtuelles Laufwerk",
-        _ => "Laufwerk",
+        DriveKind.Fixed => SandboxStrings.DriveKind_Fixed,
+        DriveKind.Usb => SandboxStrings.DriveKind_Usb,
+        DriveKind.Optical => SandboxStrings.DriveKind_Optical,
+        DriveKind.Network => SandboxStrings.DriveKind_Network,
+        DriveKind.Virtual => SandboxStrings.DriveKind_Virtual,
+        _ => SandboxStrings.DriveKind_Other,
     };
 }

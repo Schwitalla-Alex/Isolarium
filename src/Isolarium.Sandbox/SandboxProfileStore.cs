@@ -2,6 +2,8 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Xml;
 using System.Xml.Linq;
+using Isolarium.Core.Localization;
+using Isolarium.Sandbox.Resources;
 
 namespace Isolarium.Sandbox;
 
@@ -15,6 +17,9 @@ public sealed class SandboxProfileStore
     public const string Extension = ".wsb";
     private const string LastUsedFile = "zuletzt.txt";
     private const string MetadataPrefix = "Isolarium-Profil:";
+
+    /// <summary>Längster zulässiger Profilname.</summary>
+    public const int MaxNameLength = 80;
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -45,11 +50,11 @@ public sealed class SandboxProfileStore
     {
         var n = name?.Trim() ?? "";
         if (n.Length == 0)
-            return "Bitte einen Namen für das Profil eingeben.";
-        if (n.Length > 80)
-            return "Der Name ist zu lang (höchstens 80 Zeichen).";
+            return SandboxStrings.Profile_NameEmpty;
+        if (n.Length > MaxNameLength)
+            return Loc.Format(SandboxStrings.Profile_NameTooLong, ("max", MaxNameLength));
         if (n.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || n.EndsWith('.'))
-            return "Der Name darf keines dieser Zeichen enthalten: \\ / : * ? \" < > |";
+            return SandboxStrings.Profile_NameInvalidChars;
         return null;
     }
 
@@ -137,7 +142,7 @@ public sealed class SandboxProfileStore
         }
         catch (XmlException ex)
         {
-            throw new SandboxException("Das Profil ist beschädigt und kann nicht gelesen werden.", ex) { TechnicalDetails = ex.Message };
+            throw new SandboxException(SandboxStrings.Profile_Corrupt, ex) { TechnicalDetails = ex.Message };
         }
 
         var metadata = config.Nodes().OfType<XComment>()

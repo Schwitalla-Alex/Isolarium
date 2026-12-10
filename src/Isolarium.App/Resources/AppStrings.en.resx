@@ -968,4 +968,372 @@ The current state of the VM is kept, but you can no longer return to this checkp
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
     <value>Please enter a whole number in GB.</value>
   </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Add</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Delete</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>New sandbox</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Edit sandbox profile "{name}"</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>A fresh, isolated Windows environment. Everything in it is discarded when it is stopped.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Profile name</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Profile name</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>The profile is saved as a .wsb file and appears in the overview. You can also start it by double-clicking it.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>A sandbox is currently running with this profile. Changes take effect at the next start; you can rename it only after stopping the sandbox.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Add folder …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Add drive …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Shared folders</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Reading drives …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>No shared folders – the sandbox then cannot see any files on this computer.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Write access</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Write access for {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Remove shared folder</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Remove shared folder {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · on the desktop in the sandbox: "{name}"</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>New shared folders are always read-only. Whole drives appear as folders on the desktop; network drives are mapped via their server path.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Internet access</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>The sandbox may access the internet and the network. This is not needed for shared folders (including network drives).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Memory (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Advanced</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Copy and paste between this computer and the sandbox. Default: on (as in Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>The printers of this computer are available in the sandbox. Default: off.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Programs in the sandbox can use the microphone. Default: off.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Programs in the sandbox can use the camera. Default: off.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>The sandbox shares the graphics card – faster, but less isolated. Default: off (software rendering).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Command after sign-in (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Command after sign-in</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Files must be in a shared folder and be given with their path in the sandbox, e.g. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Leave empty: "{name}" opens in File Explorer after sign-in.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Leave empty: nothing special happens after sign-in.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Check result</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>You can save the profile, but you can start it only after the errors are fixed.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Save and start</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Starting sandbox …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Checking settings …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Everything checked – ready to start.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# warning} other {# warnings}} – starting is possible.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# error} other {# errors}} – please fix them; starting is blocked until then.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# error} other {# errors}}, {warnings, plural, one {# warning} other {# warnings}} – please fix the errors; starting is blocked until then.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>A profile "{name}" already exists. Please choose another name.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>You cannot rename the profile while a sandbox is running with it. Stop the sandbox first.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Enter a valid profile name first.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>The settings are still being checked.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Fix the errors in the check list first. You can still save.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>The profile "{name}" could not be loaded.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Save profile</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>The profile "{name}" could not be saved: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Memory "{value}" is not possible because it is not a whole number. To fix: enter a number in MB, e.g. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Share folder with the sandbox</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>A sandbox is already running ("{profile}") – stop it first.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>A sandbox is already running (started outside this app) – stop it first.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Error: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Warning: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Folder on the network</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Folder on network drive</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Folder on USB/removable drive</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>with write access</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>read-only</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in the sandbox "{name}"</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in the sandbox "{name}", with error</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in the sandbox "{name}", with warning</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Add drive</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>The drive appears in the sandbox as a folder on the desktop and is read-only at first.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Drives</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Drive</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Size</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>not connected or server not responding</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>no disc or media inserted</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>virtual drive – probably cannot be shared</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>read-only</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>write-protected</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Add existing sandbox profile</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Add existing profile</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>The file is copied unchanged to the profile folder of the app. The original stays as it is.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Selected file</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Checks</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Checking …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>The file cannot be used as a profile.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Adding is possible – please note the warnings.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Everything is fine.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>A profile "{name}" already exists. Please enter another name.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>At {size}, the file is much too large for a .wsb file.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>The file cannot be read: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>The profile could not be created: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Windows Sandbox configuration (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox is running</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox keeps running in the background – window closed</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Closing the window does not stop the sandbox – it keeps running in the background and uses memory. To stop it, choose "Stop".</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Stop sandbox</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Windows Sandbox will be stopped. All programs and changes in the sandbox will be lost.
+
+The shared folder on this computer is kept.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Windows Sandbox "{name}" will be stopped. All programs and changes in the sandbox will be lost.
+
+Shared folders on this computer are kept.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Details:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Start sandbox</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>The profile "{name}" cannot be read: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>The sandbox "{name}" cannot start like this:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Notes on the sandbox "{name}":
+
+• {list}
+
+Start anyway?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Start anyway</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Delete sandbox profile</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>The profile "{name}" will be deleted:
+
+{path}
+
+This cannot be undone.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>The profile "{name}" could not be deleted: {error}</value>
+  </data>
 </root>

@@ -1,0 +1,333 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Die Sandbox geht nicht, weil Windows Sandbox auf diesem Rechner nicht installiert ist. So beheben: unter „Windows-Features aktivieren oder deaktivieren“ „Windows-Sandbox“ einschalten.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Eine neue Sandbox geht nicht, weil bereits eine Windows Sandbox läuft und immer nur eine gleichzeitig laufen kann. So beheben: die laufende Sandbox beenden, z. B. mit „Beenden“ in der Statusleiste.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-Laufwerk {letter}:</value>
+    <comment>Bezeichnung einer Freigabe in Meldungen</comment>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Netzlaufwerk {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD-Laufwerk {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Laufwerk {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+    <comment>Laufwerk mit Bezeichnung, z. B. „USB-Laufwerk E: (Stick)“</comment>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Die Freigabe „{path}“</value>
+    <comment>Am Satzanfang</comment>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>die Freigabe „{path}“</value>
+    <comment>Im Satz, z. B. „Schreibzugriff auf die Freigabe …“</comment>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Freigaben geht nicht, weil das Freigeben von Ordnern für die Sandbox von Ihrer IT gesperrt ist (Gruppenrichtlinie). So beheben: alle Freigaben entfernen oder Ihre IT fragen.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} geht nicht, weil der Pfad nicht vollständig ist. So beheben: einen vollständigen Pfad wählen, z. B. D:\Daten.</value>
+    <comment>{what} = Bezeichnung der Freigabe</comment>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} geht nicht, weil dieser Pfad schon in der Liste steht. So beheben: einen der beiden Einträge entfernen.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} lässt sich vermutlich nicht freigeben, weil es ein virtuelles Laufwerk eines Programms ist (z. B. Google Drive) – Windows Sandbox verweigert darauf meist den Zugriff. So beheben: einen Ordner auf einer echten Festplatte oder einem USB-Laufwerk freigeben.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# Freigabe mit Schreibzugriff} other {# Freigaben mit Schreibzugriff}}: Programme in der Sandbox können dort Dateien ändern oder löschen. So beheben: Häkchen „Schreibzugriff“ nur dort lassen, wo die Sandbox wirklich schreiben muss.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} geht nicht, weil der USB-Datenträger nicht eingesteckt ist. So beheben: den Datenträger einstecken – die Prüfung läuft dann von selbst erneut – oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} geht nicht, weil das Netzlaufwerk {letter}: nicht verbunden ist. So beheben: das Netzlaufwerk im Explorer verbinden oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} geht nicht, weil es das Laufwerk {letter}: gerade nicht gibt. So beheben: das CD/DVD-Laufwerk anschließen oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} geht nicht, weil es das Laufwerk {letter}: auf diesem Rechner nicht gibt. So beheben: den Datenträger anschließen oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} geht nicht, weil das Netzlaufwerk {letter}: nicht verbunden ist. So beheben: das Netzlaufwerk im Explorer verbinden (z. B. per VPN) und dann „Erneut prüfen“ – oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} geht nicht, weil der Serverpfad des Netzlaufwerks {letter}: nicht ermittelt werden kann. So beheben: statt des Laufwerksbuchstabens den Serverpfad (\\server\freigabe) als Ordner hinzufügen.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} geht nicht, weil im Laufwerk {letter}: kein Datenträger eingelegt ist. So beheben: einen Datenträger einlegen oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} geht nicht, weil der Pfad nicht innerhalb von {seconds, plural, one {# Sekunde} other {# Sekunden}} antwortet. So beheben: Netzwerk bzw. VPN prüfen und dann „Erneut prüfen“ – oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} geht nicht, weil der Server „{server}“ nicht innerhalb von {seconds, plural, one {# Sekunde} other {# Sekunden}} antwortet. So beheben: Netzwerk bzw. VPN prüfen und dann „Erneut prüfen“ – oder den Eintrag entfernen.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} geht nicht, weil es „{path}“ nicht mehr gibt. So beheben: den Eintrag entfernen und den Ordner neu auswählen.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Schreibzugriff auf {what} geht nicht, weil das Schreiben in Freigaben von Ihrer IT gesperrt ist (Gruppenrichtlinie). So beheben: Häkchen „Schreibzugriff“ entfernen.</value>
+    <comment>{what} = Bezeichnung der Freigabe im Satz (Share_FolderInline)</comment>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Schreibzugriff auf {what} geht nicht, weil der Datenträger nur gelesen werden kann (CD/DVD oder Schreibschutz). So beheben: Häkchen „Schreibzugriff“ entfernen oder den Schreibschutz am Datenträger lösen.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Achtung, Schreibzugriff auf {what}: Programme in der Sandbox können dann mit Ihren Rechten Dateien auf dem Server ändern oder löschen. So beheben: Häkchen „Schreibzugriff“ entfernen, wenn Lesen genügt.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Achtung, Schreibzugriff auf {what}: Programme in der Sandbox können dann Dateien auf dem USB-Datenträger ändern oder löschen. So beheben: Häkchen „Schreibzugriff“ entfernen, wenn Lesen genügt.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Internetzugang geht nicht, weil er von Ihrer IT gesperrt ist (Gruppenrichtlinie). So beheben: Häkchen „Internetzugang“ entfernen.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Arbeitsspeicher {memory} MB geht nicht, weil die Sandbox mindestens {minimum} MB braucht. So beheben: mindestens {minimum} MB eintragen.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Arbeitsspeicher {memory} MB geht nicht, weil dieser Rechner insgesamt nur {total} hat. So beheben: höchstens {maximum} MB eintragen, besser deutlich weniger.</value>
+    <comment>{total} = formatierte Größe, z. B. „16,0 GB“</comment>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Arbeitsspeicher {memory} MB ist knapp, weil gerade nur {free} frei sind – Rechner und Sandbox können langsam werden. So beheben: weniger Arbeitsspeicher eintragen oder Programme schließen.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} geht nicht, weil das von Ihrer IT gesperrt ist (Gruppenrichtlinie). So beheben: Häkchen „{device}“ entfernen.</value>
+    <comment>{device} = Name des Häkchens (Device_*)</comment>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Zwischenablage</value>
+    <comment>Wie das Häkchen im Profil-Dialog</comment>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Drucker</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafikkarte (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofon geht nicht, weil an diesem Rechner kein Mikrofon gefunden wurde. So beheben: Mikrofon anschließen bzw. einschalten oder Häkchen „Mikrofon“ entfernen.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera geht nicht, weil an diesem Rechner keine Kamera gefunden wurde. So beheben: Kamera anschließen bzw. einschalten oder Häkchen „Kamera“ entfernen.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Drucker geht nicht, weil auf diesem Rechner kein Drucker eingerichtet ist. So beheben: Drucker in den Windows-Einstellungen hinzufügen oder Häkchen „Drucker“ entfernen.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafikkarte (vGPU) geht nicht, weil die Grafikkarte dieses Rechners nicht mit virtuellen Maschinen geteilt werden kann. So beheben: Häkchen „Grafikkarte (vGPU)“ entfernen – die Sandbox nutzt dann Software-Grafik.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Der Startbefehl geht nicht, weil „{path}“ in keiner Freigabe liegt (auf dem Desktop der Sandbox gibt es diesen Ordner nicht). So beheben: den Ordner mit der Datei freigeben oder den Pfad korrigieren.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Der Startbefehl geht nicht, weil es die Datei „{path}“ in der Freigabe nicht gibt. So beheben: den Pfad im Startbefehl korrigieren.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Der Startbefehl geht nicht, weil „{path}“ ein Pfad auf diesem Rechner ist – in der Sandbox heißt er anders. So beheben: „{sandboxPath}“ verwenden.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Der Startbefehl geht nicht, weil „{path}“ in keiner Freigabe liegt – die Sandbox sieht nur ihre eigenen Dateien und die Freigaben. So beheben: den Ordner mit der Datei freigeben und den Pfad in der Sandbox verwenden ({desktop}\&lt;Name der Freigabe&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+    <comment>Titel einer Prüfung beim Hinzufügen einer .wsb-Datei</comment>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Startbefehl</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Unbekannte Einträge</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Nicht übernommene Einstellungen</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Einträge</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Freigaben</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Schreibzugriff</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Pfad fehlt</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Pfad nicht erreichbar</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Die Datei ist kein gültiges XML (Zeile {line}, Spalte {column}) und lässt sich deshalb nicht verwenden.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Eine andere Datei wählen oder die Datei in einem Texteditor reparieren.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Die Datei ist keine Konfiguration für Windows Sandbox (oberstes Element „{element}“ statt „Configuration“).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Eine andere Datei wählen.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Gültige Konfiguration für Windows Sandbox.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Die Einstellungen lassen sich nicht lesen: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Kein Startbefehl – nach dem Start wird nichts automatisch ausgeführt.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Nach dem Start führt die Sandbox automatisch aus: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Bitte prüfen, ob Sie diesem Befehl vertrauen. Er lässt sich später unter „Bearbeiten“ ändern.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}“</value>
+    <comment>Ein Eintrag in der Liste unbekannter Einträge</comment>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}“ mit unbekanntem Wert „{value}“</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB“ mit ungültigem Wert „{value}“</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}“ in „{parent}“</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Diese Einträge kennt die App nicht: {entries}. Windows Sandbox ignoriert sie oder lehnt den Start ab.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Beim Bearbeiten und Speichern in dieser App fallen sie weg.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox kennt {entries}, diese App bildet es aber nicht ab. Die Datei wird unverändert kopiert und wirkt also zunächst.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Beim Bearbeiten und Speichern in dieser App fällt die Einstellung weg.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Alle Einträge sind bekannt.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Keine Ordner dieses Rechners freigegeben.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Eine Freigabe hat keinen Pfad (HostFolder) und wird übergangen.} other {# Freigaben haben keinen Pfad (HostFolder) und werden übergangen.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Die Sandbox darf in „{path}“ schreiben: Programme in der Sandbox können dort Dateien ändern und löschen.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Wenn das nicht nötig ist, später unter „Bearbeiten“ auf „nur lesen“ stellen.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Eine Freigabe, nur lesbar.} other {# Freigaben, alle nur lesbar.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>„{path}“ gibt es auf diesem Rechner nicht. Ohne den Pfad startet die Sandbox nicht.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>„{path}“ antwortet nicht (z. B. Server oder Netzlaufwerk nicht erreichbar).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Lässt sich später unter „Bearbeiten“ anpassen.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Es läuft bereits eine Windows Sandbox. Es kann immer nur eine gleichzeitig laufen – bitte beenden Sie zuerst die laufende Sandbox.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Der Zustand der Windows Sandbox konnte nicht abgefragt werden.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandbox ist auf diesem Rechner nicht installiert. Sie lässt sich unter „Windows-Features aktivieren oder deaktivieren“ einschalten.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Die Windows Sandbox wurde gestartet, ihre ID ist aber unbekannt.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Ohne wsb.exe lässt sich das Fenster der Sandbox nicht wieder öffnen.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Das Fenster der Windows Sandbox konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Ohne wsb.exe lässt sich die Sandbox nur über ihr eigenes Fenster beenden.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Die Windows Sandbox konnte nicht beendet werden.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Die Windows Sandbox konnte nicht gestartet werden, weil sie auf eine Freigabe nicht zugreifen darf (z. B. ein virtuelles Laufwerk wie Google Drive). So beheben: diese Freigabe entfernen.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Die Windows Sandbox konnte nicht gestartet werden, weil eine Freigabe nicht gefunden wurde. So beheben: „Erneut prüfen“ und die gemeldete Freigabe korrigieren.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Die Windows Sandbox konnte nicht gestartet werden.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Bitte einen Namen für das Profil eingeben.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Der Name ist zu lang (höchstens {max} Zeichen).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Der Name darf keines dieser Zeichen enthalten: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Das Profil ist beschädigt und kann nicht gelesen werden.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Festplatte</value>
+    <comment>Art eines Laufwerks bzw. einer Freigabe</comment>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/Wechseldatenträger</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Netzlaufwerk</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtuelles Laufwerk</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+</root>

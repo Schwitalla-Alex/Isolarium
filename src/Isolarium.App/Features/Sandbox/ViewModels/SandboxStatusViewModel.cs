@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Isolarium.App.Features.HyperV.Services;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core;
 using Isolarium.Sandbox;
@@ -38,12 +40,12 @@ public sealed partial class SandboxStatusViewModel : ObservableObject, IDisposab
     public partial bool IsBusy { get; private set; }
 
     public string StatusText => !Status.IsRunning ? ""
-        : Status.IsWindowOpen ? "Windows Sandbox läuft"
-        : "Windows Sandbox läuft im Hintergrund weiter – Fenster geschlossen";
+        : Status.IsWindowOpen ? AppStrings.Sandbox_Status_Running
+        : AppStrings.Sandbox_Status_RunningHidden;
 
     /// <summary>Hinweis, wenn das Fenster zu ist: Die Sandbox läuft dann im Hintergrund weiter.</summary>
     public string? HintText => Status.IsRunning && !Status.IsWindowOpen
-        ? "Das Schließen des Fensters beendet die Sandbox nicht – sie läuft im Hintergrund weiter und belegt Arbeitsspeicher. Zum Beenden „Beenden“ wählen."
+        ? AppStrings.Sandbox_Status_Hint
         : null;
 
     public bool CanReopenWindow => Status.IsRunning && !Status.IsWindowOpen && Status.Id is not null;
@@ -101,13 +103,11 @@ public sealed partial class SandboxStatusViewModel : ObservableObject, IDisposab
     [RelayCommand(CanExecute = nameof(CanStop))]
     private async Task StopAsync()
     {
-        if (!_dialogs.Confirm("Sandbox beenden",
-                "Die Windows Sandbox wird beendet. Alle Programme und Änderungen in der Sandbox gehen dabei verloren.\n\n" +
-                "Der freigegebene Ordner auf diesem Rechner bleibt erhalten.",
-                "Beenden", isDangerous: true))
+        if (!_dialogs.Confirm(AppStrings.Sandbox_Stop_Title, AppStrings.Sandbox_Stop_Question,
+                AppStrings.Shell_Sandbox_Stop, isDangerous: true))
             return;
 
-        await RunAsync(id => _sandbox.StopAsync(id), "Sandbox beenden");
+        await RunAsync(id => _sandbox.StopAsync(id), AppStrings.Sandbox_Stop_Title);
     }
 
     private bool CanStop() => !IsBusy && Status.IsRunning && Status.Id is not null;
@@ -128,7 +128,7 @@ public sealed partial class SandboxStatusViewModel : ObservableObject, IDisposab
         }
         catch (HyperVException ex)
         {
-            _dialogs.ShowError(title, ex.Message + (ex.TechnicalDetails is { } d ? "\n\nDetails:\n" + d : ""));
+            _dialogs.ShowError(title, SandboxEntryActions.WithDetails(ex));
         }
         finally
         {

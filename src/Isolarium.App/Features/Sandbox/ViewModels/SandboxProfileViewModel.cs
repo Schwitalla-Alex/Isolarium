@@ -4,7 +4,9 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Features.Sandbox.Services;
+using Isolarium.App.Resources;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Sandbox;
 
 namespace Isolarium.App.Features.Sandbox.ViewModels;
@@ -109,8 +111,8 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
 
     /// <summary>Text unter dem Startbefehl: was ohne eigenen Befehl passiert.</summary>
     public string LogonCommandHint => Shares.Count > 0
-        ? $"Leer lassen: Nach der Anmeldung öffnet sich „{Shares[0].DesktopName}“ im Explorer."
-        : "Leer lassen: Nach der Anmeldung passiert nichts Besonderes.";
+        ? Loc.Format(AppStrings.SandboxProfile_LogonHint_Share, ("name", Shares[0].DesktopName))
+        : AppStrings.SandboxProfile_LogonHint_None;
 
     // ---------------------------------------------------------------- Prüfung
 
@@ -153,15 +155,13 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
         get
         {
             if (!IsCheckCurrent)
-                return "Einstellungen werden geprüft …";
-            var errors = ErrorCount == 1 ? "1 Fehler" : $"{ErrorCount} Fehler";
-            var warnings = WarningCount == 1 ? "1 Warnung" : $"{WarningCount} Warnungen";
+                return AppStrings.SandboxProfile_Summary_Checking;
             return (ErrorCount, WarningCount) switch
             {
-                (0, 0) => "Alles geprüft – bereit zum Start.",
-                (0, _) => $"{warnings} – Start ist möglich.",
-                (_, 0) => $"{errors} – bitte beheben, vorher ist der Start gesperrt.",
-                _ => $"{errors}, {warnings} – bitte die Fehler beheben, vorher ist der Start gesperrt.",
+                (0, 0) => AppStrings.SandboxProfile_Summary_Ok,
+                (0, _) => Loc.Format(AppStrings.SandboxProfile_Summary_Warnings, ("warnings", WarningCount)),
+                (_, 0) => Loc.Format(AppStrings.SandboxProfile_Summary_Errors, ("errors", ErrorCount)),
+                _ => Loc.Format(AppStrings.SandboxProfile_Summary_Both, ("errors", ErrorCount), ("warnings", WarningCount)),
             };
         }
     }
@@ -173,7 +173,9 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
 
     public bool IsEditMode => OriginalName is not null;
 
-    public string WindowTitle => IsEditMode ? $"Sandbox-Profil „{OriginalName}“ bearbeiten" : "Neue Sandbox";
+    public string WindowTitle => IsEditMode
+        ? Loc.Format(AppStrings.SandboxProfile_TitleEdit, ("name", OriginalName))
+        : AppStrings.SandboxProfile_TitleNew;
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(NameError), nameof(VisibleNameError), nameof(SaveAndStartHint))]
@@ -215,9 +217,9 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
             var name = ProfileName.Trim();
             var sameAsOriginal = string.Equals(name, _currentName, StringComparison.OrdinalIgnoreCase);
             if (!sameAsOriginal && SafeExists(name))
-                return $"Ein Profil „{name}“ gibt es schon. Bitte einen anderen Namen wählen.";
+                return Loc.Format(AppStrings.SandboxProfile_NameExists, ("name", name));
             if (IsRename && IsRunningWithThisProfile)
-                return "Umbenennen geht nicht, solange eine Sandbox mit diesem Profil läuft. Erst die Sandbox beenden.";
+                return AppStrings.SandboxProfile_RenameWhileRunning;
             return null;
         }
     }
@@ -231,15 +233,15 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
         get
         {
             if (NameError is not null)
-                return "Erst einen gültigen Profilnamen eingeben.";
+                return AppStrings.SandboxProfile_Hint_NameFirst;
             if (IsSandboxRunning)
                 return RunningProfile is { } p
-                    ? $"Es läuft schon eine Sandbox („{p}“) – erst beenden."
-                    : "Es läuft schon eine Sandbox (außerhalb dieser App gestartet) – erst beenden.";
+                    ? Loc.Format(AppStrings.Sandbox_AlreadyRunning_Profile, ("profile", p))
+                    : AppStrings.Sandbox_AlreadyRunning_External;
             if (!IsCheckCurrent)
-                return "Die Einstellungen werden noch geprüft.";
+                return AppStrings.SandboxProfile_Hint_Checking;
             if (ErrorCount > 0)
-                return "Erst die Fehler in der Prüfliste beheben. Speichern geht trotzdem.";
+                return AppStrings.SandboxProfile_Hint_FixErrors;
             return null;
         }
     }
@@ -449,7 +451,7 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is SandboxException or IOException or UnauthorizedAccessException)
         {
-            ErrorMessage = $"Das Profil „{name}“ konnte nicht geladen werden.";
+            ErrorMessage = Loc.Format(AppStrings.SandboxProfile_LoadFailed, ("name", name));
             ErrorDetails = ex is HyperVException h ? h.TechnicalDetails ?? ex.Message : ex.Message;
         }
     }
@@ -469,7 +471,7 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
     {
         if (NameError is { } error)
         {
-            _dialogs.ShowError("Profil speichern", error);
+            _dialogs.ShowError(AppStrings.SandboxProfile_SaveTitle, error);
             return false;
         }
 
@@ -494,7 +496,8 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ArgumentException)
         {
-            _dialogs.ShowError("Profil speichern", $"Das Profil „{name}“ konnte nicht gespeichert werden: {ex.Message}");
+            _dialogs.ShowError(AppStrings.SandboxProfile_SaveTitle,
+                Loc.Format(AppStrings.SandboxProfile_SaveFailed, ("name", name), ("error", ex.Message)));
             return false;
         }
     }
@@ -633,7 +636,7 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
             // Keine Zahl: eigene Meldung statt der Speicherprüfungen.
             list.RemoveAll(c => c.Area == CheckArea.Memory);
             list.Insert(0, new SandboxCheck(CheckSeverity.Error, CheckArea.Memory,
-                $"Arbeitsspeicher „{MemoryMB}“ geht nicht, weil das keine ganze Zahl ist. So beheben: eine Zahl in MB eintragen, z. B. {SandboxSettings.DefaultMemoryMB}."));
+                Loc.Format(AppStrings.SandboxProfile_MemoryNotNumber, ("value", MemoryMB), ("example", SandboxSettings.DefaultMemoryMB))));
         }
 
         Checks.Clear();

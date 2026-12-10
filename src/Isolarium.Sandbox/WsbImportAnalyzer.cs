@@ -1,6 +1,8 @@
 using System.Xml;
 using System.Xml.Linq;
 using Isolarium.Core.Checks;
+using Isolarium.Core.Localization;
+using Isolarium.Sandbox.Resources;
 
 namespace Isolarium.Sandbox;
 
@@ -49,21 +51,21 @@ public static class WsbImportAnalyzer
         }
         catch (XmlException ex)
         {
-            checks.Add(new("Format", CheckStatus.Error,
-                $"Die Datei ist kein gültiges XML (Zeile {ex.LineNumber}, Spalte {ex.LinePosition}) und lässt sich deshalb nicht verwenden.",
-                "Eine andere Datei wählen oder die Datei in einem Texteditor reparieren."));
+            checks.Add(new(SandboxStrings.Import_Title_Format, CheckStatus.Error,
+                Loc.Format(SandboxStrings.Import_InvalidXml, ("line", ex.LineNumber), ("column", ex.LinePosition)),
+                SandboxStrings.Import_InvalidXml_Action));
             return new(null, checks, null);
         }
 
         if (!string.Equals(root.Name.LocalName, "Configuration", StringComparison.OrdinalIgnoreCase))
         {
-            checks.Add(new("Format", CheckStatus.Error,
-                $"Die Datei ist keine Konfiguration für Windows Sandbox (oberstes Element „{root.Name.LocalName}“ statt „Configuration“).",
-                "Eine andere Datei wählen."));
+            checks.Add(new(SandboxStrings.Import_Title_Format, CheckStatus.Error,
+                Loc.Format(SandboxStrings.Import_NotConfiguration, ("element", root.Name.LocalName)),
+                SandboxStrings.Import_ChooseOther));
             return new(null, checks, null);
         }
 
-        checks.Add(new("Format", CheckStatus.Ok, "Gültige Konfiguration für Windows Sandbox."));
+        checks.Add(new(SandboxStrings.Import_Title_Format, CheckStatus.Ok, SandboxStrings.Import_Valid));
 
         SandboxSettings settings;
         try
@@ -72,7 +74,8 @@ public static class WsbImportAnalyzer
         }
         catch (Exception ex) when (ex is ArgumentException or IOException or NotSupportedException)
         {
-            checks.Add(new("Format", CheckStatus.Error, $"Die Einstellungen lassen sich nicht lesen: {ex.Message}"));
+            checks.Add(new(SandboxStrings.Import_Title_Format, CheckStatus.Error,
+                Loc.Format(SandboxStrings.Import_SettingsUnreadable, ("message", ex.Message))));
             return new(null, checks, null);
         }
 
@@ -83,10 +86,10 @@ public static class WsbImportAnalyzer
         if (string.IsNullOrEmpty(command))
             command = null;
         checks.Add(command is null
-            ? new("Startbefehl", CheckStatus.Ok, "Kein Startbefehl – nach dem Start wird nichts automatisch ausgeführt.")
-            : new("Startbefehl", CheckStatus.Info,
-                $"Nach dem Start führt die Sandbox automatisch aus: {command}",
-                "Bitte prüfen, ob Sie diesem Befehl vertrauen. Er lässt sich später unter „Bearbeiten“ ändern."));
+            ? new(SandboxStrings.Import_Title_LogonCommand, CheckStatus.Ok, SandboxStrings.Import_NoLogonCommand)
+            : new(SandboxStrings.Import_Title_LogonCommand, CheckStatus.Info,
+                Loc.Format(SandboxStrings.Import_LogonCommand, ("command", command)),
+                SandboxStrings.Import_LogonCommand_Action));
 
         return new(settings, checks, command);
     }
@@ -99,50 +102,55 @@ public static class WsbImportAnalyzer
             var name = element.Name.LocalName;
             if (!KnownElements.Contains(name, StringComparer.OrdinalIgnoreCase))
             {
-                unknown.Add($"„{name}“");
+                unknown.Add(Entry(name));
                 continue;
             }
 
             if (SwitchElements.Contains(name, StringComparer.OrdinalIgnoreCase)
                 && element.Value.Trim() is var value
                 && !new[] { "Enable", "Disable", "Default" }.Contains(value, StringComparer.OrdinalIgnoreCase))
-                unknown.Add($"„{name}“ mit unbekanntem Wert „{value}“");
+                unknown.Add(Loc.Format(SandboxStrings.Import_Entry_UnknownValue, ("name", name), ("value", value)));
             else if (string.Equals(name, "MemoryInMB", StringComparison.OrdinalIgnoreCase) && !int.TryParse(element.Value.Trim(), out _))
-                unknown.Add($"„MemoryInMB“ mit ungültigem Wert „{element.Value.Trim()}“");
+                unknown.Add(Loc.Format(SandboxStrings.Import_Entry_InvalidMemory, ("value", element.Value.Trim())));
             else if (string.Equals(name, "MappedFolders", StringComparison.OrdinalIgnoreCase))
             {
                 foreach (var folder in element.Elements())
                 {
                     if (!string.Equals(folder.Name.LocalName, "MappedFolder", StringComparison.OrdinalIgnoreCase))
-                        unknown.Add($"„{folder.Name.LocalName}“ in „MappedFolders“");
+                        unknown.Add(Inside(folder.Name.LocalName, "MappedFolders"));
                     else
                         unknown.AddRange(folder.Elements()
                             .Where(e => !new[] { "HostFolder", "SandboxFolder", "ReadOnly" }.Contains(e.Name.LocalName, StringComparer.OrdinalIgnoreCase))
-                            .Select(e => $"„{e.Name.LocalName}“ in „MappedFolder“"));
+                            .Select(e => Inside(e.Name.LocalName, "MappedFolder")));
                 }
             }
             else if (string.Equals(name, "LogonCommand", StringComparison.OrdinalIgnoreCase))
                 unknown.AddRange(element.Elements()
                     .Where(e => !string.Equals(e.Name.LocalName, "Command", StringComparison.OrdinalIgnoreCase))
-                    .Select(e => $"„{e.Name.LocalName}“ in „LogonCommand“"));
+                    .Select(e => Inside(e.Name.LocalName, "LogonCommand")));
         }
 
         var notSupported = root.Elements()
             .Where(e => NotSupportedByApp.Contains(e.Name.LocalName, StringComparer.OrdinalIgnoreCase))
-            .Select(e => $"„{e.Name.LocalName}“")
+            .Select(e => Entry(e.Name.LocalName))
             .ToList();
 
         if (unknown.Count > 0)
-            checks.Add(new("Unbekannte Einträge", CheckStatus.Warning,
-                $"Diese Einträge kennt die App nicht: {string.Join(", ", unknown)}. Windows Sandbox ignoriert sie oder lehnt den Start ab.",
-                "Beim Bearbeiten und Speichern in dieser App fallen sie weg."));
+            checks.Add(new(SandboxStrings.Import_Title_Unknown, CheckStatus.Warning,
+                Loc.Format(SandboxStrings.Import_Unknown, ("entries", Loc.List(unknown))),
+                SandboxStrings.Import_Unknown_Action));
         if (notSupported.Count > 0)
-            checks.Add(new("Nicht übernommene Einstellungen", CheckStatus.Warning,
-                $"Windows Sandbox kennt {string.Join(", ", notSupported)}, diese App bildet es aber nicht ab. Die Datei wird unverändert kopiert und wirkt also zunächst.",
-                "Beim Bearbeiten und Speichern in dieser App fällt die Einstellung weg."));
+            checks.Add(new(SandboxStrings.Import_Title_NotSupported, CheckStatus.Warning,
+                Loc.Format(SandboxStrings.Import_NotSupported, ("entries", Loc.List(notSupported))),
+                SandboxStrings.Import_NotSupported_Action));
         if (unknown.Count == 0 && notSupported.Count == 0)
-            checks.Add(new("Einträge", CheckStatus.Ok, "Alle Einträge sind bekannt."));
+            checks.Add(new(SandboxStrings.Import_Title_Entries, CheckStatus.Ok, SandboxStrings.Import_AllKnown));
     }
+
+    private static string Entry(string name) => Loc.Format(SandboxStrings.Import_Entry, ("name", name));
+
+    private static string Inside(string name, string parent) =>
+        Loc.Format(SandboxStrings.Import_Entry_Inside, ("name", name), ("parent", parent));
 
     private static void AddShares(XElement root, SandboxSettings settings, List<CheckResult> checks, Func<string, PathState> pathState)
     {
@@ -152,37 +160,37 @@ public static class WsbImportAnalyzer
 
         if (folders.Count == 0)
         {
-            checks.Add(new("Freigaben", CheckStatus.Ok, "Keine Ordner dieses Rechners freigegeben."));
+            checks.Add(new(SandboxStrings.Import_Title_Shares, CheckStatus.Ok, SandboxStrings.Import_NoShares));
             return;
         }
 
         var empty = folders.Count(f => string.IsNullOrWhiteSpace(Child(f, "HostFolder")?.Value));
         if (empty > 0)
-            checks.Add(new("Freigaben", CheckStatus.Warning,
-                empty == 1 ? "Eine Freigabe hat keinen Pfad (HostFolder) und wird übergangen." : $"{empty} Freigaben haben keinen Pfad (HostFolder) und werden übergangen."));
+            checks.Add(new(SandboxStrings.Import_Title_Shares, CheckStatus.Warning,
+                Loc.Format(SandboxStrings.Import_EmptyHostFolder, ("count", empty))));
 
         var writable = settings.Shares.Where(s => s.AllowWrite).ToList();
         foreach (var share in writable)
-            checks.Add(new("Schreibzugriff", CheckStatus.Warning,
-                $"Die Sandbox darf in „{share.Path}“ schreiben: Programme in der Sandbox können dort Dateien ändern und löschen.",
-                "Wenn das nicht nötig ist, später unter „Bearbeiten“ auf „nur lesen“ stellen."));
+            checks.Add(new(SandboxStrings.Import_Title_WriteAccess, CheckStatus.Warning,
+                Loc.Format(SandboxStrings.Import_Writable, ("path", share.Path)),
+                SandboxStrings.Import_Writable_Action));
         if (writable.Count == 0)
-            checks.Add(new("Freigaben", CheckStatus.Ok,
-                settings.Shares.Count == 1 ? "Eine Freigabe, nur lesbar." : $"{settings.Shares.Count} Freigaben, alle nur lesbar."));
+            checks.Add(new(SandboxStrings.Import_Title_Shares, CheckStatus.Ok,
+                Loc.Format(SandboxStrings.Import_ReadOnlyShares, ("count", settings.Shares.Count))));
 
         foreach (var share in settings.Shares)
         {
             switch (pathState(share.Path))
             {
                 case PathState.Missing:
-                    checks.Add(new("Pfad fehlt", CheckStatus.Warning,
-                        $"„{share.Path}“ gibt es auf diesem Rechner nicht. Ohne den Pfad startet die Sandbox nicht.",
-                        "Lässt sich später unter „Bearbeiten“ anpassen."));
+                    checks.Add(new(SandboxStrings.Import_Title_PathMissing, CheckStatus.Warning,
+                        Loc.Format(SandboxStrings.Import_PathMissing, ("path", share.Path)),
+                        SandboxStrings.Import_EditLater));
                     break;
                 case PathState.Unreachable:
-                    checks.Add(new("Pfad nicht erreichbar", CheckStatus.Warning,
-                        $"„{share.Path}“ antwortet nicht (z. B. Server oder Netzlaufwerk nicht erreichbar).",
-                        "Lässt sich später unter „Bearbeiten“ anpassen."));
+                    checks.Add(new(SandboxStrings.Import_Title_PathUnreachable, CheckStatus.Warning,
+                        Loc.Format(SandboxStrings.Import_PathUnreachable, ("path", share.Path)),
+                        SandboxStrings.Import_EditLater));
                     break;
             }
         }

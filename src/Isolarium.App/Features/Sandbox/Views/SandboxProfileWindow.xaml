@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:Isolarium.App.Features.Sandbox.ViewModels"
         xmlns:controls="clr-namespace:Isolarium.App.Controls"
+        xmlns:res="clr-namespace:Isolarium.App.Resources"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:SandboxProfileViewModel}"
         Title="{Binding WindowTitle}"
@@ -66,23 +67,23 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto">
             <StackPanel Margin="24,20,24,12" IsEnabled="{Binding IsStarting, Converter={StaticResource InverseBool}}">
                 <TextBlock Text="{Binding WindowTitle}" Style="{StaticResource TitleText}" Margin="0,0,0,6" />
-                <TextBlock Text="Eine frische, abgeschottete Windows-Umgebung. Beim Beenden wird alles darin verworfen."
+                <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_Intro}"
                            Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,16" />
 
                 <!-- Profilname (Pflichtfeld) -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <Label Content="_Profilname" Target="{Binding ElementName=NameBox}" Padding="0" Margin="0,0,0,4" FontWeight="SemiBold" />
+                        <Label Content="{x:Static res:AppStrings.SandboxProfile_NameLabel}" Target="{Binding ElementName=NameBox}" Padding="0" Margin="0,0,0,4" FontWeight="SemiBold" />
                         <TextBox x:Name="NameBox" Text="{Binding ProfileName, UpdateSourceTrigger=PropertyChanged}"
-                                 AutomationProperties.Name="Profilname" AutomationProperties.IsRequiredForForm="True"
+                                 AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_Name}" AutomationProperties.IsRequiredForForm="True"
                                  AutomationProperties.HelpText="{Binding VisibleNameError}" />
                         <TextBlock Text="{Binding VisibleNameError}" TextWrapping="Wrap" FontSize="12" Margin="0,4,0,0"
                                    Foreground="{DynamicResource SystemFillColorCriticalBrush}" AutomationProperties.LiveSetting="Polite"
                                    Visibility="{Binding VisibleNameError, Converter={StaticResource NullToCollapsed}}" />
                         <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" Margin="0,4,0,0"
-                                   Text="Das Profil wird als .wsb-Datei gespeichert und erscheint in der Übersicht. Es lässt sich auch per Doppelklick starten." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_NameHint}" />
                         <TextBlock TextWrapping="Wrap" FontSize="12" Margin="0,6,0,0"
-                                   Text="Mit diesem Profil läuft gerade eine Sandbox. Änderungen wirken erst beim nächsten Start; umbenennen lässt es sich erst nach dem Beenden."
+                                   Text="{x:Static res:AppStrings.SandboxProfile_RunningHint}"
                                    Visibility="{Binding IsRunningWithThisProfile, Converter={StaticResource BoolToVisibility}}" />
                     </StackPanel>
                 </Border>
@@ -91,29 +92,29 @@
                     <StackPanel>
                         <DockPanel Margin="0,0,0,10">
                             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
-                                <Button Content="Ordner hinzufügen …" Command="{Binding AddFolderCommand}" Margin="8,0,0,0" />
-                                <Button Content="Laufwerk hinzufügen …" Command="{Binding AddDriveCommand}" Margin="8,0,0,0" />
+                                <Button Content="{x:Static res:AppStrings.SandboxProfile_AddFolder}" Command="{Binding AddFolderCommand}" Margin="8,0,0,0" />
+                                <Button Content="{x:Static res:AppStrings.SandboxProfile_AddDrive}" Command="{Binding AddDriveCommand}" Margin="8,0,0,0" />
                             </StackPanel>
-                            <TextBlock Text="Freigaben" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_Shares}" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
                         </DockPanel>
 
-                        <TextBlock Text="Laufwerke werden gelesen …" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,0,0,8"
+                        <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_LoadingDrives}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,0,0,8"
                                    Visibility="{Binding IsLoadingDrives, Converter={StaticResource BoolToVisibility}}" />
                         <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,8"
-                                   Text="Keine Freigaben – die Sandbox sieht dann keine Dateien dieses Rechners."
+                                   Text="{x:Static res:AppStrings.SandboxProfile_NoShares}"
                                    Visibility="{Binding HasShares, Converter={StaticResource InverseBoolToVisibility}}" />
 
-                        <ItemsControl ItemsSource="{Binding Shares}" Focusable="False" AutomationProperties.Name="Freigaben">
+                        <ItemsControl ItemsSource="{Binding Shares}" Focusable="False" AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_Shares}">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate DataType="{x:Type vm:SandboxShareItemViewModel}">
                                     <Border Style="{StaticResource ShareRow}">
                                         <StackPanel>
                                             <DockPanel>
                                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
-                                                    <CheckBox Content="Schreibzugriff" IsChecked="{Binding AllowWrite}" Margin="12,0,8,0"
-                                                              AutomationProperties.Name="{Binding Path, StringFormat=Schreibzugriff für {0}}" />
-                                                    <Button Command="{Binding RemoveCommand}" ToolTip="Freigabe entfernen"
-                                                            AutomationProperties.Name="{Binding Path, StringFormat=Freigabe {0} entfernen}">
+                                                    <CheckBox Content="{x:Static res:AppStrings.SandboxProfile_WriteAccess}" IsChecked="{Binding AllowWrite}" Margin="12,0,8,0"
+                                                              AutomationProperties.Name="{Binding WriteAccessName}" />
+                                                    <Button Command="{Binding RemoveCommand}" ToolTip="{x:Static res:AppStrings.SandboxProfile_RemoveShare}"
+                                                            AutomationProperties.Name="{Binding RemoveName}">
                                                         <TextBlock Text="&#xE74D;" Style="{StaticResource IconText}" FontSize="14" />
                                                     </Button>
                                                 </StackPanel>
@@ -123,13 +124,11 @@
                                                         <Border Margin="10,0,0,0" Padding="6,0" CornerRadius="4" VerticalAlignment="Center"
                                                                 Background="{DynamicResource SystemFillColorCautionBrush}"
                                                                 Visibility="{Binding AllowWrite, Converter={StaticResource BoolToVisibility}}">
-                                                            <TextBlock Text="Schreibzugriff" FontSize="11" FontWeight="SemiBold"
+                                                            <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_WriteAccess}" FontSize="11" FontWeight="SemiBold"
                                                                        Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
                                                         </Border>
                                                     </StackPanel>
-                                                    <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap">
-                                                        <Run Text="{Binding KindText, Mode=OneWay}" /><Run Text=" · in der Sandbox auf dem Desktop: „" /><Run Text="{Binding DesktopName, Mode=OneWay}" /><Run Text="“" />
-                                                    </TextBlock>
+                                                    <TextBlock Text="{Binding DetailText}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
                                                 </StackPanel>
                                             </DockPanel>
                                             <ItemsControl ItemsSource="{Binding Messages}" Style="{StaticResource Messages}" />
@@ -140,61 +139,61 @@
                         </ItemsControl>
                         <ItemsControl ItemsSource="{Binding SharesCheck.Messages}" Style="{StaticResource Messages}" />
                         <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" Margin="0,6,0,0"
-                                   Text="Neue Freigaben sind immer nur lesbar. Ganze Laufwerke erscheinen als Ordner auf dem Desktop, Netzlaufwerke werden über ihren Serverpfad eingebunden." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_SharesNote}" />
                     </StackPanel>
                 </Border>
 
                 <!-- Grundeinstellungen -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Einstellungen" Style="{StaticResource SectionHeader}" />
-                        <CheckBox Content="Internetzugang" IsChecked="{Binding Networking}" />
+                        <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_Settings}" Style="{StaticResource SectionHeader}" />
+                        <CheckBox Content="{x:Static res:AppStrings.SandboxProfile_Internet}" IsChecked="{Binding Networking}" />
                         <TextBlock Style="{StaticResource Explanation}"
-                                   Text="Die Sandbox darf ins Internet und ins Netzwerk. Für Freigaben (auch Netzlaufwerke) ist das nicht nötig." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_InternetHint}" />
                         <ItemsControl ItemsSource="{Binding NetworkingCheck.Messages}" Style="{StaticResource Messages}" />
 
-                        <TextBlock Text="Arbeitsspeicher (MB)" Margin="0,14,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_Memory}" Margin="0,14,0,4" />
                         <TextBox Text="{Binding MemoryMB, UpdateSourceTrigger=PropertyChanged, Delay=300}" Width="140" HorizontalAlignment="Left"
-                                 AutomationProperties.Name="Arbeitsspeicher (MB)" />
+                                 AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_Memory}" />
                         <ItemsControl ItemsSource="{Binding MemoryCheck.Messages}" Style="{StaticResource Messages}" />
                     </StackPanel>
                 </Border>
 
                 <!-- Erweitert -->
-                <Expander Header="Erweitert" IsExpanded="{Binding IsAdvancedExpanded}" Margin="0,0,0,12"
-                          AutomationProperties.Name="Erweitert">
+                <Expander Header="{x:Static res:AppStrings.SandboxProfile_Advanced}" IsExpanded="{Binding IsAdvancedExpanded}" Margin="0,0,0,12"
+                          AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_Advanced}">
                     <StackPanel Margin="4,8,4,4">
-                        <CheckBox Content="Zwischenablage" IsChecked="{Binding Clipboard}" />
+                        <CheckBox Content="{x:Static res:AppStrings.SandboxItem_Device_Clipboard}" IsChecked="{Binding Clipboard}" />
                         <TextBlock Style="{StaticResource Explanation}"
-                                   Text="Kopieren und Einfügen zwischen diesem Rechner und der Sandbox. Vorgabe: an (wie bei Windows)." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_ClipboardHint}" />
                         <ItemsControl ItemsSource="{Binding ClipboardCheck.Messages}" Style="{StaticResource Messages}" />
 
-                        <CheckBox Content="Drucker" IsChecked="{Binding Printer}" Margin="0,12,0,0" />
+                        <CheckBox Content="{x:Static res:AppStrings.SandboxItem_Device_Printer}" IsChecked="{Binding Printer}" Margin="0,12,0,0" />
                         <TextBlock Style="{StaticResource Explanation}"
-                                   Text="Die Drucker dieses Rechners stehen in der Sandbox zur Verfügung. Vorgabe: aus." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_PrinterHint}" />
                         <ItemsControl ItemsSource="{Binding PrinterCheck.Messages}" Style="{StaticResource Messages}" />
 
-                        <CheckBox Content="Mikrofon" IsChecked="{Binding Microphone}" Margin="0,12,0,0" />
+                        <CheckBox Content="{x:Static res:AppStrings.SandboxItem_Device_Microphone}" IsChecked="{Binding Microphone}" Margin="0,12,0,0" />
                         <TextBlock Style="{StaticResource Explanation}"
-                                   Text="Programme in der Sandbox können das Mikrofon benutzen. Vorgabe: aus." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_MicrophoneHint}" />
                         <ItemsControl ItemsSource="{Binding MicrophoneCheck.Messages}" Style="{StaticResource Messages}" />
 
-                        <CheckBox Content="Kamera" IsChecked="{Binding Camera}" Margin="0,12,0,0" />
+                        <CheckBox Content="{x:Static res:AppStrings.SandboxItem_Device_Camera}" IsChecked="{Binding Camera}" Margin="0,12,0,0" />
                         <TextBlock Style="{StaticResource Explanation}"
-                                   Text="Programme in der Sandbox können die Kamera benutzen. Vorgabe: aus." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_CameraHint}" />
                         <ItemsControl ItemsSource="{Binding CameraCheck.Messages}" Style="{StaticResource Messages}" />
 
-                        <CheckBox Content="Grafikkarte (vGPU)" IsChecked="{Binding VGpu}" Margin="0,12,0,0" />
+                        <CheckBox Content="{x:Static res:AppStrings.SandboxItem_Device_VGpu}" IsChecked="{Binding VGpu}" Margin="0,12,0,0" />
                         <TextBlock Style="{StaticResource Explanation}"
-                                   Text="Die Sandbox nutzt die Grafikkarte mit – schneller, aber weniger abgeschottet. Vorgabe: aus (Software-Grafik)." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_VGpuHint}" />
                         <ItemsControl ItemsSource="{Binding VGpuCheck.Messages}" Style="{StaticResource Messages}" />
 
-                        <TextBlock Text="Startbefehl nach der Anmeldung (LogonCommand)" Margin="0,14,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_LogonCommand}" Margin="0,14,0,4" />
                         <TextBox Text="{Binding LogonCommand, UpdateSourceTrigger=PropertyChanged, Delay=400}"
-                                 AutomationProperties.Name="Startbefehl nach der Anmeldung" />
+                                 AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_LogonCommandName}" />
                         <TextBlock Text="{Binding LogonCommandHint}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" />
                         <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap"
-                                   Text="Dateien müssen in einer Freigabe liegen und mit dem Pfad in der Sandbox angegeben werden, z. B. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe." />
+                                   Text="{x:Static res:AppStrings.SandboxProfile_LogonCommandNote}" />
                         <ItemsControl ItemsSource="{Binding LogonCommandCheck.Messages}" Style="{StaticResource Messages}" />
                     </StackPanel>
                 </Expander>
@@ -205,10 +204,10 @@
         <Border Grid.Row="1" Padding="24,12" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
             <StackPanel>
                 <DockPanel Margin="0,0,0,4">
-                    <Button DockPanel.Dock="Right" Command="{Binding RecheckCommand}" AutomationProperties.Name="Erneut prüfen">
+                    <Button DockPanel.Dock="Right" Command="{Binding RecheckCommand}" AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_Recheck}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" FontSize="14" Margin="0,0,8,0" />
-                            <TextBlock Text="Erneut prüfen" />
+                            <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_Recheck}" />
                         </StackPanel>
                     </Button>
                     <ProgressBar DockPanel.Dock="Left" IsIndeterminate="True" Width="40" Margin="0,0,10,0" VerticalAlignment="Center"
@@ -217,28 +216,28 @@
                                AutomationProperties.LiveSetting="Polite" />
                 </DockPanel>
                 <ScrollViewer MaxHeight="150" VerticalScrollBarVisibility="Auto" Margin="0,0,0,8">
-                    <ItemsControl ItemsSource="{Binding Checks}" Style="{StaticResource Messages}" AutomationProperties.Name="Prüfergebnis" />
+                    <ItemsControl ItemsSource="{Binding Checks}" Style="{StaticResource Messages}" AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_CheckResult}" />
                 </ScrollViewer>
 
                 <controls:ErrorBanner Margin="0,0,0,12" Message="{Binding ErrorMessage}" Details="{Binding ErrorDetails}"
                                       Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}" />
                 <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" Margin="0,0,0,8"
-                           Text="Das Profil lässt sich speichern, aber erst starten, wenn die Fehler behoben sind."
+                           Text="{x:Static res:AppStrings.SandboxProfile_SaveAllowedHint}"
                            Visibility="{Binding HasErrors, Converter={StaticResource BoolToVisibility}}" />
                 <DockPanel>
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
                         <!-- Gesperrt mit Grund im Tooltip (auch im gesperrten Zustand sichtbar) -->
-                        <Button Content="Speichern und starten" Command="{Binding SaveAndStartCommand}" MinWidth="150" Margin="0,0,8,0"
+                        <Button Content="{x:Static res:AppStrings.SandboxProfile_SaveAndStart}" Command="{Binding SaveAndStartCommand}" MinWidth="150" Margin="0,0,8,0"
                                 ToolTip="{Binding SaveAndStartHint}" ToolTipService.ShowOnDisabled="True"
                                 AutomationProperties.HelpText="{Binding SaveAndStartHint}" />
-                        <Button Content="Speichern" Command="{Binding SaveCommand}" Style="{StaticResource AccentButton}"
+                        <Button Content="{x:Static res:AppStrings.Common_Save}" Command="{Binding SaveCommand}" Style="{StaticResource AccentButton}"
                                 IsDefault="True" MinWidth="110" Margin="0,0,8,0" />
-                        <Button Content="Abbrechen" Command="{Binding CancelCommand}" IsCancel="True" MinWidth="100" />
+                        <Button Content="{x:Static res:AppStrings.Common_Cancel}" Command="{Binding CancelCommand}" IsCancel="True" MinWidth="100" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
                                 Visibility="{Binding IsStarting, Converter={StaticResource BoolToVisibility}}">
                         <ProgressBar IsIndeterminate="True" Width="80" Margin="0,0,10,0" />
-                        <TextBlock Text="Sandbox wird gestartet …" Style="{StaticResource SecondaryText}" />
+                        <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_Starting}" Style="{StaticResource SecondaryText}" />
                     </StackPanel>
                 </DockPanel>
             </StackPanel>

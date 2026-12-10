@@ -991,4 +991,380 @@ Der aktuelle Zustand der VM bleibt erhalten; Sie können aber nicht mehr zu dies
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
     <value>Bitte eine ganze Zahl in GB eingeben.</value>
   </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Hinzufügen</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Neue Sandbox</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Sandbox-Profil „{name}“ bearbeiten</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Eine frische, abgeschottete Windows-Umgebung. Beim Beenden wird alles darin verworfen.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Profilname</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Profilname</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Das Profil wird als .wsb-Datei gespeichert und erscheint in der Übersicht. Es lässt sich auch per Doppelklick starten.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>Mit diesem Profil läuft gerade eine Sandbox. Änderungen wirken erst beim nächsten Start; umbenennen lässt es sich erst nach dem Beenden.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Ordner hinzufügen …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Laufwerk hinzufügen …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Freigaben</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Laufwerke werden gelesen …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Keine Freigaben – die Sandbox sieht dann keine Dateien dieses Rechners.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Schreibzugriff</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Schreibzugriff für {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Freigabe entfernen</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Freigabe {path} entfernen</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · in der Sandbox auf dem Desktop: „{name}“</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Neue Freigaben sind immer nur lesbar. Ganze Laufwerke erscheinen als Ordner auf dem Desktop, Netzlaufwerke werden über ihren Serverpfad eingebunden.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Internetzugang</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>Die Sandbox darf ins Internet und ins Netzwerk. Für Freigaben (auch Netzlaufwerke) ist das nicht nötig.</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Erweitert</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Kopieren und Einfügen zwischen diesem Rechner und der Sandbox. Vorgabe: an (wie bei Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Die Drucker dieses Rechners stehen in der Sandbox zur Verfügung. Vorgabe: aus.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Programme in der Sandbox können das Mikrofon benutzen. Vorgabe: aus.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Programme in der Sandbox können die Kamera benutzen. Vorgabe: aus.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>Die Sandbox nutzt die Grafikkarte mit – schneller, aber weniger abgeschottet. Vorgabe: aus (Software-Grafik).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Startbefehl nach der Anmeldung (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Startbefehl nach der Anmeldung</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Dateien müssen in einer Freigabe liegen und mit dem Pfad in der Sandbox angegeben werden, z. B. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Leer lassen: Nach der Anmeldung öffnet sich „{name}“ im Explorer.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Leer lassen: Nach der Anmeldung passiert nichts Besonderes.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Erneut prüfen</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Prüfergebnis</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Das Profil lässt sich speichern, aber erst starten, wenn die Fehler behoben sind.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Speichern und starten</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Sandbox wird gestartet …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Einstellungen werden geprüft …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Alles geprüft – bereit zum Start.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# Warnung} other {# Warnungen}} – Start ist möglich.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# Fehler} other {# Fehler}} – bitte beheben, vorher ist der Start gesperrt.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# Fehler} other {# Fehler}}, {warnings, plural, one {# Warnung} other {# Warnungen}} – bitte die Fehler beheben, vorher ist der Start gesperrt.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Ein Profil „{name}“ gibt es schon. Bitte einen anderen Namen wählen.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Umbenennen geht nicht, solange eine Sandbox mit diesem Profil läuft. Erst die Sandbox beenden.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Erst einen gültigen Profilnamen eingeben.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Die Einstellungen werden noch geprüft.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Erst die Fehler in der Prüfliste beheben. Speichern geht trotzdem.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Das Profil „{name}“ konnte nicht geladen werden.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Profil speichern</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Das Profil „{name}“ konnte nicht gespeichert werden: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Arbeitsspeicher „{value}“ geht nicht, weil das keine ganze Zahl ist. So beheben: eine Zahl in MB eintragen, z. B. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Ordner für die Sandbox freigeben</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Es läuft schon eine Sandbox („{profile}“) – erst beenden.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Es läuft schon eine Sandbox (außerhalb dieser App gestartet) – erst beenden.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Fehler: {text}</value>
+    <comment>Name für Bildschirmleser</comment>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Warnung: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Ordner im Netzwerk</value>
+    <comment>Art einer Freigabe in der Liste</comment>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Ordner auf Netzlaufwerk</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Ordner auf USB/Wechseldatenträger</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Ordner</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+    <comment>Art mit Bezeichnung, z. B. „Netzlaufwerk · Team“</comment>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>mit Schreibzugriff</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>nur lesbar</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in der Sandbox „{name}“</value>
+    <comment>Name für Bildschirmleser; {access} = SandboxShare_WriteAccess bzw. SandboxShare_ReadOnly</comment>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in der Sandbox „{name}“, mit Fehler</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in der Sandbox „{name}“, mit Warnung</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Laufwerk hinzufügen</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Das Laufwerk erscheint in der Sandbox als Ordner auf dem Desktop und ist zunächst nur lesbar.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Laufwerk</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Bezeichnung</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Hinweis</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>nicht verbunden bzw. Server antwortet nicht</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>kein Datenträger eingelegt</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>virtuelles Laufwerk – lässt sich vermutlich nicht freigeben</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>nur lesbar</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>schreibgeschützt</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+    <comment>Name für Bildschirmleser</comment>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Vorhandenes Sandbox-Profil hinzufügen</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Vorhandenes Profil hinzufügen</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Die Datei wird unverändert in den Profilordner der App kopiert. Das Original bleibt, wie es ist.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Gewählte Datei</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Prüfung</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Prüfungen</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Wird geprüft …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Die Datei lässt sich nicht als Profil verwenden.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Hinzufügen ist möglich – bitte die Warnungen beachten.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Alles in Ordnung.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Es gibt schon ein Profil „{name}“. Bitte einen anderen Namen eingeben.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Die Datei ist mit {size} viel zu groß für eine .wsb-Datei.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Die Datei lässt sich nicht lesen: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Das Profil konnte nicht angelegt werden: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Windows-Sandbox-Konfiguration (*.wsb)|*.wsb</value>
+    <comment>Dateidialog-Filter: Text|Muster</comment>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox läuft</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox läuft im Hintergrund weiter – Fenster geschlossen</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Das Schließen des Fensters beendet die Sandbox nicht – sie läuft im Hintergrund weiter und belegt Arbeitsspeicher. Zum Beenden „Beenden“ wählen.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Sandbox beenden</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Die Windows Sandbox wird beendet. Alle Programme und Änderungen in der Sandbox gehen dabei verloren.
+
+Der freigegebene Ordner auf diesem Rechner bleibt erhalten.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Die Windows Sandbox „{name}“ wird beendet. Alle Programme und Änderungen in der Sandbox gehen dabei verloren.
+
+Freigegebene Ordner auf diesem Rechner bleiben erhalten.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Details:
+{details}</value>
+    <comment>Fehlermeldung mit technischen Angaben</comment>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Sandbox starten</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Das Profil „{name}“ lässt sich nicht lesen: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>Die Sandbox „{name}“ lässt sich so nicht starten:
+
+• {list}</value>
+    <comment>{list} = Meldungen, getrennt durch Zeilenumbruch und „• “</comment>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Hinweise zur Sandbox „{name}“:
+
+• {list}
+
+Trotzdem starten?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Trotzdem starten</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Sandbox-Profil löschen</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Das Profil „{name}“ wird gelöscht:
+
+{path}
+
+Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Das Profil „{name}“ konnte nicht gelöscht werden: {error}</value>
+  </data>
 </root>

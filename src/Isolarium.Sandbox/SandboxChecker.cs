@@ -1,19 +1,19 @@
 using System.Text.RegularExpressions;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
+using Isolarium.Sandbox.Resources;
 
 namespace Isolarium.Sandbox;
 
 /// <summary>
 /// Prüft die Einstellungen vor dem Start. Reine Logik: Alles über den Rechner steht in
 /// <see cref="SandboxEnvironment"/> (ermittelt von <see cref="SandboxEnvironmentProbe"/>).
-/// Fehler sperren den Start, Warnungen nicht. Texte nach dem Muster
+/// Fehler sperren den Start, Warnungen nicht. Texte (in <see cref="SandboxStrings"/>) nach dem Muster
 /// „&lt;Was&gt; geht nicht, weil &lt;Grund&gt;. So beheben: &lt;Maßnahme&gt;.“
 /// </summary>
 public static partial class SandboxChecker
 {
     public const int MinimumMemoryMB = 1024;
-
-    private const string ItBlocked = "von Ihrer IT gesperrt ist (Gruppenrichtlinie)";
 
     public static IReadOnlyList<SandboxCheck> Check(SandboxSettings settings, SandboxEnvironment env)
     {
@@ -29,48 +29,45 @@ public static partial class SandboxChecker
         return checks.OrderByDescending(c => c.Severity).ToList();
     }
 
-    private static string Error(string what, string why, string fix) => $"{what} geht nicht, weil {why}. So beheben: {fix}.";
-
     private static void CheckGeneral(SandboxEnvironment env, List<SandboxCheck> checks)
     {
         if (env.Availability == SandboxAvailability.NotInstalled)
-            checks.Add(new(CheckSeverity.Error, CheckArea.General, Error("Die Sandbox",
-                "Windows Sandbox auf diesem Rechner nicht installiert ist",
-                "unter „Windows-Features aktivieren oder deaktivieren“ „Windows-Sandbox“ einschalten")));
+            checks.Add(new(CheckSeverity.Error, CheckArea.General, SandboxStrings.Check_NotInstalled));
 
         if (env.SandboxRunning)
-            checks.Add(new(CheckSeverity.Error, CheckArea.General, Error("Eine neue Sandbox",
-                "bereits eine Windows Sandbox läuft und immer nur eine gleichzeitig laufen kann",
-                "die laufende Sandbox beenden, z. B. mit „Beenden“ in der Statusleiste")));
+            checks.Add(new(CheckSeverity.Error, CheckArea.General, SandboxStrings.Check_AlreadyRunning));
     }
 
     // ---------------------------------------------------------------- Freigaben
 
-    /// <summary>Bezeichnung einer Freigabe in Meldungen, z. B. „USB-Laufwerk E: (Stick)“.</summary>
-    public static string Describe(SandboxShare share)
+    /// <summary>
+    /// Bezeichnung einer Freigabe in Meldungen, z. B. „USB-Laufwerk E: (Stick)“.
+    /// <paramref name="inSentence"/>: Form im Satz („die Freigabe …“ statt „Die Freigabe …“).
+    /// </summary>
+    public static string Describe(SandboxShare share, bool inSentence = false)
     {
         if (share.Kind == ShareKind.Drive && share.DriveLetter is { } letter)
         {
-            var label = string.IsNullOrWhiteSpace(share.Label) ? "" : $" ({share.Label.Trim()})";
-            return share.DriveKind switch
+            var drive = share.DriveKind switch
             {
-                DriveKind.Usb => $"USB-Laufwerk {letter}:{label}",
-                DriveKind.Network => $"Netzlaufwerk {letter}:{label}",
-                DriveKind.Optical => $"CD/DVD-Laufwerk {letter}:{label}",
-                _ => $"Laufwerk {letter}:{label}",
+                DriveKind.Usb => Loc.Format(SandboxStrings.Share_UsbDrive, ("letter", letter.ToString())),
+                DriveKind.Network => Loc.Format(SandboxStrings.Share_NetworkDrive, ("letter", letter.ToString())),
+                DriveKind.Optical => Loc.Format(SandboxStrings.Share_OpticalDrive, ("letter", letter.ToString())),
+                _ => Loc.Format(SandboxStrings.Share_Drive, ("letter", letter.ToString())),
             };
+            return string.IsNullOrWhiteSpace(share.Label)
+                ? drive
+                : Loc.Format(SandboxStrings.Share_WithLabel, ("drive", drive), ("label", share.Label.Trim()));
         }
 
-        return $"Die Freigabe „{share.Path}“";
+        return Loc.Format(inSentence ? SandboxStrings.Share_FolderInline : SandboxStrings.Share_Folder, ("path", share.Path));
     }
 
     private static void CheckShares(SandboxSettings settings, SandboxEnvironment env, List<SandboxCheck> checks)
     {
         var shares = settings.Shares;
         if (shares.Count > 0 && !env.Policy.MappedFolders)
-            checks.Add(new(CheckSeverity.Error, CheckArea.Shares, Error("Freigaben",
-                $"das Freigeben von Ordnern für die Sandbox {ItBlocked}",
-                "alle Freigaben entfernen oder Ihre IT fragen")));
+            checks.Add(new(CheckSeverity.Error, CheckArea.Shares, SandboxStrings.Check_SharesBlocked));
 
         var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         for (var i = 0; i < shares.Count; i++)
@@ -83,33 +80,27 @@ public static partial class SandboxChecker
             var isUnc = SandboxShare.IsUncPath(path);
             if (!isUnc && !Path.IsPathFullyQualified(path))
             {
-                Add(CheckSeverity.Error, Error(what, "der Pfad nicht vollständig ist", "einen vollständigen Pfad wählen, z. B. D:\\Daten"));
+                Add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Share_PathNotFull, ("what", what)));
                 continue;
             }
 
             if (!seen.Add(NormalizeForCompare(path)))
-                Add(CheckSeverity.Error, Error(what, "dieser Pfad schon in der Liste steht", "einen der beiden Einträge entfernen"));
+                Add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Share_Duplicate, ("what", what)));
 
             var drive = share.DriveLetter is { } letter ? env.Drives.FirstOrDefault(d => d.Letter == letter) : null;
             var kind = drive?.Kind is { } k and not DriveKind.Unknown && share.DriveKind == DriveKind.Unknown ? k : share.DriveKind;
             var reachable = CheckShareReachable(share, what, drive, env, Add);
 
             if (share.AllowWrite)
-                CheckWriteAccess(share, what, kind, drive, reachable, env, Add);
+                CheckWriteAccess(share, Describe(share, inSentence: true), kind, drive, reachable, env, Add);
 
             if (kind == DriveKind.Virtual)
-                Add(CheckSeverity.Warning,
-                    $"{what} lässt sich vermutlich nicht freigeben, weil es ein virtuelles Laufwerk eines Programms ist " +
-                    "(z. B. Google Drive) – Windows Sandbox verweigert darauf meist den Zugriff. " +
-                    "So beheben: einen Ordner auf einer echten Festplatte oder einem USB-Laufwerk freigeben.");
+                Add(CheckSeverity.Warning, Loc.Format(SandboxStrings.Check_Share_Virtual, ("what", what)));
         }
 
         var writable = shares.Count(s => s.AllowWrite);
         if (writable > 0)
-            checks.Add(new(CheckSeverity.Warning, CheckArea.Shares,
-                (writable == 1 ? "1 Freigabe mit Schreibzugriff" : $"{writable} Freigaben mit Schreibzugriff") +
-                ": Programme in der Sandbox können dort Dateien ändern oder löschen. " +
-                "So beheben: Häkchen „Schreibzugriff“ nur dort lassen, wo die Sandbox wirklich schreiben muss."));
+            checks.Add(new(CheckSeverity.Warning, CheckArea.Shares, Loc.Format(SandboxStrings.Check_WritableShares, ("count", writable))));
     }
 
     /// <summary>True, wenn der Pfad erreichbar ist.</summary>
@@ -121,18 +112,14 @@ public static partial class SandboxChecker
 
         if (letter is not null && drive is null)
         {
-            var (why, fix) = share.DriveKind switch
+            var text = share.DriveKind switch
             {
-                DriveKind.Usb => ("der USB-Datenträger nicht eingesteckt ist",
-                    "den Datenträger einstecken – die Prüfung läuft dann von selbst erneut – oder den Eintrag entfernen"),
-                DriveKind.Network => ($"das Netzlaufwerk {letter}: nicht verbunden ist",
-                    "das Netzlaufwerk im Explorer verbinden oder den Eintrag entfernen"),
-                DriveKind.Optical => ($"es das Laufwerk {letter}: gerade nicht gibt",
-                    "das CD/DVD-Laufwerk anschließen oder den Eintrag entfernen"),
-                _ => ($"es das Laufwerk {letter}: auf diesem Rechner nicht gibt",
-                    "den Datenträger anschließen oder den Eintrag entfernen"),
+                DriveKind.Usb => Loc.Format(SandboxStrings.Check_Share_UsbMissing, ("what", what)),
+                DriveKind.Network => Loc.Format(SandboxStrings.Check_Share_NetworkMissing, ("what", what), ("letter", letter.Value.ToString())),
+                DriveKind.Optical => Loc.Format(SandboxStrings.Check_Share_OpticalMissing, ("what", what), ("letter", letter.Value.ToString())),
+                _ => Loc.Format(SandboxStrings.Check_Share_DriveMissing, ("what", what), ("letter", letter.Value.ToString())),
             };
-            add(CheckSeverity.Error, Error(what, why, fix));
+            add(CheckSeverity.Error, text);
             return false;
         }
 
@@ -140,22 +127,19 @@ public static partial class SandboxChecker
         {
             if (!drive.IsReady)
             {
-                add(CheckSeverity.Error, Error(what, $"das Netzlaufwerk {drive.Letter}: nicht verbunden ist",
-                    "das Netzlaufwerk im Explorer verbinden (z. B. per VPN) und dann „Erneut prüfen“ – oder den Eintrag entfernen"));
+                add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Share_NetworkNotReady, ("what", what), ("letter", drive.Letter.ToString())));
                 return false;
             }
 
             if (drive.NetworkPath is null)
             {
-                add(CheckSeverity.Error, Error(what, $"der Serverpfad des Netzlaufwerks {drive.Letter}: nicht ermittelt werden kann",
-                    "statt des Laufwerksbuchstabens den Serverpfad (\\\\server\\freigabe) als Ordner hinzufügen"));
+                add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Share_NoServerPath, ("what", what), ("letter", drive.Letter.ToString())));
                 return false;
             }
         }
         else if (drive is { IsReady: false })
         {
-            add(CheckSeverity.Error, Error(what, $"im Laufwerk {drive.Letter}: kein Datenträger eingelegt ist",
-                "einen Datenträger einlegen oder den Eintrag entfernen"));
+            add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Share_NoMedia, ("what", what), ("letter", drive.Letter.ToString())));
             return false;
         }
 
@@ -163,43 +147,33 @@ public static partial class SandboxChecker
         {
             case PathState.Unreachable:
                 var server = ServerName(share.NetworkPath ?? drive?.NetworkPath ?? share.Path);
-                add(CheckSeverity.Error, Error(what,
-                    server is null
-                        ? $"der Pfad nicht innerhalb von {env.NetworkTimeout.TotalSeconds:0} Sekunden antwortet"
-                        : $"der Server „{server}“ nicht innerhalb von {env.NetworkTimeout.TotalSeconds:0} Sekunden antwortet",
-                    "Netzwerk bzw. VPN prüfen und dann „Erneut prüfen“ – oder den Eintrag entfernen"));
+                var seconds = (int)Math.Round(env.NetworkTimeout.TotalSeconds);
+                add(CheckSeverity.Error, server is null
+                    ? Loc.Format(SandboxStrings.Check_Share_Timeout, ("what", what), ("seconds", seconds))
+                    : Loc.Format(SandboxStrings.Check_Share_ServerTimeout, ("what", what), ("server", server), ("seconds", seconds)));
                 return false;
             case PathState.Missing:
-                add(CheckSeverity.Error, Error(what, $"es „{share.Path}“ nicht mehr gibt",
-                    "den Eintrag entfernen und den Ordner neu auswählen"));
+                add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Share_Missing, ("what", what), ("path", share.Path)));
                 return false;
             default:
                 return true;
         }
     }
 
+    /// <param name="what">Bezeichnung der Freigabe in der Form im Satz (<see cref="Describe"/> mit <c>inSentence</c>).</param>
     private static void CheckWriteAccess(SandboxShare share, string what, DriveKind kind, DriveEntry? drive, bool reachable,
         SandboxEnvironment env, Action<CheckSeverity, string> add)
     {
-        var writeWhat = $"Schreibzugriff auf {LowerFirst(what)}";
         if (!env.Policy.WriteToMappedFolders)
-            add(CheckSeverity.Error, Error(writeWhat, $"das Schreiben in Freigaben {ItBlocked}", "Häkchen „Schreibzugriff“ entfernen"));
+            add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Write_Blocked, ("what", what)));
 
         if (kind == DriveKind.Optical || (reachable && drive is { IsReadOnly: true }))
-            add(CheckSeverity.Error, Error(writeWhat,
-                "der Datenträger nur gelesen werden kann (CD/DVD oder Schreibschutz)",
-                "Häkchen „Schreibzugriff“ entfernen oder den Schreibschutz am Datenträger lösen"));
+            add(CheckSeverity.Error, Loc.Format(SandboxStrings.Check_Write_ReadOnly, ("what", what)));
         else if (share.IsOnNetwork || kind == DriveKind.Network)
-            add(CheckSeverity.Warning,
-                $"Achtung, {writeWhat}: Programme in der Sandbox können dann mit Ihren Rechten Dateien auf dem Server ändern oder löschen. " +
-                "So beheben: Häkchen „Schreibzugriff“ entfernen, wenn Lesen genügt.");
+            add(CheckSeverity.Warning, Loc.Format(SandboxStrings.Check_Write_Network, ("what", what)));
         else if (kind == DriveKind.Usb)
-            add(CheckSeverity.Warning,
-                $"Achtung, {writeWhat}: Programme in der Sandbox können dann Dateien auf dem USB-Datenträger ändern oder löschen. " +
-                "So beheben: Häkchen „Schreibzugriff“ entfernen, wenn Lesen genügt.");
+            add(CheckSeverity.Warning, Loc.Format(SandboxStrings.Check_Write_Usb, ("what", what)));
     }
-
-    private static string LowerFirst(string s) => s.StartsWith("Die ", StringComparison.Ordinal) ? "die " + s[4..] : s;
 
     /// <summary>Server aus einem UNC-Pfad („\\fileserver\Team“ → „fileserver“).</summary>
     public static string? ServerName(string path)
@@ -223,61 +197,53 @@ public static partial class SandboxChecker
         // Netzlaufwerke brauchen KEINEN Internetzugang in der Sandbox: Die Freigabe bindet dieser
         // Rechner ein (getestet: UNC-Freigabe ist auch mit Networking=Disable lesbar).
         if (settings.Networking && !env.Policy.Networking)
-            checks.Add(new(CheckSeverity.Error, CheckArea.Networking,
-                Error("Internetzugang", $"er {ItBlocked}", "Häkchen „Internetzugang“ entfernen")));
+            checks.Add(new(CheckSeverity.Error, CheckArea.Networking, SandboxStrings.Check_NetworkingBlocked));
     }
 
     private static void CheckMemory(int memoryMB, SandboxEnvironment env, List<SandboxCheck> checks)
     {
         var bytes = memoryMB * 1024L * 1024;
         if (memoryMB < MinimumMemoryMB)
-            checks.Add(new(CheckSeverity.Error, CheckArea.Memory, Error($"Arbeitsspeicher {memoryMB} MB",
-                $"die Sandbox mindestens {MinimumMemoryMB} MB braucht", $"mindestens {MinimumMemoryMB} MB eintragen")));
+            checks.Add(new(CheckSeverity.Error, CheckArea.Memory, Loc.Format(SandboxStrings.Check_Memory_BelowMinimum,
+                ("memory", memoryMB), ("minimum", MinimumMemoryMB))));
         else if (env.TotalMemoryBytes > 0 && bytes > env.TotalMemoryBytes)
-            checks.Add(new(CheckSeverity.Error, CheckArea.Memory, Error($"Arbeitsspeicher {memoryMB} MB",
-                $"dieser Rechner insgesamt nur {DisplayFormat.Bytes(env.TotalMemoryBytes)} hat",
-                $"höchstens {env.TotalMemoryBytes / 1024 / 1024} MB eintragen, besser deutlich weniger")));
+            checks.Add(new(CheckSeverity.Error, CheckArea.Memory, Loc.Format(SandboxStrings.Check_Memory_MoreThanTotal,
+                ("memory", memoryMB), ("total", DisplayFormat.Bytes(env.TotalMemoryBytes)), ("maximum", env.TotalMemoryBytes / 1024 / 1024))));
         else if (env.FreeMemoryBytes > 0 && bytes > env.FreeMemoryBytes)
-            checks.Add(new(CheckSeverity.Warning, CheckArea.Memory,
-                $"Arbeitsspeicher {memoryMB} MB ist knapp, weil gerade nur {DisplayFormat.Bytes(env.FreeMemoryBytes)} frei sind – " +
-                "Rechner und Sandbox können langsam werden. So beheben: weniger Arbeitsspeicher eintragen oder Programme schließen."));
+            checks.Add(new(CheckSeverity.Warning, CheckArea.Memory, Loc.Format(SandboxStrings.Check_Memory_Low,
+                ("memory", memoryMB), ("free", DisplayFormat.Bytes(env.FreeMemoryBytes)))));
     }
 
     private static void CheckDevices(SandboxSettings settings, SandboxEnvironment env, List<SandboxCheck> checks)
     {
-        void Blocked(bool on, bool allowed, CheckArea area, string what)
+        void Blocked(bool on, bool allowed, CheckArea area, string device)
         {
             if (on && !allowed)
-                checks.Add(new(CheckSeverity.Error, area, Error(what, $"das {ItBlocked}", $"Häkchen „{what}“ entfernen")));
+                checks.Add(new(CheckSeverity.Error, area, Loc.Format(SandboxStrings.Check_Device_Blocked, ("device", device))));
         }
 
-        Blocked(settings.Clipboard, env.Policy.Clipboard, CheckArea.Clipboard, "Zwischenablage");
-        Blocked(settings.Printer, env.Policy.Printer, CheckArea.Printer, "Drucker");
-        Blocked(settings.Microphone, env.Policy.AudioInput, CheckArea.Microphone, "Mikrofon");
-        Blocked(settings.Camera, env.Policy.VideoInput, CheckArea.Camera, "Kamera");
-        Blocked(settings.VGpu, env.Policy.VGpu, CheckArea.VGpu, "Grafikkarte (vGPU)");
+        Blocked(settings.Clipboard, env.Policy.Clipboard, CheckArea.Clipboard, SandboxStrings.Device_Clipboard);
+        Blocked(settings.Printer, env.Policy.Printer, CheckArea.Printer, SandboxStrings.Device_Printer);
+        Blocked(settings.Microphone, env.Policy.AudioInput, CheckArea.Microphone, SandboxStrings.Device_Microphone);
+        Blocked(settings.Camera, env.Policy.VideoInput, CheckArea.Camera, SandboxStrings.Device_Camera);
+        Blocked(settings.VGpu, env.Policy.VGpu, CheckArea.VGpu, SandboxStrings.Device_VGpu);
 
         // Angehakt, aber nicht vorhanden: Fehler, damit „Sandbox starten“ gesperrt bleibt
         // (siehe docs\Entscheidungen.md). Wird das Gerät angeschlossen, verschwindet der Fehler
         // bei der nächsten automatischen Prüfung.
-        void Missing(bool on, bool present, CheckArea area, string what, string why, string fix)
+        void Missing(bool on, bool present, CheckArea area, string text)
         {
             if (on && !present)
-                checks.Add(new(CheckSeverity.Error, area, Error(what, why, $"{fix} oder Häkchen „{what}“ entfernen")));
+                checks.Add(new(CheckSeverity.Error, area, text));
         }
 
-        Missing(settings.Microphone, env.Devices.HasMicrophone, CheckArea.Microphone, "Mikrofon",
-            "an diesem Rechner kein Mikrofon gefunden wurde", "Mikrofon anschließen bzw. einschalten");
-        Missing(settings.Camera, env.Devices.HasCamera, CheckArea.Camera, "Kamera",
-            "an diesem Rechner keine Kamera gefunden wurde", "Kamera anschließen bzw. einschalten");
-        Missing(settings.Printer, env.Devices.HasPrinter, CheckArea.Printer, "Drucker",
-            "auf diesem Rechner kein Drucker eingerichtet ist", "Drucker in den Windows-Einstellungen hinzufügen");
+        Missing(settings.Microphone, env.Devices.HasMicrophone, CheckArea.Microphone, SandboxStrings.Check_Microphone_Missing);
+        Missing(settings.Camera, env.Devices.HasCamera, CheckArea.Camera, SandboxStrings.Check_Camera_Missing);
+        Missing(settings.Printer, env.Devices.HasPrinter, CheckArea.Printer, SandboxStrings.Check_Printer_Missing);
 
         // Null = nicht abfragbar (z. B. ohne Rechte) – dann keine Meldung.
         if (settings.VGpu && env.Devices.VGpuSupported == false)
-            checks.Add(new(CheckSeverity.Error, CheckArea.VGpu, Error("Grafikkarte (vGPU)",
-                "die Grafikkarte dieses Rechners nicht mit virtuellen Maschinen geteilt werden kann",
-                "Häkchen „Grafikkarte (vGPU)“ entfernen – die Sandbox nutzt dann Software-Grafik")));
+            checks.Add(new(CheckSeverity.Error, CheckArea.VGpu, SandboxStrings.Check_VGpu_NotSupported));
     }
 
     // ---------------------------------------------------------------- Startbefehl
@@ -336,7 +302,7 @@ public static partial class SandboxChecker
 
     private static void CheckLogonCommand(SandboxSettings settings, SandboxEnvironment env, List<SandboxCheck> checks)
     {
-        void Add(string why, string fix) => checks.Add(new(CheckSeverity.Error, CheckArea.LogonCommand, Error("Der Startbefehl", why, fix)));
+        void Add(string text) => checks.Add(new(CheckSeverity.Error, CheckArea.LogonCommand, text));
 
         var names = SandboxConfigBuilder.GetDesktopNames(settings.Shares);
         foreach (var reference in GetLogonFileReferences(settings))
@@ -346,14 +312,13 @@ public static partial class SandboxChecker
             {
                 if (reference.ShareIndex < 0)
                 {
-                    Add($"„{p}“ in keiner Freigabe liegt (auf dem Desktop der Sandbox gibt es diesen Ordner nicht)",
-                        "den Ordner mit der Datei freigeben oder den Pfad korrigieren");
+                    Add(Loc.Format(SandboxStrings.Check_Logon_NotInShare, ("path", p)));
                 }
                 else if (reference.HostPath is { } host
                          && env.GetPathState(settings.Shares[reference.ShareIndex]) == PathState.Exists
                          && !env.ExistingFiles.Contains(host))
                 {
-                    Add($"es die Datei „{host}“ in der Freigabe nicht gibt", "den Pfad im Startbefehl korrigieren");
+                    Add(Loc.Format(SandboxStrings.Check_Logon_FileMissing, ("path", host)));
                 }
 
                 continue;
@@ -365,16 +330,14 @@ public static partial class SandboxChecker
             {
                 var sandboxPath = SandboxConfigBuilder.GetSandboxFolder(names[index]) +
                                   p[NormalizeForCompare(settings.Shares[index].Path).TrimEnd('\\').Length..];
-                Add($"„{p}“ ein Pfad auf diesem Rechner ist – in der Sandbox heißt er anders",
-                    $"„{sandboxPath}“ verwenden");
+                Add(Loc.Format(SandboxStrings.Check_Logon_HostPath, ("path", p), ("sandboxPath", sandboxPath)));
                 continue;
             }
 
             if (SandboxOwnPaths.Any(own => p.StartsWith(own, StringComparison.OrdinalIgnoreCase)))
                 continue;
 
-            Add($"„{p}“ in keiner Freigabe liegt – die Sandbox sieht nur ihre eigenen Dateien und die Freigaben",
-                $"den Ordner mit der Datei freigeben und den Pfad in der Sandbox verwenden ({SandboxConfigBuilder.SandboxDesktop}\\<Name der Freigabe>\\…)");
+            Add(Loc.Format(SandboxStrings.Check_Logon_Outside, ("path", p), ("desktop", SandboxConfigBuilder.SandboxDesktop)));
         }
     }
 
