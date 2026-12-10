@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:shell="clr-namespace:Isolarium.App.Shell"
+        xmlns:res="clr-namespace:Isolarium.App.Resources"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance shell:MainWindowViewModel}"
         Title="Isolarium"
@@ -43,6 +44,32 @@
         <Border Grid.Row="1" Grid.ColumnSpan="2" Padding="12,4"
                 BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}">
             <DockPanel LastChildFill="True">
+                <!-- Sprache der Oberfläche: wirkt sofort, das Fenster wird dafür neu aufgebaut -->
+                <Button x:Name="LanguageButton" DockPanel.Dock="Right" Style="{StaticResource StatusBarButton}" Margin="12,0,0,0"
+                        Click="OnLanguageButtonClick"
+                        ToolTip="{x:Static res:AppStrings.Language_ToolTip}"
+                        AutomationProperties.Name="{x:Static res:AppStrings.Language_ToolTip}">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="&#xE774;" Style="{StaticResource IconText}" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" />
+                        <TextBlock Text="{Binding LanguageText}" FontSize="12" VerticalAlignment="Center" />
+                        <TextBlock Text="&#xE70D;" Style="{StaticResource IconText}" FontSize="9" Margin="6,1,0,0" VerticalAlignment="Center" />
+                    </StackPanel>
+                    <Button.ContextMenu>
+                        <ContextMenu x:Name="LanguageMenu" ItemsSource="{Binding LanguageItems}"
+                                     AutomationProperties.Name="{x:Static res:AppStrings.Language_ToolTip}">
+                            <ContextMenu.ItemContainerStyle>
+                                <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
+                                    <Setter Property="Header" Value="{Binding DisplayName}" />
+                                    <Setter Property="IsCheckable" Value="False" />
+                                    <Setter Property="IsChecked" Value="{Binding IsChecked, Mode=OneWay}" />
+                                    <Setter Property="Command" Value="{Binding PlacementTarget.DataContext.ChangeLanguageCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
+                                    <Setter Property="CommandParameter" Value="{Binding Setting}" />
+                                </Style>
+                            </ContextMenu.ItemContainerStyle>
+                        </ContextMenu>
+                    </Button.ContextMenu>
+                </Button>
+
                 <!-- Windows Sandbox: nur sichtbar, solange eine läuft -->
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
                             DataContext="{Binding Sandbox}"

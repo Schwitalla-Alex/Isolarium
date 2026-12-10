@@ -12,9 +12,14 @@ public sealed class ProcessRunner : IProcessRunner
     /// <summary>So lange wird nach dem Prozessende noch auf restliche Ausgaben gewartet.</summary>
     private static readonly TimeSpan OutputGracePeriod = TimeSpan.FromSeconds(2);
 
-    /// <summary>Konsolenprogramme wie wsb.exe schreiben in der OEM-Codepage (z. B. 850).</summary>
-    private static Encoding ConsoleEncoding =>
-        Encoding.GetEncoding(CultureInfo.CurrentCulture.TextInfo.OEMCodePage);
+    /// <summary>
+    /// Konsolenprogramme wie wsb.exe schreiben in der OEM-Codepage des Systems (z. B. 850). Bewusst nicht über
+    /// <see cref="CultureInfo.CurrentCulture"/>: Die folgt der gewählten Oberflächensprache, die Codepage aber nicht.
+    /// </summary>
+    private static Encoding ConsoleEncoding => Encoding.GetEncoding((int)GetOEMCP());
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll")]
+    private static extern uint GetOEMCP();
 
     public async Task<ProcessResult> RunAsync(string fileName, IReadOnlyList<string> arguments, CancellationToken cancellationToken = default)
     {

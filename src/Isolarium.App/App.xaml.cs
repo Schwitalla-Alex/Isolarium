@@ -37,11 +37,16 @@ public partial class App : Application
             return;
         }
 
+        // Sprache vor allen Texten festlegen; jedes Fenster bekommt Schreibrichtung und Sprache der Oberfläche.
+        var language = UiLanguageService.CreateForApp();
+        EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
+
         // --screenshot: Platzhalter statt Rechner- und Benutzername. Der Schalter geht nicht an den
         // .NET-Host weiter, der ihn sonst als Konfigurationsschlüssel auslegen würde.
         var identity = DisplayIdentity.FromArgs(e.Args);
         var builder = Host.CreateApplicationBuilder(e.Args.Where(a => !DisplayIdentity.IsScreenshotSwitch(a)).ToArray());
         builder.Services.AddSingleton(identity);
+        builder.Services.AddSingleton<IUiLanguageService>(language);
         builder.Services.AddIsolarium();
         _host = builder.Build();
         _host.Start();
@@ -58,6 +63,45 @@ public partial class App : Application
         MainWindow = window;
         ShutdownMode = ShutdownMode.OnMainWindowClose;
         window.Show();
+
+        language.LanguageChanged += (_, _) => Dispatcher.BeginInvoke(RebuildMainWindow);
+    }
+
+    /// <summary>Jedes Fenster: Schreibrichtung (Arabisch rechts nach links) und Sprache der aktuellen Oberfläche.</summary>
+    private static void OnWindowLoaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is not Window window)
+            return;
+        var culture = System.Globalization.CultureInfo.CurrentUICulture;
+        window.FlowDirection = culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
+        window.Language = System.Windows.Markup.XmlLanguage.GetLanguage(culture.IetfLanguageTag);
+    }
+
+    /// <summary>
+    /// Nach einem Sprachwechsel: Hauptfenster mit demselben ViewModel neu aufbauen (wie das Neuzeichnen in StudyScope).
+    /// Texte aus XAML (<c>x:Static</c>) werden dabei neu gelesen; Auswahl, Listen und laufende Abläufe bleiben im ViewModel.
+    /// Größe, Lage und Zustand des Fensters bleiben erhalten.
+    /// </summary>
+    private void RebuildMainWindow()
+    {
+        if (_host is null || MainWindow is not MainWindow old)
+            return;
+
+        _host.Services.GetRequiredService<MainWindowViewModel>().RefreshTexts();
+        var bounds = old.WindowState == WindowState.Normal ? new Rect(old.Left, old.Top, old.Width, old.Height) : old.RestoreBounds;
+        var fresh = _host.Services.GetRequiredService<MainWindow>();
+        fresh.WindowStartupLocation = WindowStartupLocation.Manual;
+        fresh.Left = bounds.Left;
+        fresh.Top = bounds.Top;
+        fresh.Width = bounds.Width;
+        fresh.Height = bounds.Height;
+        if (old.WindowState == WindowState.Maximized)
+            fresh.WindowState = WindowState.Maximized;
+
+        MainWindow = fresh;
+        fresh.Show();
+        fresh.Activate();
+        old.Close();
     }
 
     protected override void OnExit(ExitEventArgs e)

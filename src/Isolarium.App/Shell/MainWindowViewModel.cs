@@ -1,29 +1,36 @@
 using System.Collections.ObjectModel;
 using System.Security.Principal;
 using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Features.Sandbox.ViewModels;
+using Isolarium.App.Services;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Services;
 
 namespace Isolarium.App.Shell;
 
-/// <summary>ViewModel des Hauptfensters: Navigation zwischen den Bereichen.</summary>
+/// <summary>Eintrag im Sprachmenü der Statusleiste.</summary>
+public sealed record LanguageMenuItem(string Setting, string DisplayName, bool IsChecked);
+
+/// <summary>ViewModel des Hauptfensters: Navigation zwischen den Bereichen, Statusleiste und Sprachwahl.</summary>
 public sealed partial class MainWindowViewModel : ObservableObject
 {
+    private readonly IPrivilegeService _privileges;
+    private readonly DisplayIdentity _identity;
+    private readonly IUiLanguageService _language;
+
     public MainWindowViewModel(IEnumerable<IFeatureArea> areas, IPrivilegeService privileges, SandboxStatusViewModel sandbox,
-        DisplayIdentity? identity = null)
+        IUiLanguageService language, DisplayIdentity? identity = null)
     {
+        _privileges = privileges;
+        _identity = identity ?? DisplayIdentity.Real;
+        _language = language;
         Sandbox = sandbox;
         sandbox.StartMonitoring();
 
         Areas = new ObservableCollection<IFeatureArea>(areas.OrderBy(a => a.Order));
-
-        var status = privileges.GetStatus();
-        var role = status.IsElevated ? "Administrator"
-            : status.IsHyperVAdministrator ? "Hyper-V-Administrator"
-            : "ohne Hyper-V-Rechte";
-        UserText = $"{(identity ?? DisplayIdentity.Real).UserName(WindowsIdentity.GetCurrent().Name)} · {role}";
-
+        UserText = BuildUserText();
         SelectedArea = Areas.FirstOrDefault();
     }
 
@@ -32,13 +39,48 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// <summary>Windows Sandbox: Zustand in der Statusleiste.</summary>
     public SandboxStatusViewModel Sandbox { get; }
 
-    public string UserText { get; }
+    [ObservableProperty]
+    public partial string UserText { get; private set; }
 
     /// <summary>Die Navigation wird erst eingeblendet, wenn es mehr als einen Bereich gibt.</summary>
     public bool ShowNavigation => Areas.Count > 1;
 
     [ObservableProperty]
     public partial IFeatureArea? SelectedArea { get; set; }
+
+    /// <summary>Name der aktuellen Oberflächensprache im eigenen Namen (Knopf in der Statusleiste).</summary>
+    public string LanguageText => UiLanguage.NativeName(_language.Current.Name);
+
+    /// <summary>Sprachauswahl: „Wie System (…)“ und jede Sprache; angehakt ist die gespeicherte Einstellung.</summary>
+    public IReadOnlyList<LanguageMenuItem> LanguageItems =>
+        _language.Options.Select(o => new LanguageMenuItem(o.Setting, o.DisplayName,
+            string.Equals(o.Setting, _language.Setting, StringComparison.OrdinalIgnoreCase))).ToList();
+
+    /// <summary>Stellt die Sprache sofort um; die App baut danach das Hauptfenster neu auf.</summary>
+    [RelayCommand]
+    private void ChangeLanguage(string? setting)
+    {
+        if (setting is null || string.Equals(setting, _language.Setting, StringComparison.OrdinalIgnoreCase))
+            return;
+        _language.Change(setting);
+    }
+
+    /// <summary>Texte, die das ViewModel selbst bildet, nach einem Sprachwechsel neu aufbauen.</summary>
+    public void RefreshTexts()
+    {
+        UserText = BuildUserText();
+        OnPropertyChanged(nameof(LanguageText));
+        OnPropertyChanged(nameof(LanguageItems));
+    }
+
+    private string BuildUserText()
+    {
+        var status = _privileges.GetStatus();
+        var role = status.IsElevated ? "Administrator"
+            : status.IsHyperVAdministrator ? "Hyper-V-Administrator"
+            : "ohne Hyper-V-Rechte";
+        return $"{_identity.UserName(WindowsIdentity.GetCurrent().Name)} · {role}";
+    }
 
     partial void OnSelectedAreaChanged(IFeatureArea? oldValue, IFeatureArea? newValue)
     {

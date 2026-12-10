@@ -25,7 +25,8 @@ public static class ServiceCollectionExtensions
 
         // Hauptfenster
         services.AddSingleton<MainWindowViewModel>();
-        services.AddSingleton<MainWindow>();
+        // Transient: Nach einem Sprachwechsel baut die App das Fenster neu auf (gleiches ViewModel).
+        services.AddTransient<MainWindow>();
 
         // Bereiche
         services.AddHyperVArea();
