@@ -3,40 +3,24 @@ using Isolarium.Migration.Resources;
 
 namespace Isolarium.Tests.Localization;
 
+/// <summary>
+/// Die Mechanik von <see cref="Loc"/> (Platzhalter, Regeln je Sprache, Liste). Die Mehrzahl wird an einem echten Text der
+/// App geprüft (<see cref="Mehrzahl_Beispiel_Differenzplatten"/>); dass jeder Mehrzahl-Text in jeder Sprache formatiert,
+/// prüft <see cref="LocalizationCoverageTests.JedeMehrzahl_FormatiertMit0_1_2_UndVielen"/>, die Kategorien je Sprache
+/// <see cref="ResourceTests.EveryPlural_UsesExactlyTheCategoriesOfItsLanguage"/>.
+/// </summary>
 public class LocTests
 {
-    private const string Checkpoints = "{count, plural, one {# Checkpoint} other {# Checkpoints}}";
-
     [Fact]
     public void Format_InsertsNamedValues()
     {
         Assert.Equal("VM „Test“ löschen", Loc.Format("VM „{name}“ löschen", ("name", "Test")));
     }
 
-    [Theory]
-    [InlineData(0, "0 Checkpoints")]
-    [InlineData(1, "1 Checkpoint")]
-    [InlineData(2, "2 Checkpoints")]
-    public void Format_ChoosesGermanPlural(int count, string expected)
-    {
-        using var scope = new CultureScope("de-DE");
-        Assert.Equal(expected, Loc.Format(Checkpoints, ("count", count)));
-    }
-
-    [Fact]
-    public void Format_FollowsUiCulture_ForPluralRules()
-    {
-        // Polnisch: one / few / many
-        const string pattern = "{n, plural, one {jeden} few {kilka} many {wiele} other {inne}}";
-        using var scope = new CultureScope("pl");
-        Assert.Equal("jeden", Loc.Format(pattern, ("n", 1)));
-        Assert.Equal("kilka", Loc.Format(pattern, ("n", 3)));
-        Assert.Equal("wiele", Loc.Format(pattern, ("n", 5)));
-    }
-
     [Fact]
     public void Format_Portuguese_UsesEuropeanRules()
     {
+        // Brasilianische Regeln wählten für 0 die Einzahl; Isolarium übersetzt in europäisches Portugiesisch.
         using var scope = new CultureScope("pt");
         Assert.Equal("0 ficheiros", Loc.Format("{n, plural, one {# ficheiro} other {# ficheiros}}", ("n", 0)));
     }
@@ -55,15 +39,21 @@ public class LocTests
     }
 
     /// <summary>
-    /// Mehrzahl an einem echten Text der App. Der Text kommt über den typisierten Schlüssel
-    /// (<c>MigrationStrings.Analyze_VirtualBoxSnapshotDisks</c>), nie über eine Suche nach dem Wortlaut – sonst bräche der
-    /// Test bei jeder Umformulierung, und ein umbenannter Schlüssel fiele erst zur Laufzeit statt beim Bauen auf.
+    /// Mehrzahl an einem echten Text der App, je Sprache mit ihren eigenen Regeln (Polnisch: one / few / many). Der Text
+    /// kommt über den typisierten Schlüssel (<c>MigrationStrings.Analyze_VirtualBoxSnapshotDisks</c>), nie über eine Suche
+    /// nach dem Wortlaut – sonst bräche der Test bei jeder Umformulierung, und ein umbenannter Schlüssel fiele erst zur
+    /// Laufzeit statt beim Bauen auf.
     /// </summary>
     [Theory]
+    [InlineData("de-DE", 0, "Im Ordner „Snapshots“ liegen 0 Differenzplatten.")]
     [InlineData("de-DE", 1, "Im Ordner „Snapshots“ liegt eine Differenzplatte.")]
     [InlineData("de-DE", 3, "Im Ordner „Snapshots“ liegen 3 Differenzplatten.")]
     [InlineData("en-US", 1, "The “Snapshots” folder contains a differencing disk.")]
     [InlineData("en-US", 3, "The “Snapshots” folder contains 3 differencing disks.")]
+    [InlineData("pl-PL", 1, "Folder „Snapshots” zawiera dysk różnicowy.")]
+    [InlineData("pl-PL", 3, "Folder „Snapshots” zawiera 3 dyski różnicowe.")]
+    [InlineData("pl-PL", 5, "Folder „Snapshots” zawiera 5 dysków różnicowych.")]
+    [InlineData("pl-PL", 22, "Folder „Snapshots” zawiera 22 dyski różnicowe.")]
     public void Mehrzahl_Beispiel_Differenzplatten(string culture, int count, string expected)
     {
         using var _ = new CultureScope(culture);
