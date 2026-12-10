@@ -5,4 +5,20 @@
     <RootNamespace>Isolarium.Core</RootNamespace>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- ICU-MessageFormat mit CLDR-Pluralregeln für Texte mit Platzhaltern (Loc.Format), MIT -->
+    <PackageReference Include="MessageFormat" Version="8.0.0" />
+  </ItemGroup>
+
+  <!-- Texte: neutral Deutsch, Übersetzungen als CoreStrings.<kultur>.resx; typisierte Klasse im obj-Ordner -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\CoreStrings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Isolarium.Core.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>CoreStrings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)CoreStrings.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
 </Project>

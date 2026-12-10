@@ -15,6 +15,29 @@
     <PackageReference Include="Microsoft.Extensions.Hosting" Version="10.0.15" />
   </ItemGroup>
 
+  <!--
+    Texte der Oberfläche: neutral Deutsch, Übersetzungen als AppStrings.<kultur>.resx. Die typisierte Klasse
+    ist öffentlich, damit XAML sie über {x:Static res:AppStrings.Schlüssel} liest (Tippfehler = Build-Fehler).
+  -->
+  <ItemGroup>
+    <EmbeddedResource Update="Resources\AppStrings.resx">
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>Isolarium.App.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>AppStrings</StronglyTypedClassName>
+      <StronglyTypedFileName>$(IntermediateOutputPath)AppStrings.Designer.cs</StronglyTypedFileName>
+      <PublicClass>true</PublicClass>
+    </EmbeddedResource>
+  </ItemGroup>
+
+  <!--
+    WPF übersetzt XAML vor den Ressourcen und baut dafür eine temporäre Assembly (*_wpftmp.csproj) – ohne die
+    typisierte Klasse AppStrings. Deshalb die Ressourcen vorher erzeugen, damit die Klasse schon in @(Compile) steht.
+  -->
+  <Target Name="IsolariumResourcesBeforeMarkup" BeforeTargets="MarkupCompilePass1" DependsOnTargets="PrepareResourceNames;ResGen" />
+  <ItemGroup Condition="'$(_TargetAssemblyProjectName)' != ''">
+    <Compile Include="$(IntermediateOutputPath)AppStrings.Designer.cs" Condition="Exists('$(IntermediateOutputPath)AppStrings.Designer.cs')" />
+  </ItemGroup>
+
   <ItemGroup>
     <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
     <ProjectReference Include="..\Isolarium.HyperV\Isolarium.HyperV.csproj" />

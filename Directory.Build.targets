@@ -14,4 +14,41 @@
     </PropertyGroup>
   </Target>
 
+  <!--
+    Englisch als Rückfall für fehlende Texte (wie in StudyScope): Vor dem Erzeugen der Satellitenassemblies werden in
+    jeder Übersetzung <Satz>.<sprache>.resx fehlende oder leere Texte aus <Satz>.en.resx ergänzt (Zwischendatei unter
+    obj/, die Quelle bleibt unverändert). Zur Laufzeit gilt damit: gewählte Sprache → Englisch → neutral (Deutsch).
+    Prüfbauten für Übersetzer: -p:IsolariumMarkFallback=true setzt „‹en› “ vor jeden ergänzten Text – nie im Release.
+  -->
+  <UsingTask TaskName="FillTranslationGaps"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)build\i18n\FillTranslationGaps.cs" />
+    </Task>
+  </UsingTask>
+
+  <Target Name="IsolariumFillTranslationGaps"
+          AfterTargets="CreateManifestResourceNames"
+          BeforeTargets="CoreResGen"
+          Condition="'@(EmbeddedResource)' != ''">
+    <ItemGroup>
+      <_IsolariumTranslation Include="@(EmbeddedResource)"
+                             Condition="'%(EmbeddedResource.Extension)' == '.resx' and '%(EmbeddedResource.WithCulture)' == 'true'" />
+    </ItemGroup>
+    <FillTranslationGaps Resources="@(_IsolariumTranslation)"
+                         OutputDirectory="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)i18n"
+                         MarkFallback="$(IsolariumMarkFallback)"
+                         ProjectName="$(MSBuildProjectName)"
+                         Condition="'@(_IsolariumTranslation)' != ''">
+      <Output TaskParameter="Filled" ItemName="_IsolariumFilled" />
+      <Output TaskParameter="Replaced" ItemName="_IsolariumReplaced" />
+    </FillTranslationGaps>
+    <ItemGroup>
+      <EmbeddedResource Remove="@(_IsolariumReplaced)" />
+      <EmbeddedResource Include="@(_IsolariumFilled)" />
+      <_IsolariumTranslation Remove="@(_IsolariumTranslation)" />
+    </ItemGroup>
+  </Target>
+
 </Project>
