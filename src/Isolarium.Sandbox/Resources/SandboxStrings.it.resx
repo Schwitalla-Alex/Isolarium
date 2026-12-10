@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>La sandbox non può avviarsi perché Sandbox di Windows non è installata su questo computer. Soluzione: attiva “Sandbox di Windows” in “Attiva o disattiva funzionalità di Windows”.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Non è possibile avviare una nuova sandbox perché è già in esecuzione una Sandbox di Windows e ne può essere eseguita solo una alla volta. Soluzione: arresta la sandbox in esecuzione, ad es. con “Arresta” nella barra di stato.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Unità USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Unità di rete {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Unità CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Unità {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>La cartella condivisa “{path}”</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>la cartella condivisa “{path}”</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Non è possibile usare cartelle condivise perché la condivisione di cartelle con la sandbox è bloccata dal tuo reparto IT (Criteri di gruppo). Soluzione: rimuovi tutte le cartelle condivise o rivolgiti al reparto IT.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} non può essere condivisa perché il percorso non è completo. Soluzione: scegli un percorso completo, ad es. D:\Dati.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} non può essere condivisa perché questo percorso è già nell’elenco. Soluzione: rimuovi una delle due voci.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} probabilmente non può essere condivisa perché è un’unità virtuale di un programma (ad es. Google Drive): di solito Sandbox di Windows ne nega l’accesso. Soluzione: condividi una cartella su un vero disco rigido o su un’unità USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# cartella condivisa con accesso in scrittura} many {# cartelle condivise con accesso in scrittura} other {# cartelle condivise con accesso in scrittura}}: i programmi nella sandbox possono modificare o eliminare i file presenti. Soluzione: lascia selezionato “Accesso in scrittura” solo dove la sandbox deve davvero scrivere.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} non può essere condivisa perché l’unità USB non è collegata. Soluzione: collega l’unità (il controllo viene poi ripetuto automaticamente) oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} non può essere condivisa perché l’unità di rete {letter}: non è connessa. Soluzione: connetti l’unità di rete in Esplora file oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} non può essere condivisa perché l’unità {letter}: al momento non esiste. Soluzione: collega l’unità CD/DVD oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} non può essere condivisa perché l’unità {letter}: non esiste su questo computer. Soluzione: collega l’unità oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} non può essere condivisa perché l’unità di rete {letter}: non è connessa. Soluzione: connetti l’unità di rete in Esplora file (ad es. tramite VPN) e poi scegli “Controlla di nuovo”, oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} non può essere condivisa perché non è possibile determinare il percorso del server dell’unità di rete {letter}:. Soluzione: aggiungi come cartella il percorso del server (\\server\condivisione) invece della lettera di unità.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} non può essere condivisa perché nell’unità {letter}: non c’è alcun disco o supporto. Soluzione: inserisci un disco o un supporto oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} non può essere condivisa perché il percorso non risponde entro {seconds, plural, one {# secondo} many {# secondi} other {# secondi}}. Soluzione: controlla la rete o la VPN e poi scegli “Controlla di nuovo”, oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} non può essere condivisa perché il server “{server}” non risponde entro {seconds, plural, one {# secondo} many {# secondi} other {# secondi}}. Soluzione: controlla la rete o la VPN e poi scegli “Controlla di nuovo”, oppure rimuovi la voce.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} non può essere condivisa perché “{path}” non esiste più. Soluzione: rimuovi la voce e seleziona di nuovo la cartella.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>L’accesso in scrittura a {what} non è possibile perché la scrittura nelle cartelle condivise è bloccata dal tuo reparto IT (Criteri di gruppo). Soluzione: deseleziona “Accesso in scrittura”.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>L’accesso in scrittura a {what} non è possibile perché il supporto è di sola lettura (CD/DVD o protezione da scrittura). Soluzione: deseleziona “Accesso in scrittura” oppure rimuovi la protezione da scrittura dal supporto.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Attenzione, accesso in scrittura a {what}: i programmi nella sandbox possono modificare o eliminare file sul server con le tue autorizzazioni. Soluzione: deseleziona “Accesso in scrittura” se basta la lettura.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Attenzione, accesso in scrittura a {what}: i programmi nella sandbox possono modificare o eliminare file sull’unità USB. Soluzione: deseleziona “Accesso in scrittura” se basta la lettura.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>L’accesso a Internet non è possibile perché è bloccato dal tuo reparto IT (Criteri di gruppo). Soluzione: deseleziona “Accesso a Internet”.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Una memoria di {memory} MB non è possibile perché la sandbox richiede almeno {minimum} MB. Soluzione: inserisci almeno {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Una memoria di {memory} MB non è possibile perché questo computer dispone in totale solo di {total}. Soluzione: inserisci al massimo {maximum} MB, preferibilmente molto meno.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Una memoria di {memory} MB è al limite perché al momento sono liberi solo {free}: il computer e la sandbox potrebbero rallentare. Soluzione: inserisci meno memoria oppure chiudi alcuni programmi.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>Impossibile usare “{device}” perché il tuo reparto IT ne ha bloccato l’uso (Criteri di gruppo). Soluzione: deseleziona “{device}”.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Appunti</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Stampante</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Microfono</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Fotocamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Scheda grafica (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Il microfono non è disponibile perché su questo computer non è stato trovato alcun microfono. Soluzione: collega o accendi un microfono oppure deseleziona “Microfono”.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>La fotocamera non è disponibile perché su questo computer non è stata trovata alcuna fotocamera. Soluzione: collega o accendi una fotocamera oppure deseleziona “Fotocamera”.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>La stampante non è disponibile perché su questo computer non è configurata alcuna stampante. Soluzione: aggiungi una stampante nelle Impostazioni di Windows oppure deseleziona “Stampante”.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>La scheda grafica (vGPU) non è disponibile perché la scheda grafica di questo computer non può essere condivisa con le macchine virtuali. Soluzione: deseleziona “Scheda grafica (vGPU)”; la sandbox userà allora il rendering software.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Il comando di accesso non può essere eseguito perché “{path}” non si trova in alcuna cartella condivisa (questa cartella non esiste sul desktop della sandbox). Soluzione: condividi la cartella che contiene il file oppure correggi il percorso.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Il comando di accesso non può essere eseguito perché il file “{path}” non esiste nella cartella condivisa. Soluzione: correggi il percorso nel comando di accesso.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Il comando di accesso non può essere eseguito perché “{path}” è un percorso di questo computer: nella sandbox è diverso. Soluzione: usa “{sandboxPath}”.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Il comando di accesso non può essere eseguito perché “{path}” non si trova in alcuna cartella condivisa: la sandbox vede solo i propri file e le cartelle condivise. Soluzione: condividi la cartella che contiene il file e usa il percorso nella sandbox ({desktop}\&lt;nome della cartella condivisa&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Comando di accesso</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Voci sconosciute</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Impostazioni non acquisite</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Voci</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Cartelle condivise</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Accesso in scrittura</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Percorso mancante</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Percorso non raggiungibile</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Il file non è un XML valido (riga {line}, colonna {column}) e quindi non può essere usato.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Scegli un altro file oppure correggi il file in un editor di testo.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Il file non è una configurazione di Sandbox di Windows (elemento principale “{element}” invece di “Configuration”).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Scegli un altro file.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Configurazione di Sandbox di Windows valida.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Impossibile leggere le impostazioni: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Nessun comando di accesso: dopo l’avvio non viene eseguito nulla automaticamente.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Dopo l’avvio, la sandbox esegue automaticamente: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Verifica di considerare attendibile questo comando. Puoi modificarlo in seguito con “Modifica”.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>“{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>“{name}” con valore sconosciuto “{value}”</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>“MemoryInMB” con valore non valido “{value}”</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>“{name}” in “{parent}”</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>L’app non conosce queste voci: {entries}. Sandbox di Windows le ignora oppure non si avvia.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Vengono rimosse quando modifichi e salvi il profilo in questa app.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Sandbox di Windows riconosce {entries}, ma questa app non lo supporta. Il file viene copiato senza modifiche, quindi per ora l’impostazione resta attiva.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>L’impostazione viene rimossa quando modifichi e salvi il profilo in questa app.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Tutte le voci sono note.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Nessuna cartella di questo computer è condivisa.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Una cartella condivisa non ha un percorso (HostFolder) e viene ignorata.} many {# cartelle condivise non hanno un percorso (HostFolder) e vengono ignorate.} other {# cartelle condivise non hanno un percorso (HostFolder) e vengono ignorate.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>La sandbox può scrivere in “{path}”: i programmi nella sandbox possono modificare ed eliminare i file presenti.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Se non è necessario, impostala in seguito su sola lettura con “Modifica”.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Una cartella condivisa, di sola lettura.} many {# cartelle condivise, tutte di sola lettura.} other {# cartelle condivise, tutte di sola lettura.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>“{path}” non esiste su questo computer. Senza il percorso, la sandbox non si avvia.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>“{path}” non risponde (ad es. server o unità di rete non raggiungibile).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Puoi modificarlo in seguito con “Modifica”.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>È già in esecuzione una Sandbox di Windows. Ne può essere eseguita solo una alla volta: arresta prima la sandbox in esecuzione.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Impossibile rilevare lo stato di Sandbox di Windows.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Sandbox di Windows non è installata su questo computer. Puoi attivarla in “Attiva o disattiva funzionalità di Windows”.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Sandbox di Windows è stata avviata, ma il suo ID è sconosciuto.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Senza wsb.exe non è possibile riaprire la finestra della sandbox.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Impossibile aprire la finestra di Sandbox di Windows.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Senza wsb.exe la sandbox può essere arrestata solo dalla propria finestra.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Impossibile arrestare Sandbox di Windows.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Impossibile avviare Sandbox di Windows perché non può accedere a una cartella condivisa (ad es. un’unità virtuale come Google Drive). Soluzione: rimuovi questa cartella condivisa.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Impossibile avviare Sandbox di Windows perché una cartella condivisa non è stata trovata. Soluzione: scegli “Controlla di nuovo” e correggi la cartella condivisa segnalata.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Impossibile avviare Sandbox di Windows.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Inserisci un nome per il profilo.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Il nome è troppo lungo (al massimo {max} caratteri).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Il nome non deve contenere nessuno di questi caratteri: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Il profilo è danneggiato e non può essere letto.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Disco rigido</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>Unità USB/rimovibile</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Unità di rete</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Unità virtuale</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – codice di uscita {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Configurazione:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Impossibile avviare “{file}”.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Unità di rete} other {Unità}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Unità di rete} other {Unità}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Condivisione</value>
+  </data>
+</root>

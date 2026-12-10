@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(geen label)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Virtueel station zonder partitie (bijv. cloudopslag) – niet selecteren.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows-station – selecteren.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Op een andere schijf – niet selecteren.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI-systeempartitie – selecteren, anders start de VM niet.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows Herstelomgeving (WinRE) – selecteren.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Andere partitie (bijv. herstelpartitie van de fabrikant) – niet nodig voor de VM, niet selecteren.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd beschikbaar</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) is niet gevonden.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Installeer de Sysinternals Suite met “Disk2vhd installeren (winget)”, of download Disk2vhd via “Downloadpagina openen” en geef het op met “Pad naar Disk2vhd kiezen …”.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Handtekening van Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Gebruik Disk2vhd alleen uit een vertrouwde bron (winget of learn.microsoft.com) en download het bestand opnieuw.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Administratorrechten</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>De app wordt al uitgevoerd met administratorrechten.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Alleen het imageproces wordt gestart met administratorrechten – daarvoor verschijnt een UAC-venster.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Je account is geen administrator. Het UAC-venster vraagt om de naam en het wachtwoord van een administrator.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volumes voor de image</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Het Windows-station is niet gevonden.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Geen EFI-systeempartitie gevonden. Een VM van generatie 2 kan waarschijnlijk niet starten vanaf de image.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Selecteer {include, plural, one {# volume} other {# volumes}}{exclude, plural, =0 {} one {, maar niet het andere} other {, maar niet de andere #}} – zie lijst. Disk2vhd vraagt zelf om de selectie.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker op {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Schakel BitLocker uit en wacht tot het station volledig is ontsleuteld. Disk2vhd ondersteunt BitLocker niet.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Uit.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker is ingeschakeld.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker is onderbroken – maar de gegevens zijn nog steeds versleuteld.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Het station wordt versleuteld.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Het station wordt ontsleuteld.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Wacht tot het ontsleutelen is voltooid.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>De BitLocker-status kan niet worden bepaald.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Controleer dit zelf (Configuratiescherm › BitLocker-stationsversleuteling).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Doelmap</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Kies een doelmap.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Voer een volledig pad in (bijv. E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Het doel is een toegewezen netwerkstation. Het imageproces wordt uitgevoerd met administratorrechten en ziet deze stationsletter niet.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Voer in plaats daarvan het UNC-pad in (\\Server\Share\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Deze map bestaat niet.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Bestandsnaam</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Voer een bestandsnaam in.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>De bestandsnaam bevat ongeldige tekens.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>De bestandsnaam moet eindigen op “.vhdx”.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Dit bestand bestaat al.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Kies een andere naam.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Doel op een apart station</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>De image zou worden opgeslagen op {drive}, het station dat wordt gekopieerd.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Gebruik liever een ander station, bijv. een externe harde schijf.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Doel staat niet op {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Bestandssysteem van het doel</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT kan grote bestanden opslaan, maar heeft geen journaal – het bestand raakt sneller beschadigd als het proces wordt onderbroken.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Gebruik indien mogelijk een NTFS-station.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} staat alleen bestanden tot 4 GB toe.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Gebruik een NTFS-station.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Netwerkshare – het bestandssysteem kan niet worden gecontroleerd.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Onbekend bestandssysteem “{fileSystem}”.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Vrije ruimte op het doel</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>{free} vrij op het doel; nodig: {used} in gebruik, ongeveer {required} met reserve.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Kies een doel met meer vrije ruimte.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} vrij; nodig: {used} in gebruik, ongeveer {required} met reserve.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Het bestand bestaat niet.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Het bestand is leeg of alleen een koppeling (app-alias) en kan niet worden gecontroleerd. Geef het pad van het eigenlijke programmabestand op.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Het bestand heeft geen geldige handtekening ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Het ondertekeningscertificaat kan niet worden gelezen: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Het bestand is ondertekend, maar niet door Microsoft (ondertekenaar: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Geldig ondertekend door {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>geen handtekening aanwezig</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>bestand is na het ondertekenen gewijzigd</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>basiscertificaat niet vertrouwd</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>certificaat verlopen</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>certificaat is ingetrokken</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>ondertekenaar wordt uitdrukkelijk niet vertrouwd</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>code {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd kan niet worden geopend: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd is niet gestart omdat het programmabestand niet geldig door Microsoft is ondertekend. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd kan niet worden gestart: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Geannuleerd. Het onvolledige bestand is verwijderd.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Geannuleerd.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Het hulpproces is onverwacht beëindigd (afsluitcode {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Het annuleren kan niet worden aangevraagd.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Het imageproces kan niet worden gestart met administratorrechten.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Bestand niet gevonden</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Netwerkpad {location} niet bereikbaar</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Station {location} niet verbonden</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Het proces is niet gestart.</value>
+  </data>
+</root>

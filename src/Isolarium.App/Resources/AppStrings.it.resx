@@ -1,0 +1,1941 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annulla</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Come il sistema ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Lingua dell’interfaccia</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Le lingue diverse da tedesco e inglese sono tradotte automaticamente. Hai trovato un errore? Segnala un errore di traduzione …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Indietro</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Guida</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>Informazioni su Isolarium, segnala un errore di traduzione, sostieni Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Informazioni su Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Segnala un errore di traduzione</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Sostieni Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Impossibile aprire il browser.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Informazioni su Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Configura e usa facilmente Hyper-V e Sandbox di Windows.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Sviluppatore:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Funzionalità:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>VM Hyper-V, Sandbox di Windows, immagini di sistema, importazione/migrazione</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Architettura:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Creato per usare Hyper-V senza conoscere PowerShell: con macchine virtuali, checkpoint, commutatori virtuali, profili di Sandbox di Windows, immagini di sistema con Disk2vhd e migrazione di VM da VirtualBox e VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licenza:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Concesso in licenza con la</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Codice sorgente:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Contatto / feedback:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Sostieni Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium è un progetto open source gratuito con licenza Apache License 2.0. Il software resta gratuito: niente pubblicità, niente abbonamento e nessuna funzionalità sbloccata solo dopo una donazione.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Se Isolarium ti aiuta a lavorare con Hyper-V e Sandbox di Windows, apprezzerei un contributo volontario. Aiuta a sviluppare e mantenere il programma.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Scegli come vuoi sostenere il progetto. Per un servizio di pagamento come PayPal, la relativa pagina si apre nel browser; Isolarium non elabora alcun dato di pagamento.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Metodo di pagamento</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Anche con carta, senza account PayPal</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Una tantum o mensile</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Bonifico bancario</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Mostra coordinate bancarie (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Carta / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Apre la pagina del fornitore di pagamento</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Continua</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Impossibile aprire il browser. Puoi copiare l’indirizzo:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Inserisci questi dati nel modulo di bonifico della tua banca. All’interno dell’area SEPA il BIC non è necessario.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Intestatario del conto</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Causale</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium non è un ente benefico registrato, quindi non posso rilasciare ricevute per donazioni.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Copia {label} negli Appunti</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Copiato ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Impossibile copiare. Seleziona il testo e copialo tu.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Pulsante generico come “Nuovo”: apre un menu con Informazioni su Isolarium, Segnala un errore di traduzione e Sostieni Isolarium</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Copia</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · Amministratore</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Amministratore Hyper-V</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · nessun diritto Hyper-V</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Apri finestra</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Arresta</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Arresta la sandbox: tutto ciò che contiene viene eliminato</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – Autorizzazione mancante</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Nessuna autorizzazione per Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>Per mostrare e controllare le macchine virtuali, Isolarium richiede &lt;b&gt;diritti di amministratore&lt;/b&gt;, oppure il tuo account utente deve essere membro del gruppo &lt;b&gt;“Amministratori Hyper-V”&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Puoi riavviare ora l’app come amministratore. Windows ti chiederà il consenso.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Suggerimento: se sei appena stato aggiunto al gruppo “Amministratori Hyper-V”, disconnettiti da Windows e accedi di nuovo: solo allora l’appartenenza diventa effettiva.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Riavvia come amministratore</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Continua comunque</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Esci</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Chiudi</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Mostra dettagli</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Nascondi dettagli</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Copia il messaggio e i dettagli negli Appunti</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Copiato negli Appunti.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Gli Appunti sono in uso: riprova.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Avviso</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Errore</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Azione: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Si è verificato un errore imprevisto:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Errore sconosciuto</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Impossibile registrare l’errore.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>I dettagli tecnici si trovano nel file di log:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Per questo l’app deve chiudersi. Riavviala.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>La cartella “{path}” non esiste. Selezionala di nuovo.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>La cartella selezionata “{name}” è appena stata rinominata e non può essere identificata in modo univoco. Fai di nuovo clic sulla cartella e scegli “Seleziona cartella”.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Impossibile leggere la cartella “{path}”: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Sfoglia …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Panoramica</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Aggiornato alle {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generazione</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Processori</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Assegnata</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Tempo di attività</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Configurazione</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Percorso</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Cartelle condivise</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Dispositivi</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Comando di accesso</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>File del profilo</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Dimensione</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>Nell’elenco dal</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Usata da</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Percorso</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Percorso dell’immagine</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>L’elenco memorizza solo il percorso. “Rimuovi voce” lascia intatto il file; “Elimina” nella barra degli strumenti elimina il file (chiedendo prima conferma).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} ({usage} di utilizzo)</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Versione {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dinamica: {min} – {max} (avvio {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Statica: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent}%</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Generazione {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Immagine</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Impossibile leggere il profilo: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Profilo illeggibile</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Pronta</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>In esecuzione</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>In esecuzione (finestra chiusa)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Nessuna: la sandbox non vede alcun file di questo computer.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {lettura e scrittura} other {sola lettura}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>attivo</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>disattivato</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Appunti</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Stampante</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Microfono</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Fotocamera</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Scheda grafica (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>nessuno</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Controllo in corso …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Disco rigido della VM “{vm}”</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>non usata da alcuna VM</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>L’immagine è ancora in fase di controllo.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Il file non è stato trovato. Riassegnalo con “Individua …” nella riga oppure rimuovi la voce.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status}: collega prima l’unità.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Individua l’immagine {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Rimuovi la voce {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Individua …: riassegna il file spostato</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Rimuovi voce: solo dall’elenco, nessun file viene eliminato</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Produzione</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Checkpoint {name}, creato {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Checkpoint {name}, creato {time}, lo stato attuale della VM si basa su questo</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Nuovo</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Crea una nuova VM, sandbox o immagine di sistema</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Pulsante generico: apre un menu con i sottomenu Macchina virtuale, Sandbox e Immagine di sistema</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Macchina virtuale</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Macchina virtuale</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Crea nuova …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Crea nuova VM</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Importa esportazione Hyper-V …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Importa esportazione Hyper-V</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Migra da _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Migra VM da VirtualBox o VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Nuovo profilo …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Nuovo profilo sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>Aggiungi profilo _esistente (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Aggiungi profilo sandbox esistente</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>_Immagine di sistema</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Immagine di sistema</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Crea nuova immagine di sistema</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>Aggiungi immagine _esistente …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Aggiungi immagine esistente</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Avvia</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Arresta</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Arresta correttamente il sistema operativo guest (solo VM; richiede i servizi di integrazione nel guest)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Disattiva</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Sospendi</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>Sospendi la VM (solo VM)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Riprendi</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Riprendi la VM sospesa (solo VM)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Connetti</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Modifica profilo sandbox</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>Crea VM da immagine</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Aggiorna</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Ricarica l’elenco (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Filtro</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Mostra:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Tutto</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Immagini</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Stato</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Memoria</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>Carico CPU</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Tempo attività</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Connessione a Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Ancora nessuna voce</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Usa “+ Nuovo” per creare una VM, una sandbox o un’immagine di sistema.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Seleziona una voce a sinistra per vederne i dettagli.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Checkpoint</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Crea</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Crea un checkpoint dello stato attuale</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Applica</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>Riporta la VM al checkpoint selezionato</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Elimina il checkpoint selezionato</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ Lo stato attuale della VM si basa su questo</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Questa VM non ha ancora checkpoint.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>Avvia la VM</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Impossibile leggere il profilo: salvalo di nuovo con “Modifica” oppure eliminalo.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Sandbox di Windows non è installata su questo computer.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Avvia una sandbox con questo profilo (dopo un controllo)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Un’immagine non può essere avviata: usa “Crea VM da immagine” per creare una VM.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Seleziona prima una voce</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Arresta la sandbox: tutto ciò che contiene viene eliminato</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>Disattiva subito la VM (come staccare la spina)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Al momento nessuna sandbox è in esecuzione con questo profilo.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Non possibile per le immagini</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>La finestra della sandbox è già aperta.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Riapri la finestra della sandbox</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Apri la console della VM (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Il profilo è in uso: arresta prima la sandbox.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Elimina profilo sandbox</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Elimina file immagine (chiede conferma)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Elimina VM</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Crea una nuova VM con questa immagine come disco rigido</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Avvio in corso …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Arresto in corso …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Arresto in corso …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Disattivazione in corso …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Sospensione in corso …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Ripresa in corso …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Apertura finestra …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Controllo e avvio in corso …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Eliminazione in corso …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Disattiva VM</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Vuoi davvero disattivare la VM “{name}”?
+
+È come staccare la spina: i dati non salvati nel sistema operativo guest andranno persi.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Dischi rigidi non eliminati completamente</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>La VM “{name}” è stata eliminata, ma non è stato possibile rimuovere questi file:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Crea checkpoint</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Nome del nuovo checkpoint per “{name}”:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Applica checkpoint</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Vuoi riportare la VM “{vm}” al checkpoint “{checkpoint}”?
+
+Tutte le modifiche dall’ultimo checkpoint andranno perse. Se vuoi mantenere lo stato attuale, crea prima un nuovo checkpoint.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Elimina checkpoint</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Vuoi eliminare il checkpoint “{checkpoint}”?
+
+Lo stato attuale della VM viene mantenuto, ma non potrai più tornare a questo checkpoint. I checkpoint figli vengono mantenuti.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Elimina VM</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Vuoi eliminare la VM “{name}”?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>La configurazione della VM e i relativi checkpoint verranno rimossi da Hyper-V. L’operazione non può essere annullata.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>La VM è ancora in esecuzione. Verrà disattivata subito prima dell’eliminazione: i dati non salvati nel sistema operativo guest andranno persi.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Elimina definitivamente anche i dischi rigidi virtuali</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>La VM non ha dischi rigidi virtuali.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Questi file verranno eliminati definitivamente (non spostati nel Cestino):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Questi file vengono mantenuti e potranno essere riutilizzati in seguito:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>Elimina VM</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>Elimina VM e dischi rigidi</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Nuova macchina virtuale</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Impostazioni per Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Generazione 2, avvio protetto, TPM virtuale, 4 GB di memoria, 2 processori, disco rigido da 64 GB</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Generale</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Nome</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Percorso</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Predefinito</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Usa il percorso predefinito di Hyper-V</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generazione</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Generazione 1 (BIOS, sistemi meno recenti)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Generazione 2 (UEFI, consigliata)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Memoria e processore</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Memoria di avvio (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Questo computer ha {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Processori</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Al massimo {max} (processori logici).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Usa memoria dinamica</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minimo (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Massimo (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Disco rigido</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Crea un nuovo disco rigido virtuale (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Dimensione (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Il file cresce dinamicamente e all’inizio occupa poco spazio.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Usa un disco rigido virtuale esistente</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Dischi rigidi aggiuntivi (collegati anch’essi)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Dischi rigidi aggiuntivi</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Nessun disco rigido (da aggiungere in seguito)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Checkpoint</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Checkpoint automatici</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Hyper-V crea allora un checkpoint a ogni avvio della VM. Disattivati per impostazione predefinita: puoi creare checkpoint in qualsiasi momento.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Rete e installazione</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Rete</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Supporto di installazione</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Installa da file ISO</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Nessun supporto di installazione (da configurare in seguito)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Sicurezza</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Avvio protetto</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Modello “Microsoft Windows”</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Modello “Microsoft UEFI Certificate Authority” (molti sistemi Linux)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Abilita TPM virtuale (necessario per Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Disattivato per impostazione predefinita: attivalo solo se necessario.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>Crea VM</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>Creazione VM in corso …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Nessuna rete (nessuna scheda di rete)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Non connessa (scheda di rete senza commutatore)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Percorso predefinito di Hyper-V: Hyper-V salva la configurazione autonomamente; il disco rigido va in “{folder}”.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V vi crea una sottocartella con il nome della VM.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Verrà creato come: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Correggi le voci evidenziate.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Valori presi da “{source}”. La rete è disattivata di proposito (“Nessuna rete”) affinché la VM non finisca in rete involontariamente.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Valori presi da “{source}”. La rete è disattivata di proposito (“Nessuna rete”) affinché la VM non finisca in rete involontariamente. Il sistema operativo guest è sconosciuto: se la VM non si avvia, disattiva l’avvio protetto oppure, per Linux, scegli il modello “Microsoft UEFI CA”.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Scegli il percorso della VM</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Scegli un disco rigido virtuale esistente</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Dischi rigidi virtuali (*.vhdx;*.vhd)|*.vhdx;*.vhd|Tutti i file (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Scegli un file ISO come supporto di installazione</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>File ISO (*.iso)|*.iso|Tutti i file (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Inserisci un numero intero in MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Inserisci un numero intero.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Inserisci un numero intero in GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Salva</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Aggiungi</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Elimina</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Modifica</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Nuova sandbox</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Modifica profilo sandbox “{name}”</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Un ambiente Windows nuovo e isolato. Tutto ciò che contiene viene eliminato quando viene arrestato.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Nome profilo</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Nome profilo</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Il profilo viene salvato come file .wsb e compare nella panoramica. Puoi anche avviarlo con un doppio clic.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>Al momento è in esecuzione una sandbox con questo profilo. Le modifiche avranno effetto al prossimo avvio; potrai rinominarlo solo dopo aver arrestato la sandbox.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Aggiungi cartella …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Aggiungi unità …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Cartelle condivise</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Lettura delle unità …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Nessuna cartella condivisa: la sandbox non vedrà alcun file di questo computer.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Accesso in scrittura</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Accesso in scrittura per {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Rimuovi cartella condivisa</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Rimuovi cartella condivisa {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · sul desktop della sandbox: “{name}”</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Le nuove cartelle condivise sono sempre di sola lettura. Le unità intere compaiono come cartelle sul desktop; le unità di rete vengono collegate tramite il percorso del server.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Impostazioni</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Accesso a Internet</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>La sandbox può accedere a Internet e alla rete. Non è necessario per le cartelle condivise (incluse le unità di rete).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Memoria (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Avanzate</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Copia e incolla tra questo computer e la sandbox. Predefinito: attivo (come in Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Le stampanti di questo computer sono disponibili nella sandbox. Predefinito: disattivato.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>I programmi nella sandbox possono usare il microfono. Predefinito: disattivato.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>I programmi nella sandbox possono usare la fotocamera. Predefinito: disattivato.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>La sandbox condivide la scheda grafica: più veloce, ma meno isolata. Predefinito: disattivato (rendering software).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Comando dopo l’accesso (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Comando dopo l’accesso</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>I file devono trovarsi in una cartella condivisa ed essere indicati con il loro percorso nella sandbox, ad es. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Se lasci vuoto: dopo l’accesso si apre “{name}” in Esplora file.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Se lasci vuoto: dopo l’accesso non succede nulla di particolare.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Controlla di nuovo</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Risultato del controllo</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Puoi salvare il profilo, ma potrai avviarlo solo dopo aver corretto gli errori.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Salva e avvia</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Avvio della sandbox …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Controllo delle impostazioni …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Tutto controllato: pronta per l’avvio.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# avviso} many {# avvisi} other {# avvisi}}: l’avvio è possibile.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# errore} many {# errori} other {# errori}}: correggili; fino ad allora l’avvio è bloccato.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# errore} many {# errori} other {# errori}}, {warnings, plural, one {# avviso} many {# avvisi} other {# avvisi}}: correggi gli errori; fino ad allora l’avvio è bloccato.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Esiste già un profilo “{name}”. Scegli un altro nome.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Non puoi rinominare il profilo mentre una sandbox è in esecuzione con esso. Arresta prima la sandbox.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Inserisci prima un nome profilo valido.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Le impostazioni sono ancora in fase di controllo.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Correggi prima gli errori nell’elenco dei controlli. Puoi comunque salvare.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Impossibile caricare il profilo “{name}”.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Salva profilo</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Impossibile salvare il profilo “{name}”: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Una memoria di “{value}” non è possibile perché non è un numero intero. Soluzione: inserisci un numero in MB, ad es. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Condividi cartella con la sandbox</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>È già in esecuzione una sandbox (“{profile}”): arrestala prima.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>È già in esecuzione una sandbox (avviata al di fuori di questa app): arrestala prima.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Errore: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Avviso: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Cartella in rete</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Cartella su unità di rete</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Cartella su unità USB/rimovibile</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Cartella</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>con accesso in scrittura</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>sola lettura</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, nella sandbox “{name}”</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, nella sandbox “{name}”, con errore</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, nella sandbox “{name}”, con avviso</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Aggiungi unità</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>L’unità compare nella sandbox come cartella sul desktop e inizialmente è di sola lettura.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Unità</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Tipo</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Etichetta</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Dimensione</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Nota</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>non connessa o server non raggiungibile</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>nessun disco o supporto inserito</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>unità virtuale: probabilmente non condivisibile</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>sola lettura</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>protetta da scrittura</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Aggiungi profilo sandbox esistente</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Aggiungi profilo esistente</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Il file viene copiato senza modifiche nella cartella dei profili dell’app. L’originale resta invariato.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>File selezionato</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Controlla</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Controlli</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Controllo in corso …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Il file non può essere usato come profilo.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>L’aggiunta è possibile: tieni conto degli avvisi.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Tutto a posto.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Esiste già un profilo “{name}”. Inserisci un altro nome.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Con {size}, il file è troppo grande per un file .wsb.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Impossibile leggere il file: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Impossibile creare il profilo: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Configurazione di Sandbox di Windows (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Sandbox di Windows è in esecuzione</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Sandbox di Windows continua a funzionare in background (finestra chiusa)</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Chiudere la finestra non arresta la sandbox: continua a funzionare in background e occupa memoria. Per arrestarla, scegli “Arresta”.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Arresta sandbox</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Sandbox di Windows verrà arrestata. Tutti i programmi e le modifiche nella sandbox andranno persi.
+
+La cartella condivisa su questo computer viene mantenuta.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>La Sandbox di Windows “{name}” verrà arrestata. Tutti i programmi e le modifiche nella sandbox andranno persi.
+
+Le cartelle condivise su questo computer vengono mantenute.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Dettagli:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Avvia sandbox</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Impossibile leggere il profilo “{name}”: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>La sandbox “{name}” non può avviarsi così:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Note sulla sandbox “{name}”:
+
+• {list}
+
+Avviare comunque?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Avvia comunque</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Elimina profilo sandbox</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Il profilo “{name}” verrà eliminato:
+
+{path}
+
+L’operazione non può essere annullata.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Impossibile eliminare il profilo “{name}”: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Controlli</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Migra una VM da VirtualBox o VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>I dischi vengono convertiti in file VHDX a espansione dinamica. I file di origine vengono solo letti, mai modificati. Al termine si apre “Nuova VM” con i valori migrati.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Lettura dell’origine: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Origine</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>File selezionato</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Dettagli dell’origine</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Nuova VM</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Nome (determina anche i nomi dei file VHDX)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Nome della nuova VM</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Cartella di destinazione per i file VHDX</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Cartella di destinazione</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Generazione 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Generazione 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Controlla di nuovo</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Controlli prima dell’avvio</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Installa QEMU (include qemu-img) con winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Installa QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Apri pagina di download</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Scegli percorso di qemu-img …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Conversione</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Avanzamento della conversione</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Converti e crea VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Consigliata: generazione {generation} ({firmware} nell’origine).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>Il firmware dell’origine è sconosciuto: scegli tu. Una generazione errata è il motivo più comune per cui la VM non si avvia.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Controllo in corso …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>La migrazione non è possibile così: correggi gli errori.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Migrazione possibile: tieni conto degli avvisi.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Tutto pronto.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>Impossibile leggere “{file}”: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Origine: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Origine: {kind} (“{file}”)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>Archivio OVA</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>Esportazione OVF</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>disco singolo</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Memoria: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Processori: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Firmware: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Sistema operativo guest: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Sistema operativo guest: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>sconosciuto</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>altro</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Disco {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Disco {number} (avvio): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, dimensione {capacity}, {used} utilizzati</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, dimensione {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, {used} utilizzati</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Inserisci un nome.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>Il nome è troppo lungo (al massimo {max} caratteri).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>Il nome determina i nomi dei file e non deve contenere nessuno di questi caratteri: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Impossibile eseguire i controlli: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Installa QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img fa parte di QEMU (software libero, licenza GPL-2). QEMU verrà ora installato con winget:
+
+{command}
+
+Si apre una finestra della console. Se richiesto, accetta lì le condizioni; il programma di installazione chiede diritti di amministratore.
+
+Al termine scegli qui “Controlla di nuovo”.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Installa</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Scegli qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programmi (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Scegli la cartella di destinazione per i file VHDX</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Avvio della conversione …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Disco {index} di {count}: {name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>La conversione è stata annullata. I file di destinazione incompleti sono stati eliminati; l’origine non è stata modificata.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} I file di destinazione creati sono stati eliminati; l’origine non è stata modificata.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>La conversione non è riuscita: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Annullamento …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Annulla conversione</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>La conversione è ancora in corso. Annullarla? I file di destinazione incompleti verranno eliminati, l’origine resta invariata.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importa esportazione Hyper-V</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Importa una VM salvata con “Esporta” in Gestione di Hyper-V o con Export-VM. Hyper-V controlla prima (Compare-VM) se la VM può funzionare su questo computer.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Esportazione</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Cartella selezionata</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>La cartella contiene più VM esportate: scegline una:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>VM esportata</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Tipo di importazione</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Copia con nuovo ID (consigliato)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>I file vengono copiati nelle cartelle predefinite di Hyper-V e la VM riceve un nuovo ID. L’esportazione resta invariata e può essere importata di nuovo.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Registra sul posto</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Non viene copiato nulla: la VM usa i file direttamente nella cartella di esportazione e mantiene il suo ID. Veloce e senza spazio aggiuntivo, ma in seguito la cartella non deve essere spostata né eliminata.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Nome e rete</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>Nome della VM</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Il nome dell’esportazione esiste già qui: scegli un altro nome (ne viene suggerito uno libero).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Schede di rete</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Controllo (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Importazione della VM in corso: può richiedere alcuni minuti, non chiudere.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Importazione in corso</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Importa</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Scegli la cartella dell’esportazione Hyper-V (contiene “Virtual Machines”)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Scegli una VM da VirtualBox o VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Nessuna rete (rimuovi la scheda di rete)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Invariata: “{switch}”</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Invariata: non connessa</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Connetti a “{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – connessa nell’esportazione a “{switch}”, che qui non esiste</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – connessa a “{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – non connessa</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Configurazione: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Dischi: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>La VM usa i file direttamente in “{folder}”.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>Nessuna VM esportata trovata in “{folder}” (cartella “Virtual Machines” con un file .vmcx).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Scegli la cartella creata da “Esporta” in Gestione di Hyper-V o da Export-VM.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Su questo host è già registrata una VM con lo stesso ID. Scegli “Copia con nuovo ID”.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Se è già registrata una VM con lo stesso ID, scegli “Copia con nuovo ID”.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>“{file}”: VM “{name}”, generazione {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Esiste già una VM “{name}”. Inserisci un altro nome.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>“{original}” è già in uso: la VM verrà importata come “{name}”.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>Il commutatore “{switch}” qui non esiste: la scheda di rete verrà rimossa (“Nessuna rete”).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>“{adapter}”: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>La VM non ha schede di rete.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Tutti i commutatori esistono.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V segnala</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (messaggio {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Spazio su disco</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>{free} liberi nella destinazione, i dischi dell’esportazione occupano {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>{free} liberi, verranno copiati {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Cartella di destinazione</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>“{folder}” esiste già e non è vuota.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Scegli un altro nome per la VM.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>La VM viene eseguita direttamente da “{folder}” e mantiene il suo ID. Hyper-V continua a scrivere lì (ad esempio i checkpoint).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>In seguito non spostare né eliminare la cartella. Per una copia indipendente, scegli “Copia con nuovo ID”.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Crea immagine di sistema</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Crea con Sysinternals Disk2vhd una copia VHDX del Windows in esecuzione, utilizzabile in seguito come disco rigido di una VM Hyper-V. Solo il processo di creazione dell’immagine viene eseguito con diritti di amministratore (richiesta UAC).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Destinazione</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Cartella di destinazione</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Nome file</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Controlla di nuovo</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Controlli prima dell’avvio</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Controlli</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Installa Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Installa la Sysinternals Suite di Microsoft con winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Apri pagina di download</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Scegli percorso di Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Selezione in Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Copia percorso</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Seleziona</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Non selezionare</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Avanzamento</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>L’avanzamento è una stima basata sulla dimensione del file. Disk2vhd mostra lo stato esatto nella propria finestra.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Risultato</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Crea VM da questa immagine</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Apre “Nuova VM”: generazione 2, questo VHDX, TPM attivo, nessuna rete</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Scegli VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Avvia</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Chiudi Disk2vhd ed elimina il file incompleto</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Leggi prima di iniziare:
+
+• L’immagine contiene TUTTI i dati di questo computer (documenti, password salvate, certificati) non crittografati. Proteggi adeguatamente il file VHDX e non cederlo ad altri.
+
+• Su un computer di lavoro, una copia di questo tipo potrebbe dover essere concordata con il datore di lavoro.
+
+• Una VM creata da questa immagine ha lo stesso nome computer e la stessa appartenenza al dominio di questo computer. Per questo non deve essere collegata alla stessa rete di questo computer: l’app la crea senza rete.
+
+• Non aprire il VHDX su questo computer prima del primo avvio della VM (il doppio clic lo monta e può modificare la configurazione di avvio).
+
+Poi compare una richiesta UAC per il processo di creazione dell’immagine e si apre Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Ho capito, avvia</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Almeno un controllo non è riuscito: “Avvia” è disabilitato.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Tutti i controlli necessari sono stati superati.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>In Disk2vhd: seleziona “Use Vhdx” e “Use Volume Shadow Copy”, inserisci “{path}” come “VHD File name” (pulsante “Copia percorso”), seleziona a sinistra solo i volumi indicati e poi scegli “Create”.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Impossibile eseguire i controlli: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Scegli la cartella di destinazione per l’immagine di sistema</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Installa Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd fa parte della “Sysinternals Suite” di Microsoft. Verrà ora installato con winget:
+
+{command}
+
+Si apre una finestra della console. Se richiesto, accetta lì i contratti di origine. Le condizioni di licenza di Disk2vhd compaiono al primo avvio di Disk2vhd.
+
+Poi scegli qui “Controlla di nuovo”.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Installa</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Scegli Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programmi (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>La richiesta UAC non è stata confermata: non è stato avviato nulla.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>In attesa della richiesta UAC e di Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Annullamento …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>In attesa della richiesta UAC …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Controllo della firma di Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd è aperto: effettua lì le impostazioni e scegli “Create”.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd sta scrivendo l’immagine …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>{written} di circa {expected} scritti (circa {percent}%)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Il processo di creazione dell’immagine non è riuscito.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Non è stata creata alcuna immagine.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Annullato.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd ha terminato. L’immagine si trova in “{path}” ({size}). È completa se Disk2vhd ha segnalato per ultimo “Completed”.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd è stato chiuso, ma in “{path}” non c’è alcun file. In Disk2vhd è stato inserito un altro percorso oppure l’operazione è stata annullata lì? Puoi indicare un altro VHDX con “Scegli VHDX …”.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Annulla immagine</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd verrà chiuso e il file immagine incompleto verrà eliminato.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Scegli immagine (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Dischi rigidi virtuali (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Impossibile aggiungere l’immagine all’elenco: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>L’immagine è ancora in fase di creazione. Attendi che Disk2vhd abbia terminato oppure scegli prima “Annulla”.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>Impossibile avviare winget.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Aggiungi immagine</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>L’immagine “{name}” è già nell’elenco. Ora la voce è selezionata.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Individua immagine</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Individua l’immagine “{name}”</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Il file “{path}” è già nell’elenco come voce diversa. Non è stato modificato nulla.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Impossibile modificare la voce: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Rimuovi voce</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Impossibile rimuovere la voce: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Elimina immagine</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Impossibile verificare se una VM usa l’immagine. Per questo non è stato eliminato nulla.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>L’immagine “{name}” non può essere eliminata perché la VM “{vm}” la usa come disco rigido. Soluzione: elimina prima la VM oppure assegnale un altro disco rigido.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Questo file verrà eliminato definitivamente (non spostato nel Cestino):
+
+{path}
+Dimensione: {size}
+
+L’operazione non può essere annullata.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>sconosciuta</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Impossibile eliminare il file “{path}”: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Nuova macchina virtuale</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>De sandbox kan niet starten omdat Windows Sandbox niet op deze computer is geïnstalleerd. Oplossing: schakel “Windows Sandbox” in onder “Windows-onderdelen in- of uitschakelen”.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Er kan geen nieuwe sandbox starten omdat er al een Windows Sandbox actief is en er maar één tegelijk kan draaien. Oplossing: stop de actieve sandbox, bijv. met “Stoppen” in de statusbalk.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-station {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Netwerkstation {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Cd/dvd-station {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Station {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>De gedeelde map “{path}”</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>de gedeelde map “{path}”</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Gedeelde mappen kunnen niet worden gebruikt omdat het delen van mappen met de sandbox door je IT-afdeling is geblokkeerd (Groepsbeleid). Oplossing: verwijder alle gedeelde mappen of vraag het je IT-afdeling.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat het pad niet volledig is. Oplossing: kies een volledig pad, bijv. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat dit pad al in de lijst staat. Oplossing: verwijder een van de twee items.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} kan waarschijnlijk niet worden gedeeld omdat het een virtueel station van een programma is (bijv. Google Drive) – Windows Sandbox weigert daar meestal de toegang toe. Oplossing: deel een map op een echte harde schijf of een USB-station.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# gedeelde map met schrijftoegang} other {# gedeelde mappen met schrijftoegang}}: programma’s in de sandbox kunnen daar bestanden wijzigen of verwijderen. Oplossing: laat “Schrijftoegang” alleen aangevinkt waar de sandbox echt moet schrijven.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat het USB-station niet is aangesloten. Oplossing: sluit het station aan – de controle wordt dan vanzelf opnieuw uitgevoerd – of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat netwerkstation {letter}: niet is verbonden. Oplossing: verbind het netwerkstation in Verkenner of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat station {letter}: op dit moment niet bestaat. Oplossing: sluit het cd/dvd-station aan of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat station {letter}: niet bestaat op deze computer. Oplossing: sluit het station aan of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat netwerkstation {letter}: niet is verbonden. Oplossing: verbind het netwerkstation in Verkenner (bijv. via VPN) en kies daarna “Opnieuw controleren” – of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat het serverpad van netwerkstation {letter}: niet kan worden bepaald. Oplossing: voeg het serverpad (\\server\share) toe als map in plaats van de stationsletter.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat er geen schijf of medium in station {letter}: zit. Oplossing: plaats een schijf of medium of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat het pad niet binnen {seconds, plural, one {# seconde} other {# seconden}} reageert. Oplossing: controleer het netwerk of de VPN en kies daarna “Opnieuw controleren” – of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat de server “{server}” niet binnen {seconds, plural, one {# seconde} other {# seconden}} reageert. Oplossing: controleer het netwerk of de VPN en kies daarna “Opnieuw controleren” – of verwijder het item.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} kan niet worden gedeeld omdat “{path}” niet meer bestaat. Oplossing: verwijder het item en selecteer de map opnieuw.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Schrijftoegang tot {what} is niet mogelijk omdat schrijven naar gedeelde mappen door je IT-afdeling is geblokkeerd (Groepsbeleid). Oplossing: vink “Schrijftoegang” uit.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Schrijftoegang tot {what} is niet mogelijk omdat het medium alleen kan worden gelezen (cd/dvd of schrijfbeveiliging). Oplossing: vink “Schrijftoegang” uit of verwijder de schrijfbeveiliging van het medium.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Let op, schrijftoegang tot {what}: programma’s in de sandbox kunnen dan met jouw rechten bestanden op de server wijzigen of verwijderen. Oplossing: vink “Schrijftoegang” uit als lezen volstaat.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Let op, schrijftoegang tot {what}: programma’s in de sandbox kunnen dan bestanden op het USB-station wijzigen of verwijderen. Oplossing: vink “Schrijftoegang” uit als lezen volstaat.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Internettoegang is niet mogelijk omdat die door je IT-afdeling is geblokkeerd (Groepsbeleid). Oplossing: vink “Internettoegang” uit.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Een geheugen van {memory} MB is niet mogelijk omdat de sandbox minimaal {minimum} MB nodig heeft. Oplossing: voer minimaal {minimum} MB in.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Een geheugen van {memory} MB is niet mogelijk omdat deze computer in totaal maar {total} heeft. Oplossing: voer maximaal {maximum} MB in, liefst veel minder.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Een geheugen van {memory} MB is krap omdat er op dit moment maar {free} vrij is – de computer en de sandbox kunnen traag worden. Oplossing: voer minder geheugen in of sluit programma’s.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} is niet beschikbaar omdat het door je IT-afdeling is geblokkeerd (Groepsbeleid). Oplossing: vink “{device}” uit.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Klembord</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Printer</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Microfoon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafische kaart (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Microfoon is niet beschikbaar omdat er op deze computer geen microfoon is gevonden. Oplossing: sluit een microfoon aan of schakel er een in, of vink “Microfoon” uit.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Camera is niet beschikbaar omdat er op deze computer geen camera is gevonden. Oplossing: sluit een camera aan of schakel er een in, of vink “Camera” uit.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Printer is niet beschikbaar omdat er op deze computer geen printer is ingesteld. Oplossing: voeg een printer toe in Windows-instellingen of vink “Printer” uit.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafische kaart (vGPU) is niet beschikbaar omdat de grafische kaart van deze computer niet met virtuele machines kan worden gedeeld. Oplossing: vink “Grafische kaart (vGPU)” uit – de sandbox gebruikt dan softwarerendering.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>De aanmeldopdracht kan niet worden uitgevoerd omdat “{path}” in geen enkele gedeelde map staat (deze map bestaat niet op het bureaublad van de sandbox). Oplossing: deel de map met het bestand of corrigeer het pad.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>De aanmeldopdracht kan niet worden uitgevoerd omdat het bestand “{path}” niet bestaat in de gedeelde map. Oplossing: corrigeer het pad in de aanmeldopdracht.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>De aanmeldopdracht kan niet worden uitgevoerd omdat “{path}” een pad op deze computer is – in de sandbox is het anders. Oplossing: gebruik “{sandboxPath}”.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>De aanmeldopdracht kan niet worden uitgevoerd omdat “{path}” in geen enkele gedeelde map staat – de sandbox ziet alleen zijn eigen bestanden en de gedeelde mappen. Oplossing: deel de map met het bestand en gebruik het pad in de sandbox ({desktop}\&lt;naam van de gedeelde map&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Indeling</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Aanmeldopdracht</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Onbekende items</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Niet overgenomen instellingen</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Items</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Gedeelde mappen</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Schrijftoegang</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Pad ontbreekt</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Pad niet bereikbaar</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Het bestand is geen geldige XML (regel {line}, kolom {column}) en kan daarom niet worden gebruikt.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Kies een ander bestand of herstel het bestand in een teksteditor.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Het bestand is geen Windows Sandbox-configuratie (hoofdelement “{element}” in plaats van “Configuration”).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Kies een ander bestand.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Geldige Windows Sandbox-configuratie.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>De instellingen kunnen niet worden gelezen: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Geen aanmeldopdracht – na het starten wordt niets automatisch uitgevoerd.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Na het starten voert de sandbox automatisch uit: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Controleer of je deze opdracht vertrouwt. Je kunt hem later wijzigen onder “Bewerken”.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>“{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>“{name}” met onbekende waarde “{value}”</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>“MemoryInMB” met ongeldige waarde “{value}”</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>“{name}” in “{parent}”</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>De app kent deze items niet: {entries}. Windows Sandbox negeert ze of weigert te starten.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Ze worden verwijderd wanneer je het profiel in deze app bewerkt en opslaat.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox kent {entries}, maar deze app ondersteunt dit niet. Het bestand wordt ongewijzigd gekopieerd, zodat de instelling voorlopig van kracht blijft.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>De instelling wordt verwijderd wanneer je het profiel in deze app bewerkt en opslaat.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Alle items zijn bekend.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Er worden geen mappen van deze computer gedeeld.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Eén gedeelde map heeft geen pad (HostFolder) en wordt overgeslagen.} other {# gedeelde mappen hebben geen pad (HostFolder) en worden overgeslagen.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>De sandbox mag schrijven naar “{path}”: programma’s in de sandbox kunnen daar bestanden wijzigen en verwijderen.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Als dat niet nodig is, stel het later in op alleen-lezen onder “Bewerken”.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Eén gedeelde map, alleen-lezen.} other {# gedeelde mappen, alle alleen-lezen.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>“{path}” bestaat niet op deze computer. Zonder het pad start de sandbox niet.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>“{path}” reageert niet (bijv. server of netwerkstation niet bereikbaar).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Kan later worden aangepast onder “Bewerken”.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Er is al een Windows Sandbox actief. Er kan er maar één tegelijk draaien – stop eerst de actieve sandbox.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>De status van Windows Sandbox kan niet worden opgevraagd.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandbox is niet op deze computer geïnstalleerd. Je kunt het inschakelen onder “Windows-onderdelen in- of uitschakelen”.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox is gestart, maar de ID ervan is onbekend.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Zonder wsb.exe kan het sandboxvenster niet opnieuw worden geopend.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Het venster van Windows Sandbox kan niet worden geopend.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Zonder wsb.exe kan de sandbox alleen vanuit het eigen venster worden gestopt.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandbox kan niet worden gestopt.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandbox kan niet worden gestart omdat het geen toegang heeft tot een gedeelde map (bijv. een virtueel station zoals Google Drive). Oplossing: verwijder deze gedeelde map.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandbox kan niet worden gestart omdat een gedeelde map niet is gevonden. Oplossing: kies “Opnieuw controleren” en corrigeer de gemelde gedeelde map.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandbox kan niet worden gestart.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Voer een naam voor het profiel in.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>De naam is te lang (maximaal {max} tekens).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>De naam mag geen van deze tekens bevatten: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Het profiel is beschadigd en kan niet worden gelezen.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Harde schijf</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/verwisselbaar station</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>Cd/dvd</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Netwerkstation</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtueel station</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Station</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – afsluitcode {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Configuratie:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>“{file}” kan niet worden gestart.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Netwerkstation} other {Station}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Netwerkstation} other {Station}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Gedeelde map</value>
+  </data>
+</root>

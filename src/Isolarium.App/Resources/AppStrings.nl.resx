@@ -1,0 +1,1941 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Zelfde als systeem ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Taal van de gebruikersinterface</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Andere talen dan Duits en Engels zijn machinaal vertaald. Een fout gevonden? Vertaalfout melden …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Vorige</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Help</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>Over Isolarium, vertaalfout melden, Isolarium steunen</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Over Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Vertaalfout melden</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Isolarium steunen ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>De browser kan niet worden geopend.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Over Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Hyper-V en Windows Sandbox eenvoudig instellen en gebruiken.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Ontwikkelaar:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Functies:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Hyper-V-VM’s, Windows Sandbox, systeemimages, import/overname</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Architectuur:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Gemaakt zodat Hyper-V zonder PowerShell-kennis kan worden gebruikt – met virtuele machines, controlepunten, virtuele switches, Windows Sandbox-profielen, systeemimages met Disk2vhd en overname van VM’s uit VirtualBox en VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licentie:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Gelicentieerd onder de</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Broncode:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Contact / feedback:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Isolarium steunen</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium is een gratis opensourceproject onder de Apache License 2.0. De software blijft gratis – geen advertenties, geen abonnement en geen functies die pas na een donatie worden vrijgegeven.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Als Isolarium je helpt bij het werken met Hyper-V en Windows Sandbox, zou ik een vrijwillige bijdrage op prijs stellen. Daarmee kan het programma verder worden ontwikkeld en onderhouden.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Kies hoe je wilt steunen. Bij een betaaldienst zoals PayPal wordt de pagina daarvan in je browser geopend; Isolarium verwerkt zelf geen betaalgegevens.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Betaalmethode</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Ook met kaart, zonder PayPal-account</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Eenmalig of maandelijks</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Bankoverschrijving</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Bankgegevens tonen (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Kaart / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Opent de pagina van de betaalprovider</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Doorgaan</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>De browser kan niet worden geopend. Je kunt het adres kopiëren:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Voer deze gegevens in het overschrijvingsformulier van je bank in. Binnen het SEPA-gebied is geen BIC nodig.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Rekeninghouder</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Omschrijving</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium is geen erkend goed doel, dus ik kan geen ontvangstbewijs voor een donatie uitgeven.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>{label} naar het klembord kopiëren</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Gekopieerd ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Kopiëren is niet gelukt. Selecteer de tekst en kopieer hem zelf.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Algemene knop zoals “Nieuw”: opent een menu met Over Isolarium, Vertaalfout melden en Isolarium steunen</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopiëren</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · Administrator</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Hyper-V-administrator</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · geen Hyper-V-rechten</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Venster openen</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Stoppen</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>De sandbox stoppen – alles daarin gaat verloren</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – Ontbrekende machtiging</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Geen machtiging voor Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>Om virtuele machines te tonen en te beheren heeft Isolarium &lt;b&gt;administratorrechten&lt;/b&gt; nodig, of je gebruikersaccount moet lid zijn van de groep &lt;b&gt;“Hyper-V-administrators”&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Je kunt de app nu opnieuw starten als administrator. Windows vraagt dan om je toestemming.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Tip: als je net aan de groep “Hyper-V-administrators” bent toegevoegd, meld je dan af bij Windows en meld je opnieuw aan – pas dan wordt het lidmaatschap van kracht.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Opnieuw starten als administrator</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Toch doorgaan</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Details tonen</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Details verbergen</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>De melding en details naar het klembord kopiëren</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Gekopieerd naar het klembord.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Het klembord is in gebruik – probeer het opnieuw.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Waarschuwing</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Fout</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Actie: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Er is een onverwachte fout opgetreden:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Onbekende fout</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>De fout kan niet worden vastgelegd.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>De technische details staan in het logbestand:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>De app moet daarom worden gesloten. Start de app opnieuw.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>De map “{path}” bestaat niet. Selecteer deze opnieuw.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>De geselecteerde map “{name}” is net hernoemd en kan niet eenduidig worden bepaald. Klik opnieuw op de map en kies “Map selecteren”.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>De map “{path}” kan niet worden gelezen: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Bladeren …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Overzicht</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Bijgewerkt om {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generatie</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Processors</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Geheugen</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Toegewezen</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Actieve tijd</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Configuratie</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Locatie</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Gedeelde mappen</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Apparaten</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Aanmeldopdracht</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Bestand</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Profielbestand</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Grootte</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>In de lijst sinds</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Gebruikt door</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Pad</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Pad van de image</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>De lijst onthoudt alleen het pad. “Item verwijderen” laat het bestand ongemoeid; “Verwijderen” in de werkbalk verwijdert het bestand (vraagt eerst).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} ({usage} belasting)</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Versie {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dynamisch: {min} – {max} (opstart {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Statisch: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent}%</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Generatie {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Image</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Het profiel kan niet worden gelezen: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Profiel onleesbaar</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Gereed</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Actief (venster gesloten)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Geen – de sandbox ziet geen bestanden op deze computer.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {lezen en schrijven} other {alleen-lezen}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>aan</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>uit</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Klembord</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Printer</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Microfoon</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Camera</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Grafische kaart (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>geen</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Controleren …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Harde schijf van de VM “{vm}”</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>door geen enkele VM gebruikt</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>De image wordt nog gecontroleerd.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Het bestand is niet gevonden. Wijs het opnieuw toe met “Zoeken …” in de rij of verwijder het item.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – sluit eerst het station aan.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Image {name} zoeken</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Item {name} verwijderen</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Zoeken … – het verplaatste bestand opnieuw toewijzen</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Item verwijderen – alleen uit de lijst, er wordt geen bestand verwijderd</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Productie</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Controlepunt {name}, gemaakt {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Controlepunt {name}, gemaakt {time}, de huidige status van de VM is hierop gebaseerd</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Nieuw</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Een nieuwe VM, sandbox of systeemimage maken</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Algemene knop: opent een menu met de submenu’s Virtuele machine, Sandbox en Systeemimage</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Virtuele machine</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Virtuele machine</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Nieuw maken …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Nieuwe VM maken</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>Hyper-V-export _importeren …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Hyper-V-export importeren</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Overnemen uit _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>VM overnemen uit VirtualBox of VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Nieuw profiel …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Nieuw sandboxprofiel</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>_Bestaand profiel toevoegen (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Bestaand sandboxprofiel toevoegen</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>Systeem_image</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Systeemimage</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Nieuwe systeemimage maken</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>_Bestaande image toevoegen …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Bestaande image toevoegen</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Afsluiten</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Het gastbesturingssysteem correct afsluiten (alleen VM’s; vereist integratieservices in de gast)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Uitschakelen</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Onderbreken</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>De VM onderbreken (alleen VM’s)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Hervatten</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>De onderbroken VM hervatten (alleen VM’s)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Verbinden</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Sandboxprofiel bewerken</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>VM maken van image</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Vernieuwen</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>De lijst opnieuw laden (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Tonen:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM’s</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandboxes</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Images</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU’s</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Geheugen</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>CPU-belasting</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Actieve tijd</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Verbinding maken met Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Nog geen items</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Gebruik “+ Nieuw” om een VM, een sandbox of een systeemimage te maken.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Selecteer links een item om de details te zien.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Controlepunten</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Maken</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Een controlepunt van de huidige status maken</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Toepassen</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>De VM terugzetten naar het geselecteerde controlepunt</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Het geselecteerde controlepunt verwijderen</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ De huidige status van de VM is hierop gebaseerd</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Deze VM heeft nog geen controlepunten.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>De VM starten</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Het profiel kan niet worden gelezen – sla het opnieuw op met “Bewerken” of verwijder het.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Windows Sandbox is niet op deze computer geïnstalleerd.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Een sandbox starten met dit profiel (wordt eerst gecontroleerd)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Een image kan niet worden gestart – gebruik “VM maken van image” om een VM te maken.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Selecteer eerst een item</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>De sandbox stoppen – alles daarin gaat verloren</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>De VM direct uitschakelen (alsof je de stekker eruit trekt)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Er is op dit moment geen sandbox actief met dit profiel.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Niet mogelijk voor images</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Het sandboxvenster is al geopend.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Het sandboxvenster opnieuw openen</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>De VM-console openen (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Het profiel is in gebruik – stop eerst de sandbox.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Sandboxprofiel verwijderen</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Imagebestand verwijderen (vraagt eerst)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>VM verwijderen</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Een nieuwe VM maken met deze image als harde schijf</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Starten …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Afsluiten …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Stoppen …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Uitschakelen …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Onderbreken …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Hervatten …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Venster openen …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Controleren en starten …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Verwijderen …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>VM uitschakelen</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Wil je de VM “{name}” echt uitschakelen?
+
+Dit is alsof je de stekker eruit trekt: niet-opgeslagen gegevens in het gastbesturingssysteem gaan verloren.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Harde schijven niet volledig verwijderd</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>De VM “{name}” is verwijderd, maar deze bestanden konden niet worden verwijderd:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Controlepunt maken</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Naam van het nieuwe controlepunt voor “{name}”:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Controlepunt toepassen</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Wil je de VM “{vm}” terugzetten naar het controlepunt “{checkpoint}”?
+
+Alle wijzigingen sinds het laatste controlepunt gaan verloren. Maak eerst een nieuw controlepunt als je de huidige status wilt behouden.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Controlepunt verwijderen</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Wil je het controlepunt “{checkpoint}” verwijderen?
+
+De huidige status van de VM blijft behouden, maar je kunt niet meer naar dit controlepunt terugkeren. Onderliggende controlepunten blijven behouden.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>VM verwijderen</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Wil je de VM “{name}” verwijderen?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>De VM-configuratie en de controlepunten ervan worden uit Hyper-V verwijderd. Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>De VM is nog actief. Hij wordt direct uitgeschakeld voordat hij wordt verwijderd – niet-opgeslagen gegevens in het gastbesturingssysteem gaan verloren.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Ook de virtuele harde schijven definitief verwijderen</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>De VM heeft geen virtuele harde schijven.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Deze bestanden worden definitief verwijderd (niet naar de Prullenbak verplaatst):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Deze bestanden blijven behouden en kunnen later opnieuw worden gebruikt:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>VM verwijderen</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>VM en harde schijven verwijderen</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Nieuwe virtuele machine</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Standaardwaarden Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Generatie 2, beveiligd opstarten, virtuele TPM, 4 GB geheugen, 2 processors, harde schijf van 64 GB</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Algemeen</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Naam</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Locatie</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Standaard</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>De standaardlocatie van Hyper-V gebruiken</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generatie</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Generatie 1 (BIOS, oudere systemen)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Generatie 2 (UEFI, aanbevolen)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Geheugen en processor</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Opstartgeheugen (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Deze computer heeft {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Processors</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Maximaal {max} (logische processors).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Dynamisch geheugen gebruiken</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minimum (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Maximum (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Harde schijf</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Een nieuwe virtuele harde schijf maken (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Grootte (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Het bestand groeit dynamisch en neemt in het begin weinig ruimte in.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Een bestaande virtuele harde schijf gebruiken</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Extra harde schijven (worden ook gekoppeld)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Extra harde schijven</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Geen harde schijf (later toevoegen)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Controlepunten</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Automatische controlepunten</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Hyper-V maakt dan bij elke start van de VM een controlepunt. Standaard uit – je kunt op elk moment zelf controlepunten maken.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Netwerk en installatie</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Netwerk</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Installatiemedium</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Installeren vanaf ISO-bestand</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Geen installatiemedium (later instellen)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Beveiliging</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Beveiligd opstarten</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Sjabloon “Microsoft Windows”</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Sjabloon “Microsoft UEFI Certificate Authority” (veel Linux-systemen)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Virtuele TPM inschakelen (vereist voor Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Standaard uit – alleen inschakelen indien nodig.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>VM maken</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>VM maken …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Geen netwerk (geen netwerkadapter)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Niet verbonden (netwerkadapter zonder switch)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Standaardlocatie van Hyper-V: Hyper-V slaat de configuratie zelf op; de harde schijf komt in “{folder}”.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V maakt daarin een submap met de naam van de VM.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Wordt gemaakt als: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Corrigeer de gemarkeerde invoer.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Waarden overgenomen uit “{source}”. Het netwerk staat bewust uit (“Geen netwerk”), zodat de VM niet onbedoeld op het netwerk komt.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Waarden overgenomen uit “{source}”. Het netwerk staat bewust uit (“Geen netwerk”), zodat de VM niet onbedoeld op het netwerk komt. Het gastbesturingssysteem is onbekend: als de VM niet start, schakel dan beveiligd opstarten uit of kies voor Linux de sjabloon “Microsoft UEFI CA”.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>De locatie van de VM kiezen</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Een bestaande virtuele harde schijf kiezen</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Virtuele harde schijven (*.vhdx;*.vhd)|*.vhdx;*.vhd|Alle bestanden (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Een ISO-bestand als installatiemedium kiezen</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>ISO-bestanden (*.iso)|*.iso|Alle bestanden (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Voer een geheel getal in MB in.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Voer een geheel getal in.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Voer een geheel getal in GB in.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Opslaan</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Toevoegen</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Bewerken</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Nieuwe sandbox</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Sandboxprofiel “{name}” bewerken</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Een frisse, geïsoleerde Windows-omgeving. Alles daarin gaat verloren wanneer de sandbox wordt gestopt.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Profielnaam</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Profielnaam</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Het profiel wordt opgeslagen als .wsb-bestand en verschijnt in het overzicht. Je kunt het ook starten door erop te dubbelklikken.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>Er is op dit moment een sandbox actief met dit profiel. Wijzigingen worden van kracht bij de volgende start; je kunt het pas hernoemen nadat de sandbox is gestopt.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Map toevoegen …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Station toevoegen …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Gedeelde mappen</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Stations lezen …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Geen gedeelde mappen – de sandbox ziet dan geen bestanden op deze computer.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Schrijftoegang</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Schrijftoegang voor {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Gedeelde map verwijderen</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Gedeelde map {path} verwijderen</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · op het bureaublad in de sandbox: “{name}”</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Nieuwe gedeelde mappen zijn altijd alleen-lezen. Hele stations verschijnen als mappen op het bureaublad; netwerkstations worden via hun serverpad gekoppeld.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Instellingen</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Internettoegang</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>De sandbox mag het internet en het netwerk gebruiken. Voor gedeelde mappen (ook netwerkstations) is dit niet nodig.</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Geheugen (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Geavanceerd</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Kopiëren en plakken tussen deze computer en de sandbox. Standaard: aan (zoals in Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>De printers van deze computer zijn beschikbaar in de sandbox. Standaard: uit.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Programma’s in de sandbox kunnen de microfoon gebruiken. Standaard: uit.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Programma’s in de sandbox kunnen de camera gebruiken. Standaard: uit.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>De sandbox deelt de grafische kaart – sneller, maar minder geïsoleerd. Standaard: uit (softwarerendering).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Opdracht na aanmelding (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Opdracht na aanmelding</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Bestanden moeten in een gedeelde map staan en met hun pad in de sandbox worden opgegeven, bijv. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Leeg laten: “{name}” wordt na aanmelding geopend in Verkenner.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Leeg laten: na aanmelding gebeurt er niets bijzonders.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Opnieuw controleren</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Resultaat van de controle</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Je kunt het profiel opslaan, maar pas starten nadat de fouten zijn opgelost.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Opslaan en starten</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Sandbox starten …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Instellingen controleren …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Alles gecontroleerd – klaar om te starten.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# waarschuwing} other {# waarschuwingen}} – starten is mogelijk.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# fout} other {# fouten}} – los deze op; tot dan is starten geblokkeerd.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# fout} other {# fouten}}, {warnings, plural, one {# waarschuwing} other {# waarschuwingen}} – los de fouten op; tot dan is starten geblokkeerd.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Er bestaat al een profiel “{name}”. Kies een andere naam.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Je kunt het profiel niet hernoemen terwijl er een sandbox mee actief is. Stop eerst de sandbox.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Voer eerst een geldige profielnaam in.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>De instellingen worden nog gecontroleerd.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Los eerst de fouten in de controlelijst op. Opslaan kan wel.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Het profiel “{name}” kan niet worden geladen.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Profiel opslaan</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Het profiel “{name}” kan niet worden opgeslagen: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Geheugen “{value}” is niet mogelijk omdat het geen geheel getal is. Oplossing: voer een getal in MB in, bijv. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Map delen met de sandbox</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Er is al een sandbox actief (“{profile}”) – stop die eerst.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Er is al een sandbox actief (buiten deze app gestart) – stop die eerst.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Fout: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Waarschuwing: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Map op het netwerk</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Map op netwerkstation</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Map op USB/verwisselbaar station</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>met schrijftoegang</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>alleen-lezen</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in de sandbox “{name}”</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in de sandbox “{name}”, met fout</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, in de sandbox “{name}”, met waarschuwing</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Station toevoegen</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Het station verschijnt in de sandbox als map op het bureaublad en is eerst alleen-lezen.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Stations</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Station</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Grootte</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Opmerking</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>niet verbonden of server reageert niet</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>geen schijf of medium geplaatst</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>virtueel station – kan waarschijnlijk niet worden gedeeld</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>alleen-lezen</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>schrijfbeveiligd</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Bestaand sandboxprofiel toevoegen</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Bestaand profiel toevoegen</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Het bestand wordt ongewijzigd naar de profielmap van de app gekopieerd. Het origineel blijft zoals het is.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Bestand</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Geselecteerd bestand</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Controleren</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Controleren …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Het bestand kan niet als profiel worden gebruikt.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Toevoegen is mogelijk – let op de waarschuwingen.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Alles is in orde.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Er bestaat al een profiel “{name}”. Voer een andere naam in.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Met {size} is het bestand veel te groot voor een .wsb-bestand.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Het bestand kan niet worden gelezen: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Het profiel kan niet worden gemaakt: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Windows Sandbox-configuratie (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox is actief</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox blijft op de achtergrond actief – venster gesloten</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Het venster sluiten stopt de sandbox niet – die blijft op de achtergrond actief en gebruikt geheugen. Kies “Stoppen” om hem te stoppen.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Sandbox stoppen</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Windows Sandbox wordt gestopt. Alle programma’s en wijzigingen in de sandbox gaan verloren.
+
+De gedeelde map op deze computer blijft behouden.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Windows Sandbox “{name}” wordt gestopt. Alle programma’s en wijzigingen in de sandbox gaan verloren.
+
+Gedeelde mappen op deze computer blijven behouden.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Details:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Sandbox starten</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Het profiel “{name}” kan niet worden gelezen: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>De sandbox “{name}” kan zo niet starten:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Opmerkingen bij de sandbox “{name}”:
+
+• {list}
+
+Toch starten?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Toch starten</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Sandboxprofiel verwijderen</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Het profiel “{name}” wordt verwijderd:
+
+{path}
+
+Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Het profiel “{name}” kan niet worden verwijderd: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Een VM overnemen uit VirtualBox of VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>De schijven worden geconverteerd naar dynamisch uitbreidbare VHDX-bestanden. De bronbestanden worden alleen gelezen, nooit gewijzigd. Daarna opent “Nieuwe VM” met de overgenomen waarden.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Bron lezen: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Bron</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Geselecteerd bestand</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Details van de bron</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Nieuwe VM</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Naam (bepaalt ook de namen van de VHDX-bestanden)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Naam van de nieuwe VM</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Doelmap voor de VHDX-bestanden</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Doelmap</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Generatie 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Generatie 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Opnieuw controleren</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Controles vooraf</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>QEMU (inclusief qemu-img) installeren met winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>QEMU installeren (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Downloadpagina openen</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Pad naar qemu-img kiezen …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Conversie</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Voortgang van de conversie</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Converteren en VM maken …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Voorgesteld: generatie {generation} ({firmware} in de bron).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>De firmware van de bron is onbekend – maak een keuze. Een verkeerde generatie is de meest voorkomende reden waarom de VM niet start.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Controleren …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>De overname is zo niet mogelijk – los de fouten op.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Overname mogelijk – let op de waarschuwingen.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Alles is gereed.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>“{file}” kan niet worden gelezen: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Bron: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Bron: {kind} (“{file}”)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>OVA-archief</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>OVF-export</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>afzonderlijke schijf</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Geheugen: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Processors: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Firmware: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Gastbesturingssysteem: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Gastbesturingssysteem: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>onbekend</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>overig</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Schijf {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Schijf {number} (opstart): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, grootte {capacity}, {used} gebruikt</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, grootte {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, {used} gebruikt</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Voer een naam in.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>De naam is te lang (maximaal {max} tekens).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>De naam bepaalt de bestandsnamen en mag geen van deze tekens bevatten: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>De controles kunnen niet worden uitgevoerd: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>QEMU installeren</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img is onderdeel van QEMU (vrije software, GPL-2-licentie). QEMU wordt nu geïnstalleerd met winget:
+
+{command}
+
+Er wordt een consolevenster geopend. Accepteer daar de voorwaarden als daarom wordt gevraagd; het installatieprogramma vraagt om administratorrechten.
+
+Kies daarna hier “Opnieuw controleren”.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Installeren</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>qemu-img kiezen</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programma’s (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>De doelmap voor de VHDX-bestanden kiezen</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Conversie starten …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Schijf {index} van {count}: {name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>De conversie is geannuleerd. Onvolledige doelbestanden zijn verwijderd; de bron is ongewijzigd.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Aangemaakte doelbestanden zijn verwijderd; de bron is ongewijzigd.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>De conversie is mislukt: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Annuleren …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Conversie annuleren</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>De conversie loopt nog. Annuleren? Onvolledige doelbestanden worden verwijderd, de bron blijft ongewijzigd.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Hyper-V-export importeren</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Importeert een VM die met “Exporteren” in Hyper-V-beheer of met Export-VM is opgeslagen. Hyper-V controleert eerst (Compare-VM) of de VM op deze computer kan draaien.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Geselecteerde map</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>De map bevat meerdere geëxporteerde VM’s – kies er een:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Geëxporteerde VM</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Type import</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Kopiëren met nieuwe ID (aanbevolen)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>De bestanden worden naar de standaardmappen van Hyper-V gekopieerd en de VM krijgt een nieuwe ID. De export blijft ongewijzigd en kan opnieuw worden geïmporteerd.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Ter plaatse registreren</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Er wordt niets gekopieerd: de VM gebruikt de bestanden direct in de exportmap en behoudt zijn ID. Snel en zonder extra ruimte, maar de map mag daarna niet worden verplaatst of verwijderd.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Naam en netwerk</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>VM-naam</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>De naam uit de export bestaat hier al – kies een andere naam (er wordt een vrije voorgesteld).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Netwerkadapters</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Controle (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>VM importeren – dit kan enkele minuten duren, niet sluiten.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Import bezig</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Importeren</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>De map van de Hyper-V-export kiezen (bevat “Virtual Machines”)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Een VM uit VirtualBox of VMware kiezen</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Geen netwerk (netwerkadapter verwijderen)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Ongewijzigd: “{switch}”</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Ongewijzigd: niet verbonden</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Verbinden met “{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – in de export verbonden met “{switch}”, die hier niet bestaat</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – verbonden met “{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – niet verbonden</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Configuratie: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Schijven: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>De VM gebruikt de bestanden direct in “{folder}”.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>Er is geen geëxporteerde VM gevonden in “{folder}” (map “Virtual Machines” met een .vmcx-bestand).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Kies de map die “Exporteren” in Hyper-V-beheer of Export-VM heeft gemaakt.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Er is al een VM met dezelfde ID op deze host geregistreerd. Kies “Kopiëren met nieuwe ID”.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Als er al een VM met dezelfde ID is geregistreerd, kies dan “Kopiëren met nieuwe ID”.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>“{file}”: VM “{name}”, generatie {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Er bestaat al een VM “{name}”. Voer een andere naam in.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>“{original}” is al in gebruik – de VM wordt geïmporteerd als “{name}”.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>De switch “{switch}” bestaat hier niet – de netwerkadapter wordt verwijderd (“Geen netwerk”).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>“{adapter}”: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>De VM heeft geen netwerkadapter.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Alle switches bestaan.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V meldt</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (melding {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Schijfruimte</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>{free} vrij op het doel, de schijven van de export nemen {needed} in.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>{free} vrij, {needed} wordt gekopieerd.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Doelmap</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>“{folder}” bestaat al en is niet leeg.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Kies een andere naam voor de VM.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>De VM draait direct vanuit “{folder}” en behoudt zijn ID. Hyper-V blijft daar schrijven (bijvoorbeeld controlepunten).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Verplaats of verwijder de map daarna niet. Kies “Kopiëren met nieuwe ID” voor een onafhankelijke kopie.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Systeemimage maken</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Maakt met Sysinternals Disk2vhd een VHDX-kopie van de actieve Windows-installatie, die later als harde schijf van een Hyper-V-VM kan dienen. Alleen het imageproces wordt uitgevoerd met administratorrechten (UAC-venster).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Doel</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Doelmap</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Bestandsnaam</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Opnieuw controleren</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Controles vooraf</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Controles</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd installeren (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>De Sysinternals Suite van Microsoft installeren met winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Downloadpagina openen</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Pad naar Disk2vhd kiezen …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Selecteren in Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Pad kopiëren</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Selecteren</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Niet selecteren</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Voortgang</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>De voortgang is een schatting op basis van de bestandsgrootte. Disk2vhd toont de exacte status in een eigen venster.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Resultaat</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>VM maken van deze image</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Opent “Nieuwe VM”: generatie 2, deze VHDX, TPM aan, geen netwerk</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>VHDX kiezen …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Disk2vhd sluiten en het onvolledige bestand verwijderen</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Lees dit voordat je begint:
+
+• De image bevat ALLE gegevens van deze computer – documenten, opgeslagen wachtwoorden, certificaten – onversleuteld. Bescherm het VHDX-bestand dus goed en geef het niet door.
+
+• Op een werkcomputer moet je een dergelijke kopie mogelijk met je werkgever afstemmen.
+
+• Een VM van deze image heeft dezelfde computernaam en hetzelfde domeinlidmaatschap als deze computer. Hij mag daarom niet met hetzelfde netwerk worden verbonden als deze computer – de app maakt hem zonder netwerk.
+
+• Open de VHDX niet op deze computer voordat de VM voor het eerst is gestart (dubbelklikken koppelt het bestand en kan de opstartconfiguratie wijzigen).
+
+Daarna verschijnt een UAC-venster voor het imageproces en wordt Disk2vhd geopend.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Begrepen – starten</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Ten minste één controle is mislukt – “Starten” is uitgeschakeld.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Alle vereiste controles zijn geslaagd.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>In Disk2vhd: selecteer “Use Vhdx” en “Use Volume Shadow Copy”, voer “{path}” in als “VHD File name” (knop “Pad kopiëren”), selecteer links alleen de volumes en kies daarna “Create”.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>De controles kunnen niet worden uitgevoerd: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Doelmap voor de systeemimage kiezen</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Disk2vhd installeren</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd is onderdeel van de “Sysinternals Suite” van Microsoft. Het wordt nu geïnstalleerd met winget:
+
+{command}
+
+Er wordt een consolevenster geopend. Accepteer daar de bronovereenkomsten als daarom wordt gevraagd. De licentievoorwaarden van Disk2vhd verschijnen wanneer Disk2vhd voor het eerst wordt gestart.
+
+Kies daarna hier “Opnieuw controleren”.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Installeren</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd kiezen</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programma’s (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Het UAC-venster is niet bevestigd – er is niets gestart.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Wachten op het UAC-venster en Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Annuleren …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Wachten op het UAC-venster …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Handtekening van Disk2vhd controleren …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd is geopend – maak daar de instellingen en kies “Create”.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd schrijft de image …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>{written} van ongeveer {expected} geschreven (ongeveer {percent}%)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Het imageproces is mislukt.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Er is geen image gemaakt.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Geannuleerd.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd is klaar. De image staat in “{path}” ({size}). De image is volledig als Disk2vhd als laatste “Completed” heeft gemeld.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd is gesloten, maar er staat geen bestand in “{path}”. Is in Disk2vhd een ander pad ingevoerd of is het daar geannuleerd? Met “VHDX kiezen …” kun je een andere VHDX opgeven.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Image annuleren</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd wordt gesloten en het onvolledige imagebestand wordt verwijderd.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Image kiezen (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Virtuele harde schijven (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>De image kan niet aan de lijst worden toegevoegd: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>De image wordt nog gemaakt. Wacht tot Disk2vhd klaar is, of kies eerst “Annuleren”.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget kan niet worden gestart.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Image toevoegen</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>De image “{name}” staat al in de lijst. Het item is nu geselecteerd.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Image zoeken</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Image “{name}” zoeken</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Het bestand “{path}” staat al als ander item in de lijst. Er is niets gewijzigd.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Het item kan niet worden gewijzigd: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Item verwijderen</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Het item kan niet worden verwijderd: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Image verwijderen</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Er kan niet worden gecontroleerd of een VM de image gebruikt. Daarom is er niets verwijderd.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>De image “{name}” kan niet worden verwijderd omdat de VM “{vm}” hem als harde schijf gebruikt. Oplossing: verwijder eerst de VM of geef hem een andere harde schijf.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Dit bestand wordt definitief verwijderd (niet naar de Prullenbak verplaatst):
+
+{path}
+Grootte: {size}
+
+Dit kan niet ongedaan worden gemaakt.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>onbekend</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Het bestand “{path}” kan niet worden verwijderd: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Nieuwe virtuele machine</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

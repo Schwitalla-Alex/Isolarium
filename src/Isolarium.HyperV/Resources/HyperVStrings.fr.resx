@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Accès refusé. Vous devez disposer des droits d’administrateur ou être membre du groupe « Administrateurs Hyper-V ».</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Le module PowerShell Hyper-V n’est pas disponible. Vérifiez que les « Outils de gestion Hyper-V » sont installés.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Le système d’exploitation invité ne peut pas être arrêté, car son service d’intégration d’arrêt n’est pas en cours d’exécution (p. ex. pendant l’installation). Utilisez « Éteindre » à la place.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>La mémoire disponible sur cet ordinateur est insuffisante. Fermez d’autres programmes ou VM, ou réduisez la mémoire de la VM.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>L’objet est introuvable. Il a peut-être été supprimé ou renommé entre-temps.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Un fichier ou un objet portant ce nom existe déjà.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Cette action n’est pas possible dans l’état actuel de la VM.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V s’est vu refuser l’accès à un fichier ou à un dossier. Choisissez un emplacement où votre compte d’utilisateur dispose d’un accès en écriture (ou l’emplacement par défaut), ou démarrez l’application en tant qu’administrateur. Les détails indiquent le fichier concerné.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V signale : {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V n’a pas indiqué de raison.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Journal des événements Hyper-V (avertissements et erreurs depuis le début de l’action) :</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Message : {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>ID d’erreur : {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Catégorie : {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Commande : {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Recommandation : {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Exceptions :</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Le PowerShell intégré n’a pas pu être démarré.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Le chemin de l’application n’a pas pu être déterminé.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>L’application n’a pas pu être redémarrée en tant qu’administrateur.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>« vmconnect.exe » est introuvable. Vérifiez que les Outils de gestion Hyper-V sont installés.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Impossible d’ouvrir la connexion à la VM « {name} ».</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Impossible de lire les informations de l’hôte Hyper-V.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Impossible de lire les informations de l’hôte Hyper-V. Hyper-V n’a renvoyé aucune donnée.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Impossible de lire la liste des machines virtuelles.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Impossible de lire les commutateurs virtuels.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Impossible de démarrer la VM.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Impossible d’arrêter la VM.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Impossible d’éteindre la VM.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Impossible de suspendre la VM.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Impossible de reprendre la VM.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Impossible de créer la VM « {name} ».</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Impossible de déterminer les disques durs de la VM.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Impossible de supprimer la VM.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Impossible de lire les points de contrôle.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Impossible de créer le point de contrôle « {name} ».</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Impossible d’appliquer le point de contrôle.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Impossible de supprimer le point de contrôle.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Impossible de convertir « {file} » en VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Impossible de vérifier l’export Hyper-V.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM n’a renvoyé aucun résultat.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Impossible d’importer la VM.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>La machine virtuelle est introuvable. Elle a peut-être été supprimée entre-temps.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Le point de contrôle est introuvable. Il a peut-être été supprimé entre-temps.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Le fichier « {path} » existe déjà.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V ne peut pas importer la machine virtuelle en l’état. Problèmes signalés :{issues}</value>
+  </data>
+</root>

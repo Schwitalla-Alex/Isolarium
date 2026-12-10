@@ -27,6 +27,9 @@
   <data name="Language_ToolTip" xml:space="preserve">
     <value>User interface language</value>
   </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Languages other than German and English are machine-translated. Found a mistake? Report a translation error …</value>
+  </data>
   <data name="Common_Back" xml:space="preserve">
     <value>Back</value>
   </data>

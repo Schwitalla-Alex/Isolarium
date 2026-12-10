@@ -2,6 +2,7 @@ using System.Collections.ObjectModel;
 using System.Security.Principal;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Isolarium.App.Features.Help;
 using Isolarium.App.Features.Sandbox.ViewModels;
 using Isolarium.App.Resources;
 using Isolarium.App.Services;
@@ -20,13 +21,15 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private readonly IPrivilegeService _privileges;
     private readonly DisplayIdentity _identity;
     private readonly IUiLanguageService _language;
+    private readonly IHelpService? _help;
 
     public MainWindowViewModel(IEnumerable<IFeatureArea> areas, IPrivilegeService privileges, SandboxStatusViewModel sandbox,
-        IUiLanguageService language, DisplayIdentity? identity = null)
+        IUiLanguageService language, DisplayIdentity? identity = null, IHelpService? help = null)
     {
         _privileges = privileges;
         _identity = identity ?? DisplayIdentity.Real;
         _language = language;
+        _help = help;
         Sandbox = sandbox;
         sandbox.StartMonitoring();
 
@@ -56,6 +59,17 @@ public sealed partial class MainWindowViewModel : ObservableObject
     public IReadOnlyList<LanguageMenuItem> LanguageItems =>
         _language.Options.Select(o => new LanguageMenuItem(o.Setting, o.DisplayName,
             string.Equals(o.Setting, _language.Setting, StringComparison.OrdinalIgnoreCase))).ToList();
+
+    /// <summary>
+    /// Hinweis unter den Sprachen: Alle Sprachen außer Deutsch und Englisch sind maschinell übersetzt; ein Klick öffnet
+    /// „Übersetzungsfehler melden“. Nur sichtbar, wenn es solche Sprachen gibt.
+    /// </summary>
+    public bool ShowMachineTranslationNote => _help is not null && _language.Options.Any(o => UiLanguage.IsMachineTranslated(o.Setting));
+
+    public string MachineTranslationNote => AppStrings.Language_MachineTranslated;
+
+    [RelayCommand]
+    private void ReportTranslation() => _help?.ReportTranslation();
 
     /// <summary>Stellt die Sprache sofort um; die App baut danach das Hauptfenster neu auf.</summary>
     [RelayCommand]

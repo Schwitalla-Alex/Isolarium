@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Le bac à sable ne peut pas démarrer, car le Bac à sable Windows n’est pas installé sur cet ordinateur. Solution : activez « Bac à sable Windows » sous « Activer ou désactiver des fonctionnalités Windows ».</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Un nouveau bac à sable ne peut pas démarrer, car un Bac à sable Windows est déjà en cours d’exécution et un seul peut s’exécuter à la fois. Solution : arrêtez le bac à sable en cours, p. ex. avec « Arrêter » dans la barre d’état.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Lecteur USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Lecteur réseau {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Lecteur CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Lecteur {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Le dossier partagé « {path} »</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>le dossier partagé « {path} »</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Les dossiers partagés ne peuvent pas être utilisés, car le partage de dossiers avec le bac à sable est bloqué par votre service informatique (stratégie de groupe). Solution : supprimez tous les dossiers partagés ou adressez-vous à votre service informatique.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le chemin n’est pas complet. Solution : choisissez un chemin complet, p. ex. D:\Données.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car ce chemin figure déjà dans la liste. Solution : supprimez l’une des deux entrées.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} ne peut probablement pas être partagé, car il s’agit d’un lecteur virtuel d’un programme (p. ex. Google Drive) – le Bac à sable Windows en refuse généralement l’accès. Solution : partagez un dossier sur un vrai disque dur ou sur un lecteur USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# dossier partagé avec accès en écriture} many {# dossiers partagés avec accès en écriture} other {# dossiers partagés avec accès en écriture}} : les programmes du bac à sable peuvent y modifier ou supprimer des fichiers. Solution : ne cochez « Accès en écriture » que là où le bac à sable doit vraiment écrire.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le lecteur USB n’est pas branché. Solution : branchez le lecteur – la vérification est alors relancée automatiquement – ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le lecteur réseau {letter}: n’est pas connecté. Solution : connectez le lecteur réseau dans l’Explorateur de fichiers ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le lecteur {letter}: n’existe pas actuellement. Solution : connectez le lecteur CD/DVD ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le lecteur {letter}: n’existe pas sur cet ordinateur. Solution : connectez le lecteur ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le lecteur réseau {letter}: n’est pas connecté. Solution : connectez le lecteur réseau dans l’Explorateur de fichiers (p. ex. via VPN), puis choisissez « Vérifier à nouveau » – ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le chemin serveur du lecteur réseau {letter}: ne peut pas être déterminé. Solution : ajoutez le chemin serveur (\\serveur\partage) comme dossier au lieu de la lettre de lecteur.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le lecteur {letter}: ne contient aucun disque ni support. Solution : insérez un disque ou un support, ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le chemin ne répond pas dans un délai de {seconds, plural, one {# seconde} many {# secondes} other {# secondes}}. Solution : vérifiez le réseau ou le VPN, puis choisissez « Vérifier à nouveau » – ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car le serveur « {server} » ne répond pas dans un délai de {seconds, plural, one {# seconde} many {# secondes} other {# secondes}}. Solution : vérifiez le réseau ou le VPN, puis choisissez « Vérifier à nouveau » – ou supprimez l’entrée.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} ne peut pas être partagé, car « {path} » n’existe plus. Solution : supprimez l’entrée et sélectionnez à nouveau le dossier.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>L’accès en écriture à {what} n’est pas possible, car l’écriture dans les dossiers partagés est bloquée par votre service informatique (stratégie de groupe). Solution : décochez « Accès en écriture ».</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>L’accès en écriture à {what} n’est pas possible, car le support est en lecture seule (CD/DVD ou protection en écriture). Solution : décochez « Accès en écriture » ou retirez la protection en écriture du support.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Attention, accès en écriture à {what} : les programmes du bac à sable peuvent alors modifier ou supprimer des fichiers sur le serveur avec vos autorisations. Solution : décochez « Accès en écriture » si la lecture suffit.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Attention, accès en écriture à {what} : les programmes du bac à sable peuvent alors modifier ou supprimer des fichiers sur le lecteur USB. Solution : décochez « Accès en écriture » si la lecture suffit.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>L’accès à Internet n’est pas possible, car il est bloqué par votre service informatique (stratégie de groupe). Solution : décochez « Accès à Internet ».</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Une mémoire de {memory} MB n’est pas possible, car le bac à sable a besoin d’au moins {minimum} MB. Solution : saisissez au moins {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Une mémoire de {memory} MB n’est pas possible, car cet ordinateur ne dispose que de {total} au total. Solution : saisissez au plus {maximum} MB, de préférence beaucoup moins.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Une mémoire de {memory} MB est juste, car seuls {free} sont libres actuellement – l’ordinateur et le bac à sable risquent de ralentir. Solution : saisissez moins de mémoire ou fermez des programmes.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} n’est pas disponible, car cette fonction est bloquée par votre service informatique (stratégie de groupe). Solution : décochez « {device} ».</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Presse-papiers</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Imprimante</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Microphone</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Caméra</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Carte graphique (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Le microphone n’est pas disponible, car aucun microphone n’a été trouvé sur cet ordinateur. Solution : branchez ou activez un microphone, ou décochez « Microphone ».</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>La caméra n’est pas disponible, car aucune caméra n’a été trouvée sur cet ordinateur. Solution : branchez ou activez une caméra, ou décochez « Caméra ».</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>L’imprimante n’est pas disponible, car aucune imprimante n’est configurée sur cet ordinateur. Solution : ajoutez une imprimante dans les Paramètres Windows ou décochez « Imprimante ».</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>La carte graphique (vGPU) n’est pas disponible, car la carte graphique de cet ordinateur ne peut pas être partagée avec des machines virtuelles. Solution : décochez « Carte graphique (vGPU) » – le bac à sable utilise alors le rendu logiciel.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>La commande d’ouverture de session ne peut pas s’exécuter, car « {path} » ne se trouve dans aucun dossier partagé (ce dossier n’existe pas sur le Bureau du bac à sable). Solution : partagez le dossier contenant le fichier ou corrigez le chemin.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>La commande d’ouverture de session ne peut pas s’exécuter, car le fichier « {path} » n’existe pas dans le dossier partagé. Solution : corrigez le chemin dans la commande d’ouverture de session.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>La commande d’ouverture de session ne peut pas s’exécuter, car « {path} » est un chemin sur cet ordinateur – il est différent dans le bac à sable. Solution : utilisez « {sandboxPath} ».</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>La commande d’ouverture de session ne peut pas s’exécuter, car « {path} » ne se trouve dans aucun dossier partagé – le bac à sable ne voit que ses propres fichiers et les dossiers partagés. Solution : partagez le dossier contenant le fichier et utilisez le chemin dans le bac à sable ({desktop}\&lt;nom du dossier partagé&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Commande d’ouverture de session</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Entrées inconnues</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Paramètres non repris</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Entrées</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Dossiers partagés</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Accès en écriture</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Chemin manquant</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Chemin inaccessible</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Le fichier n’est pas un XML valide (ligne {line}, colonne {column}) et ne peut donc pas être utilisé.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Choisissez un autre fichier ou réparez le fichier dans un éditeur de texte.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Le fichier n’est pas une configuration du Bac à sable Windows (élément racine « {element} » au lieu de « Configuration »).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Choisissez un autre fichier.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Configuration du Bac à sable Windows valide.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Impossible de lire les paramètres : {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Aucune commande d’ouverture de session – rien n’est exécuté automatiquement après le démarrage.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Après le démarrage, le bac à sable exécute automatiquement : {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Vérifiez que vous faites confiance à cette commande. Vous pourrez la modifier plus tard sous « Modifier ».</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>« {name} »</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>« {name} » avec la valeur inconnue « {value} »</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>« MemoryInMB » avec la valeur non valide « {value} »</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>« {name} » dans « {parent} »</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>L’application ne connaît pas ces entrées : {entries}. Le Bac à sable Windows les ignore ou refuse de démarrer.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Elles sont supprimées lorsque vous modifiez et enregistrez le profil dans cette application.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Le Bac à sable Windows connaît {entries}, mais cette application ne le prend pas en charge. Le fichier est copié tel quel, le paramètre reste donc effectif pour l’instant.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Le paramètre est supprimé lorsque vous modifiez et enregistrez le profil dans cette application.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Toutes les entrées sont connues.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Aucun dossier de cet ordinateur n’est partagé.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Un dossier partagé n’a pas de chemin (HostFolder) et est ignoré.} many {# dossiers partagés n’ont pas de chemin (HostFolder) et sont ignorés.} other {# dossiers partagés n’ont pas de chemin (HostFolder) et sont ignorés.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Le bac à sable peut écrire dans « {path} » : les programmes du bac à sable peuvent y modifier et supprimer des fichiers.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Si ce n’est pas nécessaire, passez-le plus tard en lecture seule sous « Modifier ».</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Un dossier partagé, en lecture seule.} many {# dossiers partagés, tous en lecture seule.} other {# dossiers partagés, tous en lecture seule.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>« {path} » n’existe pas sur cet ordinateur. Sans ce chemin, le bac à sable ne démarre pas.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>« {path} » ne répond pas (p. ex. serveur ou lecteur réseau inaccessible).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Modifiable plus tard sous « Modifier ».</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Un Bac à sable Windows est déjà en cours d’exécution. Un seul peut s’exécuter à la fois – arrêtez d’abord le bac à sable en cours.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Impossible d’interroger l’état du Bac à sable Windows.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Le Bac à sable Windows n’est pas installé sur cet ordinateur. Vous pouvez l’activer sous « Activer ou désactiver des fonctionnalités Windows ».</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Le Bac à sable Windows a été démarré, mais son ID est inconnu.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Sans wsb.exe, la fenêtre du bac à sable ne peut pas être rouverte.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Impossible d’ouvrir la fenêtre du Bac à sable Windows.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Sans wsb.exe, le bac à sable ne peut être arrêté que depuis sa propre fenêtre.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Impossible d’arrêter le Bac à sable Windows.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Impossible de démarrer le Bac à sable Windows, car il n’est pas autorisé à accéder à un dossier partagé (p. ex. un lecteur virtuel comme Google Drive). Solution : supprimez ce dossier partagé.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Impossible de démarrer le Bac à sable Windows, car un dossier partagé est introuvable. Solution : choisissez « Vérifier à nouveau » et corrigez le dossier partagé signalé.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Impossible de démarrer le Bac à sable Windows.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Saisissez un nom pour le profil.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Le nom est trop long ({max} caractères au maximum).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Le nom ne doit contenir aucun des caractères suivants : \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Le profil est endommagé et ne peut pas être lu.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Disque dur</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>Lecteur USB/amovible</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Lecteur réseau</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Lecteur virtuel</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Lecteur</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – code de sortie {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Configuration :</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Impossible de démarrer « {file} ».</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Lecteur réseau} other {Lecteur}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Lecteur réseau} other {Lecteur}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Partage</value>
+  </data>
+</root>

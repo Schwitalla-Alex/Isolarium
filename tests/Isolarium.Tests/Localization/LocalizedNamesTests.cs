@@ -97,13 +97,17 @@ public class LocalizedNamesTests
         var names = SandboxConfigBuilder.KnownNameCultures.Select(c => c.Name).ToList();
         Assert.Contains("de", names);
         Assert.Contains("en", names);
+        Assert.Contains("fr", names);
+        Assert.Contains("pl", names);
     }
 
     [Theory]
     [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Laufwerk D""", true)]
     [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Drive D""", true)]
     [InlineData(@"EXPLORER.EXE ""C:\Users\WDAGUtilityAccount\Desktop\drive d""", true)]
-    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Lecteur D""", false)]
+    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Lecteur D""", true)]
+    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Dysk D""", true)]
+    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Enhet D""", false)]
     [InlineData(@"cmd.exe /c start ""C:\Users\WDAGUtilityAccount\Desktop\Drive D""", false)]
     [InlineData("", false)]
     public void StandardStartbefehl_InAllenSprachenErkannt(string command, bool expected) =>

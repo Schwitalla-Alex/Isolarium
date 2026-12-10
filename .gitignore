@@ -488,3 +488,6 @@ $RECYCLE.BIN/
 
 # Persoenliche, rechnerspezifische Hinweise fuer Claude Code (nie versionieren)
 CLAUDE.local.md
+
+# Arbeitslisten der Übersetzung (unsichere Stellen, nur lokal – wie in StudyScope)
+docs/i18n-review-*.csv

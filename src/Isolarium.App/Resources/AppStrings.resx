@@ -29,6 +29,10 @@
     <value>Sprache der Oberfläche</value>
     <comment>Knopf in der Statusleiste</comment>
   </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Sprachen außer Deutsch und Englisch sind maschinell übersetzt. Fehler gefunden? Übersetzungsfehler melden …</value>
+    <comment>Hinweis unten im Sprachmenü; Klick öffnet „Übersetzungsfehler melden“</comment>
+  </data>
   <data name="Common_Back" xml:space="preserve">
     <value>Zurück</value>
   </data>

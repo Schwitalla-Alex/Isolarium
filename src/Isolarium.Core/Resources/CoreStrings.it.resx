@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Disattivata</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>In esecuzione</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>In pausa</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Salvata</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Avvio in corso</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Arresto in corso</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Salvataggio in corso</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Sospensione in corso</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Ripresa in corso</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Altro stato</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Sconosciuto</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Esterno</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Interno</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Privato</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} g {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Utente</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>La generazione deve essere 1 o 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Il numero di processori deve essere compreso tra 1 e {max} (processori logici di questo computer).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Un TPM virtuale è possibile solo con la generazione 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Inserisci un nome per la VM.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Il nome non deve iniziare o terminare con uno spazio.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Il nome può contenere al massimo {max} caratteri.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Il nome non deve contenere nessuno di questi caratteri: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Il nome non deve terminare con un punto.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Esiste già una VM denominata “{name}”.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Specifica un percorso.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Specifica un percorso completo, ad esempio “D:\Hyper-V”.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>L’unità “{drive}” non esiste.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Il tuo account utente non può creare nulla in “{folder}”. Scegli un’altra cartella (ad esempio “D:\Hyper-V”), il percorso predefinito oppure avvia l’app come amministratore.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Il valore della memoria} minimum {Il minimo} other {Il massimo}} deve essere compreso tra {min} MB e {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Il valore della memoria} minimum {Il minimo} other {Il massimo}} deve essere un multiplo di 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Il minimo non deve essere maggiore della memoria di avvio.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Il massimo non deve essere minore della memoria di avvio.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Questo computer non ha così tanta memoria ({total} in totale). La VM non potrebbe mai avviarsi.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>La dimensione del disco rigido deve essere compresa tra 1 GB e {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Il file “{path}” esiste già. Scegli un altro nome o percorso oppure usa il disco rigido esistente.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Seleziona un file di disco rigido esistente.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Il disco rigido deve essere un file .vhdx o .vhd.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Il file “{path}” non è stato trovato.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>Le VM di generazione 2 supportano solo file .vhdx.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>“{path}” non è un file .vhdx o .vhd.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Il disco rigido aggiuntivo “{path}” non è stato trovato.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Seleziona un file ISO oppure scegli “Nessun supporto di installazione”.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Il supporto di installazione deve essere un file .iso.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Il file ISO “{path}” non è stato trovato.</value>
+  </data>
+</root>

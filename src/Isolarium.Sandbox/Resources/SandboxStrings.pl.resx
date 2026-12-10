@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Nie można uruchomić piaskownicy, ponieważ Piaskownica systemu Windows nie jest zainstalowana na tym komputerze. Rozwiązanie: włącz „Piaskownica systemu Windows” w oknie „Włącz lub wyłącz funkcje systemu Windows”.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Nie można uruchomić nowej piaskownicy, ponieważ Piaskownica systemu Windows już działa, a jednocześnie może działać tylko jedna. Rozwiązanie: zatrzymaj działającą piaskownicę, np. przyciskiem „Zatrzymaj” na pasku stanu.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Dysk USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Dysk sieciowy {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Napęd CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Dysk {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Folder „{path}”</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>folder „{path}”</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Nie można używać folderów udostępnionych, ponieważ udostępnianie folderów piaskownicy jest zablokowane przez dział IT (zasady grupy). Rozwiązanie: usuń wszystkie foldery udostępnione lub zwróć się do działu IT.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ ścieżka jest niepełna. Rozwiązanie: wybierz pełną ścieżkę, np. D:\Dane.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ ta ścieżka jest już na liście. Rozwiązanie: usuń jeden z dwóch wpisów.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: prawdopodobnie nie można udostępnić, ponieważ to dysk wirtualny programu (np. Google Drive) – Piaskownica systemu Windows zwykle odmawia do niego dostępu. Rozwiązanie: udostępnij folder na prawdziwym dysku twardym lub dysku USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# folder udostępniony z dostępem do zapisu} few {# foldery udostępnione z dostępem do zapisu} many {# folderów udostępnionych z dostępem do zapisu} other {# folderu udostępnionego z dostępem do zapisu}}: programy w piaskownicy mogą tam zmieniać lub usuwać pliki. Rozwiązanie: zostaw zaznaczone „Dostęp do zapisu” tylko tam, gdzie piaskownica naprawdę musi zapisywać.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ dysk USB nie jest podłączony. Rozwiązanie: podłącz dysk – sprawdzenie zostanie wtedy powtórzone automatycznie – lub usuń wpis.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ dysk sieciowy {letter}: nie jest połączony. Rozwiązanie: połącz dysk sieciowy w Eksploratorze plików lub usuń wpis.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ dysk {letter}: obecnie nie istnieje. Rozwiązanie: podłącz napęd CD/DVD lub usuń wpis.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ dysk {letter}: nie istnieje na tym komputerze. Rozwiązanie: podłącz dysk lub usuń wpis.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ dysk sieciowy {letter}: nie jest połączony. Rozwiązanie: połącz dysk sieciowy w Eksploratorze plików (np. przez VPN), a następnie wybierz „Sprawdź ponownie” – lub usuń wpis.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ nie można ustalić ścieżki serwera dysku sieciowego {letter}:. Rozwiązanie: dodaj ścieżkę serwera (\\serwer\udział) jako folder zamiast litery dysku.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ w napędzie {letter}: nie ma dysku ani nośnika. Rozwiązanie: włóż dysk lub nośnik albo usuń wpis.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ ścieżka nie odpowiada w ciągu {seconds, plural, one {# sekundy} few {# sekund} many {# sekund} other {# sekundy}}. Rozwiązanie: sprawdź sieć lub VPN, a następnie wybierz „Sprawdź ponownie” – lub usuń wpis.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ serwer „{server}” nie odpowiada w ciągu {seconds, plural, one {# sekundy} few {# sekund} many {# sekund} other {# sekundy}}. Rozwiązanie: sprawdź sieć lub VPN, a następnie wybierz „Sprawdź ponownie” – lub usuń wpis.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: nie można udostępnić, ponieważ „{path}” już nie istnieje. Rozwiązanie: usuń wpis i wybierz folder ponownie.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Dostęp do zapisu ({what}) jest niemożliwy, ponieważ zapisywanie w folderach udostępnionych jest zablokowane przez dział IT (zasady grupy). Rozwiązanie: odznacz „Dostęp do zapisu”.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Dostęp do zapisu ({what}) jest niemożliwy, ponieważ nośnik jest tylko do odczytu (CD/DVD lub ochrona przed zapisem). Rozwiązanie: odznacz „Dostęp do zapisu” lub usuń ochronę przed zapisem z nośnika.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Uwaga, dostęp do zapisu ({what}): programy w piaskownicy mogą wtedy zmieniać lub usuwać pliki na serwerze z twoimi uprawnieniami. Rozwiązanie: odznacz „Dostęp do zapisu”, jeśli wystarczy odczyt.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Uwaga, dostęp do zapisu ({what}): programy w piaskownicy mogą wtedy zmieniać lub usuwać pliki na dysku USB. Rozwiązanie: odznacz „Dostęp do zapisu”, jeśli wystarczy odczyt.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Dostęp do internetu jest niemożliwy, ponieważ jest zablokowany przez dział IT (zasady grupy). Rozwiązanie: odznacz „Dostęp do internetu”.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Pamięć {memory} MB jest niemożliwa, ponieważ piaskownica potrzebuje co najmniej {minimum} MB. Rozwiązanie: wpisz co najmniej {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Pamięć {memory} MB jest niemożliwa, ponieważ ten komputer ma łącznie tylko {total}. Rozwiązanie: wpisz najwyżej {maximum} MB, najlepiej znacznie mniej.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Pamięć {memory} MB to niewiele zapasu, ponieważ obecnie wolne jest tylko {free} – komputer i piaskownica mogą działać wolno. Rozwiązanie: wpisz mniej pamięci lub zamknij programy.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: niedostępne, ponieważ zablokował to dział IT (zasady grupy). Rozwiązanie: odznacz „{device}”.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Schowek</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Drukarka</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Karta graficzna (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofon jest niedostępny, ponieważ na tym komputerze nie znaleziono mikrofonu. Rozwiązanie: podłącz lub włącz mikrofon albo odznacz „Mikrofon”.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera jest niedostępna, ponieważ na tym komputerze nie znaleziono kamery. Rozwiązanie: podłącz lub włącz kamerę albo odznacz „Kamera”.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Drukarka jest niedostępna, ponieważ na tym komputerze nie skonfigurowano drukarki. Rozwiązanie: dodaj drukarkę w Ustawieniach systemu Windows lub odznacz „Drukarka”.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Karta graficzna (vGPU) jest niedostępna, ponieważ karty graficznej tego komputera nie można współdzielić z maszynami wirtualnymi. Rozwiązanie: odznacz „Karta graficzna (vGPU)” – piaskownica użyje wtedy renderowania programowego.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Nie można wykonać polecenia logowania, ponieważ „{path}” nie znajduje się w żadnym folderze udostępnionym (tego folderu nie ma na pulpicie piaskownicy). Rozwiązanie: udostępnij folder zawierający plik lub popraw ścieżkę.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Nie można wykonać polecenia logowania, ponieważ plik „{path}” nie istnieje w folderze udostępnionym. Rozwiązanie: popraw ścieżkę w poleceniu logowania.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Nie można wykonać polecenia logowania, ponieważ „{path}” to ścieżka na tym komputerze – w piaskownicy jest inna. Rozwiązanie: użyj „{sandboxPath}”.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Nie można wykonać polecenia logowania, ponieważ „{path}” nie znajduje się w żadnym folderze udostępnionym – piaskownica widzi tylko własne pliki i foldery udostępnione. Rozwiązanie: udostępnij folder zawierający plik i użyj ścieżki w piaskownicy ({desktop}\&lt;nazwa folderu udostępnionego&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Polecenie logowania</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Nieznane wpisy</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Nieprzejęte ustawienia</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Wpisy</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Foldery udostępnione</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Dostęp do zapisu</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Brak ścieżki</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Ścieżka nieosiągalna</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Plik nie jest prawidłowym plikiem XML (wiersz {line}, kolumna {column}) i dlatego nie można go użyć.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Wybierz inny plik lub napraw plik w edytorze tekstu.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Plik nie jest konfiguracją Piaskownicy systemu Windows (element najwyższego poziomu „{element}” zamiast „Configuration”).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Wybierz inny plik.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Prawidłowa konfiguracja Piaskownicy systemu Windows.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Nie można odczytać ustawień: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Brak polecenia logowania – po uruchomieniu nic nie jest wykonywane automatycznie.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Po uruchomieniu piaskownica automatycznie wykona: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Sprawdź, czy ufasz temu poleceniu. Możesz je później zmienić w oknie „Edytuj”.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}” z nieznaną wartością „{value}”</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB” z nieprawidłową wartością „{value}”</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}” w „{parent}”</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Aplikacja nie zna tych wpisów: {entries}. Piaskownica systemu Windows je ignoruje lub odmawia uruchomienia.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Zostaną usunięte, gdy edytujesz i zapiszesz profil w tej aplikacji.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Piaskownica systemu Windows zna wpisy: {entries}, ale ta aplikacja ich nie obsługuje. Plik jest kopiowany bez zmian, więc ustawienie na razie działa.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Ustawienie zostanie usunięte, gdy edytujesz i zapiszesz profil w tej aplikacji.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Wszystkie wpisy są znane.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Żadne foldery tego komputera nie są udostępnione.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Jeden folder udostępniony nie ma ścieżki (HostFolder) i zostanie pominięty.} few {# foldery udostępnione nie mają ścieżki (HostFolder) i zostaną pominięte.} many {# folderów udostępnionych nie ma ścieżki (HostFolder) i zostanie pominiętych.} other {# folderu udostępnionego nie ma ścieżki (HostFolder) i zostanie pominięte.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Piaskownica może zapisywać w „{path}”: programy w piaskownicy mogą tam zmieniać i usuwać pliki.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Jeśli to niepotrzebne, ustaw później „tylko do odczytu” w oknie „Edytuj”.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Jeden folder udostępniony, tylko do odczytu.} few {# foldery udostępnione, wszystkie tylko do odczytu.} many {# folderów udostępnionych, wszystkie tylko do odczytu.} other {# folderu udostępnionego, wszystkie tylko do odczytu.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>„{path}” nie istnieje na tym komputerze. Bez tej ścieżki piaskownica się nie uruchomi.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>„{path}” nie odpowiada (np. serwer lub dysk sieciowy nieosiągalny).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Można to później zmienić w oknie „Edytuj”.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Piaskownica systemu Windows już działa. Jednocześnie może działać tylko jedna – najpierw zatrzymaj działającą piaskownicę.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Nie można odczytać stanu Piaskownicy systemu Windows.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Piaskownica systemu Windows nie jest zainstalowana na tym komputerze. Możesz ją włączyć w oknie „Włącz lub wyłącz funkcje systemu Windows”.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Uruchomiono Piaskownicę systemu Windows, ale jej identyfikator jest nieznany.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Bez wsb.exe nie można ponownie otworzyć okna piaskownicy.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Nie można otworzyć okna Piaskownicy systemu Windows.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Bez wsb.exe piaskownicę można zatrzymać tylko z jej własnego okna.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Nie można zatrzymać Piaskownicy systemu Windows.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Nie można uruchomić Piaskownicy systemu Windows, ponieważ nie ma ona dostępu do folderu udostępnionego (np. dysku wirtualnego, takiego jak Google Drive). Rozwiązanie: usuń ten folder udostępniony.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Nie można uruchomić Piaskownicy systemu Windows, ponieważ nie znaleziono folderu udostępnionego. Rozwiązanie: wybierz „Sprawdź ponownie” i popraw zgłoszony folder udostępniony.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Nie można uruchomić Piaskownicy systemu Windows.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Wpisz nazwę profilu.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Nazwa jest za długa (maksymalna liczba znaków: {max}).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Nazwa nie może zawierać żadnego z tych znaków: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profil jest uszkodzony i nie można go odczytać.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Dysk twardy</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>Dysk USB/wymienny</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Dysk sieciowy</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Dysk wirtualny</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Dysk</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – kod zakończenia {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfiguracja:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Nie można uruchomić pliku „{file}”.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Dysk sieciowy} other {Dysk}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Dysk sieciowy} other {Dysk}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Udział</value>
+  </data>
+</root>

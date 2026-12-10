@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Uit</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Actief</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Onderbroken</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Opgeslagen</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Wordt gestart</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Wordt gestopt</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Wordt opgeslagen</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Wordt onderbroken</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Wordt hervat</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Andere status</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Onbekend</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Extern</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Privé</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} d {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Gebruiker</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>De generatie moet 1 of 2 zijn.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Het aantal processors moet tussen 1 en {max} liggen (logische processors van deze computer).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Een virtuele TPM is alleen mogelijk met generatie 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Voer een naam voor de VM in.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>De naam mag niet met een spatie beginnen of eindigen.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>De naam mag maximaal {max} tekens lang zijn.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>De naam mag geen van deze tekens bevatten: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>De naam mag niet op een punt eindigen.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Er bestaat al een VM met de naam “{name}”.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Geef een locatie op.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Geef een volledig pad op, bijvoorbeeld “D:\Hyper-V”.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Het station “{drive}” bestaat niet.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Je gebruikersaccount kan niets maken in “{folder}”. Kies een andere map (bijvoorbeeld “D:\Hyper-V”), de standaardlocatie, of start de app als administrator.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Het geheugen} minimum {Het minimum} other {Het maximum}} moet tussen {min} MB en {max} MB liggen.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Het geheugen} minimum {Het minimum} other {Het maximum}} moet een veelvoud van 2 MB zijn.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Het minimum mag niet groter zijn dan het opstartgeheugen.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Het maximum mag niet kleiner zijn dan het opstartgeheugen.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Deze computer heeft niet zoveel geheugen ({total} in totaal). De VM zou nooit kunnen starten.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>De grootte van de harde schijf moet tussen 1 GB en {max} GB liggen.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Het bestand “{path}” bestaat al. Kies een andere naam of locatie, of gebruik de bestaande harde schijf.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Selecteer een bestaand bestand voor de harde schijf.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>De harde schijf moet een .vhdx- of .vhd-bestand zijn.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Het bestand “{path}” is niet gevonden.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>VM’s van generatie 2 ondersteunen alleen .vhdx-bestanden.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>“{path}” is geen .vhdx- of .vhd-bestand.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>De extra harde schijf “{path}” is niet gevonden.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Selecteer een ISO-bestand – of kies “Geen installatiemedium”.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Het installatiemedium moet een .iso-bestand zijn.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Het ISO-bestand “{path}” is niet gevonden.</value>
+  </data>
+</root>

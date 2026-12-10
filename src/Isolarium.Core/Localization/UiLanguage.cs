@@ -29,6 +29,21 @@ public static class UiLanguage
     public const string PseudoLanguage = "qps-ploc";
 
     /// <summary>
+    /// Maschinell übersetzt (KI mit Glossar, nicht von Muttersprachlern durchgesehen) ist jede Sprache außer dem
+    /// Original Deutsch und dem von Hand geprüften Englisch; die Pseudosprache ist keine Übersetzung.
+    /// </summary>
+    public static bool IsMachineTranslated(string cultureName)
+    {
+        if (string.IsNullOrWhiteSpace(cultureName)
+            || cultureName.Equals(PseudoLanguage, StringComparison.OrdinalIgnoreCase)
+            || cultureName.Equals(SystemSetting, StringComparison.OrdinalIgnoreCase))
+            return false;
+        var language = cultureName.Trim().Split('-')[0];   // „de-AT“ → „de“, „pt“ → „pt“
+        return !language.Equals(NeutralLanguage, StringComparison.OrdinalIgnoreCase)
+            && !language.Equals(FallbackLanguage, StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>
     /// Vorhandene Sprachen: die neutrale Sprache plus jede Kultur, für die neben <paramref name="baseDirectory"/>
     /// ein Ordner mit <c>&lt;assemblyName&gt;.resources.dll</c> liegt. Sortiert nach Kulturname.
     /// </summary>

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(sem nome)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Unidade virtual sem partição (p. ex. armazenamento na nuvem) – não selecionar.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Unidade do Windows – selecionar.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Noutro disco – não selecionar.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Partição de sistema EFI – selecionar, caso contrário a VM não arranca.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Recuperação do Windows (WinRE) – selecionar.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Outra partição (p. ex. recuperação do fabricante) – não é necessária para a VM, não selecionar.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd disponível</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>O Disk2vhd (Sysinternals) não foi encontrado.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Instale a Sysinternals Suite com «Instalar Disk2vhd (winget)» ou transfira o Disk2vhd através de «Abrir página de transferência» e indique-o com «Escolher caminho do Disk2vhd …».</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Assinatura do Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Utilize apenas o Disk2vhd de uma origem fidedigna (winget ou learn.microsoft.com) e transfira novamente o ficheiro.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Direitos de administrador</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>A aplicação já está a ser executada com direitos de administrador.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Apenas o processo de criação da imagem é iniciado com direitos de administrador – para isso, aparece um pedido do UAC.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>A sua conta não é de administrador. O pedido do UAC solicita o nome e a palavra-passe de um administrador.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volumes para a imagem</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>A unidade do Windows não foi encontrada.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Não foi encontrada nenhuma partição de sistema EFI. Uma VM de geração 2 provavelmente não consegue arrancar a partir da imagem.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Selecione {include, plural, one {# volume} many {# volumes} other {# volumes}}{exclude, plural, =0 {} one {, mas não o outro} many {, mas não os outros #} other {, mas não os outros #}} – ver lista. O Disk2vhd pede a seleção por si próprio.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker em {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Desative o BitLocker e aguarde até a unidade estar totalmente desencriptada. O Disk2vhd não suporta o BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Desativado.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>O BitLocker está ativado.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>O BitLocker está suspenso – mas os dados continuam encriptados.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>A unidade está a ser encriptada.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>A unidade está a ser desencriptada.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Aguarde até a desencriptação estar concluída.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Não foi possível determinar o estado do BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Verifique manualmente (Painel de Controlo › Encriptação de Unidade BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Pasta de destino</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Escolha uma pasta de destino.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Introduza um caminho completo (p. ex. E:\Imagens).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>O destino é uma unidade de rede mapeada. O processo de criação da imagem é executado com direitos de administrador e não vê esta letra de unidade.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Introduza antes o caminho UNC (\\Servidor\Partilha\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Esta pasta não existe.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Nome do ficheiro</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Introduza um nome de ficheiro.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>O nome do ficheiro contém carateres inválidos.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>O nome do ficheiro tem de terminar em «.vhdx».</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Este ficheiro já existe.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Escolha outro nome.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Destino numa unidade separada</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>A imagem seria guardada em {drive}, a unidade que está a ser copiada.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>É preferível utilizar outra unidade, p. ex. um disco rígido externo.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>O destino não está em {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Sistema de ficheiros do destino</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>O exFAT pode guardar ficheiros grandes, mas não tem registo de transações – o ficheiro danifica-se mais facilmente se o processo for interrompido.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Se possível, utilize uma unidade NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>O {fileSystem} só permite ficheiros até 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Utilize uma unidade NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Partilha de rede – não é possível verificar o sistema de ficheiros.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Sistema de ficheiros desconhecido «{fileSystem}».</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Espaço livre no destino</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>{free} livres no destino; necessário: {used} em utilização, aprox. {required} com reserva.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Escolha um destino com mais espaço livre.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} livres; necessário: {used} em utilização, aprox. {required} com reserva.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>O ficheiro não existe.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>O ficheiro está vazio ou é apenas uma ligação (alias de aplicação) e não pode ser verificado. Indique o caminho do ficheiro de programa propriamente dito.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>O ficheiro não tem uma assinatura válida ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Não foi possível ler o certificado de assinatura: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>O ficheiro está assinado, mas não pela Microsoft (signatário: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Assinado validamente por {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>nenhuma assinatura presente</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>o ficheiro foi alterado após a assinatura</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>certificado de raiz não fidedigno</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>certificado expirado</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>o certificado foi revogado</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>o signatário está explicitamente marcado como não fidedigno</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>código {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Não foi possível abrir o Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>O Disk2vhd não foi iniciado porque o ficheiro de programa não está validamente assinado pela Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Não foi possível iniciar o Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Cancelado. O ficheiro incompleto foi eliminado.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Cancelado.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>O processo auxiliar terminou inesperadamente (código de saída {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Não foi possível solicitar o cancelamento.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Não foi possível iniciar o processo de criação da imagem com direitos de administrador.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Ficheiro não encontrado</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Caminho de rede {location} inacessível</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Unidade {location} não ligada</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>O processo não foi iniciado.</value>
+  </data>
+</root>

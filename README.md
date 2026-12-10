@@ -4,10 +4,9 @@ A Windows desktop app (WPF, .NET 10) that makes Hyper-V and Windows Sandbox easi
 and use on your own PC: create and manage virtual machines, checkpoints and sandbox profiles,
 import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX system image.
 
-> **Note:** The user interface is currently in **German**; an English translation is in progress
-> and can be chosen with the language button in the status bar. Code comments and the design
-> notes in `docs/` are German. Translation errors can be reported via **Help › Report a
-> translation error**.
+> **Note:** The original user interface is **German**; **English** is reviewed by hand. French, Spanish,
+> Italian, Portuguese (Portugal), Dutch and Polish are available as well – see [Languages](#-languages).
+> Code comments and the design notes in `docs/` are German.
 
 <!-- Screenshots: add images under docs/images/ and reference them here, e.g.
 ![Overview](docs/images/overview.png)
@@ -58,11 +57,26 @@ Start the app with --screenshot so that computer and user name show neutral plac
 - **Privilege check at startup** – without administrator rights or membership in
   "Hyper-V Administrators" the app offers to restart elevated.
 - Light and dark Windows theme (WPF Fluent).
-- **Language** – German and English (in progress); the language button in the status bar
-  switches immediately, "As system" follows Windows (unsupported languages fall back to English).
+- **Language** – German, English, French, Spanish, Italian, Portuguese (Portugal), Dutch and
+  Polish; the language button in the status bar switches immediately, "As system" follows Windows
+  (unsupported languages fall back to English).
 - **Help menu** in the action bar: *About Isolarium* (version with commit hash, license,
   source, contact), *Report a translation error* (opens a prefilled GitHub issue) and
   *Support Isolarium ❤*.
+
+## 🌐 Languages
+
+Isolarium is available in German (original), English, French, Spanish, Italian, Portuguese
+(Portugal), Dutch and Polish. Choose the language with the language button at the bottom right of
+the status bar; the window switches immediately. "As system" (default) follows the Windows display
+language; if Isolarium does not support it, the interface is English.
+
+> **Machine-translated:** German is the original and English is reviewed by hand. All other
+> languages are translated with AI (with a glossary per language, see `docs/i18n-glossar/`, and a
+> visual check of the dialogs), but have not been reviewed by native speakers. Please report
+> mistakes or awkward wording via **Help › Report a translation error** (or the note at the bottom
+> of the language menu) – it opens a [GitHub issue](https://github.com/Schwitalla-Alex/Isolarium/issues/new?template=translation.yml)
+> with the language and version prefilled. Corrections are very welcome.
 
 ## Requirements
 

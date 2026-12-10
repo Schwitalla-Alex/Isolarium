@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>“{file}” bevat geen VirtualBox-machine.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Een gekoppelde schijf ({uuid}) staat niet in deze configuratie (waarschijnlijk in het globale mediaregister van VirtualBox) en wordt niet overgenomen.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {De VM heeft een momentopname.} other {De VM heeft # momentopnamen.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>“{file}” is beschadigd en kan niet worden gelezen.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>“{file}” bevat geen virtuele machine (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>De schijf “{disk}” wordt niet beschreven in het OVF-bestand en wordt niet overgenomen.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>De schijf “{disk}” heeft geen bestand (lege schijf) en wordt niet overgenomen.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>VM’s en schijven (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Alle bestanden (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Bestanden van het type “{extension}” worden niet ondersteund. Ondersteunde typen zijn .vbox, .vmx, .ovf, .ova, .vdi, .vmdk en .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>“{file}” is te groot voor een configuratiebestand.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>“{file}” kan niet worden gelezen: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>“{file}” is geen geldig OVA-archief.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Het archief bevat een ongeldig pad (“{entry}”) en wordt niet uitgepakt.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>“{file}” bevat geen .ovf-bestand.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>“{file}” kan niet worden uitgepakt.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>De header van “{file}” kan niet worden gelezen: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {De map “Snapshots” bevat een differentiërende schijf.} other {De map “Snapshots” bevat # differentiërende schijven.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Volgens “{file}” heeft de VM een momentopname.} other {Volgens “{file}” heeft de VM # momentopnamen.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {De map bevat een momentopnameschijf (“…-000001.vmdk”).} other {De map bevat # momentopnameschijven (“…-000001.vmdk”).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>“{path}” bestaat al en wordt niet overschreven.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Onbekende schijfindeling.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img is niet gevonden.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>“{file}” kan niet worden geconverteerd (qemu-img meldt fout {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>“{file}” kan niet worden geconverteerd: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>“{file}” kan niet worden gestart.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Bron</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Opmerking over de bron</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Schijven</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Schijf ontbreekt</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Indeling</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Conversieprogramma</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Momentopnamen</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Bron-VM</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Doelmap</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Doelbestand</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Schijfruimte</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generatie</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Gastbesturingssysteem</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Alleen de schijf “{file}” – er is geen bijbehorende configuratie (.vbox, .vmx, .ovf) in dezelfde map.</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Kies zelf geheugen, processors en generatie.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {VirtualBox-configuratie} vmware {VMware-configuratie} other {OVF-descriptor}} “{file}” gelezen: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} geheugen</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# processor} other {# processors}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# schijf} other {# schijven}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>De bron bevat geen schijf die kan worden overgenomen.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>“{path}” (of een van de delen ervan) bestaat niet.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Kopieer alle bestanden van de VM naar deze locatie of selecteer de schijf zelf.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>De indeling van “{file}” is onbekend en kan niet worden geconverteerd.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>“{file}” – in totaal {size} gebruikt.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>{count} schijven, de eerste (“{file}”) wordt de opstartschijf – in totaal {size} gebruikt.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD wordt geconverteerd met het ingebouwde Windows-programma Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img gevonden: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>VDI- en VMDK-schijven vereisen qemu-img (onderdeel van QEMU, vrije software onder GPL-2). Het is niet geïnstalleerd.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Installeer het met “QEMU installeren (winget)”, open de downloadpagina of kies het pad naar qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Geen momentopnamen of differentiërende schijven gevonden.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>“{file}” is een differentiërende schijf.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>“{file}” is een differentiërende schijf (bovenliggende schijf “{parent}”).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>De bron heeft momentopnamen: {hints} Als alleen de basisschijf werd geconverteerd, zou de huidige status ontbreken.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Voeg eerst de momentopnamen samen in {kind, select, vmware {VMware (Snapshot Manager → momentopnamen verwijderen; de huidige status blijft behouden)} virtualbox {VirtualBox (momentopnamen verwijderen; de huidige status blijft behouden)} other {de oude software}} en controleer daarna opnieuw.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>De bron-VM is waarschijnlijk nog actief: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>“{file}” is geopend in een ander programma</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>vergrendelingsmap “{folder}” bestaat</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Sluit de VM af in VirtualBox of VMware (niet alleen onderbreken) en sluit het programma. Blijft er na het sluiten een vergrendelingsmap (*.lck) over, dan kan die worden verwijderd.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>De bron-VM staat in een “opgeslagen status” in plaats van afgesloten. Hyper-V neemt deze status niet over – de gast start alsof de stroom is uitgevallen.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Beter: start de VM in de oude software, sluit hem normaal af en controleer daarna opnieuw.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>De bronbestanden zijn niet in gebruik.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Kies een doelmap voor de VHDX-bestanden.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Het station van “{folder}” is niet bereikbaar.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Dit account mag niet schrijven naar “{folder}”.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Kies een andere map, bijvoorbeeld de standaardmap voor virtuele harde schijven van Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (wordt gemaakt)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Kies een andere VM-naam of doelmap.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>{free} vrij op het doel, ongeveer {required} is nodig (bron plus reserve).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Maak ruimte vrij of kies een andere doelmap.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>{free} vrij op het doel. De schijven in de OVF/OVA zijn gecomprimeerd; uitgepakt kunnen ze tot {max} innemen.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} vrij, ongeveer {required} nodig.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Een verkeerde generatie is de meest voorkomende reden waarom een overgenomen VM niet start: generatie 1 start alleen systemen met BIOS (MBR-schijf), generatie 2 alleen systemen met UEFI (GPT-schijf).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>De firmware van de bron (BIOS of UEFI) is onbekend. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Kies hieronder de generatie. Bij twijfel: oudere of Linux-VM’s meestal generatie 1, Windows 11 altijd generatie 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Firmware onbekend – geselecteerd: generatie {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Als de VM niet start, verwijder dan de VM (behoud de schijf) en maak hem opnieuw met de andere generatie.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>De bron gebruikt {firmware}, wat past bij generatie {suggested}; generatie {chosen} is geselecteerd. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → generatie {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Windows-gast gedetecteerd. De {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions of VMware Tools}} moeten eerst in de oude software worden verwijderd – in Hyper-V zijn ze nutteloos en kunnen ze de muis en de graphics verstoren. Door de nieuwe virtuele hardware moet Windows mogelijk opnieuw worden geactiveerd.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Windows-gast gedetecteerd (“{os}”). De {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions of VMware Tools}} moeten eerst in de oude software worden verwijderd – in Hyper-V zijn ze nutteloos en kunnen ze de muis en de graphics verstoren. Door de nieuwe virtuele hardware moet Windows mogelijk opnieuw worden geactiveerd.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Als het nog kan: start de VM in de oude software, verwijder de tools en sluit hem af.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-gast gedetecteerd. Beveiligd opstarten is vooraf ingesteld met de sjabloon “Microsoft UEFI Certificate Authority”.} other {Linux-gast gedetecteerd.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-gast gedetecteerd (“{os}”). Beveiligd opstarten is vooraf ingesteld met de sjabloon “Microsoft UEFI Certificate Authority”.} other {Linux-gast gedetecteerd (“{os}”).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Het gastbesturingssysteem is onbekend. Controleer voor generatie 2 in de volgende stap de sjabloon voor beveiligd opstarten.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Het gastbesturingssysteem is onbekend (“{os}”). Controleer voor generatie 2 in de volgende stap de sjabloon voor beveiligd opstarten.</value>
+  </data>
+</root>

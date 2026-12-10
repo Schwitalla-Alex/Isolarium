@@ -46,7 +46,7 @@
             <DockPanel LastChildFill="True">
                 <!-- Sprache der Oberfläche: wirkt sofort, das Fenster wird dafür neu aufgebaut -->
                 <Button x:Name="LanguageButton" DockPanel.Dock="Right" Style="{StaticResource StatusBarButton}" Margin="12,0,0,0"
-                        Click="OnLanguageButtonClick"
+                        Click="OnLanguageButtonClick" ContextMenuOpening="OnLanguageMenuOpening"
                         ToolTip="{x:Static res:AppStrings.Language_ToolTip}"
                         AutomationProperties.Name="{x:Static res:AppStrings.Language_ToolTip}">
                     <StackPanel Orientation="Horizontal">
@@ -55,18 +55,10 @@
                         <TextBlock Text="&#xE70D;" Style="{StaticResource IconText}" FontSize="9" Margin="6,1,0,0" VerticalAlignment="Center" />
                     </StackPanel>
                     <Button.ContextMenu>
-                        <ContextMenu x:Name="LanguageMenu" ItemsSource="{Binding LanguageItems}"
-                                     AutomationProperties.Name="{x:Static res:AppStrings.Language_ToolTip}">
-                            <ContextMenu.ItemContainerStyle>
-                                <Style TargetType="MenuItem" BasedOn="{StaticResource {x:Type MenuItem}}">
-                                    <Setter Property="Header" Value="{Binding DisplayName}" />
-                                    <Setter Property="IsCheckable" Value="False" />
-                                    <Setter Property="IsChecked" Value="{Binding IsChecked, Mode=OneWay}" />
-                                    <Setter Property="Command" Value="{Binding PlacementTarget.DataContext.ChangeLanguageCommand, RelativeSource={RelativeSource AncestorType=ContextMenu}}" />
-                                    <Setter Property="CommandParameter" Value="{Binding Setting}" />
-                                </Style>
-                            </ContextMenu.ItemContainerStyle>
-                        </ContextMenu>
+                        <!-- Einträge baut MainWindow.FillLanguageMenu bei jedem Öffnen (Sprachen + Hinweis auf maschinelle Übersetzung) -->
+                        <ContextMenu x:Name="LanguageMenu"
+                                     AutomationProperties.Name="{x:Static res:AppStrings.Language_ToolTip}" />
+
                     </Button.ContextMenu>
                 </Button>
 

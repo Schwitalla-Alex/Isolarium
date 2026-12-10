@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>El espacio aislado no puede iniciarse porque el Espacio aislado de Windows no está instalado en este equipo. Solución: activa «Espacio aislado de Windows» en «Activar o desactivar las características de Windows».</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>No puede iniciarse un nuevo espacio aislado porque ya hay un Espacio aislado de Windows en ejecución y solo puede ejecutarse uno a la vez. Solución: detén el espacio aislado en ejecución, p. ej. con «Detener» en la barra de estado.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Unidad USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Unidad de red {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Unidad de CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Unidad {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>La carpeta compartida «{path}»</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>la carpeta compartida «{path}»</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>No se pueden usar carpetas compartidas porque tu departamento de TI ha bloqueado el uso compartido de carpetas con el espacio aislado (directiva de grupo). Solución: quita todas las carpetas compartidas o consulta a tu departamento de TI.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} no se puede compartir porque la ruta no está completa. Solución: elige una ruta completa, p. ej. D:\Datos.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} no se puede compartir porque esta ruta ya está en la lista. Solución: quita una de las dos entradas.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} probablemente no se puede compartir porque es una unidad virtual de un programa (p. ej. Google Drive); el Espacio aislado de Windows suele denegar el acceso a ella. Solución: comparte una carpeta de un disco duro real o de una unidad USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# carpeta compartida con acceso de escritura} many {# carpetas compartidas con acceso de escritura} other {# carpetas compartidas con acceso de escritura}}: los programas del espacio aislado pueden modificar o eliminar archivos allí. Solución: deja marcado «Acceso de escritura» solo donde el espacio aislado realmente necesite escribir.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} no se puede compartir porque la unidad USB no está conectada. Solución: conecta la unidad (la comprobación se repite sola) o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} no se puede compartir porque la unidad de red {letter}: no está conectada. Solución: conecta la unidad de red en el Explorador de archivos o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} no se puede compartir porque la unidad {letter}: no existe en este momento. Solución: conecta la unidad de CD/DVD o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} no se puede compartir porque la unidad {letter}: no existe en este equipo. Solución: conecta la unidad o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} no se puede compartir porque la unidad de red {letter}: no está conectada. Solución: conecta la unidad de red en el Explorador de archivos (p. ej. mediante VPN) y elige «Volver a comprobar», o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} no se puede compartir porque no se puede determinar la ruta de servidor de la unidad de red {letter}:. Solución: agrega la ruta de servidor (\\servidor\recurso) como carpeta en lugar de la letra de unidad.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} no se puede compartir porque no hay ningún disco ni medio en la unidad {letter}:. Solución: inserta un disco o medio, o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} no se puede compartir porque la ruta no responde en {seconds, plural, one {# segundo} many {# segundos} other {# segundos}}. Solución: comprueba la red o la VPN y elige «Volver a comprobar», o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} no se puede compartir porque el servidor «{server}» no responde en {seconds, plural, one {# segundo} many {# segundos} other {# segundos}}. Solución: comprueba la red o la VPN y elige «Volver a comprobar», o quita la entrada.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} no se puede compartir porque «{path}» ya no existe. Solución: quita la entrada y vuelve a seleccionar la carpeta.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>El acceso de escritura a {what} no es posible porque tu departamento de TI ha bloqueado la escritura en carpetas compartidas (directiva de grupo). Solución: desmarca «Acceso de escritura».</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>El acceso de escritura a {what} no es posible porque el medio es de solo lectura (CD/DVD o protección contra escritura). Solución: desmarca «Acceso de escritura» o quita la protección contra escritura del medio.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Atención, acceso de escritura a {what}: los programas del espacio aislado podrán modificar o eliminar archivos del servidor con tus permisos. Solución: desmarca «Acceso de escritura» si basta con leer.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Atención, acceso de escritura a {what}: los programas del espacio aislado podrán modificar o eliminar archivos de la unidad USB. Solución: desmarca «Acceso de escritura» si basta con leer.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>El acceso a internet no es posible porque tu departamento de TI lo ha bloqueado (directiva de grupo). Solución: desmarca «Acceso a internet».</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Una memoria de {memory} MB no es posible porque el espacio aislado necesita al menos {minimum} MB. Solución: indica al menos {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Una memoria de {memory} MB no es posible porque este equipo solo tiene {total} en total. Solución: indica como máximo {maximum} MB, mejor bastante menos.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Una memoria de {memory} MB es justa porque ahora solo hay {free} libres; el equipo y el espacio aislado pueden ir lentos. Solución: indica menos memoria o cierra programas.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} no está disponible porque tu departamento de TI lo ha bloqueado (directiva de grupo). Solución: desmarca «{device}».</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Portapapeles</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Impresora</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Micrófono</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Cámara</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Tarjeta gráfica (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>El micrófono no está disponible porque no se ha encontrado ningún micrófono en este equipo. Solución: conecta o activa un micrófono, o desmarca «Micrófono».</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>La cámara no está disponible porque no se ha encontrado ninguna cámara en este equipo. Solución: conecta o activa una cámara, o desmarca «Cámara».</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>La impresora no está disponible porque no hay ninguna impresora configurada en este equipo. Solución: agrega una impresora en Configuración de Windows o desmarca «Impresora».</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>La tarjeta gráfica (vGPU) no está disponible porque la tarjeta gráfica de este equipo no se puede compartir con máquinas virtuales. Solución: desmarca «Tarjeta gráfica (vGPU)»; el espacio aislado usará entonces renderizado por software.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>El comando de inicio de sesión no puede ejecutarse porque «{path}» no está en ninguna carpeta compartida (esta carpeta no existe en el escritorio del espacio aislado). Solución: comparte la carpeta que contiene el archivo o corrige la ruta.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>El comando de inicio de sesión no puede ejecutarse porque el archivo «{path}» no existe en la carpeta compartida. Solución: corrige la ruta en el comando de inicio de sesión.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>El comando de inicio de sesión no puede ejecutarse porque «{path}» es una ruta de este equipo, y en el espacio aislado es distinta. Solución: usa «{sandboxPath}».</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>El comando de inicio de sesión no puede ejecutarse porque «{path}» no está en ninguna carpeta compartida; el espacio aislado solo ve sus propios archivos y las carpetas compartidas. Solución: comparte la carpeta que contiene el archivo y usa la ruta dentro del espacio aislado ({desktop}\&lt;nombre de la carpeta compartida&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Formato</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Comando de inicio de sesión</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Entradas desconocidas</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Opciones no adoptadas</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Entradas</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Carpetas compartidas</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Acceso de escritura</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Falta la ruta</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Ruta no accesible</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>El archivo no es un XML válido (línea {line}, columna {column}) y por tanto no se puede usar.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Elige otro archivo o repáralo en un editor de texto.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>El archivo no es una configuración del Espacio aislado de Windows (elemento raíz «{element}» en lugar de «Configuration»).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Elige otro archivo.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Configuración válida del Espacio aislado de Windows.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>No se pueden leer las opciones: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Sin comando de inicio de sesión: no se ejecuta nada automáticamente después del inicio.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Después del inicio, el espacio aislado ejecuta automáticamente: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Comprueba si confías en este comando. Puedes cambiarlo más adelante en «Editar».</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>«{name}»</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>«{name}» con valor desconocido «{value}»</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>«MemoryInMB» con valor no válido «{value}»</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>«{name}» en «{parent}»</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>La aplicación no conoce estas entradas: {entries}. El Espacio aislado de Windows las ignora o se niega a iniciarse.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Se quitan al editar y guardar el perfil en esta aplicación.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>El Espacio aislado de Windows conoce {entries}, pero esta aplicación no lo admite. El archivo se copia sin cambios, así que la opción surte efecto por ahora.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>La opción se quita al editar y guardar el perfil en esta aplicación.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Todas las entradas son conocidas.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>No se comparte ninguna carpeta de este equipo.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Una carpeta compartida no tiene ruta (HostFolder) y se omite.} many {# carpetas compartidas no tienen ruta (HostFolder) y se omiten.} other {# carpetas compartidas no tienen ruta (HostFolder) y se omiten.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>El espacio aislado puede escribir en «{path}»: los programas del espacio aislado pueden modificar y eliminar archivos allí.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Si no es necesario, cámbialo después a solo lectura en «Editar».</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Una carpeta compartida, de solo lectura.} many {# carpetas compartidas, todas de solo lectura.} other {# carpetas compartidas, todas de solo lectura.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>«{path}» no existe en este equipo. Sin la ruta, el espacio aislado no se inicia.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>«{path}» no responde (p. ej. servidor o unidad de red no accesible).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Se puede ajustar después en «Editar».</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Ya hay un Espacio aislado de Windows en ejecución. Solo puede ejecutarse uno a la vez; detén primero el espacio aislado en ejecución.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>No se ha podido consultar el estado del Espacio aislado de Windows.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>El Espacio aislado de Windows no está instalado en este equipo. Puedes activarlo en «Activar o desactivar las características de Windows».</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>El Espacio aislado de Windows se ha iniciado, pero se desconoce su id.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Sin wsb.exe no se puede volver a abrir la ventana del espacio aislado.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>No se ha podido abrir la ventana del Espacio aislado de Windows.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Sin wsb.exe, el espacio aislado solo se puede detener desde su propia ventana.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>No se ha podido detener el Espacio aislado de Windows.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>No se ha podido iniciar el Espacio aislado de Windows porque no tiene permiso para acceder a una carpeta compartida (p. ej. una unidad virtual como Google Drive). Solución: quita esa carpeta compartida.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>No se ha podido iniciar el Espacio aislado de Windows porque no se ha encontrado una carpeta compartida. Solución: elige «Volver a comprobar» y corrige la carpeta compartida indicada.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>No se ha podido iniciar el Espacio aislado de Windows.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Escribe un nombre para el perfil.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>El nombre es demasiado largo (máximo {max} caracteres).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>El nombre no puede contener ninguno de estos caracteres: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>El perfil está dañado y no se puede leer.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Disco duro</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>Unidad USB/extraíble</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Unidad de red</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Unidad virtual</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Unidad</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command}: código de salida {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Configuración:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>No se ha podido iniciar «{file}».</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Unidad de red} other {Unidad}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Unidad de red} other {Unidad}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Recurso compartido</value>
+  </data>
+</root>

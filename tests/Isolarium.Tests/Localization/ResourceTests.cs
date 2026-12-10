@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Text.RegularExpressions;
 using System.Xml.Linq;
+using Isolarium.Core.Localization;
 using Jeffijoe.MessageFormat;
 
 namespace Isolarium.Tests.Localization;
@@ -21,7 +22,8 @@ public class ResourceTests
     private static readonly Regex FormatCall = new(@"\bLoc\.Format\(", RegexOptions.Compiled);
     private static readonly Regex TupleName = new(@"^\(\s*""(\w+)""\s*,", RegexOptions.Compiled);
     private static readonly double[] SampleNumbers = [0, 1, 2, 3, 4, 5, 6, 11, 12, 21, 22, 100, 101, 1000000, 1.5];
-    private static readonly string[] CompleteLanguages = ["en"];
+    // Vollständig übersetzt (fehlende Schlüssel = Fehler): Englisch und Welle 1. Spätere Sprachen dürfen Lücken haben (Englisch als Rückfall).
+    private static readonly string[] CompleteLanguages = ["en", "fr", "es", "it", "pt", "nl", "pl"];
     private static readonly string[] PluralKeywords = ["zero", "one", "two", "few", "many", "other"];
     private const string NeutralLanguage = "de";
 
@@ -89,6 +91,31 @@ public class ResourceTests
         var missing = sets.SelectMany(s => cultures.Where(c => !s.CulturePaths.ContainsKey(c)).Select(c => $"{s.Name}.{c}.resx fehlt")).ToList();
         Assert.True(missing.Count == 0, string.Join("\n", missing));
     }
+
+    /// <summary>Jede maschinell übersetzte Sprache hat ihr Glossar unter docs/i18n-glossar/ (Begriffe und Sprachregeln).</summary>
+    [Fact]
+    public void EveryMachineTranslatedLanguage_HasAGlossary()
+    {
+        var glossaries = Path.Combine(RepositoryRoot.Path, "docs", "i18n-glossar");
+        var missing = Sets().SelectMany(s => s.CulturePaths.Keys).Distinct()
+            .Where(UiLanguage.IsMachineTranslated)
+            .Where(c => !File.Exists(Path.Combine(glossaries, c + ".md")))
+            .Select(c => $"docs/i18n-glossar/{c}.md fehlt").ToList();
+        Assert.True(missing.Count == 0, string.Join("\n", missing));
+    }
+
+    [Theory]
+    [InlineData("de", false)]
+    [InlineData("de-AT", false)]
+    [InlineData("en", false)]
+    [InlineData("en-GB", false)]
+    [InlineData("qps-ploc", false)]
+    [InlineData("system", false)]
+    [InlineData("fr", true)]
+    [InlineData("pt", true)]
+    [InlineData("pl-PL", true)]
+    public void MachineTranslated_IsEveryLanguageExceptGermanAndEnglish(string culture, bool expected) =>
+        Assert.Equal(expected, UiLanguage.IsMachineTranslated(culture));
 
     [Fact]
     public void Translations_HaveTheNeutralKeys_AndNoEmptyTexts()

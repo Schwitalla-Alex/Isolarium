@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Toegang geweigerd. Je hebt administratorrechten nodig of moet lid zijn van de groep “Hyper-V-administrators”.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>De PowerShell-module van Hyper-V is niet beschikbaar. Controleer of de “Hyper-V-beheerprogramma’s” zijn geïnstalleerd.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Het gastbesturingssysteem kan niet worden afgesloten omdat de integratieservice voor afsluiten niet actief is (bijvoorbeeld tijdens de installatie). Gebruik in plaats daarvan “Uitschakelen”.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Er is niet genoeg vrij geheugen op deze computer. Sluit andere programma’s of VM’s, of verminder het geheugen van de VM.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Het object is niet gevonden. Het is mogelijk intussen verwijderd of hernoemd.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Er bestaat al een bestand of object met deze naam.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Deze actie is niet mogelijk in de huidige status van de VM.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V is de toegang tot een bestand of map geweigerd. Kies een locatie waar je gebruikersaccount schrijftoegang heeft (of de standaardlocatie), of start de app als administrator. In de details staat welk bestand het betreft.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V meldt: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V heeft geen reden opgegeven.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Hyper-V-gebeurtenislogboek (waarschuwingen en fouten sinds het begin van de actie):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Melding: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>Fout-ID: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Categorie: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Opdracht: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Aanbeveling: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Uitzonderingen:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} De ingebouwde PowerShell kan niet worden gestart.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Het pad van de toepassing kan niet worden bepaald.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>De toepassing kan niet opnieuw worden gestart als administrator.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>“vmconnect.exe” is niet gevonden. Controleer of de Hyper-V-beheerprogramma’s zijn geïnstalleerd.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>De verbinding met de VM “{name}” kan niet worden geopend.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>De gegevens van de Hyper-V-host kunnen niet worden gelezen.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>De gegevens van de Hyper-V-host kunnen niet worden gelezen. Hyper-V heeft geen gegevens geretourneerd.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>De lijst met virtuele machines kan niet worden gelezen.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>De virtuele switches kunnen niet worden gelezen.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>De VM kan niet worden gestart.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>De VM kan niet worden afgesloten.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>De VM kan niet worden uitgeschakeld.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>De VM kan niet worden onderbroken.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>De VM kan niet worden hervat.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>De VM “{name}” kan niet worden gemaakt.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>De harde schijven van de VM kunnen niet worden bepaald.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>De VM kan niet worden verwijderd.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>De controlepunten kunnen niet worden gelezen.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Het controlepunt “{name}” kan niet worden gemaakt.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Het controlepunt kan niet worden toegepast.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Het controlepunt kan niet worden verwijderd.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>“{file}” kan niet naar VHDX worden geconverteerd.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>De Hyper-V-export kan niet worden gecontroleerd.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM heeft geen resultaat geretourneerd.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>De VM kan niet worden geïmporteerd.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>De virtuele machine is niet gevonden. Hij is mogelijk intussen verwijderd.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Het controlepunt is niet gevonden. Het is mogelijk intussen verwijderd.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Het bestand “{path}” bestaat al.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V kan de virtuele machine zo niet importeren. Gemelde problemen:{issues}</value>
+  </data>
+</root>

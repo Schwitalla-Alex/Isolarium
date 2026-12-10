@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(sans nom)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Lecteur virtuel sans partition (p. ex. stockage cloud) – ne pas sélectionner.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Lecteur Windows – sélectionner.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Sur un autre disque – ne pas sélectionner.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Partition système EFI – sélectionner, sinon la VM ne démarrera pas.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Environnement de récupération Windows (WinRE) – sélectionner.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Autre partition (p. ex. récupération du fabricant) – inutile pour la VM, ne pas sélectionner.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd disponible</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) est introuvable.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Installez la Sysinternals Suite avec « Installer Disk2vhd (winget) », ou téléchargez Disk2vhd via « Ouvrir la page de téléchargement » et indiquez-le avec « Choisir le chemin de Disk2vhd … ».</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Signature de Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>N’utilisez Disk2vhd que s’il provient d’une source fiable (winget ou learn.microsoft.com) et téléchargez à nouveau le fichier.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Droits d’administrateur</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>L’application s’exécute déjà avec des droits d’administrateur.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Seul le processus de création de l’image est lancé avec des droits d’administrateur – une invite UAC s’affiche à cet effet.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Votre compte n’est pas administrateur. L’invite UAC demande le nom et le mot de passe d’un administrateur.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volumes pour l’image</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Le lecteur Windows est introuvable.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Aucune partition système EFI trouvée. Une VM de génération 2 ne pourra probablement pas démarrer à partir de l’image.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Sélectionnez {include, plural, one {# volume} many {# volumes} other {# volumes}}{exclude, plural, =0 {} one {, mais pas l’autre} many {, mais pas les # autres} other {, mais pas les # autres}} – voir la liste. Disk2vhd demande lui-même la sélection.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker sur {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Désactivez BitLocker et attendez que le lecteur soit entièrement déchiffré. Disk2vhd ne prend pas en charge BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Désactivé.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker est activé.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker est suspendu – mais les données sont toujours chiffrées.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Le lecteur est en cours de chiffrement.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Le lecteur est en cours de déchiffrement.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Attendez la fin du déchiffrement.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Impossible de déterminer l’état de BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Vérifiez vous-même (Panneau de configuration › Chiffrement de lecteur BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Dossier cible</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Choisissez un dossier cible.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Saisissez un chemin complet (p. ex. E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>La cible est un lecteur réseau mappé. Le processus de création de l’image s’exécute avec des droits d’administrateur et ne voit pas cette lettre de lecteur.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Saisissez plutôt le chemin UNC (\\Serveur\Partage\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Ce dossier n’existe pas.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Nom de fichier</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Saisissez un nom de fichier.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Le nom de fichier contient des caractères non valides.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Le nom de fichier doit se terminer par « .vhdx ».</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Ce fichier existe déjà.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Choisissez un autre nom.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Cible sur un lecteur distinct</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>L’image serait enregistrée sur {drive}, le lecteur en cours de copie.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Utilisez de préférence un autre lecteur, p. ex. un disque dur externe.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>La cible n’est pas sur {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Système de fichiers cible</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT peut stocker de gros fichiers, mais n’a pas de journal – le fichier est plus facilement endommagé si le processus est interrompu.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Utilisez si possible un lecteur NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} n’autorise que des fichiers jusqu’à 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Utilisez un lecteur NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Partage réseau – le système de fichiers ne peut pas être vérifié.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Système de fichiers inconnu « {fileSystem} ».</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Espace libre sur la cible</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>{free} libres sur la cible ; nécessaire : {used} occupés, environ {required} avec la réserve.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Choisissez une cible disposant de plus d’espace libre.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} libres ; nécessaire : {used} occupés, environ {required} avec la réserve.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Le fichier n’existe pas.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Le fichier est vide ou n’est qu’un lien (alias d’application) et ne peut pas être vérifié. Indiquez le chemin du véritable fichier programme.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Le fichier n’a pas de signature valide ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Impossible de lire le certificat de signature : {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Le fichier est signé, mais pas par Microsoft (signataire : {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Signature valide de {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>aucune signature</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>le fichier a été modifié après la signature</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>certificat racine non approuvé</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>certificat expiré</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>certificat révoqué</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>le signataire est explicitement non approuvé</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>code {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Impossible d’ouvrir Disk2vhd : {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd n’a pas été démarré, car le fichier programme n’est pas signé valablement par Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Impossible de démarrer Disk2vhd : {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Annulé. Le fichier incomplet a été supprimé.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Annulé.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Le processus auxiliaire s’est terminé de manière inattendue (code de sortie {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Impossible de demander l’annulation.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Impossible de démarrer le processus de création de l’image avec des droits d’administrateur.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Fichier introuvable</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Chemin réseau {location} inaccessible</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Lecteur {location} non connecté</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Le processus n’a pas été démarré.</value>
+  </data>
+</root>
