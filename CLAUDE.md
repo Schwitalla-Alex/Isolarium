@@ -17,7 +17,8 @@ Sandbox (Profile als .wsb-Dateien, Steuerung über `wsb.exe`).
 
 ## Sprache
 
-- Alle Antworten, Pläne und Abschlussmeldungen immer auf **Deutsch**.
+- Alle Antworten, Pläne und Abschlussmeldungen immer auf **Deutsch**; den Benutzer **duzen**.
+  (Die Oberfläche der App siezt weiterhin – das gilt nur für die Unterhaltung.)
 - Oberfläche, Code-Kommentare, Commit-Nachrichten, `docs\Entscheidungen.md` und diese Datei:
   **Deutsch**.
 - README, CONTRIBUTING, SECURITY.md und Issue-Vorlagen: **Englisch** (mit dem Hinweis, dass

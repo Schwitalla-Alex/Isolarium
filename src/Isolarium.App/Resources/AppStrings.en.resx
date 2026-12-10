@@ -153,4 +153,7 @@
   <data name="Support_CopyFailed" xml:space="preserve">
     <value>Copying was not possible. Please select the text and copy it yourself.</value>
   </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>General button like "New": opens a menu with About Isolarium, Report a translation error and Support Isolarium</value>
+  </data>
 </root>

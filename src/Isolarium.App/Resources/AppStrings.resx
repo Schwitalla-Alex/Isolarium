@@ -161,4 +161,8 @@
   <data name="Support_CopyFailed" xml:space="preserve">
     <value>Kopieren war nicht möglich. Bitte markieren Sie den Text und kopieren Sie ihn selbst.</value>
   </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Allgemeiner Knopf wie „Neu“: öffnet ein Menü mit Über Isolarium, Übersetzungsfehler melden und Isolarium unterstützen</value>
+    <comment>Bildschirmleser-Hilfetext des Hilfe-Knopfs</comment>
+  </data>
 </root>

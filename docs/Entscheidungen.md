@@ -454,3 +454,10 @@ Aufbau wie in StudyScope, damit beide Programme gleich gepflegt werden:
   in `AboutWindow.xaml` (Ausnahme für persönliche Daten, siehe CLAUDE.md).
 - „Übersetzungsfehler melden“ öffnet `AppInfo.TranslationIssueUrl` – in der Adresse nur Sprachcode
   (gefiltert) und Version.
+## Aktionsleiste: allgemeine Knöpfe zuerst
+
+„+ Neu ▾“ und „Hilfe ▾“ stehen links nebeneinander, beide in der blauen Akzentfarbe (`AccentButton`).
+Danach folgt ein Trennstrich, dann die Aktionen für den ausgewählten Eintrag (Starten … Löschen,
+Aktualisieren). So sieht man sofort, was allgemein gilt und was sich auf VMs, Sandboxen und Abbilder
+bezieht. Die Tab-Reihenfolge folgt der Reihenfolge in der Leiste (Neu → Hilfe → Starten …); der
+Bildschirmleser-Hilfetext beider Knöpfe beginnt mit „Allgemeiner Knopf“.
