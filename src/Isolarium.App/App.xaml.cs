@@ -130,7 +130,7 @@ public partial class App : Application
     /// </summary>
     private void OnDomainUnhandledException(object sender, UnhandledExceptionEventArgs e)
     {
-        var exception = e.ExceptionObject as Exception ?? new Exception(e.ExceptionObject?.ToString() ?? "Unbekannter Fehler");
+        var exception = e.ExceptionObject as Exception ?? new Exception(e.ExceptionObject?.ToString() ?? Isolarium.App.Resources.AppStrings.Error_Unknown);
         var file = _errorLog.Write(e.IsTerminating ? "Hintergrund-Thread (App beendet)" : "Hintergrund-Thread", exception);
         if (!_isHelper)
             ShowError(ErrorLog.UserMessage(exception, file, mustExit: e.IsTerminating));

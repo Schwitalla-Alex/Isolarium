@@ -165,4 +165,121 @@
     <value>Allgemeiner Knopf wie „Neu“: öffnet ein Menü mit Über Isolarium, Übersetzungsfehler melden und Isolarium unterstützen</value>
     <comment>Bildschirmleser-Hilfetext des Hilfe-Knopfs</comment>
   </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · Administrator</value>
+    <comment>Statusleiste: Benutzername und Rechte</comment>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Hyper-V-Administrator</value>
+    <comment>Statusleiste: Benutzername und Rechte</comment>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · ohne Hyper-V-Rechte</value>
+    <comment>Statusleiste: Benutzername und Rechte</comment>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Fenster öffnen</value>
+    <comment>Statusleiste, laufende Windows Sandbox</comment>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Beenden</value>
+    <comment>Statusleiste: laufende Sandbox beenden</comment>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Sandbox beenden – alles darin wird verworfen</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – Fehlende Berechtigung</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Keine Berechtigung für Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>Um virtuelle Maschinen anzuzeigen und zu steuern, braucht Isolarium &lt;b&gt;Administratorrechte&lt;/b&gt; oder Ihr Benutzerkonto muss Mitglied der Gruppe &lt;b&gt;„Hyper-V-Administratoren“&lt;/b&gt; sein.</value>
+    <comment>Enthält &lt;b&gt;…&lt;/b&gt; für Fettschrift</comment>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Sie können die Anwendung jetzt als Administrator neu starten. Windows fragt dann nach Ihrer Zustimmung.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Tipp: Wenn Sie gerade erst in die Gruppe „Hyper-V-Administratoren“ aufgenommen wurden, melden Sie sich einmal bei Windows ab und wieder an – erst dann gilt die Mitgliedschaft.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Als Administrator neu starten</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Trotzdem fortfahren</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Beenden</value>
+    <comment>Anwendung beenden</comment>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Hinweis schließen</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Details anzeigen</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Details ausblenden</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Meldung und Details in die Zwischenablage kopieren</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>In die Zwischenablage kopiert.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Zwischenablage ist belegt – bitte erneut versuchen.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Warnung</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Fehler</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+    <comment>Bildschirmleser: eine Zeile der Prüfliste</comment>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Maßnahme: {action}</value>
+    <comment>Bildschirmleser: eine Zeile der Prüfliste mit Maßnahme</comment>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Es ist ein unerwarteter Fehler aufgetreten:</value>
+    <comment>Danach folgt in einem eigenen Absatz die Fehlermeldung</comment>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Unbekannter Fehler</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Der Fehler konnte nicht protokolliert werden.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>Die technischen Details stehen in der Protokolldatei:</value>
+    <comment>Danach folgt in einer eigenen Zeile der Pfad</comment>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Die App muss deshalb beendet werden. Bitte neu starten.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>Den Ordner „{path}“ gibt es nicht. Bitte noch einmal auswählen.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>Der gewählte Ordner „{name}“ wurde gerade umbenannt und lässt sich nicht eindeutig zuordnen. Bitte den Ordner noch einmal anklicken und „Ordner auswählen“ wählen.</value>
+    <comment>„Ordner auswählen“ = Knopf des Windows-Ordnerdialogs</comment>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Der Ordner „{path}“ lässt sich nicht lesen: {error}</value>
+  </data>
 </root>

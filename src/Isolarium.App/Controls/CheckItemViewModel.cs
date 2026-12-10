@@ -1,4 +1,6 @@
+using Isolarium.App.Resources;
 using Isolarium.Core.Checks;
+using Isolarium.Core.Localization;
 
 namespace Isolarium.App.Controls;
 
@@ -13,10 +15,10 @@ public sealed record CheckItemViewModel(CheckResult Result)
 
     public string StatusText => Result.Status switch
     {
-        CheckStatus.Ok => "OK",
-        CheckStatus.Info => "Info",
-        CheckStatus.Warning => "Warnung",
-        _ => "Fehler",
+        CheckStatus.Ok => AppStrings.Check_Status_Ok,
+        CheckStatus.Info => AppStrings.Check_Status_Info,
+        CheckStatus.Warning => AppStrings.Check_Status_Warning,
+        _ => AppStrings.Check_Status_Error,
     };
 
     /// <summary>Segoe-Fluent-Symbol: Häkchen, Info, Warndreieck, Fehlerkreis.</summary>
@@ -29,7 +31,9 @@ public sealed record CheckItemViewModel(CheckResult Result)
     };
 
     /// <summary>Für die Bedienungshilfe: „OK: Zielordner – E:\Abbilder“.</summary>
-    public string AccessibleName => $"{StatusText}: {Title} – {Details}" + (HasAction ? $" Maßnahme: {Action}" : "");
+    public string AccessibleName => HasAction
+        ? Loc.Format(AppStrings.Check_AccessibleNameWithAction, ("status", StatusText), ("title", Title), ("details", Details), ("action", Action))
+        : Loc.Format(AppStrings.Check_AccessibleName, ("status", StatusText), ("title", Title), ("details", Details));
 
     public override string ToString() => AccessibleName;
 }

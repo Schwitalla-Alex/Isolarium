@@ -1,4 +1,8 @@
+using System.Text.RegularExpressions;
 using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Documents;
+using Isolarium.App.Resources;
 using Isolarium.Core;
 using Isolarium.Core.Services;
 
@@ -11,7 +15,27 @@ public partial class PrivilegeWindow : Window
 
     private Choice _choice = Choice.Exit;
 
-    private PrivilegeWindow() => InitializeComponent();
+    private PrivilegeWindow()
+    {
+        InitializeComponent();
+        SetBoldMarkup(ExplanationText, AppStrings.Privilege_Text);
+    }
+
+    /// <summary>Setzt einen Text, in dem <c>&lt;b&gt;…&lt;/b&gt;</c> fett erscheint (Übersetzungen behalten so die Hervorhebung).</summary>
+    internal static void SetBoldMarkup(TextBlock target, string text)
+    {
+        target.Inlines.Clear();
+        var parts = Regex.Split(text, "(<b>.*?</b>)");
+        foreach (var part in parts)
+        {
+            if (part.Length == 0)
+                continue;
+            if (part.StartsWith("<b>", StringComparison.Ordinal) && part.EndsWith("</b>", StringComparison.Ordinal))
+                target.Inlines.Add(new Bold(new Run(part[3..^4])));
+            else
+                target.Inlines.Add(new Run(part));
+        }
+    }
 
     /// <summary>
     /// Prüft die Rechte und zeigt bei Bedarf den Hinweis.

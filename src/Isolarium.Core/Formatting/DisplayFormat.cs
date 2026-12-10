@@ -1,12 +1,12 @@
 using System.Globalization;
+using Isolarium.Core.Localization;
+using Isolarium.Core.Resources;
 
 namespace Isolarium.Core.Formatting;
 
-/// <summary>Formatierungen für die Anzeige (deutsch).</summary>
+/// <summary>Formatierungen für die Anzeige im Format der aktuellen Kultur (<see cref="CultureInfo.CurrentCulture"/>, folgt der Oberflächensprache).</summary>
 public static class DisplayFormat
 {
-    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
-
     /// <summary>Speichergröße, z. B. "512 MB" oder "4,0 GB".</summary>
     public static string Bytes(long bytes)
     {
@@ -17,11 +17,12 @@ public static class DisplayFormat
         const double gb = mb * 1024;
         const double tb = gb * 1024;
 
+        var culture = CultureInfo.CurrentCulture;
         return bytes switch
         {
-            >= (long)tb => (bytes / tb).ToString("0.0", German) + " TB",
-            >= (long)gb => (bytes / gb).ToString("0.0", German) + " GB",
-            _ => (bytes / mb).ToString("0", German) + " MB",
+            >= (long)tb => (bytes / tb).ToString("0.0", culture) + " TB",
+            >= (long)gb => (bytes / gb).ToString("0.0", culture) + " GB",
+            _ => (bytes / mb).ToString("0", culture) + " MB",
         };
     }
 
@@ -32,8 +33,9 @@ public static class DisplayFormat
             return "–";
 
         var time = $"{uptime.Hours:00}:{uptime.Minutes:00}:{uptime.Seconds:00}";
-        return uptime.Days > 0 ? $"{uptime.Days} Tg. {time}" : time;
+        return uptime.Days > 0 ? Loc.Format(CoreStrings.Format_UptimeWithDays, ("days", uptime.Days), ("time", time)) : time;
     }
 
-    public static string DateTime(DateTime value) => value.ToString("dd.MM.yyyy HH:mm:ss", German);
+    /// <summary>Datum und Uhrzeit mit Sekunden, z. B. "09.12.2026 10:35:00" (deutsch) oder "12/9/2026 10:35:00 AM" (englisch).</summary>
+    public static string DateTime(DateTime value) => value.ToString("G", CultureInfo.CurrentCulture);
 }

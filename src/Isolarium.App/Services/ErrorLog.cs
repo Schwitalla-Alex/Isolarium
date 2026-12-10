@@ -1,5 +1,6 @@
 using System.IO;
 using System.Text;
+using Isolarium.App.Resources;
 
 namespace Isolarium.App.Services;
 
@@ -72,13 +73,11 @@ public sealed class ErrorLog(string folder, Func<DateTime>? now = null)
     /// <summary>Text für die Fehlermeldung an den Benutzer.</summary>
     public static string UserMessage(Exception exception, string? logFile, bool mustExit)
     {
-        var text = new StringBuilder("Es ist ein unerwarteter Fehler aufgetreten:\n\n")
-            .Append(exception.GetBaseException().Message);
-        text.Append(logFile is null
-            ? "\n\nDer Fehler konnte nicht protokolliert werden."
-            : $"\n\nDie technischen Details stehen in der Protokolldatei:\n{logFile}");
+        // Absätze getrennt durch eine Leerzeile; jeder Absatz ist ein eigener, vollständiger Text.
+        var paragraphs = new List<string> { AppStrings.Error_Unexpected, exception.GetBaseException().Message };
+        paragraphs.Add(logFile is null ? AppStrings.Error_NotLogged : AppStrings.Error_LogFile + "\n" + logFile);
         if (mustExit)
-            text.Append("\n\nDie App muss deshalb beendet werden. Bitte neu starten.");
-        return text.ToString();
+            paragraphs.Add(AppStrings.Error_MustExit);
+        return string.Join("\n\n", paragraphs);
     }
 }

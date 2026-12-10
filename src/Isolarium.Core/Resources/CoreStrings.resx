@@ -1,8 +1,73 @@
 <?xml version="1.0" encoding="utf-8"?>
 <root>
-  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
-  <resheader name="version"><value>2.0</value></resheader>
-  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
-  <data name="Common_ListSeparator" xml:space="preserve"><value>, </value><comment>Trenner zwischen Einträgen einer Aufzählung (Loc.List), mit Leerzeichen</comment></data>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+    <comment>Trenner zwischen Einträgen einer Aufzählung (Loc.List), mit Leerzeichen</comment>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Aus</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Wird ausgeführt</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Angehalten</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Gespeichert</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Wird gestartet</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Wird beendet</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Wird gespeichert</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Wird angehalten</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Wird fortgesetzt</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Sonstiger Zustand</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Unbekannt</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Extern</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+    <comment>Name des virtuellen Switches und sein Typ</comment>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} Tg. {time}</value>
+    <comment>Laufzeit einer VM, z. B. „3 Tg. 02:15:07“</comment>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Benutzer</value>
+    <comment>Platzhalter für den Benutzernamen im Screenshot-Modus (--screenshot)</comment>
+  </data>
 </root>

@@ -1,3 +1,5 @@
+using Isolarium.Core.Resources;
+
 namespace Isolarium.Core;
 
 /// <summary>
@@ -9,7 +11,8 @@ public sealed class DisplayIdentity(bool usePlaceholders)
 {
     public const string ScreenshotSwitch = "--screenshot";
     public const string PlaceholderComputerName = "PC01";
-    public const string PlaceholderUserName = "Benutzer";
+    /// <summary>Platzhalter für den Benutzernamen in der Oberflächensprache („Benutzer“, „User“).</summary>
+    public static string PlaceholderUserName => CoreStrings.Identity_PlaceholderUser;
 
     /// <summary>Echte Namen (Normalfall).</summary>
     public static DisplayIdentity Real { get; } = new(false);

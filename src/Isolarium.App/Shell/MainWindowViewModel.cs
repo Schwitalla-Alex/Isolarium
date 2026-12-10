@@ -3,6 +3,7 @@ using System.Security.Principal;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Features.Sandbox.ViewModels;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core;
 using Isolarium.Core.Localization;
@@ -76,10 +77,10 @@ public sealed partial class MainWindowViewModel : ObservableObject
     private string BuildUserText()
     {
         var status = _privileges.GetStatus();
-        var role = status.IsElevated ? "Administrator"
-            : status.IsHyperVAdministrator ? "Hyper-V-Administrator"
-            : "ohne Hyper-V-Rechte";
-        return $"{_identity.UserName(WindowsIdentity.GetCurrent().Name)} · {role}";
+        var user = _identity.UserName(WindowsIdentity.GetCurrent().Name);
+        return status.IsElevated ? Loc.Format(AppStrings.Shell_UserText_Administrator, ("user", user))
+            : status.IsHyperVAdministrator ? Loc.Format(AppStrings.Shell_UserText_HyperVAdministrator, ("user", user))
+            : Loc.Format(AppStrings.Shell_UserText_NoRights, ("user", user));
     }
 
     partial void OnSelectedAreaChanged(IFeatureArea? oldValue, IFeatureArea? newValue)

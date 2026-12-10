@@ -2,6 +2,7 @@ using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using System.Windows.Threading;
+using Isolarium.App.Resources;
 
 namespace Isolarium.App.Controls;
 
@@ -73,7 +74,7 @@ public partial class ErrorBanner : UserControl
     {
         var open = DetailsToggle.IsChecked == true;
         DetailsPanel.Visibility = open ? Visibility.Visible : Visibility.Collapsed;
-        DetailsToggleText.Text = open ? "Details ausblenden" : "Details anzeigen";
+        DetailsToggleText.Text = open ? AppStrings.ErrorBanner_HideDetails : AppStrings.ErrorBanner_ShowDetails;
         DetailsChevron.Text = open ? "\uE70E" : "\uE70D";
     }
 
@@ -83,12 +84,12 @@ public partial class ErrorBanner : UserControl
         try
         {
             Clipboard.SetText(text);
-            CopiedText.Text = "In die Zwischenablage kopiert.";
+            CopiedText.Text = AppStrings.ErrorBanner_Copied;
         }
         catch (System.Runtime.InteropServices.ExternalException)
         {
             // Zwischenablage gerade von einem anderen Programm belegt.
-            CopiedText.Text = "Zwischenablage ist belegt – bitte erneut versuchen.";
+            CopiedText.Text = AppStrings.ErrorBanner_ClipboardBusy;
         }
 
         CopiedText.Visibility = Visibility.Visible;

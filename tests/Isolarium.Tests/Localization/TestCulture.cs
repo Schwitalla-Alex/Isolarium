@@ -4,7 +4,7 @@ using System.Runtime.CompilerServices;
 namespace Isolarium.Tests.Localization;
 
 /// <summary>
-/// Alle Tests laufen mit deutscher Oberflächensprache (Original der Texte), unabhängig von der Sprache des Rechners.
+/// Alle Tests laufen mit deutscher Oberflächensprache (Original der Texte) und deutschem Format, unabhängig von der Sprache des Rechners.
 /// Tests für andere Sprachen setzen die Kultur selbst über <see cref="CultureScope"/>.
 /// </summary>
 internal static class TestCulture
@@ -17,6 +17,9 @@ internal static class TestCulture
     {
         CultureInfo.DefaultThreadCurrentUICulture = German;
         CultureInfo.CurrentUICulture = German;
+        // Wie in der App folgt das Format (Zahlen, Datum) der Oberflächensprache – auch auf Rechnern mit anderer Sprache.
+        CultureInfo.DefaultThreadCurrentCulture = German;
+        CultureInfo.CurrentCulture = German;
     }
 }
 

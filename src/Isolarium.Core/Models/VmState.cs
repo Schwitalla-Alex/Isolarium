@@ -1,3 +1,5 @@
+using Isolarium.Core.Resources;
+
 namespace Isolarium.Core.Models;
 
 /// <summary>Betriebszustand einer virtuellen Maschine (vereinfachte Abbildung von Hyper-V "VMState").</summary>
@@ -32,20 +34,20 @@ public static class VmStateExtensions
         return Enum.TryParse<VmState>(text, ignoreCase: true, out var state) ? state : VmState.Other;
     }
 
-    /// <summary>Deutsche Bezeichnung für die Oberfläche.</summary>
+    /// <summary>Bezeichnung für die Oberfläche (in der Oberflächensprache).</summary>
     public static string ToDisplayText(this VmState state) => state switch
     {
-        VmState.Off => "Aus",
-        VmState.Running => "Wird ausgeführt",
-        VmState.Paused => "Angehalten",
-        VmState.Saved => "Gespeichert",
-        VmState.Starting => "Wird gestartet",
-        VmState.Stopping => "Wird beendet",
-        VmState.Saving => "Wird gespeichert",
-        VmState.Pausing => "Wird angehalten",
-        VmState.Resuming => "Wird fortgesetzt",
-        VmState.Other => "Sonstiger Zustand",
-        _ => "Unbekannt",
+        VmState.Off => CoreStrings.VmState_Off,
+        VmState.Running => CoreStrings.VmState_Running,
+        VmState.Paused => CoreStrings.VmState_Paused,
+        VmState.Saved => CoreStrings.VmState_Saved,
+        VmState.Starting => CoreStrings.VmState_Starting,
+        VmState.Stopping => CoreStrings.VmState_Stopping,
+        VmState.Saving => CoreStrings.VmState_Saving,
+        VmState.Pausing => CoreStrings.VmState_Pausing,
+        VmState.Resuming => CoreStrings.VmState_Resuming,
+        VmState.Other => CoreStrings.VmState_Other,
+        _ => CoreStrings.VmState_Unknown,
     };
 
     /// <summary>True, wenn sich der Zustand gerade ändert (Übergangszustand).</summary>

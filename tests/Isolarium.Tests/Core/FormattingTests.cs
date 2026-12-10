@@ -20,6 +20,24 @@ public class FormattingTests
         Assert.Equal("3 Tg. 02:03:04", DisplayFormat.Uptime(new TimeSpan(3, 2, 3, 4)));
     }
 
+    [Fact]
+    public void Englisch_FormatUndTexteDerOberflaechensprache()
+    {
+        using var scope = new Isolarium.Tests.Localization.CultureScope("en-US");
+        Assert.Equal("4.0 GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));
+        Assert.Equal("3 d 02:03:04", DisplayFormat.Uptime(new TimeSpan(3, 2, 3, 4)));
+        Assert.Equal("Running", VmState.Running.ToDisplayText());
+        Assert.Equal("LAN (External)", new VirtualSwitchInfo(Guid.Empty, "LAN", "External").DisplayName);
+    }
+
+    [Fact]
+    public void Deutsch_ZustandUndSwitch()
+    {
+        Assert.Equal("Wird ausgeführt", VmState.Running.ToDisplayText());
+        Assert.Equal("LAN (Extern)", new VirtualSwitchInfo(Guid.Empty, "LAN", "External").DisplayName);
+        Assert.Equal("09.12.2026 10:35:00", DisplayFormat.DateTime(new DateTime(2026, 12, 9, 10, 35, 0)));
+    }
+
     [Theory]
     [InlineData("Running", VmState.Running)]
     [InlineData("RunningCritical", VmState.Running)]

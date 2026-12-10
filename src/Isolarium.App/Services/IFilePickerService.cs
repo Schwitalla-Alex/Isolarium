@@ -1,4 +1,6 @@
 using System.IO;
+using Isolarium.App.Resources;
+using Isolarium.Core.Localization;
 
 namespace Isolarium.App.Services;
 
@@ -108,7 +110,7 @@ public static class PickedFolderResolver
             }
 
             if (string.IsNullOrEmpty(parent) || !fs.DirectoryExists(parent))
-                return new(null, $"Den Ordner „{picked}“ gibt es nicht. Bitte noch einmal auswählen.", null);
+                return new(null, Loc.Format(AppStrings.Folder_NotFound, ("path", picked)), null);
 
             // Während der Dialog offen war, neu angelegt – und inzwischen umbenannt.
             var created = CreatedDuringDialog(fs.GetSubfolders(parent), dialogOpenedUtc);
@@ -116,12 +118,11 @@ public static class PickedFolderResolver
                 return new(created[0].Path);
 
             return new(null,
-                $"Der gewählte Ordner „{Path.GetFileName(picked.TrimEnd('\\'))}“ wurde gerade umbenannt und lässt sich nicht eindeutig zuordnen. " +
-                "Bitte den Ordner noch einmal anklicken und „Ordner auswählen“ wählen.", parent);
+                Loc.Format(AppStrings.Folder_RenamedAmbiguous, ("name", Path.GetFileName(picked.TrimEnd('\\')))), parent);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            return new(null, $"Der Ordner „{picked}“ lässt sich nicht lesen: {ex.Message}", null);
+            return new(null, Loc.Format(AppStrings.Folder_Unreadable, ("path", picked), ("error", ex.Message)), null);
         }
     }
 }
