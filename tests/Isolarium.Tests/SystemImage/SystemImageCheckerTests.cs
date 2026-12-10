@@ -252,4 +252,23 @@ public class Disk2VhdLocatorTests : IDisposable
         var locator = new Disk2VhdLocator(Path.Combine(_dir, "e.json")) { CustomPath = exe };
         Assert.NotEqual(exe, locator.Find());
     }
+
+    /// <summary>
+    /// „3 Volumes, nicht 3“ las sich im Englischen wie ein Widerspruch – gemeint sind die übrigen Volumes; ohne übrige
+    /// entfällt der Zusatz ganz.
+    /// </summary>
+    [Theory]
+    [InlineData("de-DE", 3, 3, "3 Volumes anhaken, die 3 übrigen nicht – ")]
+    [InlineData("de-DE", 3, 1, "3 Volumes anhaken, das übrige nicht – ")]
+    [InlineData("de-DE", 1, 0, "1 Volume anhaken – ")]
+    [InlineData("en-US", 3, 3, "Select 3 volumes, but not the other 3 – ")]
+    [InlineData("en-US", 3, 1, "Select 3 volumes, but not the other one – ")]
+    [InlineData("en-US", 1, 0, "Select 1 volume – ")]
+    public void VolumesOk_NenntDieUebrigenVerstaendlich(string culture, int include, int exclude, string expectedStart)
+    {
+        using var _ = new Isolarium.Tests.Localization.CultureScope(culture);
+        var text = Isolarium.Core.Localization.Loc.Format(Isolarium.SystemImage.Resources.SystemImageStrings.Check_Volumes_Ok,
+            ("include", include), ("exclude", exclude));
+        Assert.StartsWith(expectedStart, text);
+    }
 }

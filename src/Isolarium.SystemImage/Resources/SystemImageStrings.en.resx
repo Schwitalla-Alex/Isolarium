@@ -40,7 +40,7 @@
     <value>Disk2vhd (Sysinternals) was not found.</value>
   </data>
   <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
-    <value>Install the Sysinternals Suite with "Install Disk2vhd (winget)", or download Disk2vhd via "Open download page" and specify it with "Choose Disk2vhd path …".</value>
+    <value>Install the Sysinternals Suite with “Install Disk2vhd (winget)”, or download Disk2vhd via “Open download page” and specify it with “Choose Disk2vhd path …”.</value>
   </data>
   <data name="Check_Signature_Title" xml:space="preserve">
     <value>Disk2vhd signature</value>
@@ -70,7 +70,7 @@
     <value>No EFI system partition found. A generation 2 VM probably cannot start from the image.</value>
   </data>
   <data name="Check_Volumes_Ok" xml:space="preserve">
-    <value>Select {include, plural, one {# volume} other {# volumes}}, not {exclude} – see list. Disk2vhd asks for the selection itself.</value>
+    <value>Select {include, plural, one {# volume} other {# volumes}}{exclude, plural, =0 {} one {, but not the other one} other {, but not the other #}} – see list. Disk2vhd asks for the selection itself.</value>
   </data>
   <data name="Check_BitLocker_Title" xml:space="preserve">
     <value>BitLocker on {drive}</value>
@@ -130,7 +130,7 @@
     <value>The file name contains invalid characters.</value>
   </data>
   <data name="Check_FileName_NotVhdx" xml:space="preserve">
-    <value>The file name must end with ".vhdx".</value>
+    <value>The file name must end with “.vhdx”.</value>
   </data>
   <data name="Check_FileName_Exists" xml:space="preserve">
     <value>This file already exists.</value>
@@ -169,7 +169,7 @@
     <value>Network share – the file system cannot be checked.</value>
   </data>
   <data name="Check_FileSystem_Unknown" xml:space="preserve">
-    <value>Unknown file system "{fileSystem}".</value>
+    <value>Unknown file system “{fileSystem}”.</value>
   </data>
   <data name="Check_Space_Title" xml:space="preserve">
     <value>Free space at the target</value>

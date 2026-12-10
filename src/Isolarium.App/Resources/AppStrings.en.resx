@@ -154,7 +154,7 @@
     <value>Copying was not possible. Please select the text and copy it yourself.</value>
   </data>
   <data name="Help_AutomationHelp" xml:space="preserve">
-    <value>General button like "New": opens a menu with About Isolarium, Report a translation error and Support Isolarium</value>
+    <value>General button like “New”: opens a menu with About Isolarium, Report a translation error and Support Isolarium</value>
   </data>
   <data name="Common_Copy" xml:space="preserve">
     <value>Copy</value>
@@ -328,7 +328,7 @@
     <value>Image path</value>
   </data>
   <data name="Overview_ImageNote" xml:space="preserve">
-    <value>The list only remembers the path. "Remove entry" leaves the file untouched; "Delete" in the toolbar deletes the file (asks first).</value>
+    <value>The list only remembers the path. “Remove entry” leaves the file untouched; “Delete” in the toolbar deletes the file (asks first).</value>
   </data>
   <data name="Vm_ProcessorText" xml:space="preserve">
     <value>{count} ({usage} usage)</value>
@@ -415,7 +415,7 @@
     <value>Checking …</value>
   </data>
   <data name="ImageItem_UsedBy" xml:space="preserve">
-    <value>Hard disk of the VM "{vm}"</value>
+    <value>Hard disk of the VM “{vm}”</value>
   </data>
   <data name="ImageItem_NotUsed" xml:space="preserve">
     <value>not used by any VM</value>
@@ -424,7 +424,7 @@
     <value>The image is still being checked.</value>
   </data>
   <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
-    <value>The file was not found. Reassign it with "Locate …" in the row or remove the entry.</value>
+    <value>The file was not found. Reassign it with “Locate …” in the row or remove the entry.</value>
   </data>
   <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
     <value>{status} – connect the drive first.</value>
@@ -613,7 +613,7 @@
     <value>No entries yet</value>
   </data>
   <data name="Overview_EmptyHint" xml:space="preserve">
-    <value>Use "+ New" to create a VM, a sandbox or a system image.</value>
+    <value>Use “+ New” to create a VM, a sandbox or a system image.</value>
   </data>
   <data name="Overview_NoSelection" xml:space="preserve">
     <value>Select an entry on the left to see its details.</value>
@@ -646,7 +646,7 @@
     <value>Start the VM</value>
   </data>
   <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
-    <value>The profile cannot be read – save it again with "Edit" or delete it.</value>
+    <value>The profile cannot be read – save it again with “Edit” or delete it.</value>
   </data>
   <data name="Overview_Start_NoSandbox" xml:space="preserve">
     <value>Windows Sandbox is not installed on this computer.</value>
@@ -655,7 +655,7 @@
     <value>Start a sandbox with this profile (checked first)</value>
   </data>
   <data name="Overview_Start_Image" xml:space="preserve">
-    <value>An image cannot be started – use "Create VM from image" to create a VM.</value>
+    <value>An image cannot be started – use “Create VM from image” to create a VM.</value>
   </data>
   <data name="Overview_SelectFirst" xml:space="preserve">
     <value>Select an entry first</value>
@@ -727,7 +727,7 @@
     <value>Turn off VM</value>
   </data>
   <data name="Overview_TurnOff_Question" xml:space="preserve">
-    <value>Do you really want to turn off the VM "{name}"?
+    <value>Do you really want to turn off the VM “{name}”?
 
 This is like pulling the plug: unsaved data in the guest operating system will be lost.</value>
   </data>
@@ -735,7 +735,7 @@ This is like pulling the plug: unsaved data in the guest operating system will b
     <value>Hard disks not completely deleted</value>
   </data>
   <data name="Overview_DeleteFailed_Text" xml:space="preserve">
-    <value>The VM "{name}" was deleted, but these files could not be removed:
+    <value>The VM “{name}” was deleted, but these files could not be removed:
 
 {files}</value>
   </data>
@@ -743,13 +743,13 @@ This is like pulling the plug: unsaved data in the guest operating system will b
     <value>Create checkpoint</value>
   </data>
   <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
-    <value>Name of the new checkpoint for "{name}":</value>
+    <value>Name of the new checkpoint for “{name}”:</value>
   </data>
   <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
     <value>Apply checkpoint</value>
   </data>
   <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
-    <value>Do you want to revert the VM "{vm}" to the checkpoint "{checkpoint}"?
+    <value>Do you want to revert the VM “{vm}” to the checkpoint “{checkpoint}”?
 
 All changes since the last checkpoint will be lost. Create a new checkpoint first if you want to keep the current state.</value>
   </data>
@@ -757,7 +757,7 @@ All changes since the last checkpoint will be lost. Create a new checkpoint firs
     <value>Delete checkpoint</value>
   </data>
   <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
-    <value>Do you want to delete the checkpoint "{checkpoint}"?
+    <value>Do you want to delete the checkpoint “{checkpoint}”?
 
 The current state of the VM is kept, but you can no longer return to this checkpoint. Child checkpoints are kept.</value>
   </data>
@@ -765,7 +765,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Delete VM</value>
   </data>
   <data name="DeleteVm_Heading" xml:space="preserve">
-    <value>Do you want to delete the VM "{name}"?</value>
+    <value>Do you want to delete the VM “{name}”?</value>
   </data>
   <data name="DeleteVm_Info" xml:space="preserve">
     <value>The VM configuration and its checkpoints will be removed from Hyper-V. This cannot be undone.</value>
@@ -903,10 +903,10 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Secure Boot</value>
   </data>
   <data name="NewVm_TemplateWindows" xml:space="preserve">
-    <value>Template "Microsoft Windows"</value>
+    <value>Template “Microsoft Windows”</value>
   </data>
   <data name="NewVm_TemplateUefi" xml:space="preserve">
-    <value>Template "Microsoft UEFI Certificate Authority" (many Linux systems)</value>
+    <value>Template “Microsoft UEFI Certificate Authority” (many Linux systems)</value>
   </data>
   <data name="NewVm_Tpm" xml:space="preserve">
     <value>Enable virtual TPM (required for Windows 11)</value>
@@ -927,7 +927,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Not connected (network adapter without switch)</value>
   </data>
   <data name="NewVm_LocationHintDefault" xml:space="preserve">
-    <value>Hyper-V default location: Hyper-V stores the configuration itself; the hard disk goes to "{folder}".</value>
+    <value>Hyper-V default location: Hyper-V stores the configuration itself; the hard disk goes to “{folder}”.</value>
   </data>
   <data name="NewVm_LocationHintCustom" xml:space="preserve">
     <value>Hyper-V creates a subfolder named after the VM in it.</value>
@@ -939,10 +939,10 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Please correct the marked entries.</value>
   </data>
   <data name="NewVm_PresetHint" xml:space="preserve">
-    <value>Values taken from "{source}". The network is deliberately off ("No network") so that the VM does not get onto the network unintentionally.</value>
+    <value>Values taken from “{source}”. The network is deliberately off (“No network”) so that the VM does not get onto the network unintentionally.</value>
   </data>
   <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
-    <value>Values taken from "{source}". The network is deliberately off ("No network") so that the VM does not get onto the network unintentionally. The guest operating system is unknown: if the VM does not start, turn off Secure Boot or, for Linux, choose the template "Microsoft UEFI CA".</value>
+    <value>Values taken from “{source}”. The network is deliberately off (“No network”) so that the VM does not get onto the network unintentionally. The guest operating system is unknown: if the VM does not start, turn off Secure Boot or, for Linux, choose the template “Microsoft UEFI CA”.</value>
   </data>
   <data name="NewVm_PickFolder" xml:space="preserve">
     <value>Choose the VM location</value>
@@ -984,7 +984,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>New sandbox</value>
   </data>
   <data name="SandboxProfile_TitleEdit" xml:space="preserve">
-    <value>Edit sandbox profile "{name}"</value>
+    <value>Edit sandbox profile “{name}”</value>
   </data>
   <data name="SandboxProfile_Intro" xml:space="preserve">
     <value>A fresh, isolated Windows environment. Everything in it is discarded when it is stopped.</value>
@@ -1029,7 +1029,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Remove shared folder {path}</value>
   </data>
   <data name="SandboxProfile_ShareDetail" xml:space="preserve">
-    <value>{kind} · on the desktop in the sandbox: "{name}"</value>
+    <value>{kind} · on the desktop in the sandbox: “{name}”</value>
   </data>
   <data name="SandboxProfile_SharesNote" xml:space="preserve">
     <value>New shared folders are always read-only. Whole drives appear as folders on the desktop; network drives are mapped via their server path.</value>
@@ -1074,7 +1074,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Files must be in a shared folder and be given with their path in the sandbox, e.g. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
   </data>
   <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
-    <value>Leave empty: "{name}" opens in File Explorer after sign-in.</value>
+    <value>Leave empty: “{name}” opens in File Explorer after sign-in.</value>
   </data>
   <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
     <value>Leave empty: nothing special happens after sign-in.</value>
@@ -1110,7 +1110,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>{errors, plural, one {# error} other {# errors}}, {warnings, plural, one {# warning} other {# warnings}} – please fix the errors; starting is blocked until then.</value>
   </data>
   <data name="SandboxProfile_NameExists" xml:space="preserve">
-    <value>A profile "{name}" already exists. Please choose another name.</value>
+    <value>A profile “{name}” already exists. Please choose another name.</value>
   </data>
   <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
     <value>You cannot rename the profile while a sandbox is running with it. Stop the sandbox first.</value>
@@ -1125,22 +1125,22 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Fix the errors in the check list first. You can still save.</value>
   </data>
   <data name="SandboxProfile_LoadFailed" xml:space="preserve">
-    <value>The profile "{name}" could not be loaded.</value>
+    <value>The profile “{name}” could not be loaded.</value>
   </data>
   <data name="SandboxProfile_SaveTitle" xml:space="preserve">
     <value>Save profile</value>
   </data>
   <data name="SandboxProfile_SaveFailed" xml:space="preserve">
-    <value>The profile "{name}" could not be saved: {error}</value>
+    <value>The profile “{name}” could not be saved: {error}</value>
   </data>
   <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
-    <value>Memory "{value}" is not possible because it is not a whole number. To fix: enter a number in MB, e.g. {example}.</value>
+    <value>Memory “{value}” is not possible because it is not a whole number. To fix: enter a number in MB, e.g. {example}.</value>
   </data>
   <data name="SandboxProfile_PickFolder" xml:space="preserve">
     <value>Share folder with the sandbox</value>
   </data>
   <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
-    <value>A sandbox is already running ("{profile}") – stop it first.</value>
+    <value>A sandbox is already running (“{profile}”) – stop it first.</value>
   </data>
   <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
     <value>A sandbox is already running (started outside this app) – stop it first.</value>
@@ -1173,13 +1173,13 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>read-only</value>
   </data>
   <data name="SandboxShare_AccessibleName" xml:space="preserve">
-    <value>{path}, {kind}, {access}, in the sandbox "{name}"</value>
+    <value>{path}, {kind}, {access}, in the sandbox “{name}”</value>
   </data>
   <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
-    <value>{path}, {kind}, {access}, in the sandbox "{name}", with error</value>
+    <value>{path}, {kind}, {access}, in the sandbox “{name}”, with error</value>
   </data>
   <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
-    <value>{path}, {kind}, {access}, in the sandbox "{name}", with warning</value>
+    <value>{path}, {kind}, {access}, in the sandbox “{name}”, with warning</value>
   </data>
   <data name="DrivePicker_Title" xml:space="preserve">
     <value>Add drive</value>
@@ -1260,7 +1260,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Everything is fine.</value>
   </data>
   <data name="AddSandboxProfile_NameExists" xml:space="preserve">
-    <value>A profile "{name}" already exists. Please enter another name.</value>
+    <value>A profile “{name}” already exists. Please enter another name.</value>
   </data>
   <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
     <value>At {size}, the file is much too large for a .wsb file.</value>
@@ -1281,7 +1281,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Windows Sandbox keeps running in the background – window closed</value>
   </data>
   <data name="Sandbox_Status_Hint" xml:space="preserve">
-    <value>Closing the window does not stop the sandbox – it keeps running in the background and uses memory. To stop it, choose "Stop".</value>
+    <value>Closing the window does not stop the sandbox – it keeps running in the background and uses memory. To stop it, choose “Stop”.</value>
   </data>
   <data name="Sandbox_Stop_Title" xml:space="preserve">
     <value>Stop sandbox</value>
@@ -1292,7 +1292,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
 The shared folder on this computer is kept.</value>
   </data>
   <data name="Sandbox_StopProfile_Question" xml:space="preserve">
-    <value>Windows Sandbox "{name}" will be stopped. All programs and changes in the sandbox will be lost.
+    <value>Windows Sandbox “{name}” will be stopped. All programs and changes in the sandbox will be lost.
 
 Shared folders on this computer are kept.</value>
   </data>
@@ -1306,15 +1306,15 @@ Details:
     <value>Start sandbox</value>
   </data>
   <data name="Sandbox_Start_Unreadable" xml:space="preserve">
-    <value>The profile "{name}" cannot be read: {error}</value>
+    <value>The profile “{name}” cannot be read: {error}</value>
   </data>
   <data name="Sandbox_Start_Errors" xml:space="preserve">
-    <value>The sandbox "{name}" cannot start like this:
+    <value>The sandbox “{name}” cannot start like this:
 
 • {list}</value>
   </data>
   <data name="Sandbox_Start_Warnings" xml:space="preserve">
-    <value>Notes on the sandbox "{name}":
+    <value>Notes on the sandbox “{name}”:
 
 • {list}
 
@@ -1327,14 +1327,14 @@ Start anyway?</value>
     <value>Delete sandbox profile</value>
   </data>
   <data name="Sandbox_Delete_Question" xml:space="preserve">
-    <value>The profile "{name}" will be deleted:
+    <value>The profile “{name}” will be deleted:
 
 {path}
 
 This cannot be undone.</value>
   </data>
   <data name="Sandbox_Delete_Failed" xml:space="preserve">
-    <value>The profile "{name}" could not be deleted: {error}</value>
+    <value>The profile “{name}” could not be deleted: {error}</value>
   </data>
   <data name="Migration_Checks" xml:space="preserve">
     <value>Checks</value>
@@ -1757,7 +1757,7 @@ Afterwards choose “Check again” here.</value>
     <value>Create VM from this image</value>
   </data>
   <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
-    <value>Opens "New VM": generation 2, this VHDX, TPM on, no network</value>
+    <value>Opens “New VM”: generation 2, this VHDX, TPM on, no network</value>
   </data>
   <data name="SystemImage_ChooseVhdx" xml:space="preserve">
     <value>Choose VHDX …</value>
@@ -1785,13 +1785,13 @@ Then a UAC prompt for the imaging process appears, and Disk2vhd opens.</value>
     <value>Understood – start</value>
   </data>
   <data name="SystemImage_Summary_Errors" xml:space="preserve">
-    <value>At least one check failed – "Start" is disabled.</value>
+    <value>At least one check failed – “Start” is disabled.</value>
   </data>
   <data name="SystemImage_Summary_Ok" xml:space="preserve">
     <value>All required checks passed.</value>
   </data>
   <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
-    <value>In Disk2vhd: select "Use Vhdx" and "Use Volume Shadow Copy", enter "{path}" as "VHD File name" ("Copy path" button), select only the volumes on the left and then choose "Create".</value>
+    <value>In Disk2vhd: select “Use Vhdx” and “Use Volume Shadow Copy”, enter “{path}” as “VHD File name” (“Copy path” button), select only the volumes on the left and then choose “Create”.</value>
   </data>
   <data name="SystemImage_ChecksFailed" xml:space="preserve">
     <value>The checks could not be run: {error}</value>
@@ -1803,13 +1803,13 @@ Then a UAC prompt for the imaging process appears, and Disk2vhd opens.</value>
     <value>Install Disk2vhd</value>
   </data>
   <data name="SystemImage_InstallMessage" xml:space="preserve">
-    <value>Disk2vhd is part of the "Sysinternals Suite" from Microsoft. It will now be installed with winget:
+    <value>Disk2vhd is part of the “Sysinternals Suite” from Microsoft. It will now be installed with winget:
 
 {command}
 
 A console window opens. If asked, please accept the source agreements there. The Disk2vhd license terms appear when Disk2vhd is started for the first time.
 
-Then choose "Check again" here.</value>
+Then choose “Check again” here.</value>
   </data>
   <data name="SystemImage_Install" xml:space="preserve">
     <value>Install</value>
@@ -1836,7 +1836,7 @@ Then choose "Check again" here.</value>
     <value>Checking the Disk2vhd signature …</value>
   </data>
   <data name="SystemImage_State_Open" xml:space="preserve">
-    <value>Disk2vhd is open – please make the settings there and choose "Create".</value>
+    <value>Disk2vhd is open – please make the settings there and choose “Create”.</value>
   </data>
   <data name="SystemImage_State_Writing" xml:space="preserve">
     <value>Disk2vhd is writing the image …</value>
@@ -1854,10 +1854,10 @@ Then choose "Check again" here.</value>
     <value>Cancelled.</value>
   </data>
   <data name="SystemImage_Done" xml:space="preserve">
-    <value>Disk2vhd has finished. The image is at "{path}" ({size}). It is complete if Disk2vhd last reported "Completed".</value>
+    <value>Disk2vhd has finished. The image is at “{path}” ({size}). It is complete if Disk2vhd last reported “Completed”.</value>
   </data>
   <data name="SystemImage_NoFile" xml:space="preserve">
-    <value>Disk2vhd was closed, but there is no file at "{path}". Was a different path entered in Disk2vhd, or was it cancelled there? You can specify a different VHDX with "Choose VHDX …".</value>
+    <value>Disk2vhd was closed, but there is no file at “{path}”. Was a different path entered in Disk2vhd, or was it cancelled there? You can specify a different VHDX with “Choose VHDX …”.</value>
   </data>
   <data name="SystemImage_CancelTitle" xml:space="preserve">
     <value>Cancel image</value>
@@ -1875,7 +1875,7 @@ Then choose "Check again" here.</value>
     <value>The image could not be added to the list: {error}</value>
   </data>
   <data name="SystemImage_StillRunning" xml:space="preserve">
-    <value>The image is still being created. Please wait until Disk2vhd has finished, or choose "Cancel" first.</value>
+    <value>The image is still being created. Please wait until Disk2vhd has finished, or choose “Cancel” first.</value>
   </data>
   <data name="SystemImage_WingetFailed" xml:space="preserve">
     <value>winget could not be started.</value>
@@ -1884,16 +1884,16 @@ Then choose "Check again" here.</value>
     <value>Add image</value>
   </data>
   <data name="ImageActions_AlreadyListed" xml:space="preserve">
-    <value>The image "{name}" is already in the list. The entry is now selected.</value>
+    <value>The image “{name}” is already in the list. The entry is now selected.</value>
   </data>
   <data name="ImageActions_LocateTitle" xml:space="preserve">
     <value>Locate image</value>
   </data>
   <data name="ImageActions_LocatePick" xml:space="preserve">
-    <value>Locate image "{name}"</value>
+    <value>Locate image “{name}”</value>
   </data>
   <data name="ImageActions_OtherEntry" xml:space="preserve">
-    <value>The file "{path}" is already in the list as a different entry. Nothing was changed.</value>
+    <value>The file “{path}” is already in the list as a different entry. Nothing was changed.</value>
   </data>
   <data name="ImageActions_ChangeFailed" xml:space="preserve">
     <value>The entry could not be changed: {error}</value>
@@ -1913,7 +1913,7 @@ Then choose "Check again" here.</value>
 {error}</value>
   </data>
   <data name="ImageActions_InUse" xml:space="preserve">
-    <value>The image "{name}" cannot be deleted because the VM "{vm}" uses it as a hard disk. To fix: first delete the VM or give it a different hard disk.</value>
+    <value>The image “{name}” cannot be deleted because the VM “{vm}” uses it as a hard disk. To fix: first delete the VM or give it a different hard disk.</value>
   </data>
   <data name="ImageActions_DeleteConfirm" xml:space="preserve">
     <value>This file will be permanently deleted (not moved to the Recycle Bin):
@@ -1927,7 +1927,7 @@ This cannot be undone.</value>
     <value>unknown</value>
   </data>
   <data name="ImageActions_DeleteFailed" xml:space="preserve">
-    <value>The file "{path}" could not be deleted: {error}</value>
+    <value>The file “{path}” could not be deleted: {error}</value>
   </data>
   <data name="NewVm_DefaultName" xml:space="preserve">
     <value>New virtual machine</value>

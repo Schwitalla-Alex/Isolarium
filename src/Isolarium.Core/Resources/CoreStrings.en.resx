@@ -91,19 +91,19 @@
     <value>The name must not end with a period.</value>
   </data>
   <data name="NewVm_Error_NameExists" xml:space="preserve">
-    <value>A VM named "{name}" already exists.</value>
+    <value>A VM named “{name}” already exists.</value>
   </data>
   <data name="NewVm_Error_PathEmpty" xml:space="preserve">
     <value>Please specify a location.</value>
   </data>
   <data name="NewVm_Error_PathNotFull" xml:space="preserve">
-    <value>Please specify a full path, for example "D:\Hyper-V".</value>
+    <value>Please specify a full path, for example “D:\Hyper-V”.</value>
   </data>
   <data name="NewVm_Error_DriveMissing" xml:space="preserve">
-    <value>The drive "{drive}" does not exist.</value>
+    <value>The drive “{drive}” does not exist.</value>
   </data>
   <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
-    <value>Your user account cannot create anything in "{folder}". Choose a different folder (for example "D:\Hyper-V"), the default location, or start the app as administrator.</value>
+    <value>Your user account cannot create anything in “{folder}”. Choose a different folder (for example “D:\Hyper-V”), the default location, or start the app as administrator.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
     <value>{field, select, startup {The memory} minimum {The minimum} other {The maximum}} must be between {min} MB and {max} MB.</value>
@@ -124,7 +124,7 @@
     <value>The size of the hard disk must be between 1 GB and {max} GB.</value>
   </data>
   <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
-    <value>The file "{path}" already exists. Please choose a different name or location, or use the existing hard disk.</value>
+    <value>The file “{path}” already exists. Please choose a different name or location, or use the existing hard disk.</value>
   </data>
   <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
     <value>Please select an existing hard disk file.</value>
@@ -133,24 +133,24 @@
     <value>The hard disk must be a .vhdx or .vhd file.</value>
   </data>
   <data name="NewVm_Error_FileNotFound" xml:space="preserve">
-    <value>The file "{path}" was not found.</value>
+    <value>The file “{path}” was not found.</value>
   </data>
   <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
     <value>Generation 2 VMs only support .vhdx files.</value>
   </data>
   <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
-    <value>"{path}" is not a .vhdx or .vhd file.</value>
+    <value>“{path}” is not a .vhdx or .vhd file.</value>
   </data>
   <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
-    <value>The additional hard disk "{path}" was not found.</value>
+    <value>The additional hard disk “{path}” was not found.</value>
   </data>
   <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
-    <value>Please select an ISO file – or choose "No installation media".</value>
+    <value>Please select an ISO file – or choose “No installation media”.</value>
   </data>
   <data name="NewVm_Error_IsoExtension" xml:space="preserve">
     <value>The installation media must be an .iso file.</value>
   </data>
   <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
-    <value>The ISO file "{path}" was not found.</value>
+    <value>The ISO file “{path}” was not found.</value>
   </data>
 </root>

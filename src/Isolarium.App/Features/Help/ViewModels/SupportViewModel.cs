@@ -22,10 +22,10 @@ public sealed partial class DonationTile(DonationMethod method) : ObservableObje
     /// <summary>Symbol aus Segoe Fluent Icons (Emoji erscheinen in WPF nur einfarbig).</summary>
     public string Glyph => Method switch
     {
-        DonationMethod.PayPal => "",
-        DonationMethod.KoFi => "",
-        DonationMethod.BankTransfer => "",
-        _ => ""
+        DonationMethod.PayPal => "\uE719",
+        DonationMethod.KoFi => "\uEC32",
+        DonationMethod.BankTransfer => "\uE825",
+        _ => "\uE8C7"
     };
 
     public string Name => Method switch
@@ -46,6 +46,12 @@ public sealed partial class DonationTile(DonationMethod method) : ObservableObje
 
     [ObservableProperty]
     public partial bool IsSelected { get; set; }
+
+    /// <summary>
+    /// Name für Screenreader: Das ItemsControl meldet jeden Eintrag über <see cref="object.ToString"/> – ohne diese
+    /// Überschreibung las die Sprachausgabe den Klassennamen vor.
+    /// </summary>
+    public override string ToString() => Name;
 }
 
 /// <summary>

@@ -72,7 +72,7 @@
     <value>Keine EFI-Systempartition gefunden. Eine VM der Generation 2 kann aus dem Abbild vermutlich nicht starten.</value>
   </data>
   <data name="Check_Volumes_Ok" xml:space="preserve">
-    <value>{include, plural, one {# Volume} other {# Volumes}} anhaken, {exclude} nicht – siehe Liste. Disk2vhd fragt die Auswahl selbst ab.</value>
+    <value>{include, plural, one {# Volume} other {# Volumes}} anhaken{exclude, plural, =0 {} one {, das übrige nicht} other {, die # übrigen nicht}} – siehe Liste. Disk2vhd fragt die Auswahl selbst ab.</value>
   </data>
   <data name="Check_BitLocker_Title" xml:space="preserve">
     <value>BitLocker auf {drive}</value>

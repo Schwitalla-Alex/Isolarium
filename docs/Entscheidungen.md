@@ -566,3 +566,29 @@ Weitere Stellen:
   übrig gebliebenen Ordner `qps-ploc` in der Ausgabe. `UiLanguage.TryGetCulture` lässt die Kultur eigens zu (keine
   vordefinierte Kultur; .NET schreibt sie „qps-Ploc“). Die Umwandlung ist dieselbe Datei für Build und Tests
   (Testprojekt mit `ISOLARIUM_PSEUDO_TEXT_ONLY`, ohne den MSBuild-Teil).
+
+## Oberflächenprüfung per UI Automation (Punkt 7)
+
+- Geprüft wurden alle Dialoge in Deutsch, Englisch und der Pseudosprache (`qps-ploc`, Prüfbau mit
+  `-p:IsolariumPseudo=true`) per UI Automation aus PowerShell: Texte, Sprache, abgeschnittene Texte und
+  Überlappungen, dazu ein Bild je Fenster über `PrintWindow` (geht auch, wenn das Fenster verdeckt ist).
+- Stolperfallen beim Prüfen:
+  - Die Menüs „+ Neu“ und „Hilfe“ erscheinen in UIA **unter dem Hauptfenster**, nicht als eigenes Fenster; die
+    Untermenü-Einträge findet man als `MenuItem` mit dem Namen aus `*_Name` (ohne Unterstrich der Zugriffstaste).
+  - Ein Kontextmenü schließt sich sofort wieder, wenn das Hauptfenster nicht im Vordergrund ist – vorher
+    `SetForegroundWindow` aufrufen.
+  - Überlappungen in Dialogen mit `ScrollViewer` sind meist nur gescrollter Inhalt unter der Knopfleiste; die
+    Breitenmessung per GDI liegt etwa 15 % über WPF.
+  - Pfade im Dateidialog über die Tastatur eintippen und den **langen** Pfad nehmen (`$env:TEMP` enthält einen
+    8.3-Kurznamen, die Autovervollständigung springt dann in einen falschen Ordner).
+  - In PowerShell sind `$p` und `$script:P` dieselbe Variable (Groß-/Kleinschreibung zählt nicht).
+- Spaltenbreiten der Übersicht: `Width="Auto"` reicht nicht – bei wenig Platz drückt das DataGrid solche Spalten auf
+  20 px zusammen. `HyperVView.FitColumnsToHeaders` setzt beim Laden eine Mindestbreite aus der Überschrift in der
+  aktuellen Sprache (+ 30 px für Rand und Sortierpfeil); „Typ“ ist `Auto` mit Mindestbreite 96, weil „Sandbox“ und
+  „Abbild“ je nach Sprache verschieden lang sind.
+- Einträge eines `ItemsControl` meldet WPF dem Screenreader über `ToString()` – Datenklassen, die dort angezeigt
+  werden, überschreiben `ToString` mit ihrem Anzeigenamen (`DonationTile`).
+- Englische Texte verwenden typografische Anführungszeichen “…” (wie die deutschen „…“). Gerade `"` bleibt nur, wo das
+  Zeichen selbst gemeint ist (Liste unzulässiger Zeichen in Namen).
+- Symbole der Schrift Segoe Fluent Icons stehen nur als Escape im Quelltext; `SourceGlyphTests` prüft das für alle
+  `.cs`-, `.xaml`- und `.resx`-Dateien (in `SupportViewModel` standen sie als unsichtbare Zeichen).

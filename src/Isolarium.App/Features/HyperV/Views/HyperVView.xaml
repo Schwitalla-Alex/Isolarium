@@ -10,6 +10,10 @@
              d:DataContext="{d:DesignInstance vm:HyperVAreaViewModel}"
              d:DesignWidth="1200" d:DesignHeight="700">
     <UserControl.Resources>
+        <!-- Textspalten der Liste: senkrecht mittig wie Name und Status -->
+        <Style x:Key="GridCellText" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
         <!-- Kopf der Detailkarte: Zustandspunkt, Typ und Name -->
         <DataTemplate x:Key="DetailHeader" DataType="{x:Type vm:EntryItemViewModel}">
             <StackPanel Margin="0,0,0,10">
@@ -347,7 +351,7 @@
                             </Style>
                         </DataGrid.RowStyle>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Type}" Width="96" SortMemberPath="Kind">
+                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Type}" Width="Auto" MinWidth="96" SortMemberPath="Kind">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:EntryItemViewModel}">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -381,11 +385,11 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Generation}" Binding="{Binding GenerationColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Cpus}" Binding="{Binding ProcessorColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Memory}" Binding="{Binding MemoryColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_CpuLoad}" Binding="{Binding CpuUsageColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Uptime}" Binding="{Binding UptimeColumn}" Width="Auto" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Generation}" Binding="{Binding GenerationColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Cpus}" Binding="{Binding ProcessorColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Memory}" Binding="{Binding MemoryColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_CpuLoad}" Binding="{Binding CpuUsageColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Uptime}" Binding="{Binding UptimeColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
                             <!-- Zeilen-Buttons: nur bei Abbildern mit fehlender Datei -->
                             <DataGridTemplateColumn Header="" Width="72" CanUserSort="False" CanUserResize="False">
                                 <DataGridTemplateColumn.CellTemplate>

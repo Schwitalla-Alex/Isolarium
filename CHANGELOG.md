@@ -20,6 +20,10 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 - Eigene Meldungen der PowerShell-Skripte (VM nicht gefunden, Datei gibt es schon, Import nicht möglich …) erscheinen in der gewählten Sprache statt immer auf Deutsch.
 - Nach einem Sprachwechsel steht „Aktualisiert um …“ sofort in der neuen Sprache; Bereich, Filter und Auswahl bleiben.
 - Eine .wsb-Datei ohne Angaben der App, deren Startbefehl nur den ersten freigegebenen Ordner öffnet, wird nicht mehr als „eigener Befehl“ angezeigt – auch nicht bei USB- oder Netzlaufwerken mit Bezeichnung.
+- Übersicht: Spalten wie „Gen.“, „CPUs“ und „Arbeitsspeicher“ werden bei schmalem Fenster nicht mehr bis zur Unkenntlichkeit zusammengedrückt (die Liste scrollt dann waagerecht), „Sandbox“ in der Spalte „Typ“ ist nicht mehr abgeschnitten, und die Zahlen stehen auf einer Höhe mit dem Namen.
+- „Isolarium unterstützen“: Screenreader lesen die Namen der Zahlungswege statt eines internen Klassennamens vor.
+- Systemabbild: Der Hinweis zu den Volumes sagt jetzt „3 Volumes anhaken, die 3 übrigen nicht“ (englisch „but not the other 3“) und lässt den Zusatz weg, wenn es keine übrigen gibt.
+- Englische Oberfläche: durchgehend typografische Anführungszeichen (“…”).
 ## [0.1.0] – 2026-12-10
 
 Erste öffentliche Fassung: Hyper-V-VMs, Windows Sandbox, Systemabbilder und die Übernahme aus VirtualBox/VMware in einer Oberfläche.

@@ -1,8 +1,10 @@
+using System.Globalization;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
+using System.Windows.Media;
 using System.Windows.Threading;
 using Isolarium.App.Features.HyperV.ViewModels;
 
@@ -34,9 +36,34 @@ public partial class HyperVView : UserControl
             _deviceDebounce.Stop();
             (DataContext as HyperVAreaViewModel)?.OnDevicesChanged();
         };
-        Loaded += (_, _) => HookDeviceMessages();
+        Loaded += (_, _) =>
+        {
+            HookDeviceMessages();
+            FitColumnsToHeaders();
+        };
         Unloaded += (_, _) => UnhookDeviceMessages();
     }
+
+    /// <summary>
+    /// Jede Spalte mindestens so breit wie ihre Überschrift in der aktuellen Sprache (plus Rand und Sortierpfeil).
+    /// Ohne Mindestbreite drückt die Liste bei wenig Platz die „Auto“-Spalten auf 20 Pixel zusammen („Gen.“, „CPUs“
+    /// verschwanden, „Arbeitsspeicher“ wurde abgeschnitten); so scrollt sie stattdessen waagerecht.
+    /// </summary>
+    private void FitColumnsToHeaders()
+    {
+        var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
+        var typeface = new Typeface(EntryGrid.FontFamily, FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
+        foreach (var column in EntryGrid.Columns)
+        {
+            if (column.Header is not string { Length: > 0 } header)
+                continue;
+            var text = new FormattedText(header, CultureInfo.CurrentUICulture, FlowDirection, typeface, EntryGrid.FontSize, Brushes.Black, dpi);
+            column.MinWidth = Math.Max(column.MinWidth, Math.Ceiling(text.WidthIncludingTrailingWhitespace) + HeaderExtraWidth);
+        }
+    }
+
+    /// <summary>Innenabstand der Spaltenüberschrift und Platz für den Sortierpfeil.</summary>
+    private const double HeaderExtraWidth = 30;
 
     /// <summary>„+ Neu ▾“: Menü unter dem Button öffnen (auch per Tastatur mit Enter oder Leertaste).</summary>
     private void OnHelpButtonClick(object sender, RoutedEventArgs e)
