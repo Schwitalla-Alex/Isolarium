@@ -30,13 +30,16 @@ public class LocalizedNamesTests
     // ---------- Checkpoint ----------
 
     [Theory]
-    [InlineData("de-DE", "Web - (09.12.2026 - 14:05:09)")]
-    [InlineData("en-US", "Web - (12/9/2026 - 2:05:09 PM)")]
-    [InlineData("en-GB", "Web - (09/12/2026 - 14:05:09)")]
+    [InlineData("de-DE", "Web - ({date} - {time})")]
+    [InlineData("en-US", "Web - ({date} - {time})")]
+    [InlineData("en-GB", "Web - ({date} - {time})")]
+    // Datum und Uhrzeit im Format der Kultur selbst (nicht als fester Text – die ICU-Daten ändern sich, z. B. U+202F vor „PM“).
     public void Checkpoint_Vorschlag_JeSprache(string culture, string expected)
     {
         using var _ = new CultureScope(culture);
-        Assert.Equal(expected, HyperVAreaViewModel.SuggestCheckpointName("Web", new DateTime(2026, 12, 9, 14, 5, 9)));
+        var when = new DateTime(2026, 12, 9, 14, 5, 9);
+        FormatText.Equal(expected.Replace("{date}", FormatText.Date(when)).Replace("{time}", FormatText.Time(when)),
+            HyperVAreaViewModel.SuggestCheckpointName("Web", when));
     }
 
     [Fact]
@@ -145,13 +148,13 @@ public class LocalizedNamesTests
     // ---------- Uhrzeit „Aktualisiert um …“ ----------
 
     [Theory]
-    [InlineData("de-DE", "Aktualisiert um 14:05:09")]
-    [InlineData("en-US", "Updated at 2:05:09 PM")]
-    [InlineData("en-GB", "Updated at 14:05:09")]
+    [InlineData("de-DE", "Aktualisiert um {time}")]
+    [InlineData("en-US", "Updated at {time}")]
+    [InlineData("en-GB", "Updated at {time}")]
     public void AktualisiertUm_FolgtDerSprache(string culture, string expected)
     {
         using var _ = new CultureScope(culture);
         var time = new DateTime(2026, 12, 9, 14, 5, 9).ToString("T", CultureInfo.CurrentCulture);
-        Assert.Equal(expected, Isolarium.Core.Localization.Loc.Format(AppStrings.Overview_LastRefresh, ("time", time)));
+        FormatText.Equal(expected.Replace("{time}", time), Isolarium.Core.Localization.Loc.Format(AppStrings.Overview_LastRefresh, ("time", time)));
     }
 }

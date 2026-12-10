@@ -600,3 +600,9 @@ Weitere Stellen:
   `Apply` gesetzte Vorgabe). Neue Schleifen mit `PeriodicTimer` o. Ä. brauchen das ebenso.
 - Pseudosprache (qps-ploc, +40 %): keine abgeschnittenen Texte in Hauptfenster, Menüs, neuer VM, Checkpoints, Sandbox,
   Import, Übernahme, Systemabbild, Über und Unterstützen; Sprachwechsel über die Statusleiste behält Auswahl und Filter.
+- Tests mit formatierten Texten (Datum, Uhrzeit, Zahlen) vergleichen über `FormatText.Equal` (Tests/Localization/
+  TestCulture.cs): Alle Leerzeichenarten (Unicode „Space Separator“, z. B. U+202F vor „PM“ oder als Tausendertrenner in
+  neueren ICU-Daten) gelten als gleich. Wo der Text aus Datum/Uhrzeit der Kultur zusammengesetzt wird (Checkpoint-
+  Vorschlag, „Aktualisiert um …“), prüft der Test nur den Rahmen und setzt `FormatText.Date/Time` der Kultur ein – so
+  bleiben die Tests auf anderen Rechnern und in der CI stabil. Texte aus Ressourcen holen Tests über den typisierten
+  Schlüssel (`MigrationStrings.Analyze_VirtualBoxSnapshotDisks`), nie über eine Suche nach dem Wortlaut.

@@ -65,7 +65,7 @@ public class LocalizationCoverageTests
                     var text = formatter.FormatMessage(value, args);
                     if (text.Contains('{') || text.Contains('}') || string.IsNullOrWhiteSpace(text))
                         problems.Add($"{set}.{culture} „{key}“ mit {n}: „{text}“");
-                    results[n] = Regex.Replace(text, @"[\d.,   ]", "");
+                    results[n] = Regex.Replace(text, @"[\d.,\s\u00A0\u202F\u2009]", "");
                 }
                 catch (Exception ex)
                 {
@@ -95,11 +95,12 @@ public class LocalizationCoverageTests
     {
         using var _ = new CultureScope(culture);
         var when = new DateTime(2026, 12, 9, 14, 5, 9);
-        Assert.Equal(gb, DisplayFormat.Bytes(4L << 30));
-        Assert.Equal(mb, DisplayFormat.Bytes(512L << 20));
-        Assert.Equal(dateTime, DisplayFormat.DateTime(when).Replace(' ', ' '));
-        Assert.Equal(time, when.ToString("T", CultureInfo.CurrentCulture).Replace(' ', ' '));
-        Assert.Equal(number, 1234567.ToString("N0", CultureInfo.CurrentCulture));
+        // Erwartete Texte stammen aus den ICU-Sprachdaten: Leerzeichenarten (U+00A0, U+202F …) gelten als gleich.
+        FormatText.Equal(gb, DisplayFormat.Bytes(4L << 30));
+        FormatText.Equal(mb, DisplayFormat.Bytes(512L << 20));
+        FormatText.Equal(dateTime, DisplayFormat.DateTime(when));
+        FormatText.Equal(time, when.ToString("T", CultureInfo.CurrentCulture));
+        FormatText.Equal(number, 1234567.ToString("N0", CultureInfo.CurrentCulture));
     }
 
     [Theory]

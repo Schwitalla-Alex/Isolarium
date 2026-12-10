@@ -23,6 +23,30 @@ internal static class TestCulture
     }
 }
 
+/// <summary>
+/// Vergleich formatierter Texte unabhängig von den ICU-Sprachdaten des Rechners: Neuere ICU-Fassungen setzen z. B. ein
+/// schmales geschütztes Leerzeichen (U+202F) vor „AM/PM“ oder als Tausendertrenner, ältere ein normales bzw. U+00A0.
+/// Alle Leerzeichenarten (Unicode-Kategorie „Space Separator“) werden vor dem Vergleich zu einem normalen Leerzeichen.
+/// </summary>
+internal static class FormatText
+{
+    public static string Spaces(string text)
+    {
+        var chars = text.ToCharArray();
+        for (var i = 0; i < chars.Length; i++)
+            if (char.GetUnicodeCategory(chars[i]) == UnicodeCategory.SpaceSeparator)
+                chars[i] = ' ';
+        return new string(chars);
+    }
+
+    /// <summary>Wie <see cref="Xunit.Assert.Equal(string, string)"/>, aber Leerzeichenarten gelten als gleich.</summary>
+    public static void Equal(string expected, string actual) => Xunit.Assert.Equal(Spaces(expected), Spaces(actual));
+
+    /// <summary>Datum („d“) und Uhrzeit („T“) im Format der aktuellen Kultur – so, wie die App sie selbst bildet.</summary>
+    public static string Date(DateTime when) => when.ToString("d", CultureInfo.CurrentCulture);
+    public static string Time(DateTime when) => when.ToString("T", CultureInfo.CurrentCulture);
+}
+
 /// <summary>Setzt Oberflächen- und Formatkultur für die Dauer eines Tests und stellt sie danach zurück.</summary>
 internal sealed class CultureScope : IDisposable
 {

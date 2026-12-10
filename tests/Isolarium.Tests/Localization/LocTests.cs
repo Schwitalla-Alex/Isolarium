@@ -1,4 +1,5 @@
 using Isolarium.Core.Localization;
+using Isolarium.Migration.Resources;
 
 namespace Isolarium.Tests.Localization;
 
@@ -51,5 +52,21 @@ public class LocTests
 
         using (new CultureScope("de-DE"))
             Assert.Equal("⁨A⁩, ⁨م⁩", Loc.List(["A", "م"]));
+    }
+
+    /// <summary>
+    /// Mehrzahl an einem echten Text der App. Der Text kommt über den typisierten Schlüssel
+    /// (<c>MigrationStrings.Analyze_VirtualBoxSnapshotDisks</c>), nie über eine Suche nach dem Wortlaut – sonst bräche der
+    /// Test bei jeder Umformulierung, und ein umbenannter Schlüssel fiele erst zur Laufzeit statt beim Bauen auf.
+    /// </summary>
+    [Theory]
+    [InlineData("de-DE", 1, "Im Ordner „Snapshots“ liegt eine Differenzplatte.")]
+    [InlineData("de-DE", 3, "Im Ordner „Snapshots“ liegen 3 Differenzplatten.")]
+    [InlineData("en-US", 1, "The “Snapshots” folder contains a differencing disk.")]
+    [InlineData("en-US", 3, "The “Snapshots” folder contains 3 differencing disks.")]
+    public void Mehrzahl_Beispiel_Differenzplatten(string culture, int count, string expected)
+    {
+        using var _ = new CultureScope(culture);
+        Assert.Equal(expected, Loc.Format(MigrationStrings.Analyze_VirtualBoxSnapshotDisks, ("count", count)));
     }
 }
