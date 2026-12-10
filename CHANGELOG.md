@@ -18,6 +18,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 - Hinweise zu Snapshots bei der Übernahme nennen Einzahl und Mehrzahl richtig („eine Differenzplatte“ statt „1 Differenzplatte(n)“).
 ### Behoben
 - **Screenshot-Modus (`--screenshot`):** Pfade im Benutzerprofil (z. B. „Speicherort“ in den Details) zeigen jetzt `C:\Users\Benutzer\…` statt des echten Profilordners; Benutzer-, Domänen-, Rechner- und Servernamen werden an jeder Stelle der Oberfläche ersetzt – auch in Tooltips, Dialogen, Fehlermeldungen, Fenstertiteln und Pfadfeldern.
+- **Details einer VM:** Bei einer ausgeschalteten VM steht unter „Prozessoren“ nur noch die Anzahl („2“ statt „2 (Auslastung –)“), ohne bekannte Konfigurationsversion nur „–“ statt „Version –“.
 - **Aktionsleiste:** bricht nicht mehr in zwei Zeilen um. Bei wenig Platz zeigen die hinteren Aktionen nur ihr Symbol (Name im Tooltip), reicht auch das nicht, stehen sie im Menü „…“; „+ Neu“ und „Hilfe“ bleiben immer voll sichtbar.
 - Tritt ein Fehler auf, während eine Fehlermeldung angezeigt wird, stürzt die App nicht mehr mit einem Stapelüberlauf ab; der weitere Fehler steht nur im Protokoll.
 - **Filter der Übersicht:** Die Auswahlknöpfe „Alle / VMs / Sandboxen / Abbilder“ richten sich nach ihrer Beschriftung und haben gleichmäßige Abstände; lange Übersetzungen berühren den nächsten Knopf nicht mehr.

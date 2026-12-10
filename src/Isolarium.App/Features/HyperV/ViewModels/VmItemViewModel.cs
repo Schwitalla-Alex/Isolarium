@@ -1,3 +1,4 @@
+using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using Isolarium.App.Resources;
 using Isolarium.Core.Formatting;
@@ -35,7 +36,8 @@ public sealed partial class VmItemViewModel : EntryItemViewModel
 
     public string MemoryStartupText => DisplayFormat.Bytes(Info.MemoryStartupBytes);
 
-    public string MemoryConfigurationText => Info.DynamicMemoryEnabled
+    public string MemoryConfigurationText => Info.MemoryStartupBytes <= 0 ? "–"
+        : Info.DynamicMemoryEnabled
         ? Loc.Format(AppStrings.Vm_MemoryDynamic, ("min", DisplayFormat.Bytes(Info.MemoryMinimumBytes)),
             ("max", DisplayFormat.Bytes(Info.MemoryMaximumBytes)), ("startup", DisplayFormat.Bytes(Info.MemoryStartupBytes)))
         : Loc.Format(AppStrings.Vm_MemoryStatic, ("startup", DisplayFormat.Bytes(Info.MemoryStartupBytes)));
@@ -46,11 +48,18 @@ public sealed partial class VmItemViewModel : EntryItemViewModel
     public string PathText => string.IsNullOrWhiteSpace(Info.Path) ? "–" : Info.Path;
     public string VersionText => string.IsNullOrWhiteSpace(Info.ConfigurationVersion) ? "–" : Info.ConfigurationVersion;
 
-    /// <summary>Prozessoren mit Auslastung für die Details, z. B. „2 (Auslastung 5 %)“.</summary>
-    public string ProcessorText => Loc.Format(AppStrings.Vm_ProcessorText, ("count", ProcessorCount), ("usage", CpuUsageText));
+    /// <summary>
+    /// Prozessoren für die Details: laufend mit Auslastung („2 (Auslastung 5 %)“), sonst nur die Anzahl – nie ein
+    /// Platzhalter im Satz („2 (Auslastung –)“).
+    /// </summary>
+    public string ProcessorText => Info.State == VmState.Running
+        ? Loc.Format(AppStrings.Vm_ProcessorText, ("count", ProcessorCount), ("usage", CpuUsageText))
+        : ProcessorCount.ToString(CultureInfo.CurrentCulture);
 
-    /// <summary>Konfigurationsversion für die Details, z. B. „Version 12.0“.</summary>
-    public string ConfigurationText => Loc.Format(AppStrings.Vm_ConfigurationVersion, ("version", VersionText));
+    /// <summary>Konfigurationsversion für die Details, z. B. „Version 12.0“; unbekannt nur „–“ (nicht „Version –“).</summary>
+    public string ConfigurationText => string.IsNullOrWhiteSpace(Info.ConfigurationVersion)
+        ? "–"
+        : Loc.Format(AppStrings.Vm_ConfigurationVersion, ("version", Info.ConfigurationVersion));
 
     public string? Notes => string.IsNullOrWhiteSpace(Info.Notes) ? null : Info.Notes;
 

@@ -325,6 +325,10 @@ Fremdpaket ein modernes Aussehen, das dem hellen oder dunklen Windows-Design fol
 
 **Stolperfallen (gefunden beim Testen):**
 
+- Fehlende Werte in den Details: „–“ steht immer allein, nie als Rest in einem Satz („2 (Auslastung –)“,
+  „Version –“). Zusammengesetzte Texte prüfen deshalb vorher, ob der Wert da ist (Prozessoren nur mit
+  Auslastung, wenn die VM läuft). `DetailPlaceholderTests` prüft alle Texte einer VM in mehreren
+  Sprachen und Zuständen auf „(–“, „–)“ und „–“ am Anfang oder Ende.
 - `ProgressBar.Value` bindet standardmäßig in beide Richtungen. Bei einer schreibgeschützten
   Eigenschaft stürzt die Bindung ab („unerwarteter Fehler“) – daher `Mode=OneWay`.
 - Mit dem Fluent-Design zeigt eine `ListView` mit `GridView` statt der Spalten nur den
