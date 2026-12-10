@@ -1,0 +1,17 @@
+<Project>
+
+  <!--
+    Kurzer Commit-Hash in der InformationalVersion (z. B. 0.1.0+2b1167e): Source Link im SDK setzt
+    SourceRevisionId auf den vollen Hash; hier wird er vor dem Anhängen auf 7 Zeichen gekürzt.
+    Ohne Git (z. B. Quellcode als ZIP) bleibt es bei der reinen Versionsnummer.
+  -->
+  <Target Name="IsolariumShortSourceRevision"
+          AfterTargets="InitializeSourceControlInformation"
+          BeforeTargets="AddSourceRevisionToInformationalVersion"
+          Condition="'$(SourceRevisionId)' != ''">
+    <PropertyGroup Condition="$(SourceRevisionId.Length) &gt; 7">
+      <SourceRevisionId>$(SourceRevisionId.Substring(0, 7))</SourceRevisionId>
+    </PropertyGroup>
+  </Target>
+
+</Project>

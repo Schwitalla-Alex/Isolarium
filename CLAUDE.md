@@ -51,6 +51,16 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
 - Nichts committen, was persönliche Daten enthält (Rechner-, Benutzer-, Server- oder
   Firmennamen, private Pfade, E-Mail-Adressen). Screenshots mit `--screenshot` aufnehmen.
 
+## Version und CHANGELOG
+
+- Semantic Versioning; die Version steht **nur** in `Directory.Build.props` (`Version`,
+  `AssemblyVersion`, `FileVersion` zusammen ändern), alles andere liest `AppInfo.Version`.
+- Patch (0.1.**x**) für Fehlerbehebungen, Minor (0.**x**.0) für neue Funktionen, Major erst ab
+  1.0 bei Änderungen, die gespeicherte Daten oder Bedienung grundlegend ändern.
+- Jede Änderung für Benutzer sofort in `CHANGELOG.md` unter `## [Unveröffentlicht]` eintragen.
+  Die Versionsnummer wird erst beim Release angehoben; Tags und Releases nur gemeinsam mit dem
+  Benutzer.
+
 ## Dokumentation pflegen
 
 - Vor größeren Änderungen `docs\Entscheidungen.md` lesen (Entscheidungen und Stolperfallen).

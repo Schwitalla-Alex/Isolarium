@@ -1,0 +1,26 @@
+# Änderungen
+
+Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fertige Versionen gibt es später unter [Releases](https://github.com/Schwitalla-Alex/Isolarium/releases).
+
+<!-- Der Abschnitt einer Version beginnt mit „## [x.y.z] – JJJJ-MM-TT“ und reicht bis zum nächsten „## [“.
+     Neue Änderungen sammeln sich unter „## [Unveröffentlicht]“; beim Release wird daraus der Abschnitt der Version.
+     Gliederung: „### Neu“, „### Geändert“, „### Behoben“, darüber ein Satz und eine kurze englische Zusammenfassung. -->
+
+## [Unveröffentlicht]
+
+## [0.1.0] – 2026-12-10
+
+Erste öffentliche Fassung: Hyper-V-VMs, Windows Sandbox, Systemabbilder und die Übernahme aus VirtualBox/VMware in einer Oberfläche.
+
+*English summary:* **First public version:** One overview list for Hyper-V VMs, Windows Sandbox profiles and system images; creating, controlling and deleting VMs; checkpoints; importing Hyper-V exports and VMs from VirtualBox/VMware; sandbox profiles as `.wsb` files with a pre-start check; VHDX system images of the running Windows with Disk2vhd; readable error messages and a privilege check at startup. The user interface is German.
+
+### Neu
+- **Übersicht:** eine Liste mit VMs, Sandbox-Profilen und Systemabbildern, Filter nach Typ, Details und Checkpoint-Baum des gewählten Eintrags, Aktualisierung alle 3 Sekunden (F5 von Hand).
+- **Neue VM:** Name, Speicherort, Generation, Arbeitsspeicher, Prozessoren, Festplatte, Netzwerk, ISO, Secure Boot, TPM und automatische Checkpoints – mit sofortiger Prüfung aller Eingaben und Windows-11-Vorgaben auf Knopfdruck.
+- **VM-Aktionen:** Starten, Herunterfahren, Ausschalten, Anhalten, Fortsetzen, Verbinden und Löschen (Festplatten nur nach ausdrücklichem Häkchen).
+- **Checkpoints:** anzeigen, erstellen, anwenden und löschen.
+- **Import:** Hyper-V-Exporte (Kopie mit neuer ID oder Registrieren an Ort und Stelle) sowie VMs aus VirtualBox und VMware mit Prüfliste und Umwandlung der Platten in VHDX (qemu-img optional).
+- **Windows Sandbox:** Profile als `.wsb`-Dateien mit Ordnern, Laufwerken, Netzwerk, Speicher und weiteren Einstellungen; Prüfung vor dem Start; Anzeige und Beenden der laufenden Sandbox in der Statusleiste.
+- **Systemabbild:** VHDX-Kopie des laufenden Windows mit Sysinternals Disk2vhd (Signaturprüfung, Vorprüfungen, Fortschritt); VM daraus ohne Netzwerk.
+- **Verständliche Fehlermeldungen** mit Details zum Kopieren und **Rechteprüfung beim Start**.
+- Helles und dunkles Windows-Design.
