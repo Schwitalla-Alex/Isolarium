@@ -18,6 +18,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 ### Behoben
 - Fehler von Hyper-V werden auch auf einem englischen oder anderssprachigen Windows erkannt (über Fehlerkennungen und -codes statt über deutsche Meldungstexte), ebenso eine schon vorhandene VM-Kennung beim Import und der Ordnername „Neuer Ordner“ im Ordnerdialog.
 - Eigene Meldungen der PowerShell-Skripte (VM nicht gefunden, Datei gibt es schon, Import nicht möglich …) erscheinen in der gewählten Sprache statt immer auf Deutsch.
+- Nach einem Sprachwechsel steht „Aktualisiert um …“ sofort in der neuen Sprache; Bereich, Filter und Auswahl bleiben.
 - Eine .wsb-Datei ohne Angaben der App, deren Startbefehl nur den ersten freigegebenen Ordner öffnet, wird nicht mehr als „eigener Befehl“ angezeigt – auch nicht bei USB- oder Netzlaufwerken mit Bezeichnung.
 ## [0.1.0] – 2026-12-10
 

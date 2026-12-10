@@ -541,3 +541,28 @@ Weitere Stellen:
 - Folge: Ein **eigener** Startbefehl, der einen Desktop-Ordner wie „Laufwerk D“ nennt, passt nach einem Sprachwechsel
   nicht mehr zum neuen Ordnernamen („Drive D“). Die Prüfung vor dem Start meldet das („liegt in keinem freigegebenen
   Ordner“); der Benutzer passt den Befehl an.
+
+## Tests der Mehrsprachigkeit und Pseudosprache
+
+- **`ResourceTests`** (seit Schritt D): jeder Satz in Deutsch und Englisch mit genau denselben Schlüsseln, keine leeren
+  Texte, gleiche Platzhalter, gültiges ICU mit „other“ und den CLDR-Kategorien jeder Sprache, Code übergibt genau die
+  Platzhalter, XAML zeigt nur Texte ohne Platzhalter.
+- **`LocalizationCoverageTests`**: jede Mehrzahl mit 0, 1, 2 und 1000 in Deutsch und Englisch (kein Fehler, keine
+  „{“ übrig, Einzahl und Mehrzahl verschieden – außer bei gleich lautenden Zweigen wie „# Fehler“); Formate je Sprache
+  (Größe, Datum, Uhrzeit, Tausender, Laufzeit); Sprachwechsel behält Bereich, Filter und Auswahl und bildet gespeicherte
+  Texte neu (`IFeatureArea.RefreshTexts`, z. B. „Aktualisiert um …“); `LocalizedNamesTests` für Vorschlagsnamen und
+  Sandbox-Ordner.
+- **Wächter gegen fest verdrahtete Texte:** C#-Zeichenketten, die nach Deutsch aussehen (Umlaute, ß, häufige Wörter),
+  und **jeder** feste Anzeigetext in XAML (Text, Content, Header, ToolTip, Title, AutomationProperties) schlagen an.
+  Begründete Ausnahmen stehen in der Liste im Test (Rückfall-Erkennung de/en, Werte von Hyper-V, Fehlerprotokoll,
+  Produktnamen, Angaben zum Entwickler im Info-Fenster – dort über „nach: AppStrings.About_Developer“, damit der Name
+  nicht im Test steht). Nicht mehr benötigte Ausnahmen meldet ein eigener Test. Der Wächter ist eine Heuristik: Ein
+  englischer Text im C#-Code fällt nur in der Pseudosprache auf.
+- **Pseudosprache `qps-ploc`:** `dotnet build -p:IsolariumPseudo=true` (nur Debug; Release bricht ab) erzeugt aus jeder
+  englischen .resx eine Pseudo-Fassung (`build\i18n\PseudoLocalization.cs`): Akzente, „[ … ]“ und mindestens 40 %
+  länger (Auffüllen mit „·“), Platzhalter, Auswahlwerte und gequotete Teile bleiben. Sie erscheint als „Pseudo
+  (qps-ploc)“ in der Sprachauswahl, Mehrzahl nach englischen Regeln (`Loc.PluralCulture`), Formate der Kultur selbst.
+  Erkennbar: Text ohne Akzente = fest verdrahtet, fehlende „]“ = abgeschnitten. Ein normaler Build löscht einen
+  übrig gebliebenen Ordner `qps-ploc` in der Ausgabe. `UiLanguage.TryGetCulture` lässt die Kultur eigens zu (keine
+  vordefinierte Kultur; .NET schreibt sie „qps-Ploc“). Die Umwandlung ist dieselbe Datei für Build und Tests
+  (Testprojekt mit `ISOLARIUM_PSEUDO_TEXT_ONLY`, ohne den MSBuild-Teil).

@@ -20,4 +20,7 @@ public interface IFeatureArea
 
     /// <summary>Wird aufgerufen, wenn ein anderer Bereich gewählt wird.</summary>
     void Deactivate();
+
+    /// <summary>Nach einem Sprachwechsel: Texte, die der Bereich gespeichert hat, in der neuen Sprache neu bilden.</summary>
+    void RefreshTexts() { }
 }

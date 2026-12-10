@@ -66,5 +66,8 @@ public static class Loc
     /// CLDR führt unter „pt“ aber die brasilianischen Regeln (0 → one), daher gelten die von pt-PT.
     /// </summary>
     public static CultureInfo PluralCulture(CultureInfo culture) =>
-        culture.Name.Equals("pt", StringComparison.OrdinalIgnoreCase) ? CultureInfo.GetCultureInfo("pt-PT") : culture;
+        culture.Name.Equals("pt", StringComparison.OrdinalIgnoreCase) ? CultureInfo.GetCultureInfo("pt-PT")
+        // Pseudosprache: Texte stammen aus dem Englischen, also englische Mehrzahlregeln.
+        : culture.Name.Equals(UiLanguage.PseudoLanguage, StringComparison.OrdinalIgnoreCase) ? CultureInfo.GetCultureInfo("en")
+        : culture;
 }

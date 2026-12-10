@@ -34,6 +34,13 @@ tests).
 - Segoe Fluent Icons glyphs are written as escapes in source (`"\uE7BA"`), never as the
   (invisible) character.
 - Keep commits small; every commit must build and pass all tests.
+- All user-visible texts live in `.resx` files (German neutral, English complete, ICU MessageFormat
+  with named placeholders). A test flags hard-coded texts. To spot untranslated or truncated texts,
+  build with the pseudo language (Debug only) and pick "Pseudo (qps-ploc)" in the language menu:
+
+  ```powershell
+  dotnet build Isolarium.slnx -p:IsolariumPseudo=true
+  ```
 
 ## Pull requests
 

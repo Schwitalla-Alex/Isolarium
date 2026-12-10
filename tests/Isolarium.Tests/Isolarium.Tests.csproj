@@ -28,4 +28,12 @@
     <Using Include="Xunit" />
   </ItemGroup>
 
+  <!-- Umwandlung der Pseudosprache (dieselbe Datei wie die Build-Aufgabe, ohne den MSBuild-Teil) -->
+  <PropertyGroup>
+    <DefineConstants>$(DefineConstants);ISOLARIUM_PSEUDO_TEXT_ONLY</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\build\i18n\PseudoLocalization.cs" Link="Localization\PseudoLocalization.cs" />
+  </ItemGroup>
+
 </Project>

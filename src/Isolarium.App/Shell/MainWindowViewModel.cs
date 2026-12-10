@@ -69,6 +69,8 @@ public sealed partial class MainWindowViewModel : ObservableObject
     /// <summary>Texte, die das ViewModel selbst bildet, nach einem Sprachwechsel neu aufbauen.</summary>
     public void RefreshTexts()
     {
+        foreach (var area in Areas)
+            area.RefreshTexts();
         UserText = BuildUserText();
         OnPropertyChanged(nameof(LanguageText));
         OnPropertyChanged(nameof(LanguageItems));

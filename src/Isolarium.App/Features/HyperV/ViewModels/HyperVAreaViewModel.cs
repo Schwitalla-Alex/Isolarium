@@ -176,6 +176,21 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     [ObservableProperty]
     public partial string? LastRefreshText { get; private set; }
 
+    private DateTime? _lastRefreshTime;
+
+    private void SetLastRefresh(DateTime time)
+    {
+        _lastRefreshTime = time;
+        LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", time.ToString("T", CultureInfo.CurrentCulture)));
+    }
+
+    /// <summary>Nach einem Sprachwechsel: Uhrzeit der letzten Aktualisierung im Format der neuen Sprache. Auswahl und Filter bleiben.</summary>
+    public void RefreshTexts()
+    {
+        if (_lastRefreshTime is { } time)
+            SetLastRefresh(time);
+    }
+
     public bool ShowEmptyHint => !IsLoading && Entries.Count == 0;
 
     // ---------------------------------------------------------------- Bereich
@@ -271,7 +286,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
             {
                 var vms = await _hyperV.GetVirtualMachinesAsync();
                 MergeVms(vms);
-                LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", DateTime.Now.ToString("T", CultureInfo.CurrentCulture)));
+                SetLastRefresh(DateTime.Now);
 
                 // Eine Fehlermeldung der automatischen Aktualisierung verschwindet, sobald es wieder klappt.
                 if (!reportErrors && ErrorMessage == _lastAutoRefreshError)

@@ -52,6 +52,45 @@
   </Target>
 
   <!--
+    Pseudosprache „qps-ploc“ für Oberflächenprüfungen: -p:IsolariumPseudo=true erzeugt aus jeder englischen Übersetzung
+    eine Pseudo-Fassung (Akzente, [Klammern], +40 %, siehe build\i18n\PseudoLocalization.cs) als eigene Sprache.
+    Nie im Release (Abbruch). Ohne den Schalter wird ein übrig gebliebener Ordner qps-ploc in der Ausgabe gelöscht,
+    damit die Pseudosprache nach einem Prüfbau nicht in der Sprachauswahl stehen bleibt.
+  -->
+  <UsingTask TaskName="CreatePseudoResources"
+             TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)build\i18n\PseudoLocalization.cs" />
+    </Task>
+  </UsingTask>
+
+  <Target Name="IsolariumPseudoResources"
+          AfterTargets="CreateManifestResourceNames;IsolariumFillTranslationGaps"
+          BeforeTargets="CoreResGen"
+          Condition="'$(IsolariumPseudo)' == 'true' and '@(EmbeddedResource)' != ''">
+    <Error Condition="'$(Configuration)' == 'Release'" Text="Die Pseudosprache (IsolariumPseudo) ist nur für Prüfbauten – nie im Release." />
+    <ItemGroup>
+      <_IsolariumEnglish Include="@(EmbeddedResource)"
+                         Condition="'%(EmbeddedResource.Extension)' == '.resx' and '%(EmbeddedResource.WithCulture)' == 'true' and '%(EmbeddedResource.Culture)' == 'en'" />
+    </ItemGroup>
+    <CreatePseudoResources EnglishResources="@(_IsolariumEnglish)"
+                           OutputDirectory="$(MSBuildProjectDirectory)\$(IntermediateOutputPath)i18n-pseudo"
+                           ProjectName="$(MSBuildProjectName)"
+                           Condition="'@(_IsolariumEnglish)' != ''">
+      <Output TaskParameter="Created" ItemName="_IsolariumPseudo" />
+    </CreatePseudoResources>
+    <ItemGroup>
+      <EmbeddedResource Include="@(_IsolariumPseudo)" />
+      <_IsolariumEnglish Remove="@(_IsolariumEnglish)" />
+    </ItemGroup>
+  </Target>
+
+  <Target Name="IsolariumRemoveStalePseudo" AfterTargets="Build" Condition="'$(IsolariumPseudo)' != 'true' and '$(OutDir)' != ''">
+    <RemoveDir Directories="$(OutDir)qps-ploc" Condition="Exists('$(OutDir)qps-ploc')" />
+  </Target>
+
+  <!--
     Typisierte Textklassen für jeden Satz Resources\<Name>Strings.resx eines Projekts (neutral Deutsch): Klasse
     <Name>Strings im Namespace <RootNamespace>.Resources, öffentlich (XAML liest sie über x:Static), Datei unter obj/.
     Übersetzungen (<Name>Strings.<kultur>.resx) bekommen keine Klasse. So braucht ein neuer Satz keinen Eintrag im csproj.

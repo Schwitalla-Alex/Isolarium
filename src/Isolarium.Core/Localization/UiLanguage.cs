@@ -23,6 +23,12 @@ public static class UiLanguage
     public const string OverrideVariable = "ISOLARIUM_UI_CULTURE";
 
     /// <summary>
+    /// Pseudosprache für Oberflächenprüfungen (nur in Prüfbauten mit -p:IsolariumPseudo=true vorhanden): Akzente,
+    /// [Klammern] und +40 % Länge. Keine vordefinierte Kultur, daher hier eigens zugelassen.
+    /// </summary>
+    public const string PseudoLanguage = "qps-ploc";
+
+    /// <summary>
     /// Vorhandene Sprachen: die neutrale Sprache plus jede Kultur, für die neben <paramref name="baseDirectory"/>
     /// ein Ordner mit <c>&lt;assemblyName&gt;.resources.dll</c> liegt. Sortiert nach Kulturname.
     /// </summary>
@@ -90,6 +96,7 @@ public static class UiLanguage
     {
         var culture = TryGetCulture(cultureName);
         if (culture == null) return cultureName;
+        if (culture.Name.Equals(PseudoLanguage, StringComparison.OrdinalIgnoreCase)) return "Pseudo (qps-ploc)";
         // Neutrales „zh“ ist hier vereinfachtes Chinesisch (wie in StudyScope) – so heißt es auch in der Auswahl
         if (culture.Name == "zh") culture = CultureInfo.GetCultureInfo("zh-Hans");
         var name = culture.NativeName;
@@ -127,6 +134,8 @@ public static class UiLanguage
     {
         try
         {
+            if (name.Equals(PseudoLanguage, StringComparison.OrdinalIgnoreCase))
+                return CultureInfo.GetCultureInfo(PseudoLanguage);
             var culture = CultureInfo.GetCultureInfo(name, predefinedOnly: true);
             return string.IsNullOrEmpty(culture.Name) ? null : culture;
         }
