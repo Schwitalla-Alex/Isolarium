@@ -29,7 +29,8 @@ public interface IUiLanguageService
 /// <summary>
 /// Umsetzung wie in StudyScope: beim Start <c>ISOLARIUM_UI_CULTURE</c> (Prüfungen) → Einstellung → Systemsprache →
 /// Englisch (<see cref="UiLanguage.Resolve"/>). Die vorhandenen Sprachen ergeben sich aus den Satellitenordnern neben
-/// der exe. Beim Start nur <see cref="UiLanguage.ApplyDefaults"/> (siehe dort), beim Umstellen <see cref="UiLanguage.Apply"/>.
+/// der exe. Anders als in StudyScope setzt der Start die Kultur ausdrücklich (<see cref="UiLanguage.Apply"/>): Unter WPF trägt der
+/// Ausführungskontext schon vor <c>OnStartup</c> eine fest gesetzte Kultur, eine bloße Vorgabe (<c>ApplyDefaults</c>) wirkte nie.
 /// </summary>
 public sealed class UiLanguageService : IUiLanguageService
 {
@@ -62,7 +63,7 @@ public sealed class UiLanguageService : IUiLanguageService
         var forced = Environment.GetEnvironmentVariable(UiLanguage.OverrideVariable);
         if (!string.IsNullOrWhiteSpace(forced))
             service.Current = UiLanguage.Resolve(forced, CultureInfo.InstalledUICulture, service._available);
-        UiLanguage.ApplyDefaults(service.Current);
+        UiLanguage.Apply(service.Current);
         return service;
     }
 

@@ -1,0 +1,10 @@
+{
+  "paypalUrl": "https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8",
+  "kofiUrl": "https://ko-fi.com/alexforchheimgmail",
+  "bankTransfer": {
+    "accountHolder": "Alexander Schwitalla",
+    "iban": "DE95 7635 1040 0008 5432 74",
+    "reference": "Spende Isolarium"
+  },
+  "cardUrl": "https://buy.stripe.com/28E4gydKtfUH2z58c39IQ00"
+}

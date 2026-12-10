@@ -1,3 +1,4 @@
+using Isolarium.App.Features.Help;
 using Isolarium.App.Features.HyperV;
 using Isolarium.App.Features.Migration;
 using Isolarium.App.Features.Sandbox;
@@ -22,6 +23,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IFileSystem, PhysicalFileSystem>();
         services.AddSingleton<IDialogService, DialogService>();
         services.AddSingleton<IFilePickerService, FilePickerService>();
+        services.AddHelp();
 
         // Hauptfenster
         services.AddSingleton<MainWindowViewModel>();

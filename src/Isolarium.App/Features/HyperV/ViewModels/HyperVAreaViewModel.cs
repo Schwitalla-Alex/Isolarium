@@ -1,3 +1,4 @@
+using Isolarium.App.Features.Help;
 using Isolarium.App.Features.Migration.Services;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
@@ -42,9 +43,10 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
 
     public HyperVAreaViewModel(IHyperVService hyperV, IDialogService dialogs, IHyperVDialogService hyperVDialogs, IVmConsoleLauncher console,
         SandboxEntryActions sandboxes, SystemImageEntryActions images, ISystemImageDialogService systemImageDialog,
-        SandboxStatusViewModel sandboxStatus, IMigrationDialogService migration, DisplayIdentity? identity = null)
+        SandboxStatusViewModel sandboxStatus, IMigrationDialogService migration, DisplayIdentity? identity = null, IHelpService? help = null)
     {
         _identity = identity ?? DisplayIdentity.Real;
+        _help = help;
         _migration = migration;
         _hyperV = hyperV;
         _dialogs = dialogs;
@@ -82,6 +84,19 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     public partial HostInfo? Host { get; private set; }
 
     private readonly DisplayIdentity _identity;
+    private readonly IHelpService? _help;
+
+    /// <summary>„Isolarium unterstützen ❤“ nur, wenn es einen Spendenweg gibt.</summary>
+    public bool CanSupport => _help?.CanSupport == true;
+
+    [RelayCommand]
+    private void ShowAbout() => _help?.ShowAbout();
+
+    [RelayCommand]
+    private void ReportTranslation() => _help?.ReportTranslation();
+
+    [RelayCommand]
+    private void ShowSupport() => _help?.ShowSupport();
 
     /// <summary>Rechnername für die Kopfzeile (im Screenshot-Modus ein Platzhalter).</summary>
     public string HostDisplayName => Host is null ? "" : _identity.ComputerName(Host.ComputerName);

@@ -5,3 +5,5 @@ This product is licensed under the Apache License, Version 2.0 (see the LICENSE 
 
 Isolarium does not ship any third-party tools. Sysinternals Disk2vhd and qemu-img (QEMU) are
 optional external programs that the user installs separately under their own licenses.
+
+Third-party libraries used by Isolarium and their licenses are listed in THIRD-PARTY-NOTICES.md.

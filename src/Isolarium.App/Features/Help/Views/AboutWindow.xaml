@@ -1,0 +1,71 @@
+<Window x:Class="Isolarium.App.Features.Help.Views.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:Isolarium.App.Resources"
+        xmlns:core="clr-namespace:Isolarium.Core;assembly=Isolarium.Core"
+        Title="{x:Static res:AppStrings.About_Title}"
+        Width="500" SizeToContent="Height" MaxHeight="760"
+        ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <!-- Aufbau wie „Über StudyScope“. Name, Ort und Kontaktadresse stehen bewusst nur hier
+         (Ausnahme für persönliche Daten, siehe CLAUDE.md) und werden nicht übersetzt. -->
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+            <TextBlock Text="&#xE946;" Style="{StaticResource IconText}" FontSize="24" VerticalAlignment="Center"
+                       Foreground="{DynamicResource AccentFillColorDefaultBrush}" />
+            <TextBlock Text="{x:Static res:AppStrings.About_Title}" Style="{StaticResource SubtitleText}" Margin="12,0,0,0" VerticalAlignment="Center" />
+        </StackPanel>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <TextBlock FontSize="16" FontWeight="SemiBold">
+                    <Run Text="{x:Static core:AppInfo.ProductName}" /><Run Text=" v" /><Run x:Name="VersionRun" />
+                </TextBlock>
+                <TextBlock Text="{x:Static res:AppStrings.About_Tagline}" TextWrapping="Wrap" Margin="0,2,0,12" />
+
+                <Border Style="{StaticResource Card}" Padding="12,10" Margin="0,0,0,12">
+                    <StackPanel>
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                            <Run Text="{x:Static res:AppStrings.About_Developer}" FontWeight="SemiBold" />
+                            <Run Text="Alexander Schwitalla (Forchheim, Oberfranken)" />
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
+                            <Run Text="{x:Static res:AppStrings.About_Features}" FontWeight="SemiBold" />
+                            <Run Text="{x:Static res:AppStrings.About_FeaturesValue}" />
+                        </TextBlock>
+                        <TextBlock TextWrapping="Wrap">
+                            <Run Text="{x:Static res:AppStrings.About_Architecture}" FontWeight="SemiBold" />
+                            <Run Text=".NET 10, WPF, MVVM, PowerShell SDK" />
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <TextBlock Text="{x:Static res:AppStrings.About_Description}" TextWrapping="Wrap" Style="{StaticResource SecondaryText}" Margin="0,0,0,12" />
+
+                <Separator Margin="0,0,0,12" />
+
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,6">
+                    <Run Text="{x:Static res:AppStrings.About_License}" FontWeight="SemiBold" />
+                    <Run Text="{x:Static res:AppStrings.About_LicensedUnder}" />
+                    <Hyperlink x:Name="LicenseLink" Click="OnLicenseClick">Apache License 2.0</Hyperlink>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,6">
+                    <Run Text="{x:Static res:AppStrings.About_Source}" FontWeight="SemiBold" />
+                    <Hyperlink x:Name="SourceLink" Click="OnSourceClick">github.com/Schwitalla-Alex/Isolarium</Hyperlink>
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap">
+                    <Run Text="{x:Static res:AppStrings.About_Contact}" FontWeight="SemiBold" />
+                    <Hyperlink x:Name="ContactLink" Click="OnContactClick">info.schwitalla@gmail.com</Hyperlink>
+                </TextBlock>
+            </StackPanel>
+        </ScrollViewer>
+
+        <Button Grid.Row="2" Content="{x:Static res:AppStrings.Common_Close}" Style="{StaticResource AccentButton}"
+                HorizontalAlignment="Right" MinWidth="100" Margin="0,20,0,0" IsDefault="True" IsCancel="True" />
+    </Grid>
+</Window>

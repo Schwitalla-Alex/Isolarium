@@ -409,3 +409,48 @@ gebauten DLLs, parallele Testklassen) reicht das Limit nicht mehr, und ein vorha
   Test einen Pool-Thread bis zu 10 s und bremst andere Tests aus.
 - Fehlschläge mit `--logger "trx;LogFileName=…"` festhalten; die Konsolenausgabe allein nennt
   den Test bei normaler Ausführlichkeit nicht zuverlässig.
+
+## Mehrsprachigkeit (aus StudyScope übernommen)
+
+Aufbau wie in StudyScope, damit beide Programme gleich gepflegt werden:
+
+- Texte in `.resx` je Projekt (`AppStrings` in Isolarium.App, `CoreStrings` in Isolarium.Core), neutral
+  **Deutsch**, Übersetzungen `<Satz>.<kultur>.resx`. Typisierte Klassen erzeugt MSBuild
+  (`StronglyTypedLanguage`, `PublicClass`), in XAML über `{x:Static res:AppStrings.Schlüssel}`.
+- **Stolperfalle WPF:** Die XAML-Übersetzung baut eine temporäre Assembly (`*_wpftmp.csproj`), bevor
+  die Ressourcen erzeugt sind – `AppStrings` fehlte dort (CS0234). Lösung im App-csproj: Ziel
+  `IsolariumResourcesBeforeMarkup` erzeugt die Ressourcen vor `MarkupCompilePass1`, und die
+  temporäre Assembly bindet `AppStrings.Designer.cs` ausdrücklich ein.
+- Werte mit Platzhaltern nur über `Loc.Format` (ICU-MessageFormat mit CLDR-Mehrzahl), nie in XAML
+  (`ResourceTests.Xaml_ShowsOnlyTextsWithoutPlaceholders`).
+- Englisch ist Rückfall: `Directory.Build.targets` + `build/i18n/FillTranslationGaps.cs` ergänzen
+  fehlende Texte weiterer Sprachen beim Build aus Englisch (wie StudyScope, Prüfbau
+  `-p:IsolariumMarkFallback=true`).
+- Sprache beim Start: `ISOLARIUM_UI_CULTURE` → `einstellungen.json` → Windows → Englisch
+  (`UiLanguage.Resolve`). **Abweichung von StudyScope:** Beim Start `Apply`, nicht nur
+  `ApplyDefaults`. Unter WPF trägt der Ausführungskontext schon vor `OnStartup` eine fest gesetzte
+  Kultur (gemessen: selbst `Task.Run` lieferte de-DE trotz Vorgabe „en“), die Vorgabe wirkte also nie.
+  Geprüft per UI Automation: Nach dem Wechsel erscheinen auch später geöffnete Dialoge in der neuen
+  Sprache.
+- **Wechsel sofort:** Das Hauptfenster ist transient; nach `LanguageChanged` baut `App` ein neues mit
+  demselben (Singleton-)ViewModel, übernimmt Lage und Größe und schließt das alte. Alles im ViewModel
+  (Auswahl, laufende Abläufe) bleibt, Texte aus XAML werden neu gelesen; Texte, die ein ViewModel
+  selbst bildet, brauchen `RefreshTexts`.
+- Jedes Fenster bekommt beim Laden `FlowDirection` und `Language` der Oberfläche (Klassen-Handler in
+  `App`), vorbereitet für Rechts-nach-links.
+- `CurrentCulture` folgt der Oberflächensprache. Die Konsolen-Codepage von `wsb.exe` deshalb über
+  `GetOEMCP()` statt `CurrentCulture.TextInfo.OEMCodePage` (bei Englisch käme sonst 437 statt 850).
+- Die Sprachwahl sitzt in der Statusleiste, weil das Menü „Hilfe“ genau drei Einträge hat.
+
+## Hilfe-Menü und Unterstützung
+
+- „Hilfe ▾“ steht am Ende der Aktionsleiste (Isolarium hat keine Menüleiste). Einträge über
+  `IHelpService`; „Isolarium unterstützen ❤“ nur, wenn `DonationOptions.Current.HasAny`.
+- Spendenwege wie StudyScope in `Support/donation.json` (eingebettet); eine Option erscheint nur mit
+  gültigen Werten (https über `ExternalUrl`, IBAN mit Modulo 97). Verwendungszweck „Spende Isolarium“.
+  `FUNDING.yml` und README nennen dieselben Adressen (Test).
+- Symbole aus Segoe Fluent Icons statt Emoji (WPF zeigt Emoji nur einfarbig).
+- „Über Isolarium“ zeigt `AppInfo.FullVersion` (mit Commit-Kennung). Name, Ort und E-Mail stehen nur
+  in `AboutWindow.xaml` (Ausnahme für persönliche Daten, siehe CLAUDE.md).
+- „Übersetzungsfehler melden“ öffnet `AppInfo.TranslationIssueUrl` – in der Adresse nur Sprachcode
+  (gefiltert) und Version.

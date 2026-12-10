@@ -5,6 +5,7 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:vm="clr-namespace:Isolarium.App.Features.HyperV.ViewModels"
              xmlns:controls="clr-namespace:Isolarium.App.Controls"
+             xmlns:res="clr-namespace:Isolarium.App.Resources"
              mc:Ignorable="d"
              d:DataContext="{d:DesignInstance vm:HyperVAreaViewModel}"
              d:DesignWidth="1200" d:DesignHeight="700">
@@ -263,6 +264,37 @@
                     <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
                     <TextBlock Text="Aktualisieren" />
                 </StackPanel>
+            </Button>
+            <Border Style="{StaticResource ToolbarSeparator}" />
+
+            <!-- Hilfe: Über Isolarium, Übersetzungsfehler melden, Isolarium unterstützen -->
+            <Button x:Name="HelpButton" Style="{StaticResource BarButton}" Click="OnHelpButtonClick"
+                    ToolTip="{x:Static res:AppStrings.Help_ToolTip}" AutomationProperties.Name="{x:Static res:AppStrings.Help_Menu}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="&#xE897;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
+                    <TextBlock Text="{x:Static res:AppStrings.Help_Menu}" />
+                    <TextBlock Text="&#xE70D;" Style="{StaticResource IconText}" FontSize="10" Margin="8,2,0,0" VerticalAlignment="Center" />
+                </StackPanel>
+                <Button.ContextMenu>
+                    <ContextMenu x:Name="HelpMenu" AutomationProperties.Name="{x:Static res:AppStrings.Help_Menu}">
+                        <MenuItem Header="{x:Static res:AppStrings.Help_About}" Command="{Binding ShowAboutCommand}">
+                            <MenuItem.Icon>
+                                <TextBlock Text="&#xE946;" Style="{StaticResource IconText}" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="{x:Static res:AppStrings.Help_ReportTranslation}" Command="{Binding ReportTranslationCommand}">
+                            <MenuItem.Icon>
+                                <TextBlock Text="&#xE8C1;" Style="{StaticResource IconText}" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                        <MenuItem Header="{x:Static res:AppStrings.Help_Support}" Command="{Binding ShowSupportCommand}"
+                                  Visibility="{Binding CanSupport, Converter={StaticResource BoolToVisibility}}">
+                            <MenuItem.Icon>
+                                <TextBlock Text="&#xEB51;" Style="{StaticResource IconText}" Foreground="{StaticResource DangerButtonBrush}" />
+                            </MenuItem.Icon>
+                        </MenuItem>
+                    </ContextMenu>
+                </Button.ContextMenu>
             </Button>
         </WrapPanel>
 

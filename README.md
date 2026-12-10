@@ -4,8 +4,10 @@ A Windows desktop app (WPF, .NET 10) that makes Hyper-V and Windows Sandbox easi
 and use on your own PC: create and manage virtual machines, checkpoints and sandbox profiles,
 import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX system image.
 
-> **Note:** The user interface is currently in **German** only. Code comments and the design
-> notes in `docs/` are German as well. Contributions for an English UI are welcome.
+> **Note:** The user interface is currently in **German**; an English translation is in progress
+> and can be chosen with the language button in the status bar. Code comments and the design
+> notes in `docs/` are German. Translation errors can be reported via **Help › Report a
+> translation error**.
 
 <!-- Screenshots: add images under docs/images/ and reference them here, e.g.
 ![Overview](docs/images/overview.png)
@@ -56,6 +58,11 @@ Start the app with --screenshot so that computer and user name show neutral plac
 - **Privilege check at startup** – without administrator rights or membership in
   "Hyper-V Administrators" the app offers to restart elevated.
 - Light and dark Windows theme (WPF Fluent).
+- **Language** – German and English (in progress); the language button in the status bar
+  switches immediately, "As system" follows Windows (unsupported languages fall back to English).
+- **Help menu** in the action bar: *About Isolarium* (version with commit hash, license,
+  source, contact), *Report a translation error* (opens a prefilled GitHub issue) and
+  *Support Isolarium ❤*.
 
 ## Requirements
 
@@ -98,7 +105,7 @@ editing.
 ## Data folder
 
 All app data lives in `%LOCALAPPDATA%\Isolarium`: sandbox profiles (`Sandbox\Profile`),
-`Sandbox\laufend.json`, the image list `systemabbilder.json`, the settings `systemabbild.json`
+`Sandbox\laufend.json`, the app settings `einstellungen.json` (language), the image list `systemabbilder.json`, the settings `systemabbild.json`
 and `uebernahme.json`, the system image run folders and the error logs (`Logs`). Temporary
 files go to `%TEMP%\Isolarium`. Delete the folder to reset the app.
 
@@ -118,6 +125,21 @@ docs\                      Design decisions and pitfalls (German)
 Why Hyper-V is accessed through PowerShell rather than WMI is explained in
 [docs/Entscheidungen.md](docs/Entscheidungen.md).
 
+## ❤️ Support Isolarium
+
+Isolarium is free open-source software under the [Apache License 2.0](LICENSE) and stays free –
+no ads, no subscription and no features that are only unlocked after a donation. If Isolarium
+helps you with Hyper-V and Windows Sandbox, I would appreciate a voluntary contribution:
+
+**[❤ Donate via PayPal](https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8)** – also by card, without a PayPal account.
+
+**[☕ Donate via Ko-fi](https://ko-fi.com/alexforchheimgmail)** – one-time or monthly.
+
+In the app, **Help › Support Isolarium ❤** shows the same links plus the bank details for a
+SEPA transfer (account holder Alexander Schwitalla, reference "Spende Isolarium", with copy
+buttons). I cannot issue donation receipts; Isolarium is not a registered charity. Bug reports
+and ideas via the [issues](https://github.com/Schwitalla-Alex/Isolarium/issues) are just as welcome.
+
 ## Contributing and security
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
@@ -126,3 +148,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
 Licensed under the [Apache License 2.0](LICENSE). Disk2vhd (Sysinternals) and qemu-img (QEMU)
 are optional external tools under their own licenses and are not shipped with Isolarium.
+Libraries used by Isolarium are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

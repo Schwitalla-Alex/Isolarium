@@ -1,0 +1,6 @@
+# Unterstützung für Isolarium – dieselben Adressen wie in src/Isolarium.Core/Support/donation.json
+# (Test: DonationOptionsTests.FundingYml_MatchesDonationJson).
+# github: bleibt auskommentiert, bis es ein GitHub-Sponsors-Profil gibt (sonst „Invalid GitHub Sponsors user“).
+# github: Schwitalla-Alex
+ko_fi: alexforchheimgmail
+custom: ["https://www.paypal.com/ncp/payment/JS8K7QTNVQGN8"]

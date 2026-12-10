@@ -29,4 +29,136 @@
     <value>Sprache der Oberfläche</value>
     <comment>Knopf in der Statusleiste</comment>
   </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Zurück</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Hilfe</value>
+    <comment>Knopf in der Aktionsleiste</comment>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>Über Isolarium, Übersetzungsfehler melden, Isolarium unterstützen</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Über Isolarium</value>
+    <comment>Menüeintrag</comment>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Übersetzungsfehler melden</value>
+    <comment>Menüeintrag; öffnet ein neues GitHub-Issue</comment>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Isolarium unterstützen ❤</value>
+    <comment>Menüeintrag</comment>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Der Browser konnte nicht geöffnet werden.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Über Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Hyper-V und Windows Sandbox einfach einrichten und bedienen.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Entwickler:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Funktionen:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Hyper-V-VMs, Windows Sandbox, Systemabbilder, Import/Übernahme</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Architektur:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Entwickelt, damit sich Hyper-V auch ohne PowerShell-Kenntnisse nutzen lässt – mit virtuellen Maschinen, Checkpoints, virtuellen Switches, Profilen für Windows Sandbox, Systemabbildern mit Disk2vhd und der Übernahme von VMs aus VirtualBox und VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Lizenz:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Lizenziert unter der</value>
+    <comment>Folgt: Link „Apache License 2.0“</comment>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Quellcode:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Kontakt / Feedback:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Isolarium unterstützen</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium ist ein freies Open-Source-Projekt unter der Apache License 2.0. Die Software bleibt kostenlos – ohne Werbung, ohne Abo und ohne Funktionen, die erst nach einer Spende freigeschaltet werden.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Wenn Ihnen Isolarium bei der Arbeit mit Hyper-V und Windows Sandbox hilft, freue ich mich über eine freiwillige Unterstützung. Sie hilft, das Programm weiterzuentwickeln und zu pflegen.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Wählen Sie, wie Sie unterstützen möchten. Bei einem Zahlungsdienst wie PayPal öffnet sich dessen Seite in Ihrem Browser; Isolarium selbst verarbeitet keine Zahlungsdaten.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Zahlungsart</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Auch mit Karte, ohne PayPal-Konto</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Einmalig oder monatlich</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Überweisung</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Bankverbindung anzeigen (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Karte / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Öffnet die Seite des Zahlungsanbieters</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Weiter</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Der Browser konnte nicht geöffnet werden. Sie können die Adresse kopieren:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Bitte tragen Sie diese Angaben im Überweisungsformular Ihrer Bank ein. Eine BIC ist innerhalb des SEPA-Raums nicht nötig.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Kontoinhaber</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Verwendungszweck</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium ist kein gemeinnütziger Verein – eine Spendenquittung kann ich daher nicht ausstellen.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Kopieren</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>{label} in die Zwischenablage kopieren</value>
+    <comment>{label} = Kontoinhaber, IBAN oder Verwendungszweck</comment>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Kopiert ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Kopieren war nicht möglich. Bitte markieren Sie den Text und kopieren Sie ihn selbst.</value>
+  </data>
 </root>

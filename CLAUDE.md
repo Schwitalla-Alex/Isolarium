@@ -50,6 +50,11 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
 - Keine Pull Requests, Releases, Issues oder Kommentare auf GitHub ohne Freigabe.
 - Nichts committen, was persönliche Daten enthält (Rechner-, Benutzer-, Server- oder
   Firmennamen, private Pfade, E-Mail-Adressen). Screenshots mit `--screenshot` aufnehmen.
+- **Einzige Ausnahme:** Name, IBAN, Verwendungszweck, Ko-fi-Name, Ort und Kontakt-E-Mail des
+  Entwicklers (wie in StudyScope) nur in `src\Isolarium.Core\Support\donation.json`,
+  `.github\FUNDING.yml`, dem Abschnitt „Support Isolarium“ der README und
+  `AboutWindow.xaml`. Überall sonst gilt das Verbot weiter (auch nicht in `.resx`, Tests,
+  Kommentaren oder Doku).
 
 ## Version und CHANGELOG
 

@@ -39,6 +39,13 @@ public partial class HyperVView : UserControl
     }
 
     /// <summary>„+ Neu ▾“: Menü unter dem Button öffnen (auch per Tastatur mit Enter oder Leertaste).</summary>
+    private void OnHelpButtonClick(object sender, RoutedEventArgs e)
+    {
+        HelpMenu.PlacementTarget = HelpButton;
+        HelpMenu.Placement = PlacementMode.Bottom;
+        HelpMenu.IsOpen = true;
+    }
+
     private void OnNewButtonClick(object sender, RoutedEventArgs e)
     {
         NewMenu.PlacementTarget = NewButton;

@@ -10,6 +10,11 @@
     <PackageReference Include="MessageFormat" Version="8.0.0" />
   </ItemGroup>
 
+  <!-- Spendenwege für „Isolarium unterstützen“ (wie in StudyScope; Ausnahme für persönliche Daten, siehe CLAUDE.md) -->
+  <ItemGroup>
+    <EmbeddedResource Include="Support\donation.json" LogicalName="Isolarium.Core.Support.donation.json" />
+  </ItemGroup>
+
   <!-- Texte: neutral Deutsch, Übersetzungen als CoreStrings.<kultur>.resx; typisierte Klasse im obj-Ordner -->
   <ItemGroup>
     <EmbeddedResource Update="Resources\CoreStrings.resx">

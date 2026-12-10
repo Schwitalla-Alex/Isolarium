@@ -8,6 +8,10 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Sprache der Oberfläche:** Knopf in der Statusleiste mit „Wie System“, Deutsch und Englisch; der Wechsel wirkt sofort, die Einstellung steht in `einstellungen.json`. Die englische Übersetzung entsteht schrittweise.
+- **Menü „Hilfe“** in der Aktionsleiste: „Über Isolarium“ (Version mit Commit-Kennung, Lizenz, Quellcode, Kontakt), „Übersetzungsfehler melden“ (öffnet ein vorausgefülltes GitHub-Issue) und „Isolarium unterstützen ❤“ (PayPal, Ko-fi, Überweisung, Karte / Google Pay / Apple Pay).
+
 ## [0.1.0] – 2026-12-10
 
 Erste öffentliche Fassung: Hyper-V-VMs, Windows Sandbox, Systemabbilder und die Übernahme aus VirtualBox/VMware in einer Oberfläche.
