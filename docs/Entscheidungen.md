@@ -485,6 +485,34 @@ Danach folgt ein Trennstrich, dann die Aktionen für den ausgewählten Eintrag (
 Aktualisieren). So sieht man sofort, was allgemein gilt und was sich auf VMs, Sandboxen und Abbilder
 bezieht. Die Tab-Reihenfolge folgt der Reihenfolge in der Leiste (Neu → Hilfe → Starten …); der
 Bildschirmleser-Hilfetext beider Knöpfe beginnt mit „Allgemeiner Knopf“.
+
+### Einzeilig bei jeder Breite und Sprache (Dezember 2026)
+
+- Die Leiste war ein `WrapPanel` und brach schon auf Englisch um („Refresh“ in der zweiten Zeile).
+  Jetzt `Isolarium.App.Controls.CompactToolbarPanel` (immer eine Zeile) in drei Stufen:
+  1. alles mit Beschriftung,
+  2. von hinten so viele Aktionen wie nötig nur als Symbol (bei 1280 px auf Englisch nur
+     „Aktualisieren“) – Tooltip bleibt, der Name kommt aus `AutomationProperties.Name` (jede Aktion
+     setzt ihn ausdrücklich, weil die Beschriftung fehlt),
+  3. reicht auch das nicht, wandern die Aktionen von hinten in das Menü „…“ (`Overview_Toolbar_More`;
+     Einträge mit Symbol, Name, Befehl, Tooltip, Gruppen durch Trennstriche).
+  „+ Neu“ und „Hilfe“ (`CompactToolbarPanel.Role="Pinned"`) bleiben immer voll sichtbar.
+- Die Beschriftung hat den Stil `ToolbarLabel`: im Kompaktmodus `Hidden` mit Breite 0, nicht
+  `Collapsed` – sonst fehlt die Zeilenhöhe und der Knopf ist niedriger als die übrigen.
+- Ausgelagerte Knöpfe setzt das Panel auf `Visibility.Hidden` (nicht per Tab, nicht für Screenreader
+  erreichbar, Messung unverändert); beim Wiedereinblenden `InvalidateProperty`, damit eine eigene
+  Sichtbarkeitsbindung („Bearbeiten“ nur bei Sandboxen) wieder gilt. `Collapsed` setzt nur die Bindung.
+- Stolperfalle beim Messen: Nach dem Umschalten von `IsCompact` gelten Knopf und Inhalt noch als
+  gemessen – `Measure` lieferte die alte Breite. Das Panel erklärt den Teilbaum deshalb für ungültig.
+  Breiten je Stufe werden zwischengespeichert (ein Sprachwechsel baut die Ansicht ohnehin neu auf).
+- Bei der Mindestbreite 960 px reichen heute in allen Sprachen (auch Pseudo) Stufe 1–2; das Menü
+  ist die Reserve für längere Sprachen und die zusätzlichen Knöpfe bei Sandbox und Abbild.
+- Tests: `CompactToolbarPanelTests` (feste Breiten), `ViewLoadTests` (Übersicht mit den
+  Ressourcen der App laden – ein fehlender Stil fiel sonst erst beim Start auf, siehe unten).
+- Ein solcher Fehler (fehlende `StaticResource`) führte zum Stapelüberlauf: Das Meldungsfenster
+  von `ShowError` lässt das Layout weiterlaufen, das warf erneut, Meldung auf Meldung. `ShowError`
+  verschachtelt sich deshalb nie; weitere Fehler stehen dann nur im Protokoll.
+
 ## Texte aller Bereiche in Ressourcen (Schritt D)
 
 - Jedes Projekt hat einen eigenen Satz `Resources\<Name>Strings.resx` (neutral Deutsch) + `.en.resx`:

@@ -564,6 +564,9 @@
   <data name="Overview_Toolbar_Refresh" xml:space="preserve">
     <value>Refresh</value>
   </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>More actions</value>
+  </data>
   <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
     <value>Reload the list (F5)</value>
   </data>

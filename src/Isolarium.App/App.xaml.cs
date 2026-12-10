@@ -149,8 +149,14 @@ public partial class App : Application
     }
 
     /// <summary>Win32-Meldungsfenster: funktioniert aus jedem Thread, auch wenn die Oberfläche hängt.</summary>
+    /// <remarks>
+    /// Nie verschachtelt: Das Meldungsfenster lässt die Oberfläche weiterlaufen (Layout, Zeichnen). Wirft dabei derselbe
+    /// Fehler erneut, käme sonst Meldung auf Meldung bis zum Stapelüberlauf. Weitere Fehler stehen dann nur im Protokoll.
+    /// </remarks>
     private static void ShowError(string message)
     {
+        if (Interlocked.Exchange(ref _showingError, 1) == 1)
+            return;
         try
         {
             MessageBox.Show(ScreenshotMasking.MaskText(message), "Isolarium", MessageBoxButton.OK, MessageBoxImage.Error);
@@ -159,5 +165,11 @@ public partial class App : Application
         {
             // Nichts mehr zu machen – der Fehler steht zumindest im Protokoll.
         }
+        finally
+        {
+            Interlocked.Exchange(ref _showingError, 0);
+        }
     }
+
+    private static int _showingError;
 }

@@ -137,6 +137,18 @@
         <Style x:Key="BarButton" TargetType="Button" BasedOn="{StaticResource ToolbarButton}">
             <Setter Property="ToolTipService.ShowOnDisabled" Value="True" />
         </Style>
+        <!-- Beschriftung einer Aktion: entfällt, wenn die Leiste zu schmal ist (nur noch Symbol mit Tooltip). Hidden mit
+             Breite 0 statt Collapsed: Die Zeilenhöhe bleibt, sonst wäre der Knopf niedriger als die übrigen. -->
+        <Style x:Key="ToolbarLabel" TargetType="TextBlock">
+            <Setter Property="Margin" Value="8,0,0,0" />
+            <Style.Triggers>
+                <Trigger Property="controls:CompactToolbarPanel.IsCompact" Value="True">
+                    <Setter Property="Visibility" Value="Hidden" />
+                    <Setter Property="Width" Value="0" />
+                    <Setter Property="Margin" Value="0" />
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </UserControl.Resources>
 
     <Grid Margin="20,16,20,12">
@@ -160,8 +172,8 @@
 
         <!-- Aktionsleiste: links die allgemeinen Knöpfe „+ Neu ▾“ und „Hilfe ▾“ (blau), nach dem Trennstrich nur Aktionen
              für den ausgewählten Eintrag. Die Reihenfolge der Elemente ist zugleich die Tab-Reihenfolge. -->
-        <WrapPanel Grid.Row="1" Margin="0,0,0,6">
-            <Button x:Name="NewButton" Style="{StaticResource AccentButton}" Padding="10,5" Margin="0,0,6,6"
+        <controls:CompactToolbarPanel Grid.Row="1" Margin="0,0,0,6">
+            <Button x:Name="NewButton" controls:CompactToolbarPanel.Role="Pinned" Style="{StaticResource AccentButton}" Padding="10,5" Margin="0,0,6,6"
                     Click="OnNewButtonClick" ToolTip="{x:Static res:AppStrings.Overview_New_ToolTip}"
                     AutomationProperties.Name="{x:Static res:AppStrings.Overview_New}" AutomationProperties.HelpText="{x:Static res:AppStrings.Overview_New_Help}">
                 <StackPanel Orientation="Horizontal">
@@ -198,7 +210,7 @@
             </Button>
 
             <!-- Hilfe: Über Isolarium, Übersetzungsfehler melden, Isolarium unterstützen – allgemeiner Knopf wie „+ Neu“ -->
-            <Button x:Name="HelpButton" Style="{StaticResource AccentButton}" Padding="10,5" Margin="0,0,6,6" Click="OnHelpButtonClick"
+            <Button x:Name="HelpButton" controls:CompactToolbarPanel.Role="Pinned" Style="{StaticResource AccentButton}" Padding="10,5" Margin="0,0,6,6" Click="OnHelpButtonClick"
                     ToolTip="{x:Static res:AppStrings.Help_ToolTip}" AutomationProperties.Name="{x:Static res:AppStrings.Help_Menu}"
                     AutomationProperties.HelpText="{x:Static res:AppStrings.Help_AutomationHelp}">
                 <StackPanel Orientation="Horizontal">
@@ -229,75 +241,81 @@
             </Button>
             <Border Style="{StaticResource ToolbarSeparator}" />
 
-            <Button Command="{Binding StartCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding StartToolTip}">
+            <Button Command="{Binding StartCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Start}" ToolTip="{Binding StartToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE768;" Style="{StaticResource IconText}" Margin="0,0,8,0" Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Start}" />
+                    <TextBlock Text="&#xE768;" Style="{StaticResource IconText}" Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Start}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding ShutDownCommand}" Style="{StaticResource BarButton}"
+            <Button Command="{Binding ShutDownCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_ShutDown}"
                     ToolTip="{x:Static res:AppStrings.Overview_Toolbar_ShutDownToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE7E8;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_ShutDown}" />
+                    <TextBlock Text="&#xE7E8;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_ShutDown}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding TurnOffCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding TurnOffToolTip}">
+            <Button Command="{Binding TurnOffCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_TurnOff}" ToolTip="{Binding TurnOffToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE71A;" Style="{StaticResource IconText}" Margin="0,0,8,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_TurnOff}" />
+                    <TextBlock Text="&#xE71A;" Style="{StaticResource IconText}" Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_TurnOff}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding PauseCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_PauseToolTip}">
+            <Button Command="{Binding PauseCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Pause}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_PauseToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE769;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Pause}" />
+                    <TextBlock Text="&#xE769;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Pause}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding ResumeCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_ResumeToolTip}">
+            <Button Command="{Binding ResumeCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Resume}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_ResumeToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE768;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Resume}" />
+                    <TextBlock Text="&#xE768;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Resume}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
             <Border Style="{StaticResource ToolbarSeparator}" />
 
-            <Button Command="{Binding ConnectCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding ConnectToolTip}">
+            <Button Command="{Binding ConnectCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Connect}" ToolTip="{Binding ConnectToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE7F4;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Connect}" />
+                    <TextBlock Text="&#xE7F4;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Connect}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
             <!-- Nur sichtbar, wenn es zum ausgewählten Typ passt -->
-            <Button Command="{Binding EditCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_EditToolTip}"
+            <Button Command="{Binding EditCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Edit}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_EditToolTip}"
                     Visibility="{Binding IsSandboxSelected, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE70F;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Edit}" />
+                    <TextBlock Text="&#xE70F;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Edit}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding CreateVmFromImageCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding CreateVmFromImageToolTip}"
+            <Button Command="{Binding CreateVmFromImageCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_CreateVmFromImage}" ToolTip="{Binding CreateVmFromImageToolTip}"
                     Visibility="{Binding IsImageSelected, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE7F8;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_CreateVmFromImage}" />
+                    <TextBlock Text="&#xE7F8;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_CreateVmFromImage}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding DeleteCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding DeleteToolTip}">
+            <Button Command="{Binding DeleteCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Delete}" ToolTip="{Binding DeleteToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE74D;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Delete}" />
+                    <TextBlock Text="&#xE74D;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Delete}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
             <Border Style="{StaticResource ToolbarSeparator}" />
 
-            <Button Command="{Binding RefreshCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_RefreshToolTip}">
+            <Button Command="{Binding RefreshCommand}" Style="{StaticResource BarButton}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Refresh}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_RefreshToolTip}">
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Refresh}" />
+                    <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Refresh}" Style="{StaticResource ToolbarLabel}" />
                 </StackPanel>
             </Button>
-        </WrapPanel>
+
+            <!-- Bei wenig Platz: die hinteren Aktionen in diesem Menü (CompactToolbarPanel blendet den Knopf sonst aus) -->
+            <Button controls:CompactToolbarPanel.Role="Overflow" Style="{StaticResource BarButton}"
+                    ToolTip="{x:Static res:AppStrings.Overview_Toolbar_More}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_More}">
+                <TextBlock Text="&#xE712;" Style="{StaticResource IconText}" />
+            </Button>
+        </controls:CompactToolbarPanel>
 
         <!-- Fehlerhinweis mit aufklappbaren Details -->
         <controls:ErrorBanner Grid.Row="2" Margin="0,0,0,12"

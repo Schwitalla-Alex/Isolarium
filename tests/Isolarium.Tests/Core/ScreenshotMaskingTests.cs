@@ -1,7 +1,6 @@
 using System.ComponentModel;
 using System.IO;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
@@ -109,27 +108,7 @@ public class ScreenshotMaskingTests
         } = "";
     }
 
-    private static void Sta(Action action)
-    {
-        Exception? error = null;
-        var thread = new Thread(() =>
-        {
-            try
-            {
-                using var _ = new CultureScope("de-DE");
-                action();
-            }
-            catch (Exception ex)
-            {
-                error = ex;
-            }
-        });
-        thread.SetApartmentState(ApartmentState.STA);
-        thread.Start();
-        thread.Join();
-        if (error is not null)
-            throw new Xunit.Sdk.XunitException("Fehler im STA-Thread: " + error);
-    }
+    private static void Sta(Action action) => StaThread.Run(action);
 
     [Fact]
     public void TextBlock_MitBindung_BleibtBeiJederAenderungMaskiert() => Sta(() =>
