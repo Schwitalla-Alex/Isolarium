@@ -2,6 +2,8 @@ using System.Globalization;
 using System.Text.RegularExpressions;
 using System.Xml;
 using System.Xml.Linq;
+using Isolarium.Core.Localization;
+using Isolarium.Migration.Resources;
 
 namespace Isolarium.Migration;
 
@@ -36,7 +38,7 @@ public static class VirtualBoxConfigReader
     {
         var root = ParseXml(xml, configPath);
         var machine = root.Descendants().FirstOrDefault(e => e.Name.LocalName == "Machine")
-                      ?? throw new MigrationException($"„{Path.GetFileName(configPath)}“ enthält keine VirtualBox-Maschine.");
+                      ?? throw new MigrationException(Loc.Format(MigrationStrings.Read_VirtualBoxNoMachine, ("file", Path.GetFileName(configPath))));
         return ReadMachine(machine, configPath, ForeignSourceKind.VirtualBox);
     }
 
@@ -69,7 +71,7 @@ public static class VirtualBoxConfigReader
                 continue;
             if (!hardDisks.TryGetValue(NormalizeUuid(uuid), out var disk))
             {
-                warnings.Add($"Eine angehängte Platte ({uuid}) steht nicht in dieser Konfiguration (vermutlich in der globalen Medienliste von VirtualBox) und wird nicht übernommen.");
+                warnings.Add(Loc.Format(MigrationStrings.Read_VirtualBoxDiskNotInConfig, ("uuid", uuid)));
                 continue;
             }
 
@@ -87,7 +89,7 @@ public static class VirtualBoxConfigReader
         if (machine.Elements().Any(e => e.Name.LocalName == "Snapshot") || machine.Attribute("currentSnapshot") is not null)
         {
             var count = machine.Descendants().Count(e => e.Name.LocalName == "Snapshot");
-            snapshots.Add(count == 1 ? "Die VM hat einen Snapshot." : $"Die VM hat {count} Snapshots.");
+            snapshots.Add(Loc.Format(MigrationStrings.Read_VirtualBoxSnapshots, ("count", count)));
         }
 
         return new ForeignVmInfo
@@ -135,7 +137,7 @@ public static class VirtualBoxConfigReader
         }
         catch (XmlException ex)
         {
-            throw new MigrationException($"„{Path.GetFileName(path)}“ ist beschädigt und lässt sich nicht lesen.", ex) { TechnicalDetails = ex.Message };
+            throw new MigrationException(Loc.Format(MigrationStrings.Read_Damaged, ("file", Path.GetFileName(path))), ex) { TechnicalDetails = ex.Message };
         }
     }
 }
@@ -246,7 +248,7 @@ public static partial class OvfReader
         static IEnumerable<XElement> Named(XElement e, string localName) => e.Descendants().Where(d => d.Name.LocalName == localName);
 
         var system = Named(root, "VirtualSystem").FirstOrDefault()
-                     ?? throw new MigrationException($"„{Path.GetFileName(ovfPath)}“ enthält keine virtuelle Maschine (VirtualSystem).");
+                     ?? throw new MigrationException(Loc.Format(MigrationStrings.Read_OvfNoSystem, ("file", Path.GetFileName(ovfPath))));
 
         var files = Named(root, "File").Where(f => Attr(f, "id") is not null)
             .ToDictionary(f => Attr(f, "id")!, f => Attr(f, "href") ?? "", StringComparer.Ordinal);
@@ -275,14 +277,14 @@ public static partial class OvfReader
                     var diskId = resource.Split('/').Last();
                     if (!diskDefs.TryGetValue(diskId, out var disk))
                     {
-                        warnings.Add($"Die Platte „{resource}“ ist in der OVF-Datei nicht beschrieben und wird nicht übernommen.");
+                        warnings.Add(Loc.Format(MigrationStrings.Read_OvfDiskNotDescribed, ("disk", resource)));
                         break;
                     }
 
                     var href = Attr(disk, "fileRef") is { } fileRef && files.TryGetValue(fileRef, out var h) ? h : null;
                     if (href is null)
                     {
-                        warnings.Add($"Zur Platte „{diskId}“ gehört keine Datei (leere Platte) – sie wird nicht übernommen.");
+                        warnings.Add(Loc.Format(MigrationStrings.Read_OvfDiskWithoutFile, ("disk", diskId)));
                         break;
                     }
 

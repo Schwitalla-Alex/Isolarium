@@ -1,0 +1,286 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>„{file}“ enthält keine VirtualBox-Maschine.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Eine angehängte Platte ({uuid}) steht nicht in dieser Konfiguration (vermutlich in der globalen Medienliste von VirtualBox) und wird nicht übernommen.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Die VM hat einen Snapshot.} other {Die VM hat # Snapshots.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>„{file}“ ist beschädigt und lässt sich nicht lesen.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>„{file}“ enthält keine virtuelle Maschine (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Die Platte „{disk}“ ist in der OVF-Datei nicht beschrieben und wird nicht übernommen.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Zur Platte „{disk}“ gehört keine Datei (leere Platte) – sie wird nicht übernommen.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>VMs und Festplatten (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Alle Dateien (*.*)|*.*</value>
+    <comment>Dateifilter: Muster nach dem | nicht ändern</comment>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Dateien vom Typ „{extension}“ werden nicht unterstützt. Möglich sind .vbox, .vmx, .ovf, .ova, .vdi, .vmdk und .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>„{file}“ ist zu groß für eine Konfigurationsdatei.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>„{file}“ lässt sich nicht lesen: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>„{file}“ ist kein gültiges OVA-Archiv.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Das Archiv enthält einen unzulässigen Pfad („{entry}“) und wird nicht entpackt.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>In „{file}“ ist keine .ovf-Datei enthalten.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>„{file}“ ließ sich nicht entpacken.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Die Kopfdaten von „{file}“ ließen sich nicht lesen: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Im Ordner „Snapshots“ liegt eine Differenzplatte.} other {Im Ordner „Snapshots“ liegen # Differenzplatten.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Laut „{file}“ hat die VM einen Snapshot.} other {Laut „{file}“ hat die VM # Snapshots.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Im Ordner liegt eine Snapshot-Platte („…-000001.vmdk“).} other {Im Ordner liegen # Snapshot-Platten („…-000001.vmdk“).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>„{path}“ gibt es schon und wird nicht überschrieben.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Unbekanntes Plattenformat.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img wurde nicht gefunden.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>„{file}“ ließ sich nicht umwandeln (qemu-img meldet Fehler {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>„{file}“ ließ sich nicht umwandeln: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>„{file}“ konnte nicht gestartet werden.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Quelle</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Hinweis zur Quelle</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Festplatten</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Festplatte fehlt</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Umwandlungswerkzeug</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Snapshots</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Quell-VM</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Zielordner</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Zieldatei</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Speicherplatz</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generation</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Gastsystem</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Nur die Festplatte „{file}“ – im selben Ordner gibt es keine passende Konfiguration (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Arbeitsspeicher, Prozessoren und Generation bitte selbst wählen.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {VirtualBox-Konfiguration} vmware {VMware-Konfiguration} other {OVF-Beschreibung}} „{file}“ gelesen: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} Arbeitsspeicher</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# Prozessor} other {# Prozessoren}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# Festplatte} other {# Festplatten}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Die Quelle enthält keine Festplatte, die übernommen werden kann.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>„{path}“ (oder eine ihrer Teildateien) gibt es nicht.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Die Dateien der VM vollständig an diesen Ort kopieren oder die Festplatte selbst auswählen.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Das Format von „{file}“ ist unbekannt und lässt sich nicht umwandeln.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>„{file}“ – zusammen {size} belegt.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>{count} Festplatten, die erste („{file}“) wird die Startfestplatte – zusammen {size} belegt.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD wird mit dem Windows-Bordmittel Convert-VHD umgewandelt.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img gefunden: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>Für VDI- und VMDK-Platten wird qemu-img gebraucht (Teil von QEMU, freie Software unter GPL-2). Es ist nicht installiert.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Mit „QEMU installieren (winget)“ installieren, die Download-Seite öffnen oder den Pfad zu qemu-img.exe wählen.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Keine Snapshots oder Differenzplatten gefunden.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>„{file}“ ist eine Differenzplatte.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>„{file}“ ist eine Differenzplatte (Elternplatte „{parent}“).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Die Quelle hat Snapshots: {hints} Würde nur die Basisplatte umgewandelt, fehlte der aktuelle Stand.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Die Snapshots zuerst in {kind, select, vmware {VMware (Snapshot-Manager → Snapshots löschen; der aktuelle Stand bleibt erhalten)} virtualbox {VirtualBox (Snapshots löschen; der aktuelle Stand bleibt erhalten)} other {der alten Software}} zusammenführen, dann erneut prüfen.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Die Quell-VM läuft vermutlich noch: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>„{file}“ ist von einem anderen Programm geöffnet</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>Sperrordner „{folder}“ vorhanden</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Die VM in VirtualBox bzw. VMware herunterfahren (nicht nur pausieren) und das Programm schließen. Bleibt ein Sperrordner (*.lck) nach dem Beenden liegen, darf er gelöscht werden.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Die Quell-VM ist im „gespeicherten Zustand“ statt heruntergefahren. Hyper-V übernimmt diesen Zustand nicht – das Gastsystem startet wie nach einem Stromausfall.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Besser: die VM in der alten Software starten, normal herunterfahren und dann erneut prüfen.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Die Quelldateien sind nicht in Benutzung.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Bitte einen Zielordner für die VHDX-Dateien wählen.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Das Laufwerk von „{folder}“ ist nicht erreichbar.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>In „{folder}“ darf dieses Konto nicht schreiben.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Einen anderen Ordner wählen, z. B. den Standardordner für Festplatten von Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (wird angelegt)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Einen anderen VM-Namen oder Zielordner wählen.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Am Ziel sind {free} frei, gebraucht werden etwa {required} (Quelle plus Reserve).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Platz schaffen oder einen anderen Zielordner wählen.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Am Ziel sind {free} frei. Die Platten in der OVF/OVA sind gepackt; ausgepackt können sie bis zu {max} belegen.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} frei, gebraucht etwa {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Eine falsche Generation ist der häufigste Grund, warum eine übernommene VM nicht startet: Generation 1 startet nur Systeme mit BIOS (MBR-Platte), Generation 2 nur Systeme mit UEFI (GPT-Platte).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Die Firmware der Quelle (BIOS oder UEFI) ist unbekannt. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Bitte unten die Generation wählen. Im Zweifel: ältere oder Linux-VMs meist Generation 1, Windows 11 immer Generation 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Firmware unbekannt – gewählt: Generation {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Startet die VM nicht, die VM löschen (Festplatte behalten) und mit der anderen Generation neu anlegen.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Die Quelle nutzt {firmware}, passend wäre Generation {suggested}; gewählt ist Generation {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → Generation {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Windows-Gast erkannt. Die {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions bzw. VMware Tools}} sollten vorher in der alten Software deinstalliert werden – in Hyper-V sind sie nutzlos und stören teils Maus und Grafik. Durch die neue virtuelle Hardware muss Windows eventuell neu aktiviert werden.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Windows-Gast erkannt („{os}“). Die {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions bzw. VMware Tools}} sollten vorher in der alten Software deinstalliert werden – in Hyper-V sind sie nutzlos und stören teils Maus und Grafik. Durch die neue virtuelle Hardware muss Windows eventuell neu aktiviert werden.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Wenn noch möglich: VM in der alten Software starten, Tools deinstallieren, herunterfahren.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-Gast erkannt. Secure Boot wird mit der Vorlage „Microsoft UEFI Certificate Authority“ vorbelegt.} other {Linux-Gast erkannt.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-Gast erkannt („{os}“). Secure Boot wird mit der Vorlage „Microsoft UEFI Certificate Authority“ vorbelegt.} other {Linux-Gast erkannt („{os}“).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Das Gastsystem ist nicht bekannt. Bei Generation 2 bitte die Secure-Boot-Vorlage im nächsten Schritt prüfen.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Das Gastsystem ist nicht bekannt („{os}“). Bei Generation 2 bitte die Secure-Boot-Vorlage im nächsten Schritt prüfen.</value>
+  </data>
+</root>

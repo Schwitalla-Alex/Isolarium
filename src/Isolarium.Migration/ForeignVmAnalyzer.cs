@@ -1,3 +1,6 @@
+using Isolarium.Core.Localization;
+using Isolarium.Migration.Resources;
+
 namespace Isolarium.Migration;
 
 /// <summary>Ergebnis der Analyse; räumt beim Dispose den temporären Ordner (entpackte .ova) auf.</summary>
@@ -21,10 +24,8 @@ public sealed class ForeignVmAnalyzer(IToolRunner tools, string tempRoot)
     /// <summary>Standard für temporäre Ordner: %TEMP%\Isolarium.</summary>
     public static string DefaultTempRoot => global::Isolarium.Core.AppDataPaths.TempRoot;
 
-    /// <summary>Dateifilter für die Dateiauswahl.</summary>
-    public const string FileFilter =
-        "VMs und Festplatten (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd" +
-        "|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Alle Dateien (*.*)|*.*";
+    /// <summary>Dateifilter für die Dateiauswahl (in der Oberflächensprache).</summary>
+    public static string FileFilter => MigrationStrings.Analyze_FileFilter;
 
     private static readonly string[] DiskExtensions = [".vdi", ".vmdk", ".vhd"];
     private static readonly string[] ConfigExtensions = [".vbox", ".vmx", ".ovf"];
@@ -45,8 +46,7 @@ public sealed class ForeignVmAnalyzer(IToolRunner tools, string tempRoot)
         {
             ".vbox" or ".vmx" or ".ovf" => ReadConfig(path),
             _ when DiskExtensions.Contains(extension) => FromDisk(path),
-            _ => throw new MigrationException(
-                $"Dateien vom Typ „{extension}“ werden nicht unterstützt. Möglich sind .vbox, .vmx, .ovf, .ova, .vdi, .vmdk und .vhd."),
+            _ => throw new MigrationException(Loc.Format(MigrationStrings.Analyze_UnsupportedType, ("extension", extension))),
         };
         return new ForeignVmAnalysis { Info = Complete(info) };
     }
@@ -70,14 +70,14 @@ public sealed class ForeignVmAnalyzer(IToolRunner tools, string tempRoot)
         {
             var info = new FileInfo(path);
             if (info.Length > 16 * 1024 * 1024)
-                throw new MigrationException($"„{info.Name}“ ist zu groß für eine Konfigurationsdatei.");
+                throw new MigrationException(Loc.Format(MigrationStrings.Analyze_ConfigTooLarge, ("file", info.Name)));
             using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
             using var reader = new StreamReader(stream);
             return reader.ReadToEnd();
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            throw new MigrationException($"„{Path.GetFileName(path)}“ lässt sich nicht lesen: {ex.Message}", ex);
+            throw new MigrationException(Loc.Format(MigrationStrings.Analyze_CannotRead, ("file", Path.GetFileName(path)), ("reason", ex.Message)), ex);
         }
     }
 
@@ -132,17 +132,17 @@ public sealed class ForeignVmAnalyzer(IToolRunner tools, string tempRoot)
             // Erst den Inhalt ansehen: keine absoluten Pfade und kein „..“ (Schutz vor Dateien außerhalb des Ordners).
             var list = await tools.RunAsync(TarPath, ["-tf", ovaPath], null, cancellationToken);
             if (list.ExitCode != 0)
-                throw new MigrationException($"„{Path.GetFileName(ovaPath)}“ ist kein gültiges OVA-Archiv.") { TechnicalDetails = list.Combined };
+                throw new MigrationException(Loc.Format(MigrationStrings.Analyze_OvaInvalid, ("file", Path.GetFileName(ovaPath)))) { TechnicalDetails = list.Combined };
             var entries = list.Output.Split('\n', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
             if (entries.FirstOrDefault(e => !IsSafeEntry(e)) is { } unsafeEntry)
-                throw new MigrationException($"Das Archiv enthält einen unzulässigen Pfad („{unsafeEntry}“) und wird nicht entpackt.");
+                throw new MigrationException(Loc.Format(MigrationStrings.Analyze_OvaUnsafePath, ("entry", unsafeEntry)));
             if (!entries.Any(e => e.EndsWith(".ovf", StringComparison.OrdinalIgnoreCase)))
-                throw new MigrationException($"In „{Path.GetFileName(ovaPath)}“ ist keine .ovf-Datei enthalten.");
+                throw new MigrationException(Loc.Format(MigrationStrings.Analyze_OvaNoOvf, ("file", Path.GetFileName(ovaPath))));
 
             Directory.CreateDirectory(temp);
             var extract = await tools.RunAsync(TarPath, ["-xf", ovaPath, "-C", temp], null, cancellationToken);
             if (extract.ExitCode != 0)
-                throw new MigrationException($"„{Path.GetFileName(ovaPath)}“ ließ sich nicht entpacken.") { TechnicalDetails = extract.Combined };
+                throw new MigrationException(Loc.Format(MigrationStrings.Analyze_OvaExtractFailed, ("file", Path.GetFileName(ovaPath)))) { TechnicalDetails = extract.Combined };
 
             var ovf = Directory.EnumerateFiles(temp, "*.ovf", SearchOption.AllDirectories).First();
             var info = OvfReader.Read(ovf, ReadText(ovf)) with { SourceFile = ovaPath };
@@ -201,7 +201,7 @@ public sealed class ForeignVmAnalyzer(IToolRunner tools, string tempRoot)
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
                 disks.Add(disk);
-                warnings.Add($"Die Kopfdaten von „{disk.FileName}“ ließen sich nicht lesen: {ex.Message}");
+                warnings.Add(Loc.Format(MigrationStrings.Analyze_HeaderUnreadable, ("file", disk.FileName), ("reason", ex.Message)));
             }
         }
 
@@ -225,7 +225,7 @@ public sealed class ForeignVmAnalyzer(IToolRunner tools, string tempRoot)
         var vboxSnapshots = SafeFiles(snapshotFolder, "*.*")
             .Count(f => DiskExtensions.Contains(Path.GetExtension(f).ToLowerInvariant()));
         if (vboxSnapshots > 0 && info.Kind is ForeignSourceKind.VirtualBox or ForeignSourceKind.DiskOnly)
-            yield return $"Im Ordner „Snapshots“ liegen {vboxSnapshots} Differenzplatte(n).";
+            yield return Loc.Format(MigrationStrings.Analyze_VirtualBoxSnapshotDisks, ("count", vboxSnapshots));
 
         // VMware: .vmsd mit Snapshot-Zahl und Platten „Name-000001.vmdk“.
         if (info.Kind is ForeignSourceKind.VMware or ForeignSourceKind.DiskOnly)
@@ -243,12 +243,12 @@ public sealed class ForeignVmAnalyzer(IToolRunner tools, string tempRoot)
                 }
 
                 if (count > 0)
-                    yield return $"Laut „{Path.GetFileName(vmsd)}“ hat die VM {count} Snapshot(s).";
+                    yield return Loc.Format(MigrationStrings.Analyze_VmsdSnapshots, ("count", count), ("file", Path.GetFileName(vmsd)));
             }
 
             var deltas = SafeFiles(folder, "*.vmdk").Count(DiskFileInspector.IsDifferencingName);
             if (deltas > 0)
-                yield return $"Im Ordner liegen {deltas} Snapshot-Platte(n) („…-000001.vmdk“).";
+                yield return Loc.Format(MigrationStrings.Analyze_VmwareSnapshotDisks, ("count", deltas));
         }
     }
 

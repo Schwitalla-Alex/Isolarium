@@ -1,7 +1,9 @@
 using System.Globalization;
 using System.Text.RegularExpressions;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Services;
+using Isolarium.Migration.Resources;
 
 namespace Isolarium.Migration;
 
@@ -41,7 +43,7 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
                 var disk = info.Disks[i];
                 var target = targets[i];
                 if (File.Exists(target))
-                    throw new MigrationException($"„{target}“ gibt es schon und wird nicht überschrieben.");
+                    throw new MigrationException(Loc.Format(MigrationStrings.Convert_TargetExists, ("path", target)));
 
                 var start = done;
                 var index = i + 1;
@@ -75,7 +77,7 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
         DiskFormat.Vmdk => "vmdk",
         DiskFormat.Vhd => "vpc",
         DiskFormat.Vhdx => "vhdx",
-        _ => throw new MigrationException("Unbekanntes Plattenformat."),
+        _ => throw new MigrationException(MigrationStrings.Convert_UnknownFormat),
     };
 
     internal static IReadOnlyList<string> QemuArguments(ForeignDisk disk, string target) =>
@@ -89,14 +91,15 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
 
     private async Task ConvertWithQemuAsync(ForeignDisk disk, string target, Action<double> report, CancellationToken cancellationToken)
     {
-        var qemu = locator.Find() ?? throw new MigrationException("qemu-img wurde nicht gefunden.");
+        var qemu = locator.Find() ?? throw new MigrationException(MigrationStrings.Convert_QemuNotFound);
         var result = await tools.RunAsync(qemu, QemuArguments(disk, target), line =>
         {
             if (ParseQemuProgress(line) is { } percent)
                 report(percent);
         }, cancellationToken);
         if (result.ExitCode != 0)
-            throw new MigrationException($"„{disk.FileName}“ ließ sich nicht umwandeln (qemu-img meldet Fehler {result.ExitCode}).")
+            throw new MigrationException(Loc.Format(MigrationStrings.Convert_QemuFailed,
+                ("file", disk.FileName), ("code", result.ExitCode.ToString(CultureInfo.InvariantCulture))))
             {
                 TechnicalDetails = result.Combined,
             };
@@ -134,7 +137,10 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
         }
         catch (HyperVException ex)
         {
-            throw new MigrationException($"„{disk.FileName}“ ließ sich nicht umwandeln: {ex.Message}", ex) { TechnicalDetails = ex.TechnicalDetails };
+            throw new MigrationException(Loc.Format(MigrationStrings.Convert_Failed, ("file", disk.FileName), ("reason", ex.Message)), ex)
+            {
+                TechnicalDetails = ex.TechnicalDetails,
+            };
         }
         finally
         {

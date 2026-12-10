@@ -1,5 +1,7 @@
 using System.Diagnostics;
 using System.Text;
+using Isolarium.Core.Localization;
+using Isolarium.Migration.Resources;
 
 namespace Isolarium.Migration;
 
@@ -40,7 +42,7 @@ public sealed class ToolRunner : IToolRunner
             startInfo.ArgumentList.Add(argument);
 
         using var process = Process.Start(startInfo)
-                            ?? throw new InvalidOperationException($"„{fileName}“ konnte nicht gestartet werden.");
+                            ?? throw new InvalidOperationException(Loc.Format(MigrationStrings.Tool_StartFailed, ("file", fileName)));
         var output = ReadLinesAsync(process.StandardOutput, onLine);
         var error = ReadLinesAsync(process.StandardError, onLine);
         try

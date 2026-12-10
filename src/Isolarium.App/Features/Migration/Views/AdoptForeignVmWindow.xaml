@@ -5,9 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:Isolarium.App.Features.Migration.ViewModels"
         xmlns:controls="clr-namespace:Isolarium.App.Controls"
+        xmlns:res="clr-namespace:Isolarium.App.Resources"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:AdoptForeignVmViewModel}"
-        Title="VM von VirtualBox oder VMware übernehmen"
+        Title="{x:Static res:AppStrings.Adopt_Title}"
         Width="820" Height="860" MinWidth="640" MinHeight="500"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
     <Grid>
@@ -18,15 +19,15 @@
 
         <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
             <StackPanel Margin="24,20,24,12">
-                <TextBlock Text="VM von VirtualBox oder VMware übernehmen" Style="{StaticResource TitleText}" Margin="0,0,0,6" />
+                <TextBlock Text="{x:Static res:AppStrings.Adopt_Title}" Style="{StaticResource TitleText}" Margin="0,0,0,6" />
                 <TextBlock Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,0,0,16"
-                           Text="Die Festplatten werden in dynamisch wachsende VHDX-Dateien umgewandelt. Die Quelldateien werden dabei nur gelesen, nie verändert. Danach öffnet sich „Neue VM“ mit den übernommenen Werten." />
+                           Text="{x:Static res:AppStrings.Adopt_Intro}" />
 
                 <!-- Analyse läuft -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12"
                         Visibility="{Binding IsAnalyzing, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel>
-                        <TextBlock Text="{Binding SourcePath, StringFormat=Quelle wird gelesen: {0}}" TextWrapping="Wrap" Margin="0,0,0,8"
+                        <TextBlock Text="{Binding ReadingText}" TextWrapping="Wrap" Margin="0,0,0,8"
                                    AutomationProperties.LiveSetting="Polite" />
                         <ProgressBar IsIndeterminate="True" Height="4" />
                     </StackPanel>
@@ -36,9 +37,9 @@
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12"
                         Visibility="{Binding ShowDetails, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel>
-                        <TextBlock Text="Quelle" Style="{StaticResource SectionHeader}" />
-                        <TextBox Text="{Binding SourcePath, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="Gewählte Datei" Margin="0,0,0,8" />
-                        <ItemsControl ItemsSource="{Binding SourceLines}" AutomationProperties.Name="Angaben zur Quelle" Focusable="False">
+                        <TextBlock Text="{x:Static res:AppStrings.Adopt_Source}" Style="{StaticResource SectionHeader}" />
+                        <TextBox Text="{Binding SourcePath, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="{x:Static res:AppStrings.Adopt_SelectedFile}" Margin="0,0,0,8" />
+                        <ItemsControl ItemsSource="{Binding SourceLines}" AutomationProperties.Name="{x:Static res:AppStrings.Adopt_SourceDetails}" Focusable="False">
                             <ItemsControl.ItemTemplate>
                                 <DataTemplate>
                                     <TextBlock Text="{Binding}" TextWrapping="Wrap" Margin="0,1,0,1" />
@@ -53,22 +54,22 @@
                         Visibility="{Binding ShowDetails, Converter={StaticResource BoolToVisibility}}"
                         IsEnabled="{Binding IsPreparing}">
                     <StackPanel>
-                        <TextBlock Text="Neue VM" Style="{StaticResource SectionHeader}" />
-                        <TextBlock Text="Name (bestimmt auch die Namen der VHDX-Dateien)" Margin="0,0,0,4" />
-                        <TextBox Text="{Binding VmName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Name der neuen VM"
+                        <TextBlock Text="{x:Static res:AppStrings.Adopt_NewVm}" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{x:Static res:AppStrings.Adopt_NameLabel}" Margin="0,0,0,4" />
+                        <TextBox Text="{Binding VmName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:AppStrings.Adopt_NameAutomation}"
                                  AutomationProperties.HelpText="{Binding VmNameError}" />
                         <TextBlock Text="{Binding VmNameError}" Style="{StaticResource FieldErrorText}" />
 
-                        <TextBlock Text="Zielordner für die VHDX-Dateien" Margin="0,12,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.Adopt_TargetFolderLabel}" Margin="0,12,0,4" />
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Content="Durchsuchen …" Command="{Binding BrowseTargetFolderCommand}" Margin="8,0,0,0" />
-                            <TextBox Text="{Binding TargetFolder, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="Zielordner" />
+                            <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowseTargetFolderCommand}" Margin="8,0,0,0" />
+                            <TextBox Text="{Binding TargetFolder, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:AppStrings.Adopt_TargetFolder}" />
                         </DockPanel>
 
-                        <TextBlock Text="Generation" Margin="0,12,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Generation}" Margin="0,12,0,4" />
                         <StackPanel Orientation="Horizontal">
-                            <RadioButton Content="Generation 1 (BIOS)" IsChecked="{Binding IsGeneration1}" GroupName="Gen" Margin="0,0,24,0" />
-                            <RadioButton Content="Generation 2 (UEFI)" IsChecked="{Binding IsGeneration2}" GroupName="Gen" />
+                            <RadioButton Content="{x:Static res:AppStrings.Adopt_Generation1}" IsChecked="{Binding IsGeneration1}" GroupName="Gen" Margin="0,0,24,0" />
+                            <RadioButton Content="{x:Static res:AppStrings.Adopt_Generation2}" IsChecked="{Binding IsGeneration2}" GroupName="Gen" />
                         </StackPanel>
                         <TextBlock Text="{Binding GenerationHint}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
                     </StackPanel>
@@ -82,29 +83,29 @@
                             <Button DockPanel.Dock="Right" Command="{Binding RefreshChecksCommand}" IsEnabled="{Binding IsPreparing}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                                    <TextBlock Text="Erneut prüfen" />
+                                    <TextBlock Text="{x:Static res:AppStrings.Adopt_Recheck}" />
                                 </StackPanel>
                             </Button>
                             <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="60" Margin="0,0,12,0" VerticalAlignment="Center"
                                          Visibility="{Binding IsChecking, Converter={StaticResource BoolToVisibility}}" />
-                            <TextBlock Text="Prüfungen vor dem Start" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
+                            <TextBlock Text="{x:Static res:AppStrings.Adopt_ChecksHeader}" Style="{StaticResource SectionHeader}" Margin="0" VerticalAlignment="Center" />
                         </DockPanel>
-                        <ItemsControl ItemsSource="{Binding Checks}" AutomationProperties.Name="Prüfungen" Focusable="False" />
+                        <ItemsControl ItemsSource="{Binding Checks}" AutomationProperties.Name="{x:Static res:AppStrings.Migration_Checks}" Focusable="False" />
                         <TextBlock Text="{Binding CheckSummary}" FontWeight="SemiBold" Margin="0,12,0,0" TextWrapping="Wrap"
                                    AutomationProperties.LiveSetting="Polite" />
 
                         <WrapPanel Margin="0,10,0,0" IsEnabled="{Binding IsPreparing}">
                             <Button Command="{Binding InstallQemuCommand}" Margin="0,0,8,6"
                                     Visibility="{Binding IsQemuMissing, Converter={StaticResource BoolToVisibility}}"
-                                    ToolTip="QEMU (enthält qemu-img) per winget installieren">
+                                    ToolTip="{x:Static res:AppStrings.Adopt_InstallQemuToolTip}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE896;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                                    <TextBlock Text="QEMU installieren (winget)" />
+                                    <TextBlock Text="{x:Static res:AppStrings.Adopt_InstallQemu}" />
                                 </StackPanel>
                             </Button>
-                            <Button Content="Download-Seite öffnen" Command="{Binding OpenDownloadPageCommand}" Margin="0,0,8,6"
+                            <Button Content="{x:Static res:AppStrings.Adopt_OpenDownloadPage}" Command="{Binding OpenDownloadPageCommand}" Margin="0,0,8,6"
                                     Visibility="{Binding IsQemuMissing, Converter={StaticResource BoolToVisibility}}" />
-                            <Button Content="qemu-img-Pfad wählen …" Command="{Binding ChooseQemuCommand}" Margin="0,0,8,6"
+                            <Button Content="{x:Static res:AppStrings.Adopt_ChooseQemu}" Command="{Binding ChooseQemuCommand}" Margin="0,0,8,6"
                                     Visibility="{Binding IsQemuMissing, Converter={StaticResource BoolToVisibility}}" />
                         </WrapPanel>
                     </StackPanel>
@@ -114,11 +115,11 @@
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12"
                         Visibility="{Binding IsConverting, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel>
-                        <TextBlock Text="Umwandlung" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{x:Static res:AppStrings.Adopt_Conversion}" Style="{StaticResource SectionHeader}" />
                         <ProgressBar Value="{Binding ProgressPercent, Mode=OneWay}" Maximum="100" Height="6" Margin="0,4,0,8"
-                                     AutomationProperties.Name="Fortschritt der Umwandlung" />
+                                     AutomationProperties.Name="{x:Static res:AppStrings.Adopt_ConversionProgress}" />
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Content="Abbrechen" Command="{Binding CancelConversionCommand}" Margin="12,0,0,0" />
+                            <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Cancel}" Command="{Binding CancelConversionCommand}" Margin="12,0,0,0" />
                             <TextBlock Text="{Binding ProgressText}" TextWrapping="Wrap" VerticalAlignment="Center"
                                        AutomationProperties.LiveSetting="Polite" />
                         </DockPanel>
@@ -135,10 +136,10 @@
                         Visibility="{Binding IsFailed, Converter={StaticResource InverseBoolToVisibility}}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE8AB;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                        <TextBlock Text="Umwandeln und VM anlegen …" />
+                        <TextBlock Text="{x:Static res:AppStrings.Adopt_Start}" />
                     </StackPanel>
                 </Button>
-                <Button Content="Schließen" Command="{Binding CloseCommand}" MinWidth="110" IsCancel="True" />
+                <Button Content="{x:Static res:AppStrings.Common_Close}" Command="{Binding CloseCommand}" MinWidth="110" IsCancel="True" />
             </StackPanel>
         </StackPanel>
     </Grid>

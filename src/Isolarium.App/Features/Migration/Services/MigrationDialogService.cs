@@ -2,6 +2,7 @@ using Isolarium.App.Features.HyperV.ViewModels;
 using Isolarium.App.Features.Migration.ViewModels;
 using Isolarium.App.Features.Migration.Views;
 using Isolarium.App.Features.SystemImage.Services;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core.Models;
 using Isolarium.Core.Services;
@@ -24,7 +25,7 @@ public sealed class MigrationDialogService(
 {
     public VirtualMachineInfo? ImportVm(HostInfo host, IReadOnlyList<VirtualSwitchInfo> switches, IReadOnlyList<string> existingVmNames)
     {
-        var folder = filePicker.PickFolder("Ordner des Hyper-V-Exports wählen (enthält „Virtual Machines“)", null);
+        var folder = filePicker.PickFolder(AppStrings.Import_PickFolder, null);
         if (folder is null)
             return null;
         var viewModel = new ImportVmViewModel(hyperV, host, switches, existingVmNames, folder);
@@ -34,7 +35,7 @@ public sealed class MigrationDialogService(
 
     public ForeignVmPreset? AdoptForeignVm(HostInfo host)
     {
-        var file = filePicker.PickFile("VM von VirtualBox oder VMware wählen", ForeignVmAnalyzer.FileFilter, null);
+        var file = filePicker.PickFile(AppStrings.Adopt_PickFile, ForeignVmAnalyzer.FileFilter, null);
         if (file is null)
             return null;
         using var viewModel = new AdoptForeignVmViewModel(analyzer, probe, converter, locator, filePicker, dialogs, shell, registry, host, file);

@@ -1,14 +1,17 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Controls;
 using Isolarium.App.Features.HyperV.ViewModels;
 using Isolarium.App.Features.SystemImage.Services;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core;
 using Isolarium.Core.Checks;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Models;
 using Isolarium.Migration;
 using Isolarium.SystemImage;
@@ -71,6 +74,9 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
 
     public string SourcePath { get; }
 
+    /// <summary>Anzeige, während die Quelle gelesen wird.</summary>
+    public string ReadingText => Loc.Format(AppStrings.Adopt_Reading, ("path", SourcePath));
+
     public event EventHandler<bool>? CloseRequested;
 
     // ---------------------------------------------------------------- Zustand
@@ -127,8 +133,8 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
 
     /// <summary>Hinweis neben der Generationsauswahl.</summary>
     public string GenerationHint => Info?.SuggestedGeneration is { } g
-        ? $"Vorgeschlagen: Generation {g} ({(Info.Firmware == FirmwareType.Efi ? "UEFI" : "BIOS")} in der Quelle)."
-        : "Die Firmware der Quelle ist unbekannt – bitte wählen. Eine falsche Generation ist der häufigste Grund, warum die VM nicht startet.";
+        ? Loc.Format(AppStrings.Adopt_GenerationHint_Suggested, ("generation", g), ("firmware", Info.Firmware == FirmwareType.Efi ? "UEFI" : "BIOS"))
+        : AppStrings.Adopt_GenerationHint_Unknown;
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(StartCommand))]
@@ -140,11 +146,11 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
     [NotifyPropertyChangedFor(nameof(CheckSummary))]
     public partial ForeignVmCheckReport? Report { get; private set; }
 
-    public string CheckSummary => IsChecking ? "Wird geprüft …"
+    public string CheckSummary => IsChecking ? AppStrings.Adopt_Checking
         : Report is null ? ""
-        : Report.HasErrors ? "Die Übernahme ist so nicht möglich – bitte die Fehler beheben."
-        : Report.Checks.Any(c => c.Status == CheckStatus.Warning) ? "Übernahme möglich – bitte die Warnungen beachten."
-        : "Alles bereit.";
+        : Report.HasErrors ? AppStrings.Adopt_Summary_Errors
+        : Report.Checks.Any(c => c.Status == CheckStatus.Warning) ? AppStrings.Adopt_Summary_Warnings
+        : AppStrings.Adopt_Summary_Ready;
 
     [ObservableProperty]
     public partial bool IsQemuMissing { get; private set; }
@@ -187,7 +193,7 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         {
-            Fail($"„{Path.GetFileName(SourcePath)}“ ließ sich nicht lesen: {ex.Message}", ex.ToString());
+            Fail(Loc.Format(AppStrings.Adopt_ReadFailed, ("file", Path.GetFileName(SourcePath)), ("reason", ex.Message)), ex.ToString());
             return;
         }
 
@@ -212,29 +218,48 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
 
     public static IEnumerable<string> Describe(ForeignVmInfo info)
     {
-        yield return "Quelle: " + info.Kind switch
+        var kind = info.Kind switch
         {
             ForeignSourceKind.VirtualBox => "VirtualBox",
             ForeignSourceKind.VMware => "VMware",
-            ForeignSourceKind.Ovf => Path.GetExtension(info.SourceFile).Equals(".ova", StringComparison.OrdinalIgnoreCase) ? "OVA-Archiv" : "OVF-Export",
-            _ => "einzelne Festplatte",
-        } + (info.ConfigFile is { } c ? $" („{Path.GetFileName(c)}“)" : "");
-        yield return "Arbeitsspeicher: " + (info.MemoryMB is { } mb ? DisplayFormat.Bytes(mb * 1024 * 1024) : "unbekannt");
-        yield return "Prozessoren: " + (info.ProcessorCount?.ToString() ?? "unbekannt");
-        yield return "Firmware: " + info.Firmware switch { FirmwareType.Efi => "UEFI", FirmwareType.Bios => "BIOS", _ => "unbekannt" };
-        yield return "Gastsystem: " + info.GuestOs switch
+            ForeignSourceKind.Ovf => Path.GetExtension(info.SourceFile).Equals(".ova", StringComparison.OrdinalIgnoreCase)
+                ? AppStrings.Adopt_Kind_Ova
+                : AppStrings.Adopt_Kind_Ovf,
+            _ => AppStrings.Adopt_Kind_Disk,
+        };
+        yield return info.ConfigFile is { } c
+            ? Loc.Format(AppStrings.Adopt_Line_SourceWithFile, ("kind", kind), ("file", Path.GetFileName(c)))
+            : Loc.Format(AppStrings.Adopt_Line_Source, ("kind", kind));
+        yield return Loc.Format(AppStrings.Adopt_Line_Memory,
+            ("value", info.MemoryMB is { } mb ? DisplayFormat.Bytes(mb * 1024 * 1024) : AppStrings.Adopt_Unknown));
+        yield return Loc.Format(AppStrings.Adopt_Line_Processors,
+            ("value", info.ProcessorCount?.ToString(CultureInfo.CurrentCulture) ?? AppStrings.Adopt_Unknown));
+        yield return Loc.Format(AppStrings.Adopt_Line_Firmware,
+            ("value", info.Firmware switch { FirmwareType.Efi => "UEFI", FirmwareType.Bios => "BIOS", _ => AppStrings.Adopt_Unknown }));
+        var guest = info.GuestOs switch
         {
             GuestOsFamily.Windows => "Windows",
             GuestOsFamily.Linux => "Linux",
-            GuestOsFamily.Other => "anderes",
-            _ => "unbekannt",
-        } + (info.GuestOsText is { } os ? $" ({os})" : "");
+            GuestOsFamily.Other => AppStrings.Adopt_Guest_Other,
+            _ => AppStrings.Adopt_Unknown,
+        };
+        yield return info.GuestOsText is { } os
+            ? Loc.Format(AppStrings.Adopt_Line_GuestWithText, ("value", guest), ("os", os))
+            : Loc.Format(AppStrings.Adopt_Line_Guest, ("value", guest));
         for (var i = 0; i < info.Disks.Count; i++)
         {
             var d = info.Disks[i];
-            yield return $"Festplatte {i + 1}{(i == 0 ? " (Start)" : "")}: {d.FileName}"
-                         + (d.CapacityBytes is { } cap ? $", {DisplayFormat.Bytes(cap)} groß" : "")
-                         + (d.FileSizeBytes is { } used ? $", {DisplayFormat.Bytes(used)} belegt" : "");
+            var details = (d.CapacityBytes, d.FileSizeBytes) switch
+            {
+                ({ } cap, { } used) => Loc.Format(AppStrings.Adopt_Disk_Both,
+                    ("file", d.FileName), ("capacity", DisplayFormat.Bytes(cap)), ("used", DisplayFormat.Bytes(used))),
+                ({ } cap, null) => Loc.Format(AppStrings.Adopt_Disk_Capacity, ("file", d.FileName), ("capacity", DisplayFormat.Bytes(cap))),
+                (null, { } used) => Loc.Format(AppStrings.Adopt_Disk_Used, ("file", d.FileName), ("used", DisplayFormat.Bytes(used))),
+                _ => d.FileName,
+            };
+            yield return i == 0
+                ? Loc.Format(AppStrings.Adopt_Line_BootDisk, ("number", i + 1), ("details", details))
+                : Loc.Format(AppStrings.Adopt_Line_Disk, ("number", i + 1), ("details", details));
         }
     }
 
@@ -246,15 +271,18 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         return name.Trim().TrimEnd('.');
     }
 
+    /// <summary>Höchste Länge des VM-Namens.</summary>
+    public const int MaxNameLength = 100;
+
     public static string? ValidateName(string? name)
     {
         var n = name?.Trim() ?? "";
         if (n.Length == 0)
-            return "Bitte einen Namen eingeben.";
-        if (n.Length > 100)
-            return "Der Name ist zu lang (höchstens 100 Zeichen).";
+            return AppStrings.Adopt_Name_Empty;
+        if (n.Length > MaxNameLength)
+            return Loc.Format(AppStrings.Adopt_Name_TooLong, ("max", MaxNameLength));
         if (n.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0 || n.EndsWith('.'))
-            return "Der Name bestimmt die Dateinamen und darf keines dieser Zeichen enthalten: \\ / : * ? \" < > |";
+            return AppStrings.Adopt_Name_InvalidChars;
         return null;
     }
 
@@ -303,7 +331,8 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                report = new ForeignVmCheckReport([new CheckResult("Prüfungen", CheckStatus.Error, "Die Prüfungen ließen sich nicht ausführen: " + ex.Message)]);
+                report = new ForeignVmCheckReport([new CheckResult(AppStrings.Migration_Checks, CheckStatus.Error,
+                    Loc.Format(AppStrings.Adopt_ChecksFailed, ("reason", ex.Message)))]);
             }
 
             if (version != _checkVersion)
@@ -325,12 +354,10 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
     [RelayCommand]
     private void InstallQemu()
     {
-        if (!_dialogs.Confirm("QEMU installieren",
-                "qemu-img gehört zu QEMU (freie Software, Lizenz GPL-2). QEMU wird jetzt mit winget installiert:\n\n" +
-                $"winget install --id {QemuImgLocator.WingetPackageId} --exact --source winget\n\n" +
-                "Es öffnet sich ein Konsolenfenster. Bitte dort gegebenenfalls die Bedingungen bestätigen; " +
-                "das Installationsprogramm fragt nach Administratorrechten.\n\nDanach hier „Erneut prüfen“ wählen.",
-                "Installieren"))
+        if (!_dialogs.Confirm(AppStrings.Adopt_InstallQemu_Title,
+                Loc.Format(AppStrings.Adopt_InstallQemu_Message,
+                    ("command", $"winget install --id {QemuImgLocator.WingetPackageId} --exact --source winget")),
+                AppStrings.Adopt_InstallQemu_Confirm))
             return;
         try
         {
@@ -349,7 +376,7 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
     [RelayCommand]
     private async Task ChooseQemuAsync()
     {
-        var file = _filePicker.PickFile("qemu-img wählen", "qemu-img (qemu-img.exe)|qemu-img.exe|Programme (*.exe)|*.exe", _locator.CustomPath);
+        var file = _filePicker.PickFile(AppStrings.Adopt_PickQemu, AppStrings.Adopt_PickQemuFilter, _locator.CustomPath);
         if (file is null)
             return;
         _locator.CustomPath = file;
@@ -359,7 +386,7 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
     [RelayCommand(CanExecute = nameof(IsPreparing))]
     private void BrowseTargetFolder()
     {
-        if (_filePicker.PickFolder("Zielordner für die VHDX-Dateien wählen", TargetFolder) is { } folder)
+        if (_filePicker.PickFolder(AppStrings.Adopt_PickTargetFolder, TargetFolder) is { } folder)
             TargetFolder = folder;
     }
 
@@ -383,13 +410,16 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         _conversion = new CancellationTokenSource();
         IsCancelRequested = false;
         ProgressPercent = 0;
-        ProgressText = "Umwandlung startet …";
+        ProgressText = AppStrings.Adopt_Progress_Starting;
         Phase = AdoptPhase.Converting;
 
         var progress = new Progress<ConversionProgress>(p =>
         {
             ProgressPercent = p.Percent;
-            ProgressText = (p.DiskCount > 1 ? $"Festplatte {p.DiskIndex} von {p.DiskCount}: " : "") + $"{p.DiskName} – {p.Percent:0} %";
+            var percent = p.Percent.ToString("0", CultureInfo.CurrentCulture);
+            ProgressText = p.DiskCount > 1
+                ? Loc.Format(AppStrings.Adopt_Progress_DiskOf, ("index", p.DiskIndex), ("count", p.DiskCount), ("name", p.DiskName), ("percent", percent))
+                : Loc.Format(AppStrings.Adopt_Progress_Disk, ("name", p.DiskName), ("percent", percent));
         });
 
         IReadOnlyList<string> created;
@@ -399,14 +429,14 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         }
         catch (OperationCanceledException)
         {
-            ErrorMessage = "Die Umwandlung wurde abgebrochen. Unvollständige Zieldateien wurden gelöscht; die Quelle ist unverändert.";
+            ErrorMessage = AppStrings.Adopt_Cancelled;
             Phase = AdoptPhase.Prepare;
             await RefreshChecksAsync();
             return;
         }
         catch (MigrationException ex)
         {
-            ErrorMessage = ex.Message + " Angelegte Zieldateien wurden gelöscht; die Quelle ist unverändert.";
+            ErrorMessage = Loc.Format(AppStrings.Adopt_FailedCleaned, ("message", ex.Message));
             ErrorDetails = ex.TechnicalDetails;
             Phase = AdoptPhase.Prepare;
             await RefreshChecksAsync();
@@ -414,7 +444,7 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         {
-            ErrorMessage = "Die Umwandlung ist fehlgeschlagen: " + ex.Message;
+            ErrorMessage = Loc.Format(AppStrings.Adopt_Failed, ("reason", ex.Message));
             ErrorDetails = ex.ToString();
             Phase = AdoptPhase.Prepare;
             await RefreshChecksAsync();
@@ -451,7 +481,7 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
     private void CancelConversion()
     {
         IsCancelRequested = true;
-        ProgressText = "Wird abgebrochen …";
+        ProgressText = AppStrings.Adopt_Cancelling;
         _conversion?.Cancel();
     }
 
@@ -465,9 +495,8 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
     {
         if (!IsConverting)
             return true;
-        if (_dialogs.Confirm("Umwandlung abbrechen",
-                "Die Umwandlung läuft noch. Abbrechen? Unvollständige Zieldateien werden gelöscht, die Quelle bleibt unverändert.",
-                "Abbrechen", isDangerous: true))
+        if (_dialogs.Confirm(AppStrings.Adopt_CancelConfirm_Title, AppStrings.Adopt_CancelConfirm_Message,
+                AppStrings.Common_Cancel, isDangerous: true))
             CancelConversion();
         return false; // Fenster bleibt offen, bis der Abbruch fertig ist
     }

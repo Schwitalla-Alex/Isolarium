@@ -1,11 +1,15 @@
 using System.Collections.ObjectModel;
+using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Controls;
+using Isolarium.App.Resources;
 using Isolarium.Core;
 using Isolarium.Core.Checks;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
+using Isolarium.Core.Resources;
 using Isolarium.Core.Models;
 using Isolarium.Core.Services;
 using Isolarium.Migration;
@@ -24,14 +28,14 @@ public sealed partial class ImportAdapterViewModel : ObservableObject
     public ImportAdapterViewModel(ImportAdapter adapter, IReadOnlyList<VirtualSwitchInfo> switches, Action changed)
     {
         Adapter = adapter;
-        var options = new List<AdapterOption> { new("Kein Netzwerk (Netzwerkkarte entfernen)", new AdapterChoice.Remove()) };
+        var options = new List<AdapterOption> { new(AppStrings.Import_Adapter_None, new AdapterChoice.Remove()) };
         if (adapter.SwitchName is { } own && !adapter.SwitchMissing)
-            options.Add(new($"Unverändert: „{own}“", new AdapterChoice.Keep()));
+            options.Add(new(Loc.Format(AppStrings.Import_Adapter_Keep, ("switch", own)), new AdapterChoice.Keep()));
         else if (adapter.SwitchName is null)
-            options.Add(new("Unverändert: nicht verbunden", new AdapterChoice.Keep()));
+            options.Add(new(AppStrings.Import_Adapter_KeepNotConnected, new AdapterChoice.Keep()));
         options.AddRange(switches
             .Where(s => !string.Equals(s.Name, adapter.SwitchName, StringComparison.OrdinalIgnoreCase) || adapter.SwitchMissing)
-            .Select(s => new AdapterOption($"Verbinden mit „{s.Name}“", new AdapterChoice.Connect(s.Name))));
+            .Select(s => new AdapterOption(Loc.Format(AppStrings.Import_Adapter_Connect, ("switch", s.Name)), new AdapterChoice.Connect(s.Name))));
         Options = options;
         // Fehlt der Switch, ist „Kein Netzwerk“ vorgewählt – die VM kommt nicht unbeabsichtigt ins Netz.
         Selected = adapter.SwitchMissing ? options[0] : options.First(o => o.Choice is AdapterChoice.Keep);
@@ -49,9 +53,11 @@ public sealed partial class ImportAdapterViewModel : ObservableObject
 
     partial void OnSelectedChanged(AdapterOption value) => _changed?.Invoke();
 
-    public string Label => $"{Adapter.Name}" + (Adapter.SwitchName is { } sw
-        ? Adapter.SwitchMissing ? $" – im Export mit „{sw}“ verbunden, den es hier nicht gibt" : $" – verbunden mit „{sw}“"
-        : " – nicht verbunden");
+    public string Label => Adapter.SwitchName is { } sw
+        ? Adapter.SwitchMissing
+            ? Loc.Format(AppStrings.Import_AdapterLabel_Missing, ("adapter", Adapter.Name), ("switch", sw))
+            : Loc.Format(AppStrings.Import_AdapterLabel_Connected, ("adapter", Adapter.Name), ("switch", sw))
+        : Loc.Format(AppStrings.Import_AdapterLabel_NotConnected, ("adapter", Adapter.Name));
 }
 
 /// <summary>
@@ -167,8 +173,9 @@ public sealed partial class ImportVmViewModel : ObservableObject
 
     /// <summary>Wohin beim Kopieren importiert wird.</summary>
     public string TargetText => IsCopy
-        ? $"Konfiguration: {VmFolder}{Environment.NewLine}Festplatten: {DiskFolder}"
-        : $"Die VM nutzt die Dateien direkt in „{SelectedEntry?.ExportFolder}“.";
+        ? Loc.Format(AppStrings.Import_Target_Config, ("folder", VmFolder)) + Environment.NewLine
+          + Loc.Format(AppStrings.Import_Target_Disks, ("folder", DiskFolder))
+        : Loc.Format(AppStrings.Import_Target_Register, ("folder", SelectedEntry?.ExportFolder));
 
     private string SafeName => string.IsNullOrWhiteSpace(VmName) ? Preview?.Name ?? "VM" : VmName.Trim();
     private string VmFolder => Path.Combine(_host.VirtualMachinePath, SafeName);
@@ -192,9 +199,9 @@ public sealed partial class ImportVmViewModel : ObservableObject
         _started = true;
         if (SelectedEntry is null)
         {
-            ShowOnly(new CheckResult("Export", CheckStatus.Error,
-                $"In „{Folder}“ wurde keine exportierte VM gefunden (Ordner „Virtual Machines“ mit einer .vmcx-Datei).",
-                "Den Ordner wählen, den „Exportieren“ im Hyper-V-Manager bzw. Export-VM angelegt hat."));
+            ShowOnly(new CheckResult(AppStrings.Import_Export, CheckStatus.Error,
+                Loc.Format(AppStrings.Import_NoExport, ("folder", Folder)),
+                AppStrings.Import_NoExport_Action));
             return;
         }
 
@@ -229,9 +236,9 @@ public sealed partial class ImportVmViewModel : ObservableObject
             Preview = null;
             Adapters.Clear();
             var hint = IsRegister && IsDuplicateIdError(ex.Message + ex.TechnicalDetails)
-                ? "Eine VM mit derselben ID ist auf diesem Host schon registriert. Bitte „Kopieren mit neuer ID“ wählen."
-                : IsRegister ? "Wenn eine VM mit derselben ID schon registriert ist, „Kopieren mit neuer ID“ wählen." : null;
-            ShowOnly(new CheckResult("Export", CheckStatus.Error, ex.Message, hint));
+                ? AppStrings.Import_DuplicateId
+                : IsRegister ? AppStrings.Import_DuplicateIdMaybe : null;
+            ShowOnly(new CheckResult(AppStrings.Import_Export, CheckStatus.Error, ex.Message, hint));
             ErrorDetails = ex.TechnicalDetails;
         }
         finally
@@ -267,48 +274,54 @@ public sealed partial class ImportVmViewModel : ObservableObject
             return;
         var checks = new List<CheckResult>
         {
-            new("Export", CheckStatus.Ok, $"„{Path.GetFileName(entry.ConfigPath)}“: VM „{preview.Name}“, Generation {preview.Generation}."),
+            new(AppStrings.Import_Export, CheckStatus.Ok, Loc.Format(AppStrings.Import_ExportOk,
+                ("file", Path.GetFileName(entry.ConfigPath)), ("name", preview.Name), ("generation", preview.Generation))),
         };
 
         var name = VmName.Trim();
+        var nameTitle = AppStrings.NewVm_Name;
         if (name.Length == 0)
-            checks.Add(new("Name", CheckStatus.Error, "Bitte einen Namen für die VM eingeben."));
+            checks.Add(new(nameTitle, CheckStatus.Error, CoreStrings.NewVm_Error_NameEmpty));
         else if (name.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
-            checks.Add(new("Name", CheckStatus.Error, "Der Name darf keines dieser Zeichen enthalten: \\ / : * ? \" < > |"));
+            checks.Add(new(nameTitle, CheckStatus.Error, CoreStrings.NewVm_Error_NameInvalidChars));
         else if (_existingNames.Contains(name, StringComparer.OrdinalIgnoreCase))
-            checks.Add(new("Name", CheckStatus.Error, $"Eine VM „{name}“ gibt es schon. Bitte einen anderen Namen eingeben."));
+            checks.Add(new(nameTitle, CheckStatus.Error, Loc.Format(AppStrings.Import_Name_Exists, ("name", name))));
         else if (NameWasTaken)
-            checks.Add(new("Name", CheckStatus.Info, $"„{preview.Name}“ ist schon vergeben – die VM wird als „{name}“ importiert."));
+            checks.Add(new(nameTitle, CheckStatus.Info, Loc.Format(AppStrings.Import_Name_Renamed, ("original", preview.Name), ("name", name))));
         else
-            checks.Add(new("Name", CheckStatus.Ok, name));
+            checks.Add(new(nameTitle, CheckStatus.Ok, name));
 
+        var networkTitle = AppStrings.NewVm_Network;
         foreach (var adapter in Adapters.Where(a => a.Adapter.SwitchMissing))
             checks.Add(adapter.Selected.Choice is AdapterChoice.Remove
-                ? new("Netzwerk", CheckStatus.Info, $"Den Switch „{adapter.Adapter.SwitchName}“ gibt es hier nicht – die Netzwerkkarte wird entfernt („Kein Netzwerk“).")
-                : new("Netzwerk", CheckStatus.Ok, $"„{adapter.Adapter.Name}“: {adapter.Selected.DisplayName}."));
+                ? new(networkTitle, CheckStatus.Info, Loc.Format(AppStrings.Import_Network_Removed, ("switch", adapter.Adapter.SwitchName)))
+                : new(networkTitle, CheckStatus.Ok, Loc.Format(AppStrings.Import_Network_Choice,
+                    ("adapter", adapter.Adapter.Name), ("choice", adapter.Selected.DisplayName))));
         if (!Adapters.Any(a => a.Adapter.SwitchMissing))
-            checks.Add(new("Netzwerk", CheckStatus.Ok, Adapters.Count == 0 ? "Die VM hat keine Netzwerkkarte." : "Alle Switches sind vorhanden."));
+            checks.Add(new(networkTitle, CheckStatus.Ok, Adapters.Count == 0 ? AppStrings.Import_Network_NoAdapter : AppStrings.Import_Network_AllPresent));
 
         foreach (var issue in preview.OtherIssues)
-            checks.Add(new("Hyper-V meldet", CheckStatus.Error, $"{issue.Message} (Meldung {issue.MessageId})"));
+            checks.Add(new(AppStrings.Import_Check_HyperV, CheckStatus.Error, Loc.Format(AppStrings.Import_Issue,
+                ("message", issue.Message), ("id", issue.MessageId.ToString(CultureInfo.InvariantCulture)))));
 
         if (IsCopy)
         {
             var needed = HyperVExportLocator.DiskBytes(entry.ExportFolder);
             if (_freeBytes(_host.VirtualHardDiskPath) is { } free)
                 checks.Add(free < needed + ForeignVmChecker.FixedReserveBytes
-                    ? new("Speicherplatz", CheckStatus.Error,
-                        $"Am Ziel sind {DisplayFormat.Bytes(free)} frei, die Festplatten des Exports belegen {DisplayFormat.Bytes(needed)}.")
-                    : new("Speicherplatz", CheckStatus.Ok, $"{DisplayFormat.Bytes(free)} frei, kopiert werden {DisplayFormat.Bytes(needed)}."));
+                    ? new(AppStrings.Import_Check_Space, CheckStatus.Error, Loc.Format(AppStrings.Import_Space_TooLittle,
+                        ("free", DisplayFormat.Bytes(free)), ("needed", DisplayFormat.Bytes(needed))))
+                    : new(AppStrings.Import_Check_Space, CheckStatus.Ok, Loc.Format(AppStrings.Import_Space_Ok,
+                        ("free", DisplayFormat.Bytes(free)), ("needed", DisplayFormat.Bytes(needed)))));
             if (Directory.Exists(DiskFolder) && Directory.EnumerateFileSystemEntries(DiskFolder).Any())
-                checks.Add(new("Zielordner", CheckStatus.Error, $"„{DiskFolder}“ gibt es schon und ist nicht leer.",
-                    "Einen anderen Namen für die VM wählen."));
+                checks.Add(new(AppStrings.Import_Check_TargetFolder, CheckStatus.Error, Loc.Format(AppStrings.Import_TargetNotEmpty, ("folder", DiskFolder)),
+                    AppStrings.Import_TargetNotEmpty_Action));
         }
         else
         {
-            checks.Add(new("Speicherort", CheckStatus.Warning,
-                $"Die VM läuft direkt aus „{entry.ExportFolder}“ und behält ihre ID. Hyper-V schreibt dort weiter (z. B. Checkpoints).",
-                "Den Ordner danach nicht verschieben oder löschen. Für eine unabhängige Kopie „Kopieren mit neuer ID“ wählen."));
+            checks.Add(new(AppStrings.NewVm_Location, CheckStatus.Warning,
+                Loc.Format(AppStrings.Import_Register_Warning, ("folder", entry.ExportFolder)),
+                AppStrings.Import_Register_Warning_Action));
         }
 
         Checks.Clear();

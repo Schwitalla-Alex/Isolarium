@@ -1336,4 +1336,364 @@ This cannot be undone.</value>
   <data name="Sandbox_Delete_Failed" xml:space="preserve">
     <value>The profile "{name}" could not be deleted: {error}</value>
   </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Checks</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Migrate a VM from VirtualBox or VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>The disks are converted into dynamically expanding VHDX files. The source files are only read, never changed. Afterwards “New VM” opens with the migrated values.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Reading source: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Source</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Selected file</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Source details</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>New VM</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Name (also determines the names of the VHDX files)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Name of the new VM</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Destination folder for the VHDX files</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Destination folder</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Generation 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Generation 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Checks before starting</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Install QEMU (includes qemu-img) with winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Install QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Open download page</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Choose qemu-img path …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Conversion</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Conversion progress</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Convert and create VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Suggested: generation {generation} ({firmware} in the source).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>The firmware of the source is unknown – please choose. A wrong generation is the most common reason why the VM does not start.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Checking …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>The migration is not possible like this – please fix the errors.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Migration possible – please note the warnings.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Everything is ready.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>“{file}” could not be read: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Source: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Source: {kind} (“{file}”)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>OVA archive</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>OVF export</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>single disk</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Memory: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Processors: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Firmware: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Guest operating system: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Guest operating system: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>other</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Disk {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Disk {number} (boot): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, size {capacity}, {used} used</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, size {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, {used} used</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Please enter a name.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>The name is too long (at most {max} characters).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>The name determines the file names and must not contain any of these characters: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>The checks could not be run: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Install QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img is part of QEMU (free software, GPL-2 license). QEMU will now be installed with winget:
+
+{command}
+
+A console window opens. If asked, please accept the terms there; the installer asks for administrator rights.
+
+Afterwards choose “Check again” here.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Choose qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programs (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Choose the destination folder for the VHDX files</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Starting conversion …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Disk {index} of {count}: {name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>The conversion was canceled. Incomplete destination files were deleted; the source is unchanged.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Created destination files were deleted; the source is unchanged.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>The conversion failed: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Canceling …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Cancel conversion</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>The conversion is still running. Cancel it? Incomplete destination files will be deleted, the source remains unchanged.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Import Hyper-V export</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Imports a VM that was saved with “Export” in Hyper-V Manager or with Export-VM. Hyper-V first checks (Compare-VM) whether the VM can run on this computer.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Selected folder</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>The folder contains several exported VMs – please choose one:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Exported VM</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Import type</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Copy with new ID (recommended)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>The files are copied to the default Hyper-V folders and the VM gets a new ID. The export remains unchanged and can be imported again.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Register in place</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Nothing is copied: the VM uses the files directly in the export folder and keeps its ID. Fast and without extra space, but the folder must not be moved or deleted afterwards.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Name and network</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>VM name</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>The name from the export already exists here – please choose a different name (a free one is suggested).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Network adapters</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Check (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Importing VM – this may take a few minutes, please do not close.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Import in progress</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Import</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Choose the folder of the Hyper-V export (contains “Virtual Machines”)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Choose a VM from VirtualBox or VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>No network (remove network adapter)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Unchanged: “{switch}”</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Unchanged: not connected</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Connect to “{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – connected to “{switch}” in the export, which does not exist here</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – connected to “{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – not connected</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Configuration: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Disks: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>The VM uses the files directly in “{folder}”.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>No exported VM was found in “{folder}” (“Virtual Machines” folder with a .vmcx file).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Choose the folder that “Export” in Hyper-V Manager or Export-VM created.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>A VM with the same ID is already registered on this host. Please choose “Copy with new ID”.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>If a VM with the same ID is already registered, choose “Copy with new ID”.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>“{file}”: VM “{name}”, generation {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>A VM “{name}” already exists. Please enter a different name.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>“{original}” is already in use – the VM will be imported as “{name}”.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>The switch “{switch}” does not exist here – the network adapter will be removed (“No network”).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>“{adapter}”: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>The VM has no network adapter.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>All switches exist.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V reports</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (message {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Disk space</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>{free} free at the destination, the disks of the export take up {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>{free} free, {needed} will be copied.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Destination folder</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>“{folder}” already exists and is not empty.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Choose a different name for the VM.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>The VM runs directly from “{folder}” and keeps its ID. Hyper-V keeps writing there (for example checkpoints).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Do not move or delete the folder afterwards. For an independent copy, choose “Copy with new ID”.</value>
+  </data>
 </root>
