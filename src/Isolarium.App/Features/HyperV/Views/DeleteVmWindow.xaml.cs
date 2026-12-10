@@ -1,4 +1,6 @@
 using System.Windows;
+using Isolarium.App.Resources;
+using Isolarium.Core.Localization;
 
 namespace Isolarium.App.Features.HyperV.Views;
 
@@ -9,7 +11,7 @@ public partial class DeleteVmWindow : Window
     {
         InitializeComponent();
 
-        HeadingText.Text = $"Soll die VM „{vmName}“ gelöscht werden?";
+        HeadingText.Text = Loc.Format(AppStrings.DeleteVm_Heading, ("name", vmName));
         RunningWarning.Visibility = isRunning ? Visibility.Visible : Visibility.Collapsed;
 
         DiskList.ItemsSource = diskFiles;
@@ -18,7 +20,7 @@ public partial class DeleteVmWindow : Window
         {
             DeleteDisksBox.IsEnabled = false;
             DiskList.Visibility = Visibility.Collapsed;
-            DisksHint.Text = "Die VM hat keine virtuellen Festplatten.";
+            DisksHint.Text = AppStrings.DeleteVm_NoDisks;
         }
         UpdateHint();
     }
@@ -34,9 +36,9 @@ public partial class DeleteVmWindow : Window
 
         DiskList.Opacity = DeleteDiskFiles ? 1.0 : 0.6;
         DisksHint.Text = DeleteDiskFiles
-            ? "Diese Dateien werden endgültig gelöscht (nicht in den Papierkorb):"
-            : "Diese Dateien bleiben erhalten und können später wieder verwendet werden:";
-        DeleteButton.Content = DeleteDiskFiles ? "VM und Festplatten löschen" : "VM löschen";
+            ? AppStrings.DeleteVm_HintDelete
+            : AppStrings.DeleteVm_HintKeep;
+        DeleteButton.Content = DeleteDiskFiles ? AppStrings.DeleteVm_DeleteVmAndDisks : AppStrings.DeleteVm_DeleteVm;
     }
 
     private void OnDeleteClick(object sender, RoutedEventArgs e) => DialogResult = true;

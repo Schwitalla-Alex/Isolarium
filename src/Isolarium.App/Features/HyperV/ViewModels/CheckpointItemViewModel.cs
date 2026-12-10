@@ -1,4 +1,6 @@
+using Isolarium.App.Resources;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Models;
 
 namespace Isolarium.App.Features.HyperV.ViewModels;
@@ -13,8 +15,8 @@ public sealed class CheckpointItemViewModel(CheckpointInfo info, int depth, bool
 
     public string TypeText => Info.CheckpointType switch
     {
-        "Standard" => "Standard",
-        "Recovery" or "Production" => "Produktion",
+        "Standard" => AppStrings.Checkpoint_Type_Standard,
+        "Recovery" or "Production" => AppStrings.Checkpoint_Type_Production,
         null or "" => "",
         var other => other,
     };
@@ -29,7 +31,8 @@ public sealed class CheckpointItemViewModel(CheckpointInfo info, int depth, bool
 
     /// <summary>Name für Bedienungshilfen: Name, Zeitpunkt und ob die VM darauf aufbaut.</summary>
     public string AccessibleName =>
-        $"Checkpoint {Name}, erstellt {CreationTimeText}" + (IsCurrent ? ", aktueller Stand der VM basiert hierauf" : "");
+        Loc.Format(IsCurrent ? AppStrings.Checkpoint_AccessibleNameCurrent : AppStrings.Checkpoint_AccessibleName,
+            ("name", Name), ("time", CreationTimeText));
 
     public override string ToString() => AccessibleName;
 

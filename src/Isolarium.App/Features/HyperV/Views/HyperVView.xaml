@@ -34,28 +34,24 @@
                         <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
                         <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Status" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="0" Text="{x:Static res:AppStrings.Overview_Detail_Status}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StateText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="1" Text="Generation" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:AppStrings.Overview_Detail_Generation}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Generation}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="2" Text="Prozessoren" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" Style="{StaticResource ValueText}">
-                        <Run Text="{Binding ProcessorCount, Mode=OneWay}" /><Run Text=" (Auslastung " /><Run Text="{Binding CpuUsageText, Mode=OneWay}" /><Run Text=")" />
-                    </TextBlock>
-                    <TextBlock Grid.Row="3" Text="Arbeitsspeicher" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:AppStrings.Overview_Detail_Processors}" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ProcessorText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_Memory}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MemoryConfigurationText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="4" Text="Zugewiesen" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Assigned}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MemoryAssignedText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="5" Text="Laufzeit" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="5" Text="{x:Static res:AppStrings.Overview_Detail_Uptime}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding UptimeText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="6" Text="Konfiguration" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="6" Grid.Column="1" Style="{StaticResource ValueText}">
-                        <Run Text="Version" /> <Run Text="{Binding VersionText, Mode=OneWay}" />
-                    </TextBlock>
-                    <TextBlock Grid.Row="7" Text="Speicherort" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="6" Text="{x:Static res:AppStrings.Overview_Detail_Configuration}" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding ConfigurationText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="7" Text="{x:Static res:AppStrings.Overview_Detail_Location}" Style="{StaticResource LabelText}" />
                     <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding PathText, Mode=OneWay}" IsReadOnly="True"
                              BorderThickness="0" Background="Transparent" Padding="0" Margin="0,3" TextWrapping="Wrap"
-                             AutomationProperties.Name="Speicherort" />
+                             AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_Location}" />
                 </Grid>
             </StackPanel>
         </DataTemplate>
@@ -64,7 +60,7 @@
         <DataTemplate DataType="{x:Type vm:SandboxProfileItemViewModel}">
             <StackPanel>
                 <ContentPresenter Content="{Binding}" ContentTemplate="{StaticResource DetailHeader}" />
-                <TextBlock Text="{Binding LoadError, StringFormat=Das Profil lässt sich nicht lesen: {0}}" TextWrapping="Wrap" Margin="0,0,0,8"
+                <TextBlock Text="{Binding LoadErrorText}" TextWrapping="Wrap" Margin="0,0,0,8"
                            Foreground="{DynamicResource SystemFillColorCriticalBrush}"
                            Visibility="{Binding LoadError, Converter={StaticResource NullToCollapsed}}" />
                 <Grid>
@@ -76,29 +72,29 @@
                         <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
                         <RowDefinition /><RowDefinition /><RowDefinition />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Status" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="0" Text="{x:Static res:AppStrings.Overview_Detail_Status}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StatusText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="1" Text="Freigaben" Style="{StaticResource LabelText}" VerticalAlignment="Top" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:AppStrings.Overview_Detail_Shares}" Style="{StaticResource LabelText}" VerticalAlignment="Top" />
                     <ItemsControl Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SharesLines}" Focusable="False" Margin="0,3"
-                                  AutomationProperties.Name="Freigaben">
+                                  AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_Shares}">
                         <ItemsControl.ItemTemplate>
                             <DataTemplate>
                                 <TextBlock Text="{Binding}" TextWrapping="Wrap" />
                             </DataTemplate>
                         </ItemsControl.ItemTemplate>
                     </ItemsControl>
-                    <TextBlock Grid.Row="2" Text="Internet" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:AppStrings.Overview_Detail_Internet}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding NetworkingText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="3" Text="Arbeitsspeicher" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_Memory}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MemoryText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="4" Text="Geräte" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Devices}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DevicesText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="5" Text="Startbefehl" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="5" Text="{x:Static res:AppStrings.Overview_Detail_LogonCommand}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding LogonCommandText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="6" Text="Datei" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="6" Text="{x:Static res:AppStrings.Overview_Detail_File}" Style="{StaticResource LabelText}" />
                     <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"
                              BorderThickness="0" Background="Transparent" Padding="0" Margin="0,3" TextWrapping="Wrap"
-                             AutomationProperties.Name="Profildatei" />
+                             AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_ProfileFile}" />
                 </Grid>
             </StackPanel>
         </DataTemplate>
@@ -115,21 +111,21 @@
                     <Grid.RowDefinitions>
                         <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
                     </Grid.RowDefinitions>
-                    <TextBlock Grid.Row="0" Text="Status" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="0" Text="{x:Static res:AppStrings.Overview_Detail_Status}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StatusText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="1" Text="Größe" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="1" Text="{x:Static res:AppStrings.Overview_Detail_Size}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SizeText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="2" Text="In der Liste seit" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="2" Text="{x:Static res:AppStrings.Overview_Detail_AddedAt}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding AddedAtText}" Style="{StaticResource ValueText}" />
-                    <TextBlock Grid.Row="3" Text="Benutzt" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_UsedBy}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding UsedByText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
-                    <TextBlock Grid.Row="4" Text="Pfad" Style="{StaticResource LabelText}" />
+                    <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Path}" Style="{StaticResource LabelText}" />
                     <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"
                              BorderThickness="0" Background="Transparent" Padding="0" Margin="0,3" TextWrapping="Wrap"
-                             AutomationProperties.Name="Pfad des Abbilds" />
+                             AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_ImagePath}" />
                 </Grid>
                 <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" Margin="0,8,0,0"
-                           Text="Die Liste merkt sich nur den Pfad. „Eintrag entfernen“ lässt die Datei unberührt; „Löschen“ in der Leiste löscht die Datei (mit Rückfrage)." />
+                           Text="{x:Static res:AppStrings.Overview_ImageNote}" />
             </StackPanel>
         </DataTemplate>
 
@@ -155,43 +151,43 @@
                 <Run Text="·" />
                 <Run Text="{Binding LastRefreshText, Mode=OneWay}" />
             </TextBlock>
-            <TextBlock Text="Übersicht" Style="{StaticResource TitleText}" />
+            <TextBlock Text="{x:Static res:AppStrings.Overview_Title}" Style="{StaticResource TitleText}" />
         </DockPanel>
 
         <!-- Aktionsleiste: links die allgemeinen Knöpfe „+ Neu ▾“ und „Hilfe ▾“ (blau), nach dem Trennstrich nur Aktionen
              für den ausgewählten Eintrag. Die Reihenfolge der Elemente ist zugleich die Tab-Reihenfolge. -->
         <WrapPanel Grid.Row="1" Margin="0,0,0,6">
             <Button x:Name="NewButton" Style="{StaticResource AccentButton}" Padding="10,5" Margin="0,0,6,6"
-                    Click="OnNewButtonClick" ToolTip="Neue VM, Sandbox oder Systemabbild anlegen"
-                    AutomationProperties.Name="Neu" AutomationProperties.HelpText="Allgemeiner Knopf: öffnet ein Menü mit den Untermenüs Virtuelle Maschine, Sandbox und Systemabbild">
+                    Click="OnNewButtonClick" ToolTip="{x:Static res:AppStrings.Overview_New_ToolTip}"
+                    AutomationProperties.Name="{x:Static res:AppStrings.Overview_New}" AutomationProperties.HelpText="{x:Static res:AppStrings.Overview_New_Help}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE710;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Neu" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_New}" />
                     <TextBlock Text="&#xE70D;" Style="{StaticResource IconText}" FontSize="10" Margin="8,2,0,0" VerticalAlignment="Center" />
                 </StackPanel>
                 <Button.ContextMenu>
-                    <ContextMenu x:Name="NewMenu" AutomationProperties.Name="Neu">
-                        <MenuItem Header="_Virtuelle Maschine" AutomationProperties.Name="Virtuelle Maschine">
+                    <ContextMenu x:Name="NewMenu" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New}">
+                        <MenuItem Header="{x:Static res:AppStrings.Overview_New_Vm}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Vm_Name}">
                             <MenuItem.Icon>
                                 <TextBlock Text="&#xE7F8;" Style="{StaticResource IconText}" />
                             </MenuItem.Icon>
-                            <MenuItem Header="_Neu erstellen …" Command="{Binding NewVmCommand}" AutomationProperties.Name="Neue VM erstellen" />
-                            <MenuItem Header="_Hyper-V-Export importieren …" Command="{Binding ImportVmCommand}" AutomationProperties.Name="Hyper-V-Export importieren" />
-                            <MenuItem Header="Von _VirtualBox/VMware übernehmen …" Command="{Binding AdoptForeignVmCommand}" AutomationProperties.Name="VM von VirtualBox oder VMware übernehmen" />
+                            <MenuItem Header="{x:Static res:AppStrings.Overview_New_CreateNew}" Command="{Binding NewVmCommand}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Vm_CreateName}" />
+                            <MenuItem Header="{x:Static res:AppStrings.Overview_New_Vm_Import}" Command="{Binding ImportVmCommand}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Vm_ImportName}" />
+                            <MenuItem Header="{x:Static res:AppStrings.Overview_New_Vm_Adopt}" Command="{Binding AdoptForeignVmCommand}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Vm_AdoptName}" />
                         </MenuItem>
-                        <MenuItem Header="_Sandbox" AutomationProperties.Name="Sandbox">
+                        <MenuItem Header="{x:Static res:AppStrings.Overview_New_Sandbox}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Sandbox_Name}">
                             <MenuItem.Icon>
                                 <TextBlock Text="&#xE7B8;" Style="{StaticResource IconText}" />
                             </MenuItem.Icon>
-                            <MenuItem Header="_Neues Profil …" Command="{Binding NewSandboxCommand}" AutomationProperties.Name="Neues Sandbox-Profil" />
-                            <MenuItem Header="_Vorhandenes Profil hinzufügen (.wsb) …" Command="{Binding AddExistingSandboxProfileCommand}" AutomationProperties.Name="Vorhandenes Sandbox-Profil hinzufügen" />
+                            <MenuItem Header="{x:Static res:AppStrings.Overview_New_Sandbox_Profile}" Command="{Binding NewSandboxCommand}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Sandbox_ProfileName}" />
+                            <MenuItem Header="{x:Static res:AppStrings.Overview_New_Sandbox_Existing}" Command="{Binding AddExistingSandboxProfileCommand}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Sandbox_ExistingName}" />
                         </MenuItem>
-                        <MenuItem Header="System_abbild" AutomationProperties.Name="Systemabbild">
+                        <MenuItem Header="{x:Static res:AppStrings.Overview_New_Image}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Image_Name}">
                             <MenuItem.Icon>
                                 <TextBlock Text="&#xEDA2;" Style="{StaticResource IconText}" />
                             </MenuItem.Icon>
-                            <MenuItem Header="_Neu erstellen …" Command="{Binding NewSystemImageCommand}" AutomationProperties.Name="Neues Systemabbild erstellen" />
-                            <MenuItem Header="_Vorhandenes Abbild hinzufügen …" Command="{Binding AddExistingImageCommand}" AutomationProperties.Name="Vorhandenes Abbild hinzufügen" />
+                            <MenuItem Header="{x:Static res:AppStrings.Overview_New_CreateNew}" Command="{Binding NewSystemImageCommand}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Image_CreateName}" />
+                            <MenuItem Header="{x:Static res:AppStrings.Overview_New_Image_Existing}" Command="{Binding AddExistingImageCommand}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_New_Image_ExistingName}" />
                         </MenuItem>
                     </ContextMenu>
                 </Button.ContextMenu>
@@ -232,32 +228,32 @@
             <Button Command="{Binding StartCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding StartToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE768;" Style="{StaticResource IconText}" Margin="0,0,8,0" Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
-                    <TextBlock Text="Starten" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Start}" />
                 </StackPanel>
             </Button>
             <Button Command="{Binding ShutDownCommand}" Style="{StaticResource BarButton}"
-                    ToolTip="Gastsystem ordnungsgemäß herunterfahren (nur VMs; benötigt Integrationsdienste im Gast)">
+                    ToolTip="{x:Static res:AppStrings.Overview_Toolbar_ShutDownToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE7E8;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Herunterfahren" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_ShutDown}" />
                 </StackPanel>
             </Button>
             <Button Command="{Binding TurnOffCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding TurnOffToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE71A;" Style="{StaticResource IconText}" Margin="0,0,8,0" Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
-                    <TextBlock Text="Ausschalten" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_TurnOff}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding PauseCommand}" Style="{StaticResource BarButton}" ToolTip="VM anhalten (nur VMs)">
+            <Button Command="{Binding PauseCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_PauseToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE769;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Anhalten" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Pause}" />
                 </StackPanel>
             </Button>
-            <Button Command="{Binding ResumeCommand}" Style="{StaticResource BarButton}" ToolTip="Angehaltene VM fortsetzen (nur VMs)">
+            <Button Command="{Binding ResumeCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_ResumeToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE768;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Fortsetzen" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Resume}" />
                 </StackPanel>
             </Button>
             <Border Style="{StaticResource ToolbarSeparator}" />
@@ -265,36 +261,36 @@
             <Button Command="{Binding ConnectCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding ConnectToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE7F4;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Verbinden" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Connect}" />
                 </StackPanel>
             </Button>
             <!-- Nur sichtbar, wenn es zum ausgewählten Typ passt -->
-            <Button Command="{Binding EditCommand}" Style="{StaticResource BarButton}" ToolTip="Sandbox-Profil bearbeiten"
+            <Button Command="{Binding EditCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_EditToolTip}"
                     Visibility="{Binding IsSandboxSelected, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE70F;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Bearbeiten" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Edit}" />
                 </StackPanel>
             </Button>
             <Button Command="{Binding CreateVmFromImageCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding CreateVmFromImageToolTip}"
                     Visibility="{Binding IsImageSelected, Converter={StaticResource BoolToVisibility}}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE7F8;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="VM daraus erstellen" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_CreateVmFromImage}" />
                 </StackPanel>
             </Button>
             <Button Command="{Binding DeleteCommand}" Style="{StaticResource BarButton}" ToolTip="{Binding DeleteToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE74D;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Löschen" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Delete}" />
                 </StackPanel>
             </Button>
             <Border Style="{StaticResource ToolbarSeparator}" />
 
-            <Button Command="{Binding RefreshCommand}" Style="{StaticResource BarButton}" ToolTip="Liste neu laden (F5)">
+            <Button Command="{Binding RefreshCommand}" Style="{StaticResource BarButton}" ToolTip="{x:Static res:AppStrings.Overview_Toolbar_RefreshToolTip}">
                 <StackPanel Orientation="Horizontal">
                     <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                    <TextBlock Text="Aktualisieren" />
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Refresh}" />
                 </StackPanel>
             </Button>
         </WrapPanel>
@@ -306,15 +302,15 @@
                               Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}" />
 
         <!-- Filter -->
-        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,8" AutomationProperties.Name="Filter">
-            <TextBlock Text="Anzeigen:" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" Margin="0,0,10,0" />
-            <RadioButton Content="Alle" GroupName="EntryFilter" Margin="0,0,14,0"
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,8" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Filter}">
+            <TextBlock Text="{x:Static res:AppStrings.Overview_Filter_Show}" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" Margin="0,0,10,0" />
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_All}" GroupName="EntryFilter" Margin="0,0,14,0"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=All}" />
-            <RadioButton Content="VMs" GroupName="EntryFilter" Margin="0,0,14,0"
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Vms}" GroupName="EntryFilter" Margin="0,0,14,0"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=Vms}" />
-            <RadioButton Content="Sandboxen" GroupName="EntryFilter" Margin="0,0,14,0"
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Sandboxes}" GroupName="EntryFilter" Margin="0,0,14,0"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=Sandboxes}" />
-            <RadioButton Content="Abbilder" GroupName="EntryFilter"
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Images}" GroupName="EntryFilter"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=SystemImages}" />
         </StackPanel>
 
@@ -329,7 +325,7 @@
             <!-- Gemeinsame Liste -->
             <Border Style="{StaticResource Card}" Padding="0">
                 <Grid>
-                    <DataGrid x:Name="EntryGrid" AutomationProperties.Name="Übersicht"
+                    <DataGrid x:Name="EntryGrid" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Title}"
                               ItemsSource="{Binding VisibleEntries}"
                               SelectedItem="{Binding SelectedEntry}"
                               AutoGenerateColumns="False" IsReadOnly="True"
@@ -351,7 +347,7 @@
                             </Style>
                         </DataGrid.RowStyle>
                         <DataGrid.Columns>
-                            <DataGridTemplateColumn Header="Typ" Width="96" SortMemberPath="Kind">
+                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Type}" Width="96" SortMemberPath="Kind">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:EntryItemViewModel}">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -361,7 +357,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="Name" Width="2*" MinWidth="160" SortMemberPath="Name">
+                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Name}" Width="2*" MinWidth="160" SortMemberPath="Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:EntryItemViewModel}">
                                         <TextBlock x:Name="NameText" Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center"
@@ -375,7 +371,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="Status" Width="1.6*" MinWidth="210" SortMemberPath="StatusText">
+                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Status}" Width="1.6*" MinWidth="210" SortMemberPath="StatusText">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:EntryItemViewModel}">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -385,11 +381,11 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTextColumn Header="Gen." Binding="{Binding GenerationColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="CPUs" Binding="{Binding ProcessorColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="Arbeitsspeicher" Binding="{Binding MemoryColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="CPU-Last" Binding="{Binding CpuUsageColumn}" Width="Auto" />
-                            <DataGridTextColumn Header="Laufzeit" Binding="{Binding UptimeColumn}" Width="Auto" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Generation}" Binding="{Binding GenerationColumn}" Width="Auto" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Cpus}" Binding="{Binding ProcessorColumn}" Width="Auto" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Memory}" Binding="{Binding MemoryColumn}" Width="Auto" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_CpuLoad}" Binding="{Binding CpuUsageColumn}" Width="Auto" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Uptime}" Binding="{Binding UptimeColumn}" Width="Auto" />
                             <!-- Zeilen-Buttons: nur bei Abbildern mit fehlender Datei -->
                             <DataGridTemplateColumn Header="" Width="72" CanUserSort="False" CanUserResize="False">
                                 <DataGridTemplateColumn.CellTemplate>
@@ -402,13 +398,13 @@
                                                     <StackPanel Orientation="Horizontal"
                                                                 Visibility="{Binding IsFileMissing, Converter={StaticResource BoolToVisibility}}">
                                                         <Button Command="{Binding LocateCommand}" Style="{StaticResource ToolbarButton}" Padding="6,2" Margin="0"
-                                                                ToolTip="Suchen … – die verschobene Datei neu zuordnen"
-                                                                AutomationProperties.Name="{Binding Name, StringFormat=Abbild {0} suchen}">
+                                                                ToolTip="{x:Static res:AppStrings.ImageItem_LocateToolTip}"
+                                                                AutomationProperties.Name="{Binding LocateAccessibleName}">
                                                             <TextBlock Text="&#xE721;" Style="{StaticResource IconText}" FontSize="14" />
                                                         </Button>
                                                         <Button Command="{Binding RemoveEntryCommand}" Style="{StaticResource ToolbarButton}" Padding="6,2" Margin="2,0,0,0"
-                                                                ToolTip="Eintrag entfernen – nur aus der Liste, keine Datei wird gelöscht"
-                                                                AutomationProperties.Name="{Binding Name, StringFormat=Eintrag {0} entfernen}">
+                                                                ToolTip="{x:Static res:AppStrings.ImageItem_RemoveToolTip}"
+                                                                AutomationProperties.Name="{Binding RemoveEntryAccessibleName}">
                                                             <TextBlock Text="&#xE711;" Style="{StaticResource IconText}" FontSize="14" />
                                                         </Button>
                                                     </StackPanel>
@@ -425,14 +421,14 @@
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center"
                                 Visibility="{Binding IsLoading, Converter={StaticResource BoolToVisibility}}">
                         <ProgressBar IsIndeterminate="True" Width="200" />
-                        <TextBlock Text="Verbinde mit Hyper-V …" Style="{StaticResource SecondaryText}" Margin="0,8,0,0" HorizontalAlignment="Center" />
+                        <TextBlock Text="{x:Static res:AppStrings.Overview_Loading}" Style="{StaticResource SecondaryText}" Margin="0,8,0,0" HorizontalAlignment="Center" />
                     </StackPanel>
                     <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" MaxWidth="340"
                                 Visibility="{Binding ShowEmptyHint, Converter={StaticResource BoolToVisibility}}">
                         <TextBlock Text="&#xE7F8;" Style="{StaticResource IconText}" FontSize="40" HorizontalAlignment="Center"
                                    Foreground="{DynamicResource TextFillColorTertiaryBrush}" />
-                        <TextBlock Text="Noch keine Einträge" Style="{StaticResource SubtitleText}" Margin="0,12,0,4" HorizontalAlignment="Center" />
-                        <TextBlock Text="Mit „+ Neu“ legen Sie eine VM, eine Sandbox oder ein Systemabbild an." Style="{StaticResource SecondaryText}"
+                        <TextBlock Text="{x:Static res:AppStrings.Overview_Empty}" Style="{StaticResource SubtitleText}" Margin="0,12,0,4" HorizontalAlignment="Center" />
+                        <TextBlock Text="{x:Static res:AppStrings.Overview_EmptyHint}" Style="{StaticResource SecondaryText}"
                                    TextWrapping="Wrap" TextAlignment="Center" />
                     </StackPanel>
                 </Grid>
@@ -453,7 +449,7 @@
                     <Border.Visibility>
                         <Binding Path="HasSelection" Converter="{StaticResource InverseBoolToVisibility}" />
                     </Border.Visibility>
-                    <TextBlock Text="Wählen Sie links einen Eintrag aus, um Details zu sehen."
+                    <TextBlock Text="{x:Static res:AppStrings.Overview_NoSelection}"
                                Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
                                VerticalAlignment="Center" HorizontalAlignment="Center" TextAlignment="Center" />
                 </Border>
@@ -471,25 +467,25 @@
                         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
                             <ProgressBar DockPanel.Dock="Right" IsIndeterminate="True" Width="60" VerticalAlignment="Center"
                                          Visibility="{Binding IsCheckpointBusy, Converter={StaticResource BoolToVisibility}}" />
-                            <TextBlock Text="Checkpoints" Style="{StaticResource SubtitleText}" />
+                            <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoints}" Style="{StaticResource SubtitleText}" />
                         </DockPanel>
                         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                            <Button Command="{Binding CreateCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="Checkpoint vom aktuellen Zustand erstellen">
+                            <Button Command="{Binding CreateCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_CreateToolTip}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE722;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                                    <TextBlock Text="Erstellen" />
+                                    <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoint_Create}" />
                                 </StackPanel>
                             </Button>
-                            <Button Command="{Binding ApplyCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="VM auf den gewählten Checkpoint zurücksetzen">
+                            <Button Command="{Binding ApplyCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_ApplyToolTip}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE7A7;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                                    <TextBlock Text="Anwenden" />
+                                    <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoint_Apply}" />
                                 </StackPanel>
                             </Button>
-                            <Button Command="{Binding DeleteCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="Gewählten Checkpoint löschen">
+                            <Button Command="{Binding DeleteCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_DeleteToolTip}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE74D;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                                    <TextBlock Text="Löschen" />
+                                    <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Delete}" />
                                 </StackPanel>
                             </Button>
                         </WrapPanel>
@@ -497,7 +493,7 @@
                             <ListBox ItemsSource="{Binding Checkpoints}" SelectedItem="{Binding SelectedCheckpoint}"
                                      BorderThickness="0" Background="Transparent"
                                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                                     AutomationProperties.Name="Checkpoints">
+                                     AutomationProperties.Name="{x:Static res:AppStrings.Overview_Checkpoints}">
                                 <ListBox.ItemContainerStyle>
                                     <Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}">
                                         <Setter Property="AutomationProperties.Name" Value="{Binding AccessibleName}" />
@@ -515,14 +511,14 @@
                                                 <Run Text="·" />
                                                 <Run Text="{Binding TypeText, Mode=OneWay}" />
                                             </TextBlock>
-                                            <TextBlock Text="▸ Aktueller Stand der VM basiert hierauf" FontSize="12" Margin="22,2,0,0"
+                                            <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoint_Current}" FontSize="12" Margin="22,2,0,0"
                                                        Foreground="{DynamicResource AccentTextFillColorPrimaryBrush}"
                                                        Visibility="{Binding IsCurrent, Converter={StaticResource BoolToVisibility}}" />
                                         </StackPanel>
                                     </DataTemplate>
                                 </ListBox.ItemTemplate>
                             </ListBox>
-                            <TextBlock Text="Diese VM hat noch keine Checkpoints." Style="{StaticResource SecondaryText}"
+                            <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoint_None}" Style="{StaticResource SecondaryText}"
                                        HorizontalAlignment="Center" VerticalAlignment="Center">
                                 <TextBlock.Visibility>
                                     <Binding Path="Checkpoints.Count" Converter="{StaticResource ZeroToVisible}" />

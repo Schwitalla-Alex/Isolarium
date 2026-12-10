@@ -1,6 +1,8 @@
 using System.Management.Automation;
 using System.Management.Automation.Runspaces;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
+using Isolarium.HyperV.Resources;
 using Microsoft.PowerShell;
 
 namespace Isolarium.HyperV;
@@ -69,7 +71,7 @@ public sealed class PowerShellRunner : IDisposable
         catch (Exception ex)
         {
             throw new HyperVException(
-                $"{errorContext} Die eingebettete PowerShell konnte nicht gestartet werden.", ex)
+                Loc.Format(HyperVStrings.Error_PowerShellStart, ("context", errorContext)), ex)
             {
                 TechnicalDetails = ex.Message,
             };
@@ -123,15 +125,15 @@ public sealed class PowerShellRunner : IDisposable
     private static string BuildDetails(ErrorRecord record, string? message)
     {
         var text = new System.Text.StringBuilder();
-        text.AppendLine($"Meldung: {message}");
-        text.AppendLine($"Fehler-ID: {record.FullyQualifiedErrorId}");
-        text.AppendLine($"Kategorie: {record.CategoryInfo}");
+        text.AppendLine(Loc.Format(HyperVStrings.Details_Message, ("message", message)));
+        text.AppendLine(Loc.Format(HyperVStrings.Details_ErrorId, ("id", record.FullyQualifiedErrorId)));
+        text.AppendLine(Loc.Format(HyperVStrings.Details_Category, ("category", record.CategoryInfo.ToString())));
         if (record.InvocationInfo?.MyCommand?.Name is { Length: > 0 } command)
-            text.AppendLine($"Befehl: {command}");
+            text.AppendLine(Loc.Format(HyperVStrings.Details_Command, ("command", command)));
         if (record.ErrorDetails?.RecommendedAction is { Length: > 0 } recommended)
-            text.AppendLine($"Empfehlung: {recommended}");
+            text.AppendLine(Loc.Format(HyperVStrings.Details_Recommendation, ("recommendation", recommended)));
 
-        text.AppendLine("Ausnahmen:");
+        text.AppendLine(HyperVStrings.Details_Exceptions);
         for (var ex = record.Exception; ex is not null; ex = ex.InnerException)
         {
             text.Append($"  {ex.GetType().FullName}: {ex.Message}");

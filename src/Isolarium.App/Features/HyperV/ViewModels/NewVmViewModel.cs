@@ -1,8 +1,10 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Models;
 using Isolarium.Core.Services;
 using Isolarium.Core.Validation;
@@ -13,8 +15,9 @@ namespace Isolarium.App.Features.HyperV.ViewModels;
 /// <param name="NoAdapter">True bei „Kein Netzwerk“: die VM bekommt keine Netzwerkkarte.</param>
 public sealed record SwitchOption(string DisplayName, string? SwitchName, bool NoAdapter = false)
 {
-    public static SwitchOption NoNetwork { get; } = new("Kein Netzwerk (ohne Netzwerkkarte)", null, NoAdapter: true);
-    public static SwitchOption NotConnected { get; } = new("Nicht verbunden (Netzwerkkarte ohne Switch)", null);
+    // Bei jedem Zugriff neu (Text in der aktuellen Sprache); als record gleich, solange Text und Werte gleich sind.
+    public static SwitchOption NoNetwork => new(AppStrings.NewVm_NoNetwork, null, NoAdapter: true);
+    public static SwitchOption NotConnected => new(AppStrings.NewVm_NotConnected, null);
 }
 
 /// <summary>
@@ -82,6 +85,12 @@ public sealed partial class NewVmViewModel : ObservableObject
     public int MaxProcessorCount => Math.Max(1, _host.LogicalProcessorCount);
 
     public string HostMemoryText => Core.Formatting.DisplayFormat.Bytes(_host.MemoryCapacityBytes);
+
+    /// <summary>Hinweis unter dem Arbeitsspeicher, z. B. „Dieser Rechner hat 32,0 GB.“</summary>
+    public string HostMemoryHint => Loc.Format(AppStrings.NewVm_HostMemory, ("memory", HostMemoryText));
+
+    /// <summary>Hinweis unter den Prozessoren, z. B. „Höchstens 14 (logische Prozessoren).“</summary>
+    public string MaxProcessorHint => Loc.Format(AppStrings.NewVm_MaxProcessors, ("max", MaxProcessorCount));
 
     /// <summary>Die angelegte VM (nach Erfolg).</summary>
     public VirtualMachineInfo? CreatedVm { get; private set; }
@@ -167,12 +176,12 @@ public sealed partial class NewVmViewModel : ObservableObject
 
     /// <summary>Erklärung unter dem Speicherort.</summary>
     public string LocationHint => IsDefaultLocation
-        ? $"Standardspeicherort von Hyper-V: Die Konfiguration legt Hyper-V selbst ab, die Festplatte kommt nach „{_host.VirtualHardDiskPath}“."
-        : "Hyper-V legt darin einen Unterordner mit dem Namen der VM an.";
+        ? Loc.Format(AppStrings.NewVm_LocationHintDefault, ("folder", _host.VirtualHardDiskPath))
+        : AppStrings.NewVm_LocationHintCustom;
 
     /// <summary>Vorschau, wo die neue VHDX angelegt wird.</summary>
     public string NewDiskPathPreview =>
-        string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Path) ? "" : $"Wird angelegt als: {BuildRequest(out _).GetNewDiskPath()}";
+        string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Path) ? "" : Loc.Format(AppStrings.NewVm_DiskPreview, ("path", BuildRequest(out _).GetNewDiskPath()));
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(CreateCommand), nameof(CancelCommand))]
@@ -194,7 +203,7 @@ public sealed partial class NewVmViewModel : ObservableObject
 
     public bool HasError => ErrorMessage is not null;
 
-    private const string CorrectInputsMessage = "Bitte korrigieren Sie die markierten Eingaben.";
+    private static string CorrectInputsMessage => AppStrings.NewVm_CorrectInputs;
 
     protected override void OnPropertyChanged(System.ComponentModel.PropertyChangedEventArgs e)
     {
@@ -270,7 +279,7 @@ public sealed partial class NewVmViewModel : ObservableObject
         IsNoInstallMedia = true;
         SelectedSwitch = SwitchOption.NoNetwork;
 
-        var hint = $"Werte aus „{preset.Source}“ übernommen. Netzwerk ist bewusst aus („Kein Netzwerk“), damit die VM nicht unbeabsichtigt ins Netzwerk kommt.";
+        var unknownGuest = false;
         switch (preset.GuestOs)
         {
             case global::Isolarium.Migration.GuestOsFamily.Linux:
@@ -292,11 +301,11 @@ public sealed partial class NewVmViewModel : ObservableObject
                 SecureBootTemplate = SecureBootTemplate.Windows;
                 EnableTpm = false;
                 if (preset.Generation == 2)
-                    hint += " Das Gastsystem ist unbekannt: Startet die VM nicht, Secure Boot ausschalten oder bei Linux die Vorlage „Microsoft UEFI CA“ wählen.";
+                    unknownGuest = true;
                 break;
         }
 
-        PresetHint = hint;
+        PresetHint = Loc.Format(unknownGuest ? AppStrings.NewVm_PresetHint_UnknownGuest : AppStrings.NewVm_PresetHint, ("source", preset.Source));
         Name = UniqueName(preset.Name);
         _touched.Clear();
         Validate();
@@ -308,15 +317,15 @@ public sealed partial class NewVmViewModel : ObservableObject
     [RelayCommand]
     private void BrowsePath()
     {
-        if (_filePicker.PickFolder("Speicherort der VM wählen", Path) is { } folder)
+        if (_filePicker.PickFolder(AppStrings.NewVm_PickFolder, Path) is { } folder)
             Path = folder;
     }
 
     [RelayCommand]
     private void BrowseExistingDisk()
     {
-        if (_filePicker.PickFile("Vorhandene virtuelle Festplatte wählen",
-                "Virtuelle Festplatten (*.vhdx;*.vhd)|*.vhdx;*.vhd|Alle Dateien (*.*)|*.*",
+        if (_filePicker.PickFile(AppStrings.NewVm_PickDisk,
+                AppStrings.NewVm_PickDiskFilter,
                 string.IsNullOrWhiteSpace(ExistingDiskPath) ? System.IO.Path.Combine(_host.VirtualHardDiskPath, "x") : ExistingDiskPath) is { } file)
         {
             ExistingDiskPath = file;
@@ -327,8 +336,8 @@ public sealed partial class NewVmViewModel : ObservableObject
     [RelayCommand]
     private void BrowseIso()
     {
-        if (_filePicker.PickFile("ISO-Datei als Installationsmedium wählen",
-                "ISO-Dateien (*.iso)|*.iso|Alle Dateien (*.*)|*.*", IsoPath) is { } file)
+        if (_filePicker.PickFile(AppStrings.NewVm_PickIso,
+                AppStrings.NewVm_PickIsoFilter, IsoPath) is { } file)
         {
             IsoPath = file;
             InstallFromIso = true;
@@ -382,14 +391,14 @@ public sealed partial class NewVmViewModel : ObservableObject
         long ParseMemory(string text, string field)
         {
             if (ParseLong(text) is { } value) return value;
-            errors[field] = "Bitte eine ganze Zahl in MB eingeben.";
+            errors[field] = AppStrings.NewVm_Error_WholeNumberMb;
             return 0;
         }
 
         var cpu = ParseInt(ProcessorCount);
-        if (cpu is null) parseErrors[nameof(NewVmRequest.ProcessorCount)] = "Bitte eine ganze Zahl eingeben.";
+        if (cpu is null) parseErrors[nameof(NewVmRequest.ProcessorCount)] = AppStrings.NewVm_Error_WholeNumber;
         var size = ParseInt(NewDiskSizeGB);
-        if (size is null && DiskMode == DiskMode.New) parseErrors[nameof(NewVmRequest.NewDiskSizeGB)] = "Bitte eine ganze Zahl in GB eingeben.";
+        if (size is null && DiskMode == DiskMode.New) parseErrors[nameof(NewVmRequest.NewDiskSizeGB)] = AppStrings.NewVm_Error_WholeNumberGb;
 
         return new NewVmRequest
         {

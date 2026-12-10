@@ -1,6 +1,9 @@
+using System.Globalization;
 using System.IO;
 using CommunityToolkit.Mvvm.Input;
+using Isolarium.App.Resources;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
 using Isolarium.SystemImage;
 
 namespace Isolarium.App.Features.HyperV.ViewModels;
@@ -42,7 +45,7 @@ public sealed partial class SystemImageItemViewModel : EntryItemViewModel
     /// <summary>VM, die die Datei als Festplatte benutzt (für die Details; null = keine bzw. unbekannt).</summary>
     public string? UsedByVm { get; private set; }
 
-    public override string StatusText => Status?.Text ?? "Wird geprüft …";
+    public override string StatusText => Status?.Text ?? AppStrings.ImageItem_Checking;
 
     public override EntryDot Dot => Status?.State switch
     {
@@ -52,18 +55,24 @@ public sealed partial class SystemImageItemViewModel : EntryItemViewModel
 
     public string SizeText => Status?.SizeBytes is { } size ? DisplayFormat.Bytes(size) : "–";
 
-    public string AddedAtText => Entry.AddedAt.ToString("dd.MM.yyyy HH:mm");
+    public string AddedAtText => Entry.AddedAt.ToString("g", CultureInfo.CurrentCulture);
 
-    public string UsedByText => UsedByVm is { } vm ? $"Festplatte der VM „{vm}“" : "von keiner VM benutzt";
+    public string UsedByText => UsedByVm is { } vm ? Loc.Format(AppStrings.ImageItem_UsedBy, ("vm", vm)) : AppStrings.ImageItem_NotUsed;
 
     /// <summary>Warum „Löschen“ bzw. „VM daraus erstellen“ gesperrt ist; null, wenn es geht.</summary>
     public string? UnavailableReason => Status?.State switch
     {
-        null => "Das Abbild wird noch geprüft.",
-        SystemImageState.FileMissing => "Die Datei wurde nicht gefunden. Mit „Suchen …“ in der Zeile neu zuordnen oder den Eintrag entfernen.",
-        SystemImageState.DriveMissing => $"{Status.Text} – erst das Laufwerk anschließen.",
+        null => AppStrings.ImageItem_Unavailable_Checking,
+        SystemImageState.FileMissing => AppStrings.ImageItem_Unavailable_FileMissing,
+        SystemImageState.DriveMissing => Loc.Format(AppStrings.ImageItem_Unavailable_DriveMissing, ("status", Status.Text)),
         _ => null,
     };
+
+    /// <summary>Name des Knopfs „Suchen …“ für Bedienungshilfen.</summary>
+    public string LocateAccessibleName => Loc.Format(AppStrings.ImageItem_LocateName, ("name", Name));
+
+    /// <summary>Name des Knopfs „Eintrag entfernen“ für Bedienungshilfen.</summary>
+    public string RemoveEntryAccessibleName => Loc.Format(AppStrings.ImageItem_RemoveName, ("name", Name));
 
     /// <summary>„Suchen …“: Datei neu zuordnen (nur bei „Datei fehlt“ sichtbar).</summary>
     [RelayCommand]

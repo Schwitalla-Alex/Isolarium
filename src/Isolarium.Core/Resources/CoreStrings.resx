@@ -70,4 +70,93 @@
     <value>Benutzer</value>
     <comment>Platzhalter für den Benutzernamen im Screenshot-Modus (--screenshot)</comment>
   </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Die Generation muss 1 oder 2 sein.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Die Anzahl der Prozessoren muss zwischen 1 und {max} liegen (logische Prozessoren dieses Rechners).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Ein virtuelles TPM ist nur bei Generation 2 möglich.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Bitte einen Namen für die VM eingeben.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Der Name darf nicht mit Leerzeichen beginnen oder enden.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Der Name darf höchstens {max} Zeichen lang sein.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Der Name darf keines dieser Zeichen enthalten: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Der Name darf nicht mit einem Punkt enden.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Es gibt bereits eine VM mit dem Namen „{name}“.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Bitte einen Speicherort angeben.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Bitte einen vollständigen Pfad angeben, z. B. „D:\Hyper-V“.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Das Laufwerk „{drive}“ ist nicht vorhanden.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Ihr Benutzerkonto darf in „{folder}“ nichts anlegen. Wählen Sie einen anderen Ordner (z. B. „D:\Hyper-V“), den Standardspeicherort oder starten Sie die App als Administrator.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Der Arbeitsspeicher} minimum {Das Minimum} other {Das Maximum}} muss zwischen {min} MB und {max} MB liegen.</value>
+    <comment>{field}: startup, minimum oder maximum</comment>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Der Arbeitsspeicher} minimum {Das Minimum} other {Das Maximum}} muss ein Vielfaches von 2 MB sein.</value>
+    <comment>{field}: startup, minimum oder maximum</comment>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Das Minimum darf nicht größer sein als der Arbeitsspeicher beim Start.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Das Maximum darf nicht kleiner sein als der Arbeitsspeicher beim Start.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>So viel Arbeitsspeicher hat dieser Rechner nicht (insgesamt {total}). Die VM könnte nie starten.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Die Größe der Festplatte muss zwischen 1 GB und {max} GB liegen.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Die Datei „{path}“ existiert bereits. Bitte einen anderen Namen oder Speicherort wählen oder die vorhandene Festplatte verwenden.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Bitte eine vorhandene Festplattendatei auswählen.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Die Festplatte muss eine .vhdx- oder .vhd-Datei sein.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Die Datei „{path}“ wurde nicht gefunden.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>VMs der Generation 2 unterstützen nur .vhdx-Dateien.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>„{path}“ ist keine .vhdx- oder .vhd-Datei.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Die weitere Festplatte „{path}“ wurde nicht gefunden.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Bitte eine ISO-Datei auswählen – oder „Kein Installationsmedium“ wählen.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Das Installationsmedium muss eine .iso-Datei sein.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Die ISO-Datei „{path}“ wurde nicht gefunden.</value>
+  </data>
 </root>

@@ -1,4 +1,6 @@
 using Isolarium.Core;
+using Isolarium.Core.Localization;
+using Isolarium.HyperV.Resources;
 
 namespace Isolarium.HyperV;
 
@@ -20,32 +22,24 @@ public sealed class PowerShellHyperVException(string message, Exception? inner, 
     public PowerShellErrorInfo Error { get; } = error;
 }
 
-/// <summary>Übersetzt technische Fehler von Hyper-V/PowerShell in verständliche deutsche Meldungen.</summary>
+/// <summary>Übersetzt technische Fehler von Hyper-V/PowerShell in verständliche Meldungen der Oberflächensprache.</summary>
 public static class HyperVErrorTranslator
 {
-    public const string AccessDenied =
-        "Zugriff verweigert. Sie brauchen Administratorrechte oder müssen Mitglied der Gruppe „Hyper-V-Administratoren“ sein.";
+    public static string AccessDenied => HyperVStrings.Error_AccessDenied;
 
-    public const string ModuleMissing =
-        "Das Hyper-V-PowerShell-Modul ist nicht verfügbar. Bitte prüfen Sie, ob „Hyper-V-Verwaltungstools“ installiert sind.";
+    public static string ModuleMissing => HyperVStrings.Error_ModuleMissing;
 
-    public const string NoShutdownService =
-        "Das Gastsystem kann nicht heruntergefahren werden, weil dort der Integrationsdienst zum Herunterfahren nicht läuft (z. B. während der Installation). Verwenden Sie stattdessen „Ausschalten“.";
+    public static string NoShutdownService => HyperVStrings.Error_NoShutdownService;
 
-    public const string NotEnoughMemory =
-        "Auf diesem Rechner ist nicht genügend freier Arbeitsspeicher vorhanden. Schließen Sie andere Programme oder VMs, oder verringern Sie den Arbeitsspeicher der VM.";
+    public static string NotEnoughMemory => HyperVStrings.Error_NotEnoughMemory;
 
-    public const string NotFound =
-        "Das Objekt wurde nicht gefunden. Möglicherweise wurde es inzwischen gelöscht oder umbenannt.";
+    public static string NotFound => HyperVStrings.Error_NotFound;
 
-    public const string AlreadyExists =
-        "Eine Datei oder ein Objekt mit diesem Namen existiert bereits.";
+    public static string AlreadyExists => HyperVStrings.Error_AlreadyExists;
 
-    public const string InvalidState =
-        "Die Aktion ist im aktuellen Zustand der VM nicht möglich.";
+    public static string InvalidState => HyperVStrings.Error_InvalidState;
 
-    public const string FileAccessDenied =
-        "Hyper-V wurde der Zugriff auf eine Datei oder einen Ordner verweigert. Wählen Sie einen Speicherort, in dem Ihr Benutzerkonto Schreibrechte hat (oder den Standardspeicherort), oder starten Sie die App als Administrator. Welche Datei betroffen ist, steht in den Details.";
+    public static string FileAccessDenied => HyperVStrings.Error_FileAccessDenied;
 
     private static readonly string[] AccessDeniedTerms =
         ["0x80070005", "Zugriff verweigert", "Access is denied", "Zugriff wurde verweigert", "erforderliche Berechtigung", "required permission"];
@@ -56,7 +50,7 @@ public static class HyperVErrorTranslator
     /// <summary>Erzeugt eine <see cref="HyperVException"/> aus Kontext ("Die VM konnte nicht gestartet werden.") und Ursache.</summary>
     public static PowerShellHyperVException Translate(string context, PowerShellErrorInfo error, Exception? inner = null)
     {
-        var message = $"{context} {GetReason(error)}";
+        var message = Loc.Format(HyperVStrings.Error_ContextAndReason, ("context", context), ("reason", GetReason(error)));
         return new PowerShellHyperVException(message, inner, context, error) { TechnicalDetails = error.Details ?? error.Message };
     }
 
@@ -71,11 +65,11 @@ public static class HyperVErrorTranslator
 
         var reason = GetReason(ex.Error, events.Select(e => e.Message).ToList());
         var details = (ex.TechnicalDetails ?? "") + Environment.NewLine + Environment.NewLine
-            + "Hyper-V-Ereignisprotokoll (Warnungen und Fehler seit Beginn der Aktion):" + Environment.NewLine
+            + HyperVStrings.Details_EventLogHeading + Environment.NewLine
             + string.Join(Environment.NewLine, events.Select(e =>
                 $"  {e.Time:HH:mm:ss}  [{e.Level} {e.Id}, {e.LogName}]{Environment.NewLine}    {e.Message.Replace(Environment.NewLine, Environment.NewLine + "    ")}"));
 
-        return new PowerShellHyperVException($"{ex.Context} {reason}", ex.InnerException, ex.Context, ex.Error) { TechnicalDetails = details };
+        return new PowerShellHyperVException(Loc.Format(HyperVStrings.Error_ContextAndReason, ("context", ex.Context), ("reason", reason)), ex.InnerException, ex.Context, ex.Error) { TechnicalDetails = details };
     }
 
     /// <summary>
@@ -95,7 +89,7 @@ public static class HyperVErrorTranslator
             return NotEnoughMemory;
 
         // Der erste protokollierte Fehler ist meist der Auslöser.
-        return $"Hyper-V meldet: {eventMessages[0].Trim()}";
+        return Loc.Format(HyperVStrings.Error_HyperVReports, ("message", eventMessages[0].Trim()));
     }
 
     private static string GetDirectReason(PowerShellErrorInfo error, out bool isSpecific)
@@ -127,8 +121,8 @@ public static class HyperVErrorTranslator
 
         isSpecific = false;
         return string.IsNullOrEmpty(message)
-            ? "Hyper-V hat keinen Grund angegeben."
-            : $"Hyper-V meldet: {message}";
+            ? HyperVStrings.Error_NoReason
+            : Loc.Format(HyperVStrings.Error_HyperVReports, ("message", message));
     }
 
     private static bool ContainsAny(string text, params string[] parts) =>

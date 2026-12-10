@@ -6,11 +6,13 @@ using System.IO;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Features.HyperV.Services;
+using Isolarium.App.Resources;
 using Isolarium.App.Features.Sandbox.ViewModels;
 using Isolarium.App.Features.SystemImage.Services;
 using Isolarium.App.Services;
 using Isolarium.App.Shell;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Models;
 using Isolarium.Core.Services;
 using Isolarium.Sandbox;
@@ -59,7 +61,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
         _sandboxStatus.PropertyChanged += OnSandboxStatusChanged;
     }
 
-    public string Title => "Übersicht";
+    public string Title => AppStrings.Overview_Title;
     public string IconGlyph => "\uE7F8";
     public int Order => 10;
 
@@ -268,7 +270,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
             {
                 var vms = await _hyperV.GetVirtualMachinesAsync();
                 MergeVms(vms);
-                LastRefreshText = $"Aktualisiert um {DateTime.Now:HH:mm:ss}";
+                LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", DateTime.Now.ToString("HH:mm:ss")));
 
                 // Eine Fehlermeldung der automatischen Aktualisierung verschwindet, sobald es wieder klappt.
                 if (!reportErrors && ErrorMessage == _lastAutoRefreshError)
@@ -531,40 +533,40 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
 
     public string StartToolTip => SelectedEntry switch
     {
-        VmItemViewModel => "VM starten",
-        SandboxProfileItemViewModel { LoadError: not null } => "Das Profil lässt sich nicht lesen – mit „Bearbeiten“ neu speichern oder löschen.",
-        SandboxProfileItemViewModel s when !_sandboxes.IsAvailable => "Windows Sandbox ist auf diesem Rechner nicht installiert.",
-        SandboxProfileItemViewModel => SandboxRunningReason ?? "Sandbox mit diesem Profil starten (vorher wird geprüft)",
-        SystemImageItemViewModel => "Ein Abbild lässt sich nicht starten – mit „VM daraus erstellen“ eine VM anlegen.",
-        _ => "Erst einen Eintrag auswählen",
+        VmItemViewModel => AppStrings.Overview_Start_Vm,
+        SandboxProfileItemViewModel { LoadError: not null } => AppStrings.Overview_Start_ProfileUnreadable,
+        SandboxProfileItemViewModel s when !_sandboxes.IsAvailable => AppStrings.Overview_Start_NoSandbox,
+        SandboxProfileItemViewModel => SandboxRunningReason ?? AppStrings.Overview_Start_Sandbox,
+        SystemImageItemViewModel => AppStrings.Overview_Start_Image,
+        _ => AppStrings.Overview_SelectFirst,
     };
 
     public string TurnOffToolTip => SelectedEntry switch
     {
-        SandboxProfileItemViewModel { IsRunning: true } => "Sandbox beenden – alles darin wird verworfen",
-        SandboxProfileItemViewModel => "Mit diesem Profil läuft gerade keine Sandbox.",
-        SystemImageItemViewModel => "Für Abbilder nicht möglich",
-        _ => "VM sofort ausschalten (wie Stecker ziehen)",
+        SandboxProfileItemViewModel { IsRunning: true } => AppStrings.Overview_TurnOff_Sandbox,
+        SandboxProfileItemViewModel => AppStrings.Overview_SandboxNotRunning,
+        SystemImageItemViewModel => AppStrings.Overview_NotForImages,
+        _ => AppStrings.Overview_TurnOff_Vm,
     };
 
     public string ConnectToolTip => SelectedEntry switch
     {
-        SandboxProfileItemViewModel { IsRunning: true, IsWindowOpen: true } => "Das Fenster der Sandbox ist schon offen.",
-        SandboxProfileItemViewModel { IsRunning: true } => "Fenster der Sandbox wieder öffnen",
-        SandboxProfileItemViewModel => "Mit diesem Profil läuft gerade keine Sandbox.",
-        SystemImageItemViewModel => "Für Abbilder nicht möglich",
-        _ => "Konsole der VM öffnen (vmconnect)",
+        SandboxProfileItemViewModel { IsRunning: true, IsWindowOpen: true } => AppStrings.Overview_Connect_WindowOpen,
+        SandboxProfileItemViewModel { IsRunning: true } => AppStrings.Overview_Connect_ReopenWindow,
+        SandboxProfileItemViewModel => AppStrings.Overview_SandboxNotRunning,
+        SystemImageItemViewModel => AppStrings.Overview_NotForImages,
+        _ => AppStrings.Overview_Connect_Vm,
     };
 
     public string DeleteToolTip => SelectedEntry switch
     {
-        SandboxProfileItemViewModel { IsRunning: true } => "Das Profil wird gerade benutzt – erst die Sandbox beenden.",
-        SandboxProfileItemViewModel => "Sandbox-Profil löschen",
-        SystemImageItemViewModel i => i.UnavailableReason ?? "Abbild-Datei löschen (mit Rückfrage)",
-        _ => "VM löschen",
+        SandboxProfileItemViewModel { IsRunning: true } => AppStrings.Overview_Delete_ProfileInUse,
+        SandboxProfileItemViewModel => AppStrings.Overview_Delete_Profile,
+        SystemImageItemViewModel i => i.UnavailableReason ?? AppStrings.Overview_Delete_Image,
+        _ => AppStrings.Overview_Delete_Vm,
     };
 
-    public string CreateVmFromImageToolTip => SelectedImage?.UnavailableReason ?? "Neue VM mit diesem Abbild als Festplatte anlegen";
+    public string CreateVmFromImageToolTip => SelectedImage?.UnavailableReason ?? AppStrings.Overview_CreateVmFromImageToolTip;
 
     // ---------------------------------------------------------------- Aktionen je Typ
 
@@ -601,39 +603,39 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     private Task StartAsync() => SelectedEntry switch
     {
         SandboxProfileItemViewModel s => StartSandboxAsync(s),
-        _ => RunVmActionAsync("Wird gestartet …", (id, ct) => _hyperV.StartAsync(id, ct)),
+        _ => RunVmActionAsync(AppStrings.Overview_Busy_Starting, (id, ct) => _hyperV.StartAsync(id, ct)),
     };
 
     [RelayCommand(CanExecute = nameof(CanShutDown), AllowConcurrentExecutions = true)]
-    private Task ShutDownAsync() => RunVmActionAsync("Wird heruntergefahren …", (id, ct) => _hyperV.ShutDownAsync(id, ct));
+    private Task ShutDownAsync() => RunVmActionAsync(AppStrings.Overview_Busy_ShuttingDown, (id, ct) => _hyperV.ShutDownAsync(id, ct));
 
     [RelayCommand(CanExecute = nameof(CanTurnOff), AllowConcurrentExecutions = true)]
     private Task TurnOffAsync()
     {
         if (SelectedEntry is SandboxProfileItemViewModel sandbox)
-            return RunSandboxActionAsync(sandbox, "Wird beendet …", () => _sandboxes.StopAsync(sandbox));
+            return RunSandboxActionAsync(sandbox, AppStrings.Overview_Busy_Stopping, () => _sandboxes.StopAsync(sandbox));
 
         var vm = SelectedVm!;
-        if (!_dialogs.Confirm("VM ausschalten",
-                $"Soll die VM „{vm.Name}“ wirklich ausgeschaltet werden?\n\nDas ist wie Stecker ziehen: Nicht gespeicherte Daten im Gastsystem gehen verloren.",
-                "Ausschalten", isDangerous: true))
+        if (!_dialogs.Confirm(AppStrings.Overview_TurnOff_Title,
+                Loc.Format(AppStrings.Overview_TurnOff_Question, ("name", vm.Name)),
+                AppStrings.Overview_Toolbar_TurnOff, isDangerous: true))
             return Task.CompletedTask;
 
-        return RunVmActionAsync("Wird ausgeschaltet …", (id, ct) => _hyperV.TurnOffAsync(id, ct));
+        return RunVmActionAsync(AppStrings.Overview_Busy_TurningOff, (id, ct) => _hyperV.TurnOffAsync(id, ct));
     }
 
     [RelayCommand(CanExecute = nameof(CanPause), AllowConcurrentExecutions = true)]
-    private Task PauseAsync() => RunVmActionAsync("Wird angehalten …", (id, ct) => _hyperV.PauseAsync(id, ct));
+    private Task PauseAsync() => RunVmActionAsync(AppStrings.Overview_Busy_Pausing, (id, ct) => _hyperV.PauseAsync(id, ct));
 
     [RelayCommand(CanExecute = nameof(CanResume), AllowConcurrentExecutions = true)]
-    private Task ResumeAsync() => RunVmActionAsync("Wird fortgesetzt …", (id, ct) => _hyperV.ResumeAsync(id, ct));
+    private Task ResumeAsync() => RunVmActionAsync(AppStrings.Overview_Busy_Resuming, (id, ct) => _hyperV.ResumeAsync(id, ct));
 
     [RelayCommand(CanExecute = nameof(CanConnect))]
     private async Task ConnectAsync()
     {
         if (SelectedEntry is SandboxProfileItemViewModel sandbox)
         {
-            await RunSandboxActionAsync(sandbox, "Fenster wird geöffnet …", async () =>
+            await RunSandboxActionAsync(sandbox, AppStrings.Overview_Busy_OpeningWindow, async () =>
             {
                 await _sandboxes.ConnectAsync(sandbox);
                 return true;
@@ -682,7 +684,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     // ---------------------------------------------------------------- Sandbox
 
     private Task StartSandboxAsync(SandboxProfileItemViewModel sandbox) =>
-        RunSandboxActionAsync(sandbox, "Wird geprüft und gestartet …", () => _sandboxes.StartAsync(sandbox));
+        RunSandboxActionAsync(sandbox, AppStrings.Overview_Busy_CheckingStarting, () => _sandboxes.StartAsync(sandbox));
 
     /// <summary>Sandbox-Aktion mit Warteanzeige am Eintrag; danach Zustand neu abfragen.</summary>
     private async Task RunSandboxActionAsync(SandboxProfileItemViewModel sandbox, string busyText, Func<Task<bool>> action)
@@ -837,7 +839,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
             return;
 
         ErrorMessage = null;
-        vm.BusyText = "Wird gelöscht …";
+        vm.BusyText = AppStrings.Overview_Busy_Deleting;
         vm.IsBusy = true;
         UpdateCommandStates();
         try
@@ -845,9 +847,8 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
             var result = await _hyperV.DeleteVirtualMachineAsync(vm.Id, answer.DeleteDiskFiles);
             if (result.FailedFiles.Count > 0)
             {
-                _dialogs.ShowError("Festplatten nicht vollständig gelöscht",
-                    $"Die VM „{vm.Name}“ wurde gelöscht, aber diese Dateien konnten nicht entfernt werden:\n\n"
-                    + string.Join("\n", result.FailedFiles));
+                _dialogs.ShowError(AppStrings.Overview_DeleteFailed_Title,
+                    Loc.Format(AppStrings.Overview_DeleteFailed_Text, ("name", vm.Name), ("files", string.Join("\n", result.FailedFiles))));
             }
         }
         catch (HyperVException ex)
@@ -955,7 +956,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     private async Task CreateCheckpointAsync()
     {
         var vm = SelectedVm!;
-        var name = _dialogs.AskText("Checkpoint erstellen", $"Name des neuen Checkpoints für „{vm.Name}“:",
+        var name = _dialogs.AskText(AppStrings.Overview_CreateCheckpoint_Title, Loc.Format(AppStrings.Overview_CreateCheckpoint_Prompt, ("name", vm.Name)),
             $"{vm.Name} - ({DateTime.Now:dd.MM.yyyy - HH:mm:ss})");
         if (string.IsNullOrWhiteSpace(name))
             return;
@@ -968,11 +969,9 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     {
         var vm = SelectedVm!;
         var checkpoint = SelectedCheckpoint!;
-        if (!_dialogs.Confirm("Checkpoint anwenden",
-                $"Soll die VM „{vm.Name}“ auf den Checkpoint „{checkpoint.Name}“ zurückgesetzt werden?\n\n"
-                + "Alle Änderungen seit dem letzten Checkpoint gehen dabei verloren. "
-                + "Erstellen Sie vorher einen neuen Checkpoint, wenn Sie den aktuellen Stand behalten möchten.",
-                "Anwenden", isDangerous: true))
+        if (!_dialogs.Confirm(AppStrings.Overview_ApplyCheckpoint_Title,
+                Loc.Format(AppStrings.Overview_ApplyCheckpoint_Question, ("vm", vm.Name), ("checkpoint", checkpoint.Name)),
+                AppStrings.Overview_Checkpoint_Apply, isDangerous: true))
             return;
 
         await RunCheckpointActionAsync(vm, () => _hyperV.ApplyCheckpointAsync(vm.Id, checkpoint.Id));
@@ -983,11 +982,9 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     {
         var vm = SelectedVm!;
         var checkpoint = SelectedCheckpoint!;
-        if (!_dialogs.Confirm("Checkpoint löschen",
-                $"Soll der Checkpoint „{checkpoint.Name}“ gelöscht werden?\n\n"
-                + "Der aktuelle Zustand der VM bleibt erhalten; Sie können aber nicht mehr zu diesem Checkpoint zurückkehren. "
-                + "Untergeordnete Checkpoints bleiben bestehen.",
-                "Löschen", isDangerous: true))
+        if (!_dialogs.Confirm(AppStrings.Overview_DeleteCheckpoint_Title,
+                Loc.Format(AppStrings.Overview_DeleteCheckpoint_Question, ("checkpoint", checkpoint.Name)),
+                AppStrings.Overview_Toolbar_Delete, isDangerous: true))
             return;
 
         await RunCheckpointActionAsync(vm, () => _hyperV.DeleteCheckpointAsync(vm.Id, checkpoint.Id));

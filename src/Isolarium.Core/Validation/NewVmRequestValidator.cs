@@ -1,4 +1,7 @@
+using System.Globalization;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Models;
+using Isolarium.Core.Resources;
 using Isolarium.Core.Services;
 
 namespace Isolarium.Core.Validation;
@@ -30,18 +33,18 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
         ValidateAgainstHostMemory(request, hostMemoryBytes, result);
 
         if (request.Generation is not (1 or 2))
-            result.Add(nameof(NewVmRequest.Generation), "Die Generation muss 1 oder 2 sein.");
+            result.Add(nameof(NewVmRequest.Generation), CoreStrings.NewVm_Error_Generation);
 
         var maxCpu = Math.Max(1, logicalProcessorCount);
         if (request.ProcessorCount < 1 || request.ProcessorCount > maxCpu)
             result.Add(nameof(NewVmRequest.ProcessorCount),
-                $"Die Anzahl der Prozessoren muss zwischen 1 und {maxCpu} liegen (logische Prozessoren dieses Rechners).");
+                Loc.Format(CoreStrings.NewVm_Error_ProcessorCount, ("max", maxCpu)));
 
         ValidateDisk(request, result);
         ValidateIso(request, result);
 
         if (request.EnableTpm && request.Generation != 2)
-            result.Add(nameof(NewVmRequest.EnableTpm), "Ein virtuelles TPM ist nur bei Generation 2 möglich.");
+            result.Add(nameof(NewVmRequest.EnableTpm), CoreStrings.NewVm_Error_TpmGeneration);
 
         return result;
     }
@@ -53,20 +56,20 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
 
         if (string.IsNullOrWhiteSpace(name))
         {
-            result.Add(prop, "Bitte einen Namen für die VM eingeben.");
+            result.Add(prop, CoreStrings.NewVm_Error_NameEmpty);
             return;
         }
 
         if (name != name.Trim())
-            result.Add(prop, "Der Name darf nicht mit Leerzeichen beginnen oder enden.");
+            result.Add(prop, CoreStrings.NewVm_Error_NameWhitespace);
         if (name.Length > MaxNameLength)
-            result.Add(prop, $"Der Name darf höchstens {MaxNameLength} Zeichen lang sein.");
+            result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_NameTooLong, ("max", MaxNameLength)));
         if (name.IndexOfAny(InvalidNameChars) >= 0 || name.Any(char.IsControl))
-            result.Add(prop, "Der Name darf keines dieser Zeichen enthalten: \\ / : * ? \" < > |");
+            result.Add(prop, CoreStrings.NewVm_Error_NameInvalidChars);
         if (name.EndsWith('.'))
-            result.Add(prop, "Der Name darf nicht mit einem Punkt enden.");
+            result.Add(prop, CoreStrings.NewVm_Error_NameEndsWithDot);
         if (existingVmNames.Any(n => string.Equals(n, name, StringComparison.OrdinalIgnoreCase)))
-            result.Add(prop, $"Es gibt bereits eine VM mit dem Namen „{name}“.");
+            result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_NameExists, ("name", name)));
     }
 
     private void ValidatePath(NewVmRequest request, ValidationResult result)
@@ -80,25 +83,25 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
 
         if (string.IsNullOrWhiteSpace(path))
         {
-            result.Add(prop, "Bitte einen Speicherort angeben.");
+            result.Add(prop, CoreStrings.NewVm_Error_PathEmpty);
             return;
         }
 
         if (!IsFullPath(path))
         {
-            result.Add(prop, "Bitte einen vollständigen Pfad angeben, z. B. „D:\\Hyper-V“.");
+            result.Add(prop, CoreStrings.NewVm_Error_PathNotFull);
             return;
         }
 
         var root = Path.GetPathRoot(path);
         if (string.IsNullOrEmpty(root) || !fileSystem.DirectoryExists(root))
-            result.Add(prop, $"Das Laufwerk „{root}“ ist nicht vorhanden.");
+            result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_DriveMissing, ("drive", root)));
         else if (!fileSystem.CanWriteTo(path))
             result.Add(prop, NoWriteAccess(path));
     }
 
     private static string NoWriteAccess(string folder) =>
-        $"Ihr Benutzerkonto darf in „{folder}“ nichts anlegen. Wählen Sie einen anderen Ordner (z. B. „D:\\Hyper-V“), den Standardspeicherort oder starten Sie die App als Administrator.";
+        Loc.Format(CoreStrings.NewVm_Error_NoWriteAccess, ("folder", folder));
 
     private static void ValidateMemory(NewVmRequest request, ValidationResult result)
     {
@@ -106,18 +109,18 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
         const string min = nameof(NewVmRequest.MemoryMinimumMB);
         const string max = nameof(NewVmRequest.MemoryMaximumMB);
 
-        CheckMemoryValue(request.MemoryStartupMB, startup, "Der Arbeitsspeicher", result);
+        CheckMemoryValue(request.MemoryStartupMB, startup, "startup", result);
 
         if (!request.DynamicMemory)
             return;
 
-        CheckMemoryValue(request.MemoryMinimumMB, min, "Das Minimum", result);
-        CheckMemoryValue(request.MemoryMaximumMB, max, "Das Maximum", result);
+        CheckMemoryValue(request.MemoryMinimumMB, min, "minimum", result);
+        CheckMemoryValue(request.MemoryMaximumMB, max, "maximum", result);
 
         if (request.MemoryMinimumMB > request.MemoryStartupMB)
-            result.Add(min, "Das Minimum darf nicht größer sein als der Arbeitsspeicher beim Start.");
+            result.Add(min, CoreStrings.NewVm_Error_MinimumAboveStartup);
         if (request.MemoryMaximumMB < request.MemoryStartupMB)
-            result.Add(max, "Das Maximum darf nicht kleiner sein als der Arbeitsspeicher beim Start.");
+            result.Add(max, CoreStrings.NewVm_Error_MaximumBelowStartup);
     }
 
     /// <summary>
@@ -130,15 +133,16 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
             return;
         if (request.MemoryStartupMB * 1024L * 1024L > hostMemoryBytes)
             result.Add(nameof(NewVmRequest.MemoryStartupMB),
-                $"So viel Arbeitsspeicher hat dieser Rechner nicht (insgesamt {Formatting.DisplayFormat.Bytes(hostMemoryBytes)}). Die VM könnte nie starten.");
+                Loc.Format(CoreStrings.NewVm_Error_MoreThanHost, ("total", Formatting.DisplayFormat.Bytes(hostMemoryBytes))));
     }
 
-    private static void CheckMemoryValue(long valueMB, string prop, string label, ValidationResult result)
+    private static void CheckMemoryValue(long valueMB, string prop, string field, ValidationResult result)
     {
         if (valueMB < MinMemoryMB || valueMB > MaxMemoryMB)
-            result.Add(prop, $"{label} muss zwischen {MinMemoryMB} MB und {MaxMemoryMB:N0} MB liegen.");
+            result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_MemoryRange, ("field", field), ("min", MinMemoryMB),
+                ("max", MaxMemoryMB.ToString("N0", CultureInfo.CurrentCulture))));
         else if (valueMB % 2 != 0)
-            result.Add(prop, $"{label} muss ein Vielfaches von 2 MB sein.");
+            result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_MemoryMultiple, ("field", field)));
     }
 
     private void ValidateDisk(NewVmRequest request, ValidationResult result)
@@ -148,7 +152,7 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
             case DiskMode.New:
                 if (request.NewDiskSizeGB < 1 || request.NewDiskSizeGB > MaxDiskSizeGB)
                     result.Add(nameof(NewVmRequest.NewDiskSizeGB),
-                        $"Die Größe der Festplatte muss zwischen 1 GB und {MaxDiskSizeGB:N0} GB liegen.");
+                        Loc.Format(CoreStrings.NewVm_Error_DiskSize, ("max", MaxDiskSizeGB.ToString("N0", CultureInfo.CurrentCulture))));
 
                 if (request.UseHostDefaultLocation && !string.IsNullOrWhiteSpace(request.HostDiskFolder)
                     && !fileSystem.CanWriteTo(request.HostDiskFolder))
@@ -158,27 +162,27 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
                     && (request.UseHostDefaultLocation || IsFullPath(request.Path ?? ""))
                     && fileSystem.FileExists(request.GetNewDiskPath()))
                     result.Add(nameof(NewVmRequest.NewDiskSizeGB),
-                        $"Die Datei „{request.GetNewDiskPath()}“ existiert bereits. Bitte einen anderen Namen oder Speicherort wählen oder die vorhandene Festplatte verwenden.");
+                        Loc.Format(CoreStrings.NewVm_Error_DiskFileExists, ("path", request.GetNewDiskPath())));
                 break;
 
             case DiskMode.Existing:
                 const string prop = nameof(NewVmRequest.ExistingDiskPath);
                 var path = request.ExistingDiskPath;
                 if (string.IsNullOrWhiteSpace(path))
-                    result.Add(prop, "Bitte eine vorhandene Festplattendatei auswählen.");
+                    result.Add(prop, CoreStrings.NewVm_Error_ExistingDiskEmpty);
                 else if (!HasExtension(path, ".vhdx", ".vhd"))
-                    result.Add(prop, "Die Festplatte muss eine .vhdx- oder .vhd-Datei sein.");
+                    result.Add(prop, CoreStrings.NewVm_Error_DiskExtension);
                 else if (!fileSystem.FileExists(path))
-                    result.Add(prop, $"Die Datei „{path}“ wurde nicht gefunden.");
+                    result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_FileNotFound, ("path", path)));
                 else if (request.Generation == 2 && HasExtension(path, ".vhd"))
-                    result.Add(prop, "VMs der Generation 2 unterstützen nur .vhdx-Dateien.");
+                    result.Add(prop, CoreStrings.NewVm_Error_Gen2NeedsVhdx);
 
                 foreach (var extra in request.AdditionalDiskPaths)
                 {
                     if (!HasExtension(extra, ".vhdx", ".vhd"))
-                        result.Add(nameof(NewVmRequest.AdditionalDiskPaths), $"„{extra}“ ist keine .vhdx- oder .vhd-Datei.");
+                        result.Add(nameof(NewVmRequest.AdditionalDiskPaths), Loc.Format(CoreStrings.NewVm_Error_ExtraDiskExtension, ("path", extra)));
                     else if (!fileSystem.FileExists(extra))
-                        result.Add(nameof(NewVmRequest.AdditionalDiskPaths), $"Die weitere Festplatte „{extra}“ wurde nicht gefunden.");
+                        result.Add(nameof(NewVmRequest.AdditionalDiskPaths), Loc.Format(CoreStrings.NewVm_Error_ExtraDiskNotFound, ("path", extra)));
                 }
                 break;
         }
@@ -192,14 +196,14 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
             return;
         if (string.IsNullOrWhiteSpace(path))
         {
-            result.Add(prop, "Bitte eine ISO-Datei auswählen – oder „Kein Installationsmedium“ wählen.");
+            result.Add(prop, CoreStrings.NewVm_Error_IsoEmpty);
             return;
         }
 
         if (!HasExtension(path, ".iso"))
-            result.Add(prop, "Das Installationsmedium muss eine .iso-Datei sein.");
+            result.Add(prop, CoreStrings.NewVm_Error_IsoExtension);
         else if (!fileSystem.FileExists(path))
-            result.Add(prop, $"Die ISO-Datei „{path}“ wurde nicht gefunden.");
+            result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_IsoNotFound, ("path", path)));
     }
 
     private static bool HasExtension(string path, params string[] extensions) =>

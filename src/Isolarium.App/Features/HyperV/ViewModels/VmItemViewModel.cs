@@ -1,5 +1,7 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Isolarium.App.Resources;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Models;
 
 namespace Isolarium.App.Features.HyperV.ViewModels;
@@ -34,14 +36,22 @@ public sealed partial class VmItemViewModel : EntryItemViewModel
     public string MemoryStartupText => DisplayFormat.Bytes(Info.MemoryStartupBytes);
 
     public string MemoryConfigurationText => Info.DynamicMemoryEnabled
-        ? $"Dynamisch: {DisplayFormat.Bytes(Info.MemoryMinimumBytes)} – {DisplayFormat.Bytes(Info.MemoryMaximumBytes)} (Start {DisplayFormat.Bytes(Info.MemoryStartupBytes)})"
-        : $"Fest: {DisplayFormat.Bytes(Info.MemoryStartupBytes)}";
+        ? Loc.Format(AppStrings.Vm_MemoryDynamic, ("min", DisplayFormat.Bytes(Info.MemoryMinimumBytes)),
+            ("max", DisplayFormat.Bytes(Info.MemoryMaximumBytes)), ("startup", DisplayFormat.Bytes(Info.MemoryStartupBytes)))
+        : Loc.Format(AppStrings.Vm_MemoryStatic, ("startup", DisplayFormat.Bytes(Info.MemoryStartupBytes)));
 
     public string UptimeText => DisplayFormat.Uptime(Info.Uptime);
-    public string CpuUsageText => Info.State == VmState.Running ? $"{Info.CpuUsagePercent} %" : "–";
-    public string GenerationText => $"Generation {Info.Generation}";
+    public string CpuUsageText => Info.State == VmState.Running ? Loc.Format(AppStrings.Vm_CpuUsage, ("percent", Info.CpuUsagePercent)) : "–";
+    public string GenerationText => Loc.Format(AppStrings.Vm_GenerationText, ("generation", Info.Generation));
     public string PathText => string.IsNullOrWhiteSpace(Info.Path) ? "–" : Info.Path;
     public string VersionText => string.IsNullOrWhiteSpace(Info.ConfigurationVersion) ? "–" : Info.ConfigurationVersion;
+
+    /// <summary>Prozessoren mit Auslastung für die Details, z. B. „2 (Auslastung 5 %)“.</summary>
+    public string ProcessorText => Loc.Format(AppStrings.Vm_ProcessorText, ("count", ProcessorCount), ("usage", CpuUsageText));
+
+    /// <summary>Konfigurationsversion für die Details, z. B. „Version 12.0“.</summary>
+    public string ConfigurationText => Loc.Format(AppStrings.Vm_ConfigurationVersion, ("version", VersionText));
+
     public string? Notes => string.IsNullOrWhiteSpace(Info.Notes) ? null : Info.Notes;
 
     public override string GenerationColumn => Generation.ToString();
@@ -51,7 +61,7 @@ public sealed partial class VmItemViewModel : EntryItemViewModel
     public override string UptimeColumn => UptimeText;
 
     /// <summary>Name für Bedienungshilfen: Name und Status (VMs ohne Typ-Vorsatz, wie bisher).</summary>
-    public override string AccessibleName => $"{Name}, {StateText}";
+    public override string AccessibleName => Loc.Format(AppStrings.Vm_AccessibleName, ("name", Name), ("state", StateText));
 
     /// <summary>True, solange eine Aktion für diese VM läuft.</summary>
     [ObservableProperty]

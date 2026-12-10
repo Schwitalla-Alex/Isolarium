@@ -5,9 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:vm="clr-namespace:Isolarium.App.Features.HyperV.ViewModels"
         xmlns:controls="clr-namespace:Isolarium.App.Controls"
+        xmlns:res="clr-namespace:Isolarium.App.Resources"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:NewVmViewModel}"
-        Title="Neue virtuelle Maschine"
+        Title="{x:Static res:AppStrings.NewVm_Title}"
         Width="760" Height="820" MinWidth="640" MinHeight="500"
         WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
     <Grid>
@@ -20,13 +21,13 @@
             <StackPanel Margin="24,20,24,12">
                 <DockPanel Margin="0,0,0,16">
                     <Button DockPanel.Dock="Right" Command="{Binding ApplyWindows11PresetCommand}" VerticalAlignment="Center"
-                            ToolTip="Generation 2, Secure Boot, virtuelles TPM, 4 GB Arbeitsspeicher, 2 Prozessoren, 64 GB Festplatte">
+                            ToolTip="{x:Static res:AppStrings.NewVm_Windows11PresetToolTip}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE945;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
-                            <TextBlock Text="Vorgaben für Windows 11" />
+                            <TextBlock Text="{x:Static res:AppStrings.NewVm_Windows11Preset}" />
                         </StackPanel>
                     </Button>
-                    <TextBlock Text="Neue virtuelle Maschine" Style="{StaticResource TitleText}" VerticalAlignment="Center" />
+                    <TextBlock Text="{x:Static res:AppStrings.NewVm_Title}" Style="{StaticResource TitleText}" VerticalAlignment="Center" />
                 </DockPanel>
 
                 <!-- Hinweis bei übernommenen VMs -->
@@ -42,25 +43,25 @@
                 <!-- Allgemein -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Allgemein" Style="{StaticResource SectionHeader}" />
-                        <TextBlock Text="Name" Margin="0,0,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_General}" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Name}" Margin="0,0,0,4" />
                         <TextBox Text="{Binding Name, UpdateSourceTrigger=PropertyChanged}" />
                         <TextBlock Text="{Binding Errors[Name]}" Style="{StaticResource FieldErrorText}" />
 
-                        <TextBlock Text="Speicherort" Margin="0,12,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Location}" Margin="0,12,0,4" />
                         <DockPanel>
-                            <Button DockPanel.Dock="Right" Content="Standard" Command="{Binding UseDefaultPathCommand}" Margin="8,0,0,0"
-                                    ToolTip="Standardspeicherort von Hyper-V verwenden" />
-                            <Button DockPanel.Dock="Right" Content="Durchsuchen …" Command="{Binding BrowsePathCommand}" Margin="8,0,0,0" />
+                            <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.NewVm_DefaultLocation}" Command="{Binding UseDefaultPathCommand}" Margin="8,0,0,0"
+                                    ToolTip="{x:Static res:AppStrings.NewVm_DefaultLocationToolTip}" />
+                            <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowsePathCommand}" Margin="8,0,0,0" />
                             <TextBox Text="{Binding Path, UpdateSourceTrigger=PropertyChanged}" />
                         </DockPanel>
                         <TextBlock Text="{Binding LocationHint}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,3,0,0" TextWrapping="Wrap" />
                         <TextBlock Text="{Binding Errors[Path]}" Style="{StaticResource FieldErrorText}" />
 
-                        <TextBlock Text="Generation" Margin="0,12,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Generation}" Margin="0,12,0,4" />
                         <StackPanel Orientation="Horizontal">
-                            <RadioButton Content="Generation 1 (BIOS, ältere Systeme)" IsChecked="{Binding IsGeneration1}" GroupName="Gen" Margin="0,0,24,0" />
-                            <RadioButton Content="Generation 2 (UEFI, empfohlen)" IsChecked="{Binding IsGeneration2}" GroupName="Gen" />
+                            <RadioButton Content="{x:Static res:AppStrings.NewVm_Generation1}" IsChecked="{Binding IsGeneration1}" GroupName="Gen" Margin="0,0,24,0" />
+                            <RadioButton Content="{x:Static res:AppStrings.NewVm_Generation2}" IsChecked="{Binding IsGeneration2}" GroupName="Gen" />
                         </StackPanel>
                         <TextBlock Text="{Binding Errors[Generation]}" Style="{StaticResource FieldErrorText}" />
                     </StackPanel>
@@ -69,7 +70,7 @@
                 <!-- Arbeitsspeicher und Prozessor -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Arbeitsspeicher und Prozessor" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_MemoryAndProcessor}" Style="{StaticResource SectionHeader}" />
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -77,24 +78,20 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Arbeitsspeicher beim Start (MB)" Margin="0,0,0,4" />
+                                <TextBlock Text="{x:Static res:AppStrings.NewVm_StartupMemory}" Margin="0,0,0,4" />
                                 <TextBox Text="{Binding MemoryStartupMB, UpdateSourceTrigger=PropertyChanged}" />
-                                <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,3,0,0">
-                                    <Run Text="Dieser Rechner hat" /> <Run Text="{Binding HostMemoryText, Mode=OneWay}" /><Run Text="." />
-                                </TextBlock>
+                                <TextBlock Text="{Binding HostMemoryHint, Mode=OneWay}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,3,0,0" />
                                 <TextBlock Text="{Binding Errors[MemoryStartupMB]}" Style="{StaticResource FieldErrorText}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Prozessoren" Margin="0,0,0,4" />
+                                <TextBlock Text="{x:Static res:AppStrings.NewVm_Processors}" Margin="0,0,0,4" />
                                 <TextBox Text="{Binding ProcessorCount, UpdateSourceTrigger=PropertyChanged}" />
-                                <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,3,0,0">
-                                    <Run Text="Höchstens" /> <Run Text="{Binding MaxProcessorCount, Mode=OneWay}" /><Run Text=" (logische Prozessoren)." />
-                                </TextBlock>
+                                <TextBlock Text="{Binding MaxProcessorHint, Mode=OneWay}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,3,0,0" />
                                 <TextBlock Text="{Binding Errors[ProcessorCount]}" Style="{StaticResource FieldErrorText}" />
                             </StackPanel>
                         </Grid>
 
-                        <CheckBox Content="Dynamischen Arbeitsspeicher verwenden" IsChecked="{Binding DynamicMemory}" Margin="0,12,0,0" />
+                        <CheckBox Content="{x:Static res:AppStrings.NewVm_DynamicMemory}" IsChecked="{Binding DynamicMemory}" Margin="0,12,0,0" />
                         <Grid Margin="28,8,0,0" Visibility="{Binding DynamicMemory, Converter={StaticResource BoolToVisibility}}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
@@ -102,12 +99,12 @@
                                 <ColumnDefinition Width="*" />
                             </Grid.ColumnDefinitions>
                             <StackPanel>
-                                <TextBlock Text="Minimum (MB)" Margin="0,0,0,4" />
+                                <TextBlock Text="{x:Static res:AppStrings.NewVm_MinimumMemory}" Margin="0,0,0,4" />
                                 <TextBox Text="{Binding MemoryMinimumMB, UpdateSourceTrigger=PropertyChanged}" />
                                 <TextBlock Text="{Binding Errors[MemoryMinimumMB]}" Style="{StaticResource FieldErrorText}" />
                             </StackPanel>
                             <StackPanel Grid.Column="2">
-                                <TextBlock Text="Maximum (MB)" Margin="0,0,0,4" />
+                                <TextBlock Text="{x:Static res:AppStrings.NewVm_MaximumMemory}" Margin="0,0,0,4" />
                                 <TextBox Text="{Binding MemoryMaximumMB, UpdateSourceTrigger=PropertyChanged}" />
                                 <TextBlock Text="{Binding Errors[MemoryMaximumMB]}" Style="{StaticResource FieldErrorText}" />
                             </StackPanel>
@@ -118,43 +115,43 @@
                 <!-- Festplatte -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Festplatte" Style="{StaticResource SectionHeader}" />
-                        <RadioButton Content="Neue virtuelle Festplatte (VHDX) anlegen" IsChecked="{Binding IsNewDisk}" GroupName="Disk" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Disk}" Style="{StaticResource SectionHeader}" />
+                        <RadioButton Content="{x:Static res:AppStrings.NewVm_NewDisk}" IsChecked="{Binding IsNewDisk}" GroupName="Disk" />
                         <StackPanel Margin="28,6,0,8" Visibility="{Binding IsNewDisk, Converter={StaticResource BoolToVisibility}}">
                             <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="Größe (GB)" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                <TextBlock Text="{x:Static res:AppStrings.NewVm_DiskSize}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBox Text="{Binding NewDiskSizeGB, UpdateSourceTrigger=PropertyChanged}" Width="120" />
                             </StackPanel>
                             <TextBlock Text="{Binding NewDiskPathPreview}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
-                            <TextBlock Text="Die Datei wächst dynamisch und belegt anfangs nur wenig Platz." Style="{StaticResource SecondaryText}" FontSize="12" />
+                            <TextBlock Text="{x:Static res:AppStrings.NewVm_DiskGrows}" Style="{StaticResource SecondaryText}" FontSize="12" />
                             <TextBlock Text="{Binding Errors[NewDiskSizeGB]}" Style="{StaticResource FieldErrorText}" />
                         </StackPanel>
 
-                        <RadioButton Content="Vorhandene virtuelle Festplatte verwenden" IsChecked="{Binding IsExistingDisk}" GroupName="Disk" Margin="0,4,0,0" />
+                        <RadioButton Content="{x:Static res:AppStrings.NewVm_ExistingDisk}" IsChecked="{Binding IsExistingDisk}" GroupName="Disk" Margin="0,4,0,0" />
                         <StackPanel Margin="28,6,0,8" Visibility="{Binding IsExistingDisk, Converter={StaticResource BoolToVisibility}}">
                             <DockPanel>
-                                <Button DockPanel.Dock="Right" Content="Durchsuchen …" Command="{Binding BrowseExistingDiskCommand}" Margin="8,0,0,0" />
+                                <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowseExistingDiskCommand}" Margin="8,0,0,0" />
                                 <TextBox Text="{Binding ExistingDiskPath, UpdateSourceTrigger=PropertyChanged}" />
                             </DockPanel>
                             <TextBlock Text="{Binding Errors[ExistingDiskPath]}" Style="{StaticResource FieldErrorText}" />
                             <StackPanel Margin="0,8,0,0" Visibility="{Binding HasAdditionalDisks, Converter={StaticResource BoolToVisibility}}">
-                                <TextBlock Text="Weitere Festplatten (werden zusätzlich angehängt)" Style="{StaticResource LabelText}" />
+                                <TextBlock Text="{x:Static res:AppStrings.NewVm_AdditionalDisks}" Style="{StaticResource LabelText}" />
                                 <TextBox Text="{Binding AdditionalDisksText, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
-                                         AutomationProperties.Name="Weitere Festplatten" />
+                                         AutomationProperties.Name="{x:Static res:AppStrings.NewVm_AdditionalDisksName}" />
                             </StackPanel>
                             <TextBlock Text="{Binding Errors[AdditionalDiskPaths]}" Style="{StaticResource FieldErrorText}" />
                         </StackPanel>
 
-                        <RadioButton Content="Keine Festplatte (später hinzufügen)" IsChecked="{Binding IsNoDisk}" GroupName="Disk" Margin="0,4,0,0" />
+                        <RadioButton Content="{x:Static res:AppStrings.NewVm_NoDisk}" IsChecked="{Binding IsNoDisk}" GroupName="Disk" Margin="0,4,0,0" />
                     </StackPanel>
                 </Border>
 
                 <!-- Checkpoints -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Checkpoints" Style="{StaticResource SectionHeader}" />
-                        <CheckBox Content="Automatische Checkpoints" IsChecked="{Binding AutomaticCheckpoints}" />
-                        <TextBlock Text="Hyper-V legt dann bei jedem Start der VM einen Checkpoint an. Standardmäßig aus – eigene Checkpoints sind jederzeit möglich."
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Checkpoints}" Style="{StaticResource SectionHeader}" />
+                        <CheckBox Content="{x:Static res:AppStrings.NewVm_AutomaticCheckpoints}" IsChecked="{Binding AutomaticCheckpoints}" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_AutomaticCheckpointsHint}"
                                    Style="{StaticResource SecondaryText}" FontSize="12" Margin="28,2,0,0" TextWrapping="Wrap" />
                     </StackPanel>
                 </Border>
@@ -162,33 +159,33 @@
                 <!-- Netzwerk und Installation -->
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
-                        <TextBlock Text="Netzwerk und Installation" Style="{StaticResource SectionHeader}" />
-                        <TextBlock Text="Netzwerk" Margin="0,0,0,4" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_NetworkAndInstallation}" Style="{StaticResource SectionHeader}" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Network}" Margin="0,0,0,4" />
                         <ComboBox ItemsSource="{Binding SwitchOptions}" SelectedItem="{Binding SelectedSwitch}" DisplayMemberPath="DisplayName"
-                                  AutomationProperties.Name="Netzwerk" />
+                                  AutomationProperties.Name="{x:Static res:AppStrings.NewVm_Network}" />
 
-                        <TextBlock Text="Installationsmedium" Margin="0,12,0,4" />
-                        <RadioButton Content="Von ISO-Datei installieren" IsChecked="{Binding InstallFromIso}" GroupName="Media" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_InstallMedia}" Margin="0,12,0,4" />
+                        <RadioButton Content="{x:Static res:AppStrings.NewVm_FromIso}" IsChecked="{Binding InstallFromIso}" GroupName="Media" />
                         <DockPanel Margin="28,6,0,0" IsEnabled="{Binding InstallFromIso}">
-                            <Button DockPanel.Dock="Right" Content="Durchsuchen …" Command="{Binding BrowseIsoCommand}" Margin="8,0,0,0" />
+                            <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowseIsoCommand}" Margin="8,0,0,0" />
                             <TextBox Text="{Binding IsoPath, UpdateSourceTrigger=PropertyChanged}" />
                         </DockPanel>
                         <TextBlock Text="{Binding Errors[IsoPath]}" Style="{StaticResource FieldErrorText}" Margin="28,3,0,0" />
-                        <RadioButton Content="Kein Installationsmedium (später einrichten)" IsChecked="{Binding IsNoInstallMedia}" GroupName="Media" Margin="0,8,0,0" />
+                        <RadioButton Content="{x:Static res:AppStrings.NewVm_NoInstallMedia}" IsChecked="{Binding IsNoInstallMedia}" GroupName="Media" Margin="0,8,0,0" />
                     </StackPanel>
                 </Border>
 
                 <!-- Sicherheit (nur Generation 2) -->
                 <Border Style="{StaticResource Card}" Visibility="{Binding IsGeneration2, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel>
-                        <TextBlock Text="Sicherheit" Style="{StaticResource SectionHeader}" />
-                        <CheckBox Content="Sicherer Start (Secure Boot)" IsChecked="{Binding SecureBoot}" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Security}" Style="{StaticResource SectionHeader}" />
+                        <CheckBox Content="{x:Static res:AppStrings.NewVm_SecureBoot}" IsChecked="{Binding SecureBoot}" />
                         <StackPanel Margin="28,6,0,0" Visibility="{Binding SecureBoot, Converter={StaticResource BoolToVisibility}}">
-                            <RadioButton Content="Vorlage „Microsoft Windows“" IsChecked="{Binding IsWindowsTemplate}" GroupName="Tpl" />
-                            <RadioButton Content="Vorlage „Microsoft UEFI-Zertifizierungsstelle“ (viele Linux-Systeme)" IsChecked="{Binding IsLinuxTemplate}" GroupName="Tpl" Margin="0,4,0,0" />
+                            <RadioButton Content="{x:Static res:AppStrings.NewVm_TemplateWindows}" IsChecked="{Binding IsWindowsTemplate}" GroupName="Tpl" />
+                            <RadioButton Content="{x:Static res:AppStrings.NewVm_TemplateUefi}" IsChecked="{Binding IsLinuxTemplate}" GroupName="Tpl" Margin="0,4,0,0" />
                         </StackPanel>
-                        <CheckBox Content="Virtuelles TPM aktivieren (für Windows 11 erforderlich)" IsChecked="{Binding EnableTpm}" Margin="0,12,0,0" />
-                        <TextBlock Text="Standardmäßig aus – nur bei Bedarf einschalten." Style="{StaticResource SecondaryText}" FontSize="12" Margin="28,2,0,0" />
+                        <CheckBox Content="{x:Static res:AppStrings.NewVm_Tpm}" IsChecked="{Binding EnableTpm}" Margin="0,12,0,0" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_TpmHint}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="28,2,0,0" />
                         <TextBlock Text="{Binding Errors[EnableTpm]}" Style="{StaticResource FieldErrorText}" />
                     </StackPanel>
                 </Border>
@@ -202,14 +199,14 @@
                                       Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}" />
                 <DockPanel>
                     <StackPanel Orientation="Horizontal" DockPanel.Dock="Right">
-                        <Button Content="VM erstellen" Command="{Binding CreateCommand}" Style="{StaticResource AccentButton}"
+                        <Button Content="{x:Static res:AppStrings.NewVm_Create}" Command="{Binding CreateCommand}" Style="{StaticResource AccentButton}"
                                 IsDefault="True" MinWidth="120" Margin="0,0,8,0" />
-                        <Button Content="Abbrechen" Command="{Binding CancelCommand}" IsCancel="True" MinWidth="100" />
+                        <Button Content="{x:Static res:AppStrings.Common_Cancel}" Command="{Binding CancelCommand}" IsCancel="True" MinWidth="100" />
                     </StackPanel>
                     <StackPanel Orientation="Horizontal" VerticalAlignment="Center"
                                 Visibility="{Binding IsCreating, Converter={StaticResource BoolToVisibility}}">
                         <ProgressBar IsIndeterminate="True" Width="80" Margin="0,0,10,0" />
-                        <TextBlock Text="VM wird angelegt …" Style="{StaticResource SecondaryText}" />
+                        <TextBlock Text="{x:Static res:AppStrings.NewVm_Creating}" Style="{StaticResource SecondaryText}" />
                     </StackPanel>
                 </DockPanel>
             </StackPanel>

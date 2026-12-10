@@ -2,6 +2,8 @@ using System.ComponentModel;
 using System.Diagnostics;
 using System.Security.Principal;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
+using Isolarium.HyperV.Resources;
 using Isolarium.Core.Models;
 using Isolarium.Core.Services;
 
@@ -31,7 +33,7 @@ public sealed class WindowsPrivilegeService : IPrivilegeService
     public bool TryRestartElevated()
     {
         var exe = Environment.ProcessPath
-            ?? throw new HyperVException("Der Pfad der Anwendung konnte nicht ermittelt werden.");
+            ?? throw new HyperVException(HyperVStrings.Error_AppPathUnknown);
 
         var startInfo = new ProcessStartInfo(exe)
         {
@@ -52,7 +54,7 @@ public sealed class WindowsPrivilegeService : IPrivilegeService
         }
         catch (Win32Exception ex)
         {
-            throw new HyperVException("Die Anwendung konnte nicht als Administrator neu gestartet werden.", ex)
+            throw new HyperVException(HyperVStrings.Error_RestartElevatedFailed, ex)
             {
                 TechnicalDetails = ex.Message,
             };

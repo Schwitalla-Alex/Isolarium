@@ -1,3 +1,6 @@
+using System.Globalization;
+using Isolarium.App.Resources;
+using Isolarium.Core.Localization;
 using Isolarium.Sandbox;
 
 namespace Isolarium.App.Features.HyperV.ViewModels;
@@ -19,6 +22,9 @@ public sealed class SandboxProfileItemViewModel(string name, string filePath) : 
     /// <summary>Warum das Profil nicht gelesen werden konnte.</summary>
     public string? LoadError { get; private set; }
 
+    /// <summary>Hinweis in den Details, wenn das Profil nicht lesbar ist; null sonst.</summary>
+    public string? LoadErrorText => LoadError is null ? null : Loc.Format(AppStrings.SandboxItem_LoadError, ("error", LoadError));
+
     /// <summary>Läuft gerade eine Sandbox, die die App mit diesem Profil gestartet hat?</summary>
     public bool IsRunning { get; private set; }
 
@@ -34,10 +40,10 @@ public sealed class SandboxProfileItemViewModel(string name, string filePath) : 
 
     public override string StatusText =>
         IsBusy && BusyText is { } busy ? busy
-        : LoadError is not null ? "Profil nicht lesbar"
-        : !IsRunning ? "Bereit"
-        : IsWindowOpen ? "Läuft"
-        : "Läuft (Fenster geschlossen)";
+        : LoadError is not null ? AppStrings.SandboxItem_Status_Unreadable
+        : !IsRunning ? AppStrings.SandboxItem_Status_Ready
+        : IsWindowOpen ? AppStrings.SandboxItem_Status_Running
+        : AppStrings.SandboxItem_Status_RunningWindowClosed;
 
     public override EntryDot Dot => IsBusy ? EntryDot.Busy
         : LoadError is not null ? EntryDot.Critical
@@ -47,12 +53,12 @@ public sealed class SandboxProfileItemViewModel(string name, string filePath) : 
     // ---------------------------------------------------------------- Details
 
     public IReadOnlyList<string> SharesLines => Settings is null ? []
-        : Settings.Shares.Count == 0 ? ["Keine – die Sandbox sieht keine Dateien dieses Rechners."]
-        : Settings.Shares.Select(s => $"{s.Path} ({(s.AllowWrite ? "lesen und schreiben" : "nur lesen")})").ToList();
+        : Settings.Shares.Count == 0 ? [AppStrings.SandboxItem_NoShares]
+        : Settings.Shares.Select(s => Loc.Format(AppStrings.SandboxItem_Share, ("path", s.Path), ("access", s.AllowWrite ? "write" : "read"))).ToList();
 
-    public string NetworkingText => Settings is null ? "–" : Settings.Networking ? "an" : "aus";
+    public string NetworkingText => Settings is null ? "–" : Settings.Networking ? AppStrings.SandboxItem_On : AppStrings.SandboxItem_Off;
 
-    public string MemoryText => Settings is null ? "–" : $"{Settings.MemoryMB} MB";
+    public string MemoryText => Settings is null ? "–" : Loc.Format(AppStrings.SandboxItem_MemoryMb, ("mb", Settings.MemoryMB.ToString(CultureInfo.CurrentCulture)));
 
     public string DevicesText
     {
@@ -61,12 +67,12 @@ public sealed class SandboxProfileItemViewModel(string name, string filePath) : 
             if (Settings is null)
                 return "–";
             var on = new List<string>();
-            if (Settings.Clipboard) on.Add("Zwischenablage");
-            if (Settings.Printer) on.Add("Drucker");
-            if (Settings.Microphone) on.Add("Mikrofon");
-            if (Settings.Camera) on.Add("Kamera");
-            if (Settings.VGpu) on.Add("Grafikkarte (vGPU)");
-            return on.Count == 0 ? "keine" : string.Join(", ", on);
+            if (Settings.Clipboard) on.Add(AppStrings.SandboxItem_Device_Clipboard);
+            if (Settings.Printer) on.Add(AppStrings.SandboxItem_Device_Printer);
+            if (Settings.Microphone) on.Add(AppStrings.SandboxItem_Device_Microphone);
+            if (Settings.Camera) on.Add(AppStrings.SandboxItem_Device_Camera);
+            if (Settings.VGpu) on.Add(AppStrings.SandboxItem_Device_VGpu);
+            return on.Count == 0 ? AppStrings.SandboxItem_Device_None : Loc.List(on);
         }
     }
 

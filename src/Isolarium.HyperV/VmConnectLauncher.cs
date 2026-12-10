@@ -1,6 +1,8 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
+using Isolarium.HyperV.Resources;
 using Isolarium.Core.Services;
 
 namespace Isolarium.HyperV;
@@ -12,8 +14,7 @@ public sealed class VmConnectLauncher : IVmConsoleLauncher
     {
         var exe = Path.Combine(Environment.SystemDirectory, "vmconnect.exe");
         if (!File.Exists(exe))
-            throw new HyperVException(
-                "„vmconnect.exe“ wurde nicht gefunden. Bitte prüfen Sie, ob die Hyper-V-Verwaltungstools installiert sind.");
+            throw new HyperVException(HyperVStrings.Error_VmConnectMissing);
 
         var startInfo = new ProcessStartInfo(exe) { UseShellExecute = true };
         foreach (var argument in BuildArguments(vmId))
@@ -29,7 +30,7 @@ public sealed class VmConnectLauncher : IVmConsoleLauncher
         }
         catch (Win32Exception ex)
         {
-            throw new HyperVException($"Die Verbindung zur VM „{vmName}“ konnte nicht geöffnet werden.", ex)
+            throw new HyperVException(Loc.Format(HyperVStrings.Error_VmConnectFailed, ("name", vmName)), ex)
             {
                 TechnicalDetails = ex.Message,
             };

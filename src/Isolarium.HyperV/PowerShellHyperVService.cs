@@ -1,6 +1,8 @@
 using System.Management.Automation;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Models;
 using Isolarium.Core.Services;
+using Isolarium.HyperV.Resources;
 
 namespace Isolarium.HyperV;
 
@@ -15,9 +17,9 @@ public sealed class PowerShellHyperVService : IHyperVService, IDisposable
     public async Task<HostInfo> GetHostInfoAsync(CancellationToken cancellationToken = default)
     {
         var result = await RunAsync(HyperVScripts.GetHostInfo, null,
-            "Die Angaben zum Hyper-V-Host konnten nicht gelesen werden.", cancellationToken);
+            HyperVStrings.Context_ReadHost, cancellationToken);
         var host = result.FirstOrDefault() ?? throw new Core.HyperVException(
-            "Die Angaben zum Hyper-V-Host konnten nicht gelesen werden. Hyper-V hat keine Daten geliefert.");
+            HyperVStrings.Context_ReadHostNoData);
 
         return new HostInfo
         {
@@ -32,14 +34,14 @@ public sealed class PowerShellHyperVService : IHyperVService, IDisposable
     public async Task<IReadOnlyList<VirtualMachineInfo>> GetVirtualMachinesAsync(CancellationToken cancellationToken = default)
     {
         var result = await RunAsync(HyperVScripts.GetVirtualMachines, null,
-            "Die Liste der virtuellen Maschinen konnte nicht gelesen werden.", cancellationToken);
+            HyperVStrings.Context_ListVms, cancellationToken);
         return result.Select(ToVmInfo).OrderBy(v => v.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
     }
 
     public async Task<IReadOnlyList<VirtualSwitchInfo>> GetSwitchesAsync(CancellationToken cancellationToken = default)
     {
         var result = await RunAsync(HyperVScripts.GetSwitches, null,
-            "Die virtuellen Switches konnten nicht gelesen werden.", cancellationToken);
+            HyperVStrings.Context_ListSwitches, cancellationToken);
         return result
             .Select(s => new VirtualSwitchInfo(s.Get<Guid>("Id"), s.GetString("Name"), s.GetString("SwitchType")))
             .OrderBy(s => s.Name, StringComparer.CurrentCultureIgnoreCase)
@@ -47,19 +49,19 @@ public sealed class PowerShellHyperVService : IHyperVService, IDisposable
     }
 
     public Task StartAsync(Guid vmId, CancellationToken cancellationToken = default) =>
-        RunForVmAsync(HyperVScripts.Start, vmId, "Die VM konnte nicht gestartet werden.", cancellationToken);
+        RunForVmAsync(HyperVScripts.Start, vmId, HyperVStrings.Context_Start, cancellationToken);
 
     public Task ShutDownAsync(Guid vmId, CancellationToken cancellationToken = default) =>
-        RunForVmAsync(HyperVScripts.ShutDown, vmId, "Die VM konnte nicht heruntergefahren werden.", cancellationToken);
+        RunForVmAsync(HyperVScripts.ShutDown, vmId, HyperVStrings.Context_ShutDown, cancellationToken);
 
     public Task TurnOffAsync(Guid vmId, CancellationToken cancellationToken = default) =>
-        RunForVmAsync(HyperVScripts.TurnOff, vmId, "Die VM konnte nicht ausgeschaltet werden.", cancellationToken);
+        RunForVmAsync(HyperVScripts.TurnOff, vmId, HyperVStrings.Context_TurnOff, cancellationToken);
 
     public Task PauseAsync(Guid vmId, CancellationToken cancellationToken = default) =>
-        RunForVmAsync(HyperVScripts.Pause, vmId, "Die VM konnte nicht angehalten werden.", cancellationToken);
+        RunForVmAsync(HyperVScripts.Pause, vmId, HyperVStrings.Context_Pause, cancellationToken);
 
     public Task ResumeAsync(Guid vmId, CancellationToken cancellationToken = default) =>
-        RunForVmAsync(HyperVScripts.Resume, vmId, "Die VM konnte nicht fortgesetzt werden.", cancellationToken);
+        RunForVmAsync(HyperVScripts.Resume, vmId, HyperVStrings.Context_Resume, cancellationToken);
 
     public async Task<VirtualMachineInfo> CreateVirtualMachineAsync(NewVmRequest request, CancellationToken cancellationToken = default)
     {
@@ -92,21 +94,21 @@ public sealed class PowerShellHyperVService : IHyperVService, IDisposable
         };
 
         var result = await RunAsync(HyperVScripts.CreateVm, parameters,
-            $"Die VM „{request.Name}“ konnte nicht angelegt werden.", cancellationToken);
+            Loc.Format(HyperVStrings.Context_CreateVm, ("name", request.Name)), cancellationToken);
         return ToVmInfo(result.Last());
     }
 
     public async Task<IReadOnlyList<string>> GetDiskFilesAsync(Guid vmId, CancellationToken cancellationToken = default)
     {
         var result = await RunAsync(HyperVScripts.GetDiskFiles, new Dictionary<string, object?> { ["Id"] = vmId },
-            "Die Festplatten der VM konnten nicht ermittelt werden.", cancellationToken);
+            HyperVStrings.Context_ListDisks, cancellationToken);
         return result.Select(r => r.BaseObject?.ToString() ?? "").Where(p => p.Length > 0).ToList();
     }
 
     public async Task<DeleteVmResult> DeleteVirtualMachineAsync(Guid vmId, bool deleteDiskFiles, CancellationToken cancellationToken = default)
     {
         var parameters = new Dictionary<string, object?> { ["Id"] = vmId, ["DeleteDiskFiles"] = deleteDiskFiles };
-        var result = await RunAsync(HyperVScripts.DeleteVm, parameters, "Die VM konnte nicht gelöscht werden.", cancellationToken);
+        var result = await RunAsync(HyperVScripts.DeleteVm, parameters, HyperVStrings.Context_DeleteVm, cancellationToken);
         var summary = result.LastOrDefault();
         return summary is null
             ? DeleteVmResult.Empty
@@ -116,7 +118,7 @@ public sealed class PowerShellHyperVService : IHyperVService, IDisposable
     public async Task<IReadOnlyList<CheckpointInfo>> GetCheckpointsAsync(Guid vmId, CancellationToken cancellationToken = default)
     {
         var result = await RunAsync(HyperVScripts.GetCheckpoints, new Dictionary<string, object?> { ["Id"] = vmId },
-            "Die Checkpoints konnten nicht gelesen werden.", cancellationToken);
+            HyperVStrings.Context_ListCheckpoints, cancellationToken);
         return result
             .Select(c => new CheckpointInfo
             {
@@ -133,25 +135,25 @@ public sealed class PowerShellHyperVService : IHyperVService, IDisposable
 
     public Task CreateCheckpointAsync(Guid vmId, string name, CancellationToken cancellationToken = default) =>
         RunAsync(HyperVScripts.CreateCheckpoint, new Dictionary<string, object?> { ["Id"] = vmId, ["Name"] = name },
-            $"Der Checkpoint „{name}“ konnte nicht erstellt werden.", cancellationToken);
+            Loc.Format(HyperVStrings.Context_CreateCheckpoint, ("name", name)), cancellationToken);
 
     public Task ApplyCheckpointAsync(Guid vmId, Guid checkpointId, CancellationToken cancellationToken = default) =>
         RunAsync(HyperVScripts.ApplyCheckpoint, new Dictionary<string, object?> { ["Id"] = vmId, ["CheckpointId"] = checkpointId },
-            "Der Checkpoint konnte nicht angewendet werden.", cancellationToken);
+            HyperVStrings.Context_ApplyCheckpoint, cancellationToken);
 
     public Task DeleteCheckpointAsync(Guid vmId, Guid checkpointId, CancellationToken cancellationToken = default) =>
         RunAsync(HyperVScripts.DeleteCheckpoint, new Dictionary<string, object?> { ["Id"] = vmId, ["CheckpointId"] = checkpointId },
-            "Der Checkpoint konnte nicht gelöscht werden.", cancellationToken);
+            HyperVStrings.Context_DeleteCheckpoint, cancellationToken);
 
     public Task ConvertVhdAsync(string sourcePath, string targetPath, CancellationToken cancellationToken = default) =>
         RunAsync(HyperVScripts.ConvertVhd, new Dictionary<string, object?> { ["Path"] = sourcePath, ["DestinationPath"] = targetPath },
-            $"„{System.IO.Path.GetFileName(sourcePath)}“ konnte nicht in eine VHDX umgewandelt werden.", cancellationToken);
+            Loc.Format(HyperVStrings.Context_ConvertVhd, ("file", System.IO.Path.GetFileName(sourcePath))), cancellationToken);
 
     public async Task<ImportPreview> CompareImportAsync(ImportVmRequest request, CancellationToken cancellationToken = default)
     {
         var result = await RunAsync(HyperVScripts.CompareImport, ImportParameters(request),
-            "Der Hyper-V-Export konnte nicht geprüft werden.", cancellationToken);
-        var preview = result.LastOrDefault() ?? throw new Core.HyperVException("Compare-VM hat kein Ergebnis geliefert.");
+            HyperVStrings.Context_CompareImport, cancellationToken);
+        var preview = result.LastOrDefault() ?? throw new Core.HyperVException(HyperVStrings.Context_CompareNoResult);
         return new ImportPreview
         {
             Name = preview.GetString("Name"),
@@ -172,7 +174,7 @@ public sealed class PowerShellHyperVService : IHyperVService, IDisposable
         var parameters = ImportParameters(request);
         parameters["Adapters"] = request.Adapters.Select(a => a.ToToken()).ToArray();
         parameters["NewName"] = request.NewName;
-        var result = await RunAsync(HyperVScripts.ImportVm, parameters, "Die VM konnte nicht importiert werden.", cancellationToken);
+        var result = await RunAsync(HyperVScripts.ImportVm, parameters, HyperVStrings.Context_ImportVm, cancellationToken);
         return ToVmInfo(result.Last());
     }
 

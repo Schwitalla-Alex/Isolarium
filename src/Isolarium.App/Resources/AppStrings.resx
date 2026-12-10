@@ -282,4 +282,713 @@
   <data name="Folder_Unreadable" xml:space="preserve">
     <value>Der Ordner „{path}“ lässt sich nicht lesen: {error}</value>
   </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Durchsuchen …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Übersicht</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Aktualisiert um {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generation</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Prozessoren</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Zugewiesen</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Laufzeit</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Konfiguration</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Freigaben</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Geräte</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Startbefehl</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Datei</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Profildatei</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Größe</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>In der Liste seit</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Benutzt</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Pfad</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Pfad des Abbilds</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>Die Liste merkt sich nur den Pfad. „Eintrag entfernen“ lässt die Datei unberührt; „Löschen“ in der Leiste löscht die Datei (mit Rückfrage).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} (Auslastung {usage})</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Version {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dynamisch: {min} – {max} (Start {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Fest: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent} %</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Generation {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Abbild</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Das Profil lässt sich nicht lesen: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Profil nicht lesbar</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Bereit</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Läuft</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Läuft (Fenster geschlossen)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Keine – die Sandbox sieht keine Dateien dieses Rechners.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {lesen und schreiben} other {nur lesen}})</value>
+    <comment>{access}: write oder read</comment>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>an</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>aus</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Zwischenablage</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Drucker</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Grafikkarte (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>keine</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Wird geprüft …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Festplatte der VM „{vm}“</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>von keiner VM benutzt</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>Das Abbild wird noch geprüft.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Die Datei wurde nicht gefunden. Mit „Suchen …“ in der Zeile neu zuordnen oder den Eintrag entfernen.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – erst das Laufwerk anschließen.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Abbild {name} suchen</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Eintrag {name} entfernen</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Suchen … – die verschobene Datei neu zuordnen</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Eintrag entfernen – nur aus der Liste, keine Datei wird gelöscht</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Produktion</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Checkpoint {name}, erstellt {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Checkpoint {name}, erstellt {time}, aktueller Stand der VM basiert hierauf</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Neu</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Neue VM, Sandbox oder Systemabbild anlegen</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Allgemeiner Knopf: öffnet ein Menü mit den Untermenüs Virtuelle Maschine, Sandbox und Systemabbild</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Virtuelle Maschine</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Virtuelle Maschine</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Neu erstellen …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Neue VM erstellen</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Hyper-V-Export importieren …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Hyper-V-Export importieren</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Von _VirtualBox/VMware übernehmen …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>VM von VirtualBox oder VMware übernehmen</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Neues Profil …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Neues Sandbox-Profil</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>_Vorhandenes Profil hinzufügen (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Vorhandenes Sandbox-Profil hinzufügen</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>System_abbild</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Systemabbild</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Neues Systemabbild erstellen</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>_Vorhandenes Abbild hinzufügen …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Vorhandenes Abbild hinzufügen</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Herunterfahren</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Gastsystem ordnungsgemäß herunterfahren (nur VMs; benötigt Integrationsdienste im Gast)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Ausschalten</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Anhalten</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>VM anhalten (nur VMs)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Fortsetzen</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Angehaltene VM fortsetzen (nur VMs)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Verbinden</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Bearbeiten</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Sandbox-Profil bearbeiten</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>VM daraus erstellen</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Löschen</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Aktualisieren</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Liste neu laden (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Anzeigen:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VMs</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandboxen</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Abbilder</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPUs</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Arbeitsspeicher</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>CPU-Last</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Laufzeit</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Verbinde mit Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Noch keine Einträge</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Mit „+ Neu“ legen Sie eine VM, eine Sandbox oder ein Systemabbild an.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Wählen Sie links einen Eintrag aus, um Details zu sehen.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Checkpoints</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Erstellen</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Checkpoint vom aktuellen Zustand erstellen</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Anwenden</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>VM auf den gewählten Checkpoint zurücksetzen</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Gewählten Checkpoint löschen</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ Aktueller Stand der VM basiert hierauf</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Diese VM hat noch keine Checkpoints.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>VM starten</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Das Profil lässt sich nicht lesen – mit „Bearbeiten“ neu speichern oder löschen.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Windows Sandbox ist auf diesem Rechner nicht installiert.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Sandbox mit diesem Profil starten (vorher wird geprüft)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Ein Abbild lässt sich nicht starten – mit „VM daraus erstellen“ eine VM anlegen.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Erst einen Eintrag auswählen</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Sandbox beenden – alles darin wird verworfen</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>VM sofort ausschalten (wie Stecker ziehen)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Mit diesem Profil läuft gerade keine Sandbox.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Für Abbilder nicht möglich</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Das Fenster der Sandbox ist schon offen.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Fenster der Sandbox wieder öffnen</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Konsole der VM öffnen (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Das Profil wird gerade benutzt – erst die Sandbox beenden.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Sandbox-Profil löschen</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Abbild-Datei löschen (mit Rückfrage)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>VM löschen</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Neue VM mit diesem Abbild als Festplatte anlegen</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Wird gestartet …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Wird heruntergefahren …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Wird beendet …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Wird ausgeschaltet …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Wird angehalten …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Wird fortgesetzt …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Fenster wird geöffnet …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Wird geprüft und gestartet …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Wird gelöscht …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>VM ausschalten</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Soll die VM „{name}“ wirklich ausgeschaltet werden?
+
+Das ist wie Stecker ziehen: Nicht gespeicherte Daten im Gastsystem gehen verloren.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Festplatten nicht vollständig gelöscht</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>Die VM „{name}“ wurde gelöscht, aber diese Dateien konnten nicht entfernt werden:
+
+{files}</value>
+    <comment>{files} = eine Datei je Zeile</comment>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Checkpoint erstellen</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Name des neuen Checkpoints für „{name}“:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Checkpoint anwenden</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Soll die VM „{vm}“ auf den Checkpoint „{checkpoint}“ zurückgesetzt werden?
+
+Alle Änderungen seit dem letzten Checkpoint gehen dabei verloren. Erstellen Sie vorher einen neuen Checkpoint, wenn Sie den aktuellen Stand behalten möchten.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Checkpoint löschen</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Soll der Checkpoint „{checkpoint}“ gelöscht werden?
+
+Der aktuelle Zustand der VM bleibt erhalten; Sie können aber nicht mehr zu diesem Checkpoint zurückkehren. Untergeordnete Checkpoints bleiben bestehen.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>VM löschen</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Soll die VM „{name}“ gelöscht werden?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>Die Konfiguration der VM und ihre Checkpoints werden aus Hyper-V entfernt. Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>Die VM läuft noch. Sie wird vor dem Löschen sofort ausgeschaltet – nicht gespeicherte Daten im Gastsystem gehen verloren.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Virtuelle Festplatten ebenfalls endgültig löschen</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>Die VM hat keine virtuellen Festplatten.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Diese Dateien werden endgültig gelöscht (nicht in den Papierkorb):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Diese Dateien bleiben erhalten und können später wieder verwendet werden:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>VM löschen</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>VM und Festplatten löschen</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Neue virtuelle Maschine</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Vorgaben für Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Generation 2, Secure Boot, virtuelles TPM, 4 GB Arbeitsspeicher, 2 Prozessoren, 64 GB Festplatte</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Speicherort</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Standardspeicherort von Hyper-V verwenden</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generation</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Generation 1 (BIOS, ältere Systeme)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Generation 2 (UEFI, empfohlen)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Arbeitsspeicher und Prozessor</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Arbeitsspeicher beim Start (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Dieser Rechner hat {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Prozessoren</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Höchstens {max} (logische Prozessoren).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Dynamischen Arbeitsspeicher verwenden</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minimum (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Maximum (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Festplatte</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Neue virtuelle Festplatte (VHDX) anlegen</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Größe (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Die Datei wächst dynamisch und belegt anfangs nur wenig Platz.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Vorhandene virtuelle Festplatte verwenden</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Weitere Festplatten (werden zusätzlich angehängt)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Weitere Festplatten</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Keine Festplatte (später hinzufügen)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Checkpoints</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Automatische Checkpoints</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Hyper-V legt dann bei jedem Start der VM einen Checkpoint an. Standardmäßig aus – eigene Checkpoints sind jederzeit möglich.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Netzwerk und Installation</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Installationsmedium</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Von ISO-Datei installieren</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Kein Installationsmedium (später einrichten)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Sicherheit</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Sicherer Start (Secure Boot)</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Vorlage „Microsoft Windows“</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Vorlage „Microsoft UEFI-Zertifizierungsstelle“ (viele Linux-Systeme)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Virtuelles TPM aktivieren (für Windows 11 erforderlich)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Standardmäßig aus – nur bei Bedarf einschalten.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>VM erstellen</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>VM wird angelegt …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Kein Netzwerk (ohne Netzwerkkarte)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Nicht verbunden (Netzwerkkarte ohne Switch)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Standardspeicherort von Hyper-V: Die Konfiguration legt Hyper-V selbst ab, die Festplatte kommt nach „{folder}“.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V legt darin einen Unterordner mit dem Namen der VM an.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Wird angelegt als: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Bitte korrigieren Sie die markierten Eingaben.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Werte aus „{source}“ übernommen. Netzwerk ist bewusst aus („Kein Netzwerk“), damit die VM nicht unbeabsichtigt ins Netzwerk kommt.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Werte aus „{source}“ übernommen. Netzwerk ist bewusst aus („Kein Netzwerk“), damit die VM nicht unbeabsichtigt ins Netzwerk kommt. Das Gastsystem ist unbekannt: Startet die VM nicht, Secure Boot ausschalten oder bei Linux die Vorlage „Microsoft UEFI CA“ wählen.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Speicherort der VM wählen</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Vorhandene virtuelle Festplatte wählen</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Virtuelle Festplatten (*.vhdx;*.vhd)|*.vhdx;*.vhd|Alle Dateien (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>ISO-Datei als Installationsmedium wählen</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>ISO-Dateien (*.iso)|*.iso|Alle Dateien (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Bitte eine ganze Zahl in MB eingeben.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Bitte eine ganze Zahl eingeben.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Bitte eine ganze Zahl in GB eingeben.</value>
+  </data>
 </root>

@@ -1,4 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
+using Isolarium.App.Resources;
+using Isolarium.Core.Localization;
 
 namespace Isolarium.App.Features.HyperV.ViewModels;
 
@@ -39,9 +41,9 @@ public abstract class EntryItemViewModel : ObservableObject
 
     public string KindText => Kind switch
     {
-        EntryKind.Vm => "VM",
-        EntryKind.Sandbox => "Sandbox",
-        _ => "Abbild",
+        EntryKind.Vm => AppStrings.Entry_Kind_Vm,
+        EntryKind.Sandbox => AppStrings.Entry_Kind_Sandbox,
+        _ => AppStrings.Entry_Kind_Image,
     };
 
     /// <summary>Symbol der Schrift Segoe Fluent Icons.</summary>
@@ -72,7 +74,7 @@ public abstract class EntryItemViewModel : ObservableObject
     public virtual string? UptimeColumn => null;
 
     /// <summary>Name für Bedienungshilfen (Sprachausgabe, UI Automation): Typ, Name und Status.</summary>
-    public virtual string AccessibleName => $"{KindText} {Name}, {StatusText}";
+    public virtual string AccessibleName => Loc.Format(AppStrings.Entry_AccessibleName, ("kind", KindText), ("name", Name), ("status", StatusText));
 
     public override string ToString() => AccessibleName;
 
