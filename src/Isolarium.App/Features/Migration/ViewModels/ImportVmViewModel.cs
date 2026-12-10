@@ -235,7 +235,7 @@ public sealed partial class ImportVmViewModel : ObservableObject
                 return;
             Preview = null;
             Adapters.Clear();
-            var hint = IsRegister && IsDuplicateIdError(ex.Message + ex.TechnicalDetails)
+            var hint = IsRegister && IsDuplicateIdError(ex)
                 ? AppStrings.Import_DuplicateId
                 : IsRegister ? AppStrings.Import_DuplicateIdMaybe : null;
             ShowOnly(new CheckResult(AppStrings.Import_Export, CheckStatus.Error, ex.Message, hint));
@@ -248,7 +248,15 @@ public sealed partial class ImportVmViewModel : ObservableObject
         }
     }
 
-    /// <summary>Meldung „VM mit diesem Bezeichner ist bereits vorhanden“ (deutsch oder englisch, je nach Windows-Sprache).</summary>
+    /// <summary>
+    /// „VM mit diesem Bezeichner ist bereits vorhanden“: sprachunabhängig über das Hyper-V-Ereignis 18072,
+    /// sonst als Rückfall über den Meldungstext (Deutsch oder Englisch).
+    /// </summary>
+    public static bool IsDuplicateIdError(HyperVException ex) =>
+        ex.EventIds.Contains(Isolarium.HyperV.HyperVErrorTranslator.EventDuplicateVmId)
+        || IsDuplicateIdError(ex.Message + ex.TechnicalDetails);
+
+    /// <summary>Rückfall über den Meldungstext (Deutsch „Bezeichner“, Englisch „identifier“).</summary>
     public static bool IsDuplicateIdError(string text) =>
         text.Contains("Bezeichner", StringComparison.OrdinalIgnoreCase) || text.Contains("identifier", StringComparison.OrdinalIgnoreCase);
 

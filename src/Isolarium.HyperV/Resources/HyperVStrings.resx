@@ -144,4 +144,20 @@
   <data name="Context_ImportVm" xml:space="preserve">
     <value>Die VM konnte nicht importiert werden.</value>
   </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Die VM wurde nicht gefunden. Möglicherweise wurde sie inzwischen gelöscht.</value>
+    <comment>Skript meldet Hvm.VmNotFound</comment>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Der Checkpoint wurde nicht gefunden. Möglicherweise wurde er inzwischen gelöscht.</value>
+    <comment>Skript meldet Hvm.CheckpointNotFound</comment>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Die Datei „{path}“ gibt es schon.</value>
+    <comment>Skript meldet Hvm.FileExists; path = Zieldatei</comment>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V kann die VM so nicht importieren. Gemeldete Probleme:{issues}</value>
+    <comment>Skript meldet Hvm.ImportIncompatible; issues = Liste „Nummer: Meldung“ von Compare-VM (in der Sprache von Windows), beginnt mit einem Zeilenumbruch</comment>
+  </data>
 </root>

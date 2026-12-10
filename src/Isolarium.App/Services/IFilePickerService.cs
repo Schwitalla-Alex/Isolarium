@@ -70,11 +70,53 @@ public static class PickedFolderResolver
     /// <summary>Ergebnis: entweder ein Ordner oder eine Meldung und der Ordner für den nächsten Versuch.</summary>
     public sealed record Result(string? Folder, string? Message = null, string? RetryFolder = null);
 
-    /// <summary>Standardnamen neuer Ordner (deutsch/englisch, auch „Neuer Ordner (2)“).</summary>
-    private static readonly System.Text.RegularExpressions.Regex DefaultNewFolderName =
-        new(@"^(Neuer Ordner|New folder)( \(\d+\))?$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    /// <summary>
+    /// Standardnamen neuer Ordner, auch mit Zähler („Neuer Ordner (2)“): der Name, den der Explorer in der Sprache
+    /// von Windows vergibt (aus shell32), dazu Deutsch und Englisch als Rückfall.
+    /// </summary>
+    private static readonly Lazy<System.Text.RegularExpressions.Regex> DefaultNewFolderName = new(() =>
+        BuildNewFolderPattern(WindowsNewFolderName()));
 
-    public static bool IsDefaultNewFolderName(string name) => DefaultNewFolderName.IsMatch(name.Trim());
+    /// <summary>Muster für die Standardnamen; <paramref name="windowsName"/> = Name aus Windows (darf fehlen).</summary>
+    public static System.Text.RegularExpressions.Regex BuildNewFolderPattern(string? windowsName)
+    {
+        var names = new[] { windowsName, "Neuer Ordner", "New folder" }
+            .Where(n => !string.IsNullOrWhiteSpace(n))
+            .Select(n => System.Text.RegularExpressions.Regex.Escape(n!.Trim()))
+            .Distinct(StringComparer.OrdinalIgnoreCase);
+        return new($"^({string.Join('|', names)})( \\(\\d+\\))?$", System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+    }
+
+    public static bool IsDefaultNewFolderName(string name) => DefaultNewFolderName.Value.IsMatch(name.Trim());
+
+    /// <summary>Text 16888 aus shell32.dll: „Neuer Ordner“ in der Sprache von Windows; null, wenn nicht lesbar.</summary>
+    private static string? WindowsNewFolderName()
+    {
+        try
+        {
+            var module = NativeMethods.LoadLibraryEx("shell32.dll", IntPtr.Zero, NativeMethods.LoadLibraryAsDataFile | NativeMethods.LoadLibraryAsImageResource);
+            if (module == IntPtr.Zero)
+                return null;
+            var buffer = new System.Text.StringBuilder(260);
+            return NativeMethods.LoadString(module, 16888, buffer, buffer.Capacity) > 0 ? buffer.ToString() : null;
+        }
+        catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+        {
+            return null;
+        }
+    }
+
+    private static class NativeMethods
+    {
+        public const uint LoadLibraryAsDataFile = 0x02;
+        public const uint LoadLibraryAsImageResource = 0x20;
+
+        [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+        public static extern IntPtr LoadLibraryEx(string fileName, IntPtr file, uint flags);
+
+        [System.Runtime.InteropServices.DllImport("user32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+        public static extern int LoadString(IntPtr instance, uint id, System.Text.StringBuilder buffer, int bufferMax);
+    }
 
     private static bool SamePath(string a, string b) =>
         string.Equals(a.TrimEnd('\\'), b.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);

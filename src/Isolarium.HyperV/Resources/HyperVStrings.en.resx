@@ -141,4 +141,16 @@
   <data name="Context_ImportVm" xml:space="preserve">
     <value>The VM could not be imported.</value>
   </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>The virtual machine was not found. It may have been deleted in the meantime.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>The checkpoint was not found. It may have been deleted in the meantime.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>The file "{path}" already exists.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V cannot import the virtual machine like this. Reported problems:{issues}</value>
+  </data>
 </root>

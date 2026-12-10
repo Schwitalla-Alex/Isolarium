@@ -482,3 +482,40 @@ Bildschirmleser-Hilfetext beider Knöpfe beginnt mit „Allgemeiner Knopf“.
 - Werte, die im Modell entstehen und angezeigt werden (Prüfergebnisse, Hinweise zu Snapshots), werden bei jeder
   Prüfung neu gebildet; die Dialoge sind modal, ein Sprachwechsel währenddessen ist nicht möglich.
 - Englisch ohne Apostroph-Kurzformen in Texten mit Platzhaltern („cannot“), damit das ICU-Quoting nichts verändert.
+
+## Erkennung von Fehlern unabhängig von der Windows-Sprache
+
+Die App wertet Fehler von Hyper-V, PowerShell und Windows aus. Meldungstexte kommen in der Sprache von Windows –
+auf einem englischen, französischen oder niederländischen Windows griffe ein deutsches Muster nicht. Reihenfolge der
+Erkennung (`HyperVErrorTranslator.GetDirectReason`):
+
+1. **Eigene Kennungen der Skripte** (`Write-Error -ErrorId Hvm.…`, `HyperVErrorTranslator.ScriptErrors`):
+   `Hvm.VmNotFound`, `Hvm.CheckpointNotFound`, `Hvm.NoShutdownService`, `Hvm.FileExists`, `Hvm.ImportIncompatible`.
+   Die Meldung enthält dann nur Daten (Id, Pfad, Liste von Compare-VM), der Text kommt aus `HyperVStrings`.
+   Die Skripte in `HyperVScripts.cs` enthalten keine deutschen Meldungen mehr (Test).
+2. **Fehlerkennung der Hyper-V-Cmdlets** – erster Teil der `FullyQualifiedErrorId`
+   (`InvalidState,Microsoft.HyperV.PowerShell.Commands.StartVM` → `InvalidState`). Im Modul vorkommende Kennungen
+   (gelesen aus Microsoft.HyperV.PowerShell.Objects): AccessDenied, InvalidState, ObjectInUse, ObjectNotFound,
+   OperationFailed, OutOfMemory, InvalidParameter, NotSupported, Unspecified.
+3. **Kategorie** (`PermissionDenied`, `ObjectNotFound`, `ResourceExists`).
+4. **Codes der Ausnahmekette** (`PowerShellRunner.CollectCodes`): HRESULT (ohne das allgemeine 0x80131500 von .NET),
+   `ErrorCode` der Hyper-V-Aufträge (`VirtualizationOperationFailedException`, CIM-Rückgabewerte: 32769 Zugriff
+   verweigert, 32775 ungültiger Zustand, 32778 zu wenig Speicher; 32768 = allgemein, sagt nichts) und
+   `NativeErrorCode` (Win32: 5, 8, 80, 183, 1450).
+5. **HRESULT als Text** in Meldung oder Ereignis („0x80070005“, „0x8007000E“, „0x800705AA“) – sprachunabhängig.
+6. **Rückfall Meldungstext Deutsch und Englisch** – nur, wo es keinen Code gibt, vor allem bei Ereignissen und bei
+   Meldungen von Stop-VM ohne Integrationsdienst. Andere Sprachen fallen dann auf „Hyper-V meldet: …“ mit dem
+   Originaltext zurück; die Aktion wird trotzdem verständlich abgelehnt.
+
+Weitere Stellen:
+
+- **Import mit vorhandener VM-Kennung:** Compare-VM liefert nur den allgemeinen Auftragscode 32768; eindeutig ist das
+  Ereignis **18072** (Hyper-V-VMMS-Admin). `HyperVException.EventIds` trägt die Ereignisnummern;
+  `ImportVmViewModel.IsDuplicateIdError(ex)` prüft 18072, Text („Bezeichner“/„identifier“) nur als Rückfall.
+  Geprüft am 10.12.2026 mit einer TEST-VM (Export, Compare-VM -Register/-Copy).
+- **„Neuer Ordner“ im Ordnerdialog:** Den Namen nimmt `PickedFolderResolver` aus shell32 (Text 16888, Sprache von
+  Windows), dazu „Neuer Ordner“/„New folder“ als Rückfall.
+- Schon vorher sprachunabhängig: Fehlercodes von `wsb.exe` (HRESULT im Text), Zustände der VMs (englische Werte der
+  Aufzählung), Namen in Zertifikaten (Signaturprüfung von Disk2vhd), Dateiformate von VirtualBox/VMware.
+- Die von Compare-VM gemeldeten Unverträglichkeiten (Liste „Nummer: Meldung“) zeigt die App weiter im Wortlaut von
+  Windows – es gibt sie nicht in einer anderen Sprache; die Nummer steht davor.

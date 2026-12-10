@@ -2,7 +2,7 @@ namespace Isolarium.Core;
 
 /// <summary>
 /// Fehler beim Zugriff auf Hyper-V. <see cref="Exception.Message"/> ist immer eine
-/// verständliche deutsche Meldung, die direkt angezeigt werden kann.
+/// verständliche Meldung in der Oberflächensprache, die direkt angezeigt werden kann.
 /// </summary>
 public class HyperVException : Exception
 {
@@ -12,4 +12,11 @@ public class HyperVException : Exception
 
     /// <summary>Originalmeldung von Hyper-V/PowerShell (für Details), falls vorhanden.</summary>
     public string? TechnicalDetails { get; init; }
+
+    /// <summary>
+    /// Nummern der Einträge aus den Hyper-V-Ereignisprotokollen, die zu diesem Fehler gehören.
+    /// Sprachunabhängig – damit lassen sich Ursachen erkennen, ohne Meldungstexte auszuwerten
+    /// (z. B. 18072 = „VM mit diesem Bezeichner ist bereits vorhanden“).
+    /// </summary>
+    public IReadOnlyList<int> EventIds { get; init; } = [];
 }

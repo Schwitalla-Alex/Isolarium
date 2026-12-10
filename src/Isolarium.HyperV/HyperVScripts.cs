@@ -38,7 +38,7 @@ internal static class HyperVScripts
             param([Guid]$Id)
             $vm = Get-VM -Id $Id -ErrorAction SilentlyContinue
             if (-not $vm) {
-                Write-Error -Category ObjectNotFound -Message "Die VM mit der Id $Id wurde nicht gefunden."
+                Write-Error -ErrorId Hvm.VmNotFound -Category ObjectNotFound -Message "$Id"
             }
             $vm
             """),
@@ -47,7 +47,7 @@ internal static class HyperVScripts
             param($VM, [Guid]$CheckpointId)
             $snapshot = Get-VMSnapshot -VM $VM | Where-Object Id -eq $CheckpointId
             if (-not $snapshot) {
-                Write-Error -Category ObjectNotFound -Message "Der Checkpoint mit der Id $CheckpointId wurde nicht gefunden."
+                Write-Error -ErrorId Hvm.CheckpointNotFound -Category ObjectNotFound -Message "$CheckpointId"
             }
             $snapshot
             """),
@@ -127,7 +127,7 @@ internal static class HyperVScripts
         $vm = Get-HvmVm -Id $Id
         $ic = Get-VMIntegrationService -VM $vm | Where-Object { $_.Id -like '*9F8233AC-BE49-4C79-8EE3-E7E1985B2077' }
         if (-not $ic -or -not $ic.Enabled -or $ic.PrimaryOperationalStatus.ToString() -ne 'Ok') {
-            Write-Error -Category InvalidOperation -Message 'Der Integrationsdienst zum Herunterfahren ist im Gastsystem nicht verfügbar.'
+            Write-Error -ErrorId Hvm.NoShutdownService -Category InvalidOperation -Message 'ShutdownIntegrationService'
         }
         Stop-VM -VM $vm -Force
         """;
@@ -257,7 +257,7 @@ internal static class HyperVScripts
     public const string ConvertVhd = """
         param([string]$Path, [string]$DestinationPath)
         if (Test-Path -LiteralPath $DestinationPath) {
-            Write-Error -Category ResourceExists -Message "Die Datei $DestinationPath gibt es schon."
+            Write-Error -ErrorId Hvm.FileExists -Category ResourceExists -Message $DestinationPath
         }
         Convert-VHD -Path $Path -DestinationPath $DestinationPath -VHDType Dynamic
         """;
@@ -339,7 +339,7 @@ internal static class HyperVScripts
         $report = Compare-VM -CompatibilityReport $report
         if ($report.Incompatibilities.Count -gt 0) {
             $text = ($report.Incompatibilities | ForEach-Object { "$($_.MessageId): $($_.Message)" }) -join [Environment]::NewLine
-            Write-Error -Category InvalidOperation -Message "Der Import ist so nicht möglich:$([Environment]::NewLine)$text"
+            Write-Error -ErrorId Hvm.ImportIncompatible -Category InvalidOperation -Message $text
         }
 
         $vm = Import-VM -CompatibilityReport $report

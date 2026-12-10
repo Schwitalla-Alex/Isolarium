@@ -117,8 +117,35 @@ public sealed class PowerShellRunner : IDisposable
             record.CategoryInfo.Category.ToString(),
             record.Exception?.GetType().Name,
             message,
-            BuildDetails(record, message));
+            BuildDetails(record, message),
+            HyperVErrorTranslator.ErrorIdOf(record.FullyQualifiedErrorId),
+            CollectCodes(record.Exception));
         return HyperVErrorTranslator.Translate(context, info, inner ?? record.Exception);
+    }
+
+    /// <summary>Allgemeines HRESULT von .NET-Ausnahmen (COR_E_EXCEPTION) – sagt nichts über die Ursache.</summary>
+    private const int GenericHResult = unchecked((int)0x80131500);
+
+    /// <summary>
+    /// Sprachunabhängige Fehlercodes der Ausnahmekette: HRESULT (außer dem allgemeinen von .NET),
+    /// „ErrorCode“ der Hyper-V-Aufträge (VirtualizationOperationFailedException) und „NativeErrorCode“ (Win32).
+    /// </summary>
+    public static IReadOnlyList<long> CollectCodes(Exception? exception)
+    {
+        var codes = new List<long>();
+        for (var ex = exception; ex is not null; ex = ex.InnerException)
+        {
+            if (ex.HResult != 0 && ex.HResult != GenericHResult)
+                codes.Add(ex.HResult);
+            foreach (var name in new[] { "ErrorCode", "NativeErrorCode" })
+            {
+                var value = ex.GetType().GetProperty(name)?.GetValue(ex);
+                if (value is not null && value.GetType().IsPrimitive && Convert.ToInt64(value) is var code and not 0)
+                    codes.Add(code);
+            }
+        }
+
+        return codes.Distinct().ToList();
     }
 
     /// <summary>Vollständiger technischer Text: Meldung, Fehler-ID, Befehl, Ausnahmekette.</summary>
