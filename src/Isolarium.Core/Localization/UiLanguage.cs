@@ -89,6 +89,20 @@ public static class UiLanguage
     }
 
     /// <summary>
+    /// Übernimmt die zuletzt gewählte Sprache (<see cref="Apply"/>) in den aktuellen asynchronen Ablauf. Die Kultur
+    /// wandert in .NET mit dem Ausführungskontext: Eine beim Start begonnene Schleife (Aktualisierung alle 3 Sekunden)
+    /// liefe sonst nach einem Sprachwechsel mit der Startsprache weiter und schriebe ihre Texte wieder in dieser.
+    /// Jede langlebige Schleife ruft das deshalb zu Beginn jedes Durchlaufs auf.
+    /// </summary>
+    public static void FollowDefaults()
+    {
+        if (CultureInfo.DefaultThreadCurrentUICulture is { } ui)
+            CultureInfo.CurrentUICulture = ui;
+        if (CultureInfo.DefaultThreadCurrentCulture is { } format)
+            CultureInfo.CurrentCulture = format;
+    }
+
+    /// <summary>
     /// Anzeigename einer Sprache in ihr selbst, mit großem Anfangsbuchstaben („Deutsch“, „English“, „Français“) –
     /// so findet jeder seine Sprache, auch wenn er die aktuelle Oberfläche nicht lesen kann.
     /// </summary>

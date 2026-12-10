@@ -587,8 +587,16 @@ Weitere Stellen:
   aktuellen Sprache (+ 30 px für Rand und Sortierpfeil); „Typ“ ist `Auto` mit Mindestbreite 96, weil „Sandbox“ und
   „Abbild“ je nach Sprache verschieden lang sind.
 - Einträge eines `ItemsControl` meldet WPF dem Screenreader über `ToString()` – Datenklassen, die dort angezeigt
-  werden, überschreiben `ToString` mit ihrem Anzeigenamen (`DonationTile`).
+  werden, überschreiben `ToString` mit ihrem Anzeigenamen (`DonationTile`, `ImportAdapterViewModel`, `VolumeChoice`). Ohne
+  Überschreibung las die Sprachausgabe den Klassennamen bzw. bei Records den ganzen Datensatz vor (`ScreenReaderNamesTests`).
 - Englische Texte verwenden typografische Anführungszeichen “…” (wie die deutschen „…“). Gerade `"` bleibt nur, wo das
   Zeichen selbst gemeint ist (Liste unzulässiger Zeichen in Namen).
 - Symbole der Schrift Segoe Fluent Icons stehen nur als Escape im Quelltext; `SourceGlyphTests` prüft das für alle
   `.cs`-, `.xaml`- und `.resx`-Dateien (in `SupportViewModel` standen sie als unsichtbare Zeichen).
+- Sprachwechsel und langlebige Schleifen: Die Kultur wandert in .NET mit dem Ausführungskontext. Eine beim Start
+  begonnene Schleife (Aktualisierung der Übersicht alle 3 s, Zustand der Sandbox, Fortschritt des Systemabbilds) lief
+  nach einem Wechsel mit der Startsprache weiter – „Updated at …“ wurde nach wenigen Sekunden wieder „Aktualisiert um
+  …“. Jede solche Schleife ruft zu Beginn jedes Durchlaufs `UiLanguage.FollowDefaults()` auf (übernimmt die mit
+  `Apply` gesetzte Vorgabe). Neue Schleifen mit `PeriodicTimer` o. Ä. brauchen das ebenso.
+- Pseudosprache (qps-ploc, +40 %): keine abgeschnittenen Texte in Hauptfenster, Menüs, neuer VM, Checkpoints, Sandbox,
+  Import, Übernahme, Systemabbild, Über und Unterstützen; Sprachwechsel über die Statusleiste behält Auswahl und Filter.

@@ -16,6 +16,8 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 - **Aktionsleiste:** „Hilfe ▾“ steht als allgemeiner Knopf in Blau direkt neben „+ Neu ▾“; nach einem Trennstrich folgen die Aktionen für den ausgewählten Eintrag.
 - Hinweise zu Snapshots bei der Übernahme nennen Einzahl und Mehrzahl richtig („eine Differenzplatte“ statt „1 Differenzplatte(n)“).
 ### Behoben
+- Nach einem Sprachwechsel blieb die Angabe „Aktualisiert um …“ der Übersicht (ebenso Meldungen der Sandbox-Anzeige und des Systemabbild-Fortschritts) nach wenigen Sekunden wieder in der vorherigen Sprache.
+- Screenreader lesen in der Import-Vorschau die Netzwerkkarten und im Systemabbild-Dialog die Volumes mit ihrem Namen vor statt mit dem Klassennamen bzw. allen technischen Angaben.
 - Fehler von Hyper-V werden auch auf einem englischen oder anderssprachigen Windows erkannt (über Fehlerkennungen und -codes statt über deutsche Meldungstexte), ebenso eine schon vorhandene VM-Kennung beim Import und der Ordnername „Neuer Ordner“ im Ordnerdialog.
 - Eigene Meldungen der PowerShell-Skripte (VM nicht gefunden, Datei gibt es schon, Import nicht möglich …) erscheinen in der gewählten Sprache statt immer auf Deutsch.
 - Nach einem Sprachwechsel steht „Aktualisiert um …“ sofort in der neuen Sprache; Bereich, Filter und Auswahl bleiben.

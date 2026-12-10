@@ -73,7 +73,10 @@ public sealed partial class SandboxStatusViewModel : ObservableObject, IDisposab
         try
         {
             while (await timer.WaitForNextTickAsync(token))
+            {
+                Isolarium.Core.Localization.UiLanguage.FollowDefaults(); // Sprachwechsel auch in dieser Schleife übernehmen
                 await RefreshAsync();
+            }
         }
         catch (OperationCanceledException)
         {

@@ -322,6 +322,7 @@ public sealed partial class SystemImageViewModel : ObservableObject
         using var timer = new PeriodicTimer(ProgressInterval);
         do
         {
+            UiLanguage.FollowDefaults(); // Sprachwechsel während des Laufs übernehmen
             if (UpdateProgress())
                 return;
         }

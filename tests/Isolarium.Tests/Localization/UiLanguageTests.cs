@@ -65,4 +65,19 @@ public class UiLanguageTests
     {
         Assert.Equal(expected, UiLanguage.NativeName(culture));
     }
+
+    /// <summary>
+    /// Eine beim Start begonnene Schleife trägt die Kultur ihres Ausführungskontexts mit; nach einem Sprachwechsel
+    /// (neue Vorgabe) schrieb die Aktualisierung „Aktualisiert um …“ wieder in der Startsprache. FollowDefaults holt die
+    /// Vorgabe in den laufenden Ablauf (hier: Ablauf auf Englisch, Vorgabe der Tests Deutsch).
+    /// </summary>
+    [Fact]
+    public void FollowDefaults_UebernimmtDieGewaehlteSpracheInDenLaufendenAblauf()
+    {
+        using var scope = new CultureScope("en-US");
+        UiLanguage.FollowDefaults();
+        Assert.Equal(CultureInfo.DefaultThreadCurrentUICulture, CultureInfo.CurrentUICulture);
+        Assert.Equal(CultureInfo.DefaultThreadCurrentCulture, CultureInfo.CurrentCulture);
+        Assert.Equal("de-DE", CultureInfo.CurrentUICulture.Name);
+    }
 }

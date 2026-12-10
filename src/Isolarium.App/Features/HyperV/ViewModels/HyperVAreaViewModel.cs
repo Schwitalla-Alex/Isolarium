@@ -236,7 +236,10 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
         try
         {
             while (await timer.WaitForNextTickAsync(token))
+            {
+                UiLanguage.FollowDefaults(); // Sprachwechsel auch in dieser Schleife übernehmen
                 await RefreshEntriesAsync(reportErrors: false);
+            }
         }
         catch (OperationCanceledException)
         {

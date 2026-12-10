@@ -88,6 +88,9 @@ public sealed record VolumeChoice(VolumeInfo Volume, VolumeRole Role, bool Inclu
         + (Volume.Label.Length > 0 ? Volume.Label : SystemImageStrings.Volume_NoLabel)
         + $" – {Isolarium.Core.Formatting.DisplayFormat.Bytes(Volume.CapacityBytes)}"
         + (Volume.FileSystem.Length > 0 ? $", {Volume.FileSystem}" : "");
+
+    /// <summary>Name für Screenreader – sonst liest die Liste im Systemabbild-Dialog den ganzen Datensatz vor.</summary>
+    public override string ToString() => DisplayName;
 }
 
 /// <summary>Angaben zum Ziel des Abbilds.</summary>

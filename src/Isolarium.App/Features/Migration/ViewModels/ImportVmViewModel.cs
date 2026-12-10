@@ -58,6 +58,9 @@ public sealed partial class ImportAdapterViewModel : ObservableObject
             ? Loc.Format(AppStrings.Import_AdapterLabel_Missing, ("adapter", Adapter.Name), ("switch", sw))
             : Loc.Format(AppStrings.Import_AdapterLabel_Connected, ("adapter", Adapter.Name), ("switch", sw))
         : Loc.Format(AppStrings.Import_AdapterLabel_NotConnected, ("adapter", Adapter.Name));
+
+    /// <summary>Name für Screenreader (das ItemsControl meldet Einträge über ToString).</summary>
+    public override string ToString() => Label;
 }
 
 /// <summary>
