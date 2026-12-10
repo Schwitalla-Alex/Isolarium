@@ -51,4 +51,24 @@
     </ItemGroup>
   </Target>
 
+  <!--
+    Typisierte Textklassen für jeden Satz Resources\<Name>Strings.resx eines Projekts (neutral Deutsch): Klasse
+    <Name>Strings im Namespace <RootNamespace>.Resources, öffentlich (XAML liest sie über x:Static), Datei unter obj/.
+    Übersetzungen (<Name>Strings.<kultur>.resx) bekommen keine Klasse. So braucht ein neuer Satz keinen Eintrag im csproj.
+  -->
+  <Target Name="IsolariumStronglyTypedStrings"
+          AfterTargets="CreateManifestResourceNames"
+          BeforeTargets="CoreResGen;IsolariumFillTranslationGaps"
+          Condition="'@(EmbeddedResource)' != ''">
+    <ItemGroup>
+      <EmbeddedResource Condition="'%(EmbeddedResource.Extension)' == '.resx' and '%(EmbeddedResource.WithCulture)' != 'true' and '%(EmbeddedResource.RelativeDir)' == 'Resources\' and $([System.String]::new('%(EmbeddedResource.Filename)').EndsWith('Strings'))">
+        <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+        <StronglyTypedNamespace>$(RootNamespace).Resources</StronglyTypedNamespace>
+        <StronglyTypedClassName>%(EmbeddedResource.Filename)</StronglyTypedClassName>
+        <StronglyTypedFileName>$(IntermediateOutputPath)%(EmbeddedResource.Filename).Designer.cs</StronglyTypedFileName>
+        <PublicClass>true</PublicClass>
+      </EmbeddedResource>
+    </ItemGroup>
+  </Target>
+
 </Project>
