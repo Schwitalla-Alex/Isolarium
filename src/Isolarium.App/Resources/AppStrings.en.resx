@@ -1929,4 +1929,10 @@ This cannot be undone.</value>
   <data name="ImageActions_DeleteFailed" xml:space="preserve">
     <value>The file "{path}" could not be deleted: {error}</value>
   </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>New virtual machine</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
 </root>

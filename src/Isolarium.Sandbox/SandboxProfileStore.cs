@@ -208,7 +208,17 @@ public sealed class SandboxProfileStore
         };
 
         var command = El(El(config, "LogonCommand"), "Command")?.Value.Trim();
-        var defaultCommand = SandboxConfigBuilder.GetLogonCommand(settings, SandboxConfigBuilder.GetDesktopNames(shares));
-        return settings with { LogonCommand = string.IsNullOrEmpty(command) || command == defaultCommand ? null : command };
+        // Standard-Startbefehl = kein eigener Befehl. Sprachunabhängig über den Ordner der ersten Freigabe in der Datei
+        // selbst; zusätzlich die Namen in jeder bekannten Sprache („Laufwerk D“/„Drive D“), falls der Ordner fehlt.
+        var firstSandboxFolder = (El(config, "MappedFolders")?.Elements()
+                .Where(f => string.Equals(f.Name.LocalName, "MappedFolder", StringComparison.OrdinalIgnoreCase)) ?? [])
+            .Where(f => !string.IsNullOrWhiteSpace(El(f, "HostFolder")?.Value))
+            .Select(f => El(f, "SandboxFolder")?.Value.Trim())
+            .FirstOrDefault();
+        var isDefault = !string.IsNullOrEmpty(command)
+                        && ((!string.IsNullOrEmpty(firstSandboxFolder)
+                             && string.Equals(command, $"explorer.exe \"{firstSandboxFolder}\"", StringComparison.OrdinalIgnoreCase))
+                            || SandboxConfigBuilder.IsDefaultLogonCommand(command, shares));
+        return settings with { LogonCommand = string.IsNullOrEmpty(command) || isDefault ? null : command };
     }
 }

@@ -342,4 +342,16 @@
     <value>„{file}“ konnte nicht gestartet werden.</value>
     <comment>Prozess ließ sich nicht starten (technische Details)</comment>
   </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Netzlaufwerk} other {Laufwerk}} {letter}</value>
+    <comment>Ordnername eines ganzen Laufwerks auf dem Desktop der Sandbox (wird Ordnername in der .wsb-Datei – keine Zeichen \ / : * ? " &lt; &gt; |); kind = usb/optical/network/drive, letter = Laufwerksbuchstabe</comment>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Netzlaufwerk} other {Laufwerk}} {letter} ({label})</value>
+    <comment>Wie Desktop_Drive, mit Bezeichnung des Laufwerks</comment>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Freigabe</value>
+    <comment>Ordnername auf dem Desktop der Sandbox für eine Netzwerkfreigabe ohne Unterordner</comment>
+  </data>
 </root>

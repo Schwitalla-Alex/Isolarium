@@ -1,4 +1,7 @@
+using System.Globalization;
 using System.Xml.Linq;
+using Isolarium.Core.Localization;
+using Isolarium.Sandbox.Resources;
 
 namespace Isolarium.Sandbox;
 
@@ -8,8 +11,34 @@ public static class SandboxConfigBuilder
     /// <summary>Desktop des Benutzerkontos in der Sandbox.</summary>
     public const string SandboxDesktop = @"C:\Users\WDAGUtilityAccount\Desktop";
 
-    /// <summary>Name, unter dem ein Ordner auf dem Desktop der Sandbox erscheint.</summary>
-    public static string GetFolderName(string hostFolder)
+    /// <summary>
+    /// Sprachen, in denen Desktop-Namen entstanden sein können: neutrale Sprache (Deutsch), Englisch und jede Sprache,
+    /// für die neben der App Texte liegen. Damit erkennt die App den Standard-Startbefehl auch in Profilen, die unter
+    /// einer anderen Oberflächensprache gespeichert wurden.
+    /// </summary>
+    public static IReadOnlyList<CultureInfo> KnownNameCultures { get; } = FindNameCultures();
+
+    private static IReadOnlyList<CultureInfo> FindNameCultures()
+    {
+        var names = new SortedSet<string>(StringComparer.OrdinalIgnoreCase) { UiLanguage.NeutralLanguage, UiLanguage.FallbackLanguage };
+        try
+        {
+            foreach (var name in UiLanguage.AvailableCultures(AppContext.BaseDirectory, typeof(SandboxConfigBuilder).Assembly.GetName().Name!))
+                names.Add(name);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Ordner nicht lesbar – dann eben nur Deutsch und Englisch.
+        }
+
+        return names.Select(CultureInfo.GetCultureInfo).ToList();
+    }
+
+    private static string Text(string key, CultureInfo? culture) =>
+        SandboxStrings.ResourceManager.GetString(key, culture ?? CultureInfo.CurrentUICulture) ?? key;
+
+    /// <summary>Name, unter dem ein Ordner auf dem Desktop der Sandbox erscheint (Laufwerke/Freigaben in <paramref name="culture"/>, sonst Oberflächensprache).</summary>
+    public static string GetFolderName(string hostFolder, CultureInfo? culture = null)
     {
         var trimmed = hostFolder.Trim().TrimEnd('\\', '/');
         var name = Path.GetFileName(trimmed);
@@ -17,7 +46,8 @@ public static class SandboxConfigBuilder
         {
             // Ganzes Laufwerk („D:\“) oder Freigabe ohne Unterordner.
             var root = Path.GetPathRoot(hostFolder.Trim()) ?? "";
-            name = root.Length >= 2 && root[1] == ':' ? $"Laufwerk {char.ToUpperInvariant(root[0])}" : "Freigabe";
+            name = root.Length >= 2 && root[1] == ':' ? Loc.Format(Text(nameof(SandboxStrings.Desktop_Drive), culture), ("kind", "drive"), ("letter", char.ToUpperInvariant(root[0]).ToString()))
+                : Text(nameof(SandboxStrings.Desktop_Share), culture);
         }
 
         return CleanName(name);
@@ -27,30 +57,32 @@ public static class SandboxConfigBuilder
     /// Name einer Freigabe auf dem Desktop: Ordnername bei Ordnern, bei ganzen Laufwerken z. B.
     /// „Laufwerk D (Daten)“, „USB E (Stick)“, „Netzlaufwerk S (Team)“.
     /// </summary>
-    public static string GetDesktopName(SandboxShare share)
+    public static string GetDesktopName(SandboxShare share, CultureInfo? culture = null)
     {
         if (share.Kind != ShareKind.Drive || share.DriveLetter is not { } letter)
-            return GetFolderName(share.Path);
+            return GetFolderName(share.Path, culture);
 
-        var prefix = share.DriveKind switch
+        var kind = share.DriveKind switch
         {
-            DriveKind.Usb => "USB",
-            DriveKind.Optical => "CD-DVD",
-            DriveKind.Network => "Netzlaufwerk",
-            _ => "Laufwerk",
+            DriveKind.Usb => "usb",
+            DriveKind.Optical => "optical",
+            DriveKind.Network => "network",
+            _ => "drive",
         };
         var label = share.Label?.Trim();
-        return CleanName(string.IsNullOrEmpty(label) ? $"{prefix} {letter}" : $"{prefix} {letter} ({label})");
+        return CleanName(string.IsNullOrEmpty(label)
+            ? Loc.Format(Text(nameof(SandboxStrings.Desktop_Drive), culture), ("kind", kind), ("letter", letter.ToString()))
+            : Loc.Format(Text(nameof(SandboxStrings.Desktop_DriveWithLabel), culture), ("kind", kind), ("letter", letter.ToString()), ("label", label)));
     }
 
     /// <summary>Desktop-Namen aller Freigaben; doppelte Namen bekommen „ (2)“, „ (3)“ … angehängt.</summary>
-    public static IReadOnlyList<string> GetDesktopNames(IReadOnlyList<SandboxShare> shares)
+    public static IReadOnlyList<string> GetDesktopNames(IReadOnlyList<SandboxShare> shares, CultureInfo? culture = null)
     {
         var used = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         var names = new List<string>(shares.Count);
         foreach (var share in shares)
         {
-            var name = GetDesktopName(share);
+            var name = GetDesktopName(share, culture);
             var candidate = name;
             for (var i = 2; !used.Add(candidate); i++)
                 candidate = $"{name} ({i})";
@@ -102,6 +134,19 @@ public static class SandboxConfigBuilder
         if (!string.IsNullOrWhiteSpace(settings.LogonCommand))
             return settings.LogonCommand.Trim();
         return desktopNames.Count > 0 ? $"explorer.exe \"{GetSandboxFolder(desktopNames[0])}\"" : null;
+    }
+
+    /// <summary>
+    /// Ist <paramref name="command"/> der Standard-Startbefehl (Explorer mit dem ersten freigegebenen Ordner) –
+    /// in irgendeiner der <see cref="KnownNameCultures"/> (bzw. der angegebenen Sprachen)?
+    /// </summary>
+    public static bool IsDefaultLogonCommand(string? command, IReadOnlyList<SandboxShare> shares, IEnumerable<CultureInfo>? cultures = null)
+    {
+        if (string.IsNullOrWhiteSpace(command) || shares.Count == 0)
+            return false;
+        var settings = new SandboxSettings { Shares = shares };
+        return (cultures ?? KnownNameCultures).Any(c =>
+            string.Equals(GetLogonCommand(settings, GetDesktopNames(shares, c)), command.Trim(), StringComparison.OrdinalIgnoreCase));
     }
 
     private static string OnOff(bool value) => value ? "Enable" : "Disable";

@@ -1970,4 +1970,12 @@ Das lässt sich nicht rückgängig machen.</value>
   <data name="ImageActions_DeleteFailed" xml:space="preserve">
     <value>Die Datei „{path}“ konnte nicht gelöscht werden: {error}</value>
   </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Neue virtuelle Maschine</value>
+    <comment>Vorschlag für den Namen einer neuen VM (wird Name in Hyper-V; Zähler „ (2)“ hängt die App an)</comment>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+    <comment>Vorschlag für den Namen eines neuen Checkpoints wie in Hyper-V; date/time im Format der Oberflächensprache</comment>
+  </data>
 </root>

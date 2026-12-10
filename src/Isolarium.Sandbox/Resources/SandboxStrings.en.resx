@@ -327,4 +327,13 @@
   <data name="Process_StartFailed" xml:space="preserve">
     <value>"{file}" could not be started.</value>
   </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Network drive} other {Drive}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Network drive} other {Drive}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Share</value>
+  </data>
 </root>

@@ -1,3 +1,4 @@
+using System.Globalization;
 using Isolarium.App.Features.Help;
 using Isolarium.App.Features.Migration.Services;
 using System.Collections.ObjectModel;
@@ -270,7 +271,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
             {
                 var vms = await _hyperV.GetVirtualMachinesAsync();
                 MergeVms(vms);
-                LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", DateTime.Now.ToString("HH:mm:ss")));
+                LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", DateTime.Now.ToString("T", CultureInfo.CurrentCulture)));
 
                 // Eine Fehlermeldung der automatischen Aktualisierung verschwindet, sobald es wieder klappt.
                 if (!reportErrors && ErrorMessage == _lastAutoRefreshError)
@@ -952,12 +953,16 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
 
     partial void OnIsCheckpointBusyChanged(bool value) => UpdateCommandStates();
 
+    /// <summary>Vorschlag für einen neuen Checkpoint wie in Hyper-V: „Name - (Datum - Uhrzeit)“ im Format der Oberflächensprache.</summary>
+    public static string SuggestCheckpointName(string vmName, DateTime now) =>
+        Loc.Format(AppStrings.Checkpoint_DefaultName, ("vm", vmName),
+            ("date", now.ToString("d", CultureInfo.CurrentCulture)), ("time", now.ToString("T", CultureInfo.CurrentCulture)));
     [RelayCommand(CanExecute = nameof(CanCreateCheckpoint))]
     private async Task CreateCheckpointAsync()
     {
         var vm = SelectedVm!;
         var name = _dialogs.AskText(AppStrings.Overview_CreateCheckpoint_Title, Loc.Format(AppStrings.Overview_CreateCheckpoint_Prompt, ("name", vm.Name)),
-            $"{vm.Name} - ({DateTime.Now:dd.MM.yyyy - HH:mm:ss})");
+            SuggestCheckpointName(vm.Name, DateTime.Now));
         if (string.IsNullOrWhiteSpace(name))
             return;
 

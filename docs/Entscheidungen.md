@@ -519,3 +519,25 @@ Weitere Stellen:
   Aufzählung), Namen in Zertifikaten (Signaturprüfung von Disk2vhd), Dateiformate von VirtualBox/VMware.
 - Die von Compare-VM gemeldeten Unverträglichkeiten (Liste „Nummer: Meldung“) zeigt die App weiter im Wortlaut von
   Windows – es gibt sie nicht in einer anderen Sprache; die Nummer steht davor.
+
+## Vorschlagsnamen, Sandbox-Ordner und Uhrzeit in der gewählten Sprache
+
+- **Neue VM:** Vorschlag `AppStrings.NewVm_DefaultName` („Neue virtuelle Maschine“ / „New virtual machine“), Zähler
+  „ (2)“ wie bisher. **Checkpoint:** `HyperVAreaViewModel.SuggestCheckpointName` mit dem Muster
+  `Checkpoint_DefaultName` „{vm} - ({date} - {time})“ – Datum `d`, Uhrzeit `T` der Oberflächensprache (wie Hyper-V
+  selbst; im Englischen also mit „/“ und AM/PM, das ist in Checkpoint-Namen zulässig). Gespeicherte Namen in Hyper-V
+  bleiben, wie sie sind.
+- **„Aktualisiert um …“:** Uhrzeit `T` der Oberflächensprache (Deutsch 14:05:09, US-Englisch 2:05:09 PM).
+- **Ordner auf dem Desktop der Sandbox:** `SandboxStrings.Desktop_Drive`/`Desktop_DriveWithLabel` (ICU-`select` über
+  usb/optical/network/drive) und `Desktop_Share`; `SandboxConfigBuilder.GetFolderName/GetDesktopName/GetDesktopNames`
+  nehmen optional eine Kultur, sonst die Oberflächensprache. Neue .wsb-Dateien entstehen in der gewählten Sprache.
+- **Standard-Startbefehl erkennen** (`SandboxProfileStore.FromElements`, nur .wsb ohne Metadaten der App – eigene
+  Profile speichern „kein eigener Befehl“ ohnehin in den Metadaten):
+  1. sprachunabhängig: Befehl = `explorer.exe "<SandboxFolder der ersten Freigabe in der Datei>"`;
+  2. sonst Vergleich mit den Namen in jeder Sprache aus `SandboxConfigBuilder.KnownNameCultures` (Deutsch, Englisch und
+     jede Sprache mit Satellitenassembly neben der App – neue Sprachen kommen automatisch dazu).
+  Dabei fiel auf: Ohne Metadaten gehen Laufwerksart und Bezeichnung verloren („USB E (Stick)“ wurde als
+  „Laufwerk E“ nachgerechnet) – deshalb Weg 1.
+- Folge: Ein **eigener** Startbefehl, der einen Desktop-Ordner wie „Laufwerk D“ nennt, passt nach einem Sprachwechsel
+  nicht mehr zum neuen Ordnernamen („Drive D“). Die Prüfung vor dem Start meldet das („liegt in keinem freigegebenen
+  Ordner“); der Benutzer passt den Befehl an.

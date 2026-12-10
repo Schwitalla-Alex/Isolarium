@@ -1,0 +1,157 @@
+using System.Globalization;
+using System.Xml.Linq;
+using Isolarium.App.Features.HyperV.ViewModels;
+using Isolarium.App.Resources;
+using Isolarium.Sandbox;
+
+namespace Isolarium.Tests.Localization;
+
+/// <summary>
+/// Vorschlagsnamen (neue VM, Checkpoint) und Ordnernamen auf dem Desktop der Sandbox folgen der Oberflächensprache;
+/// der Standard-Startbefehl wird in allen Sprachen erkannt.
+/// </summary>
+public class LocalizedNamesTests
+{
+    private static readonly CultureInfo De = CultureInfo.GetCultureInfo("de-DE");
+    private static readonly CultureInfo En = CultureInfo.GetCultureInfo("en-US");
+
+    // ---------- neue VM ----------
+
+    [Theory]
+    [InlineData("de-DE", "Neue virtuelle Maschine")]
+    [InlineData("en-US", "New virtual machine")]
+    [InlineData("en-GB", "New virtual machine")]
+    public void NeueVm_Vorschlag(string culture, string expected)
+    {
+        using var _ = new CultureScope(culture);
+        Assert.Equal(expected, AppStrings.NewVm_DefaultName);
+    }
+
+    // ---------- Checkpoint ----------
+
+    [Theory]
+    [InlineData("de-DE", "Web - (09.12.2026 - 14:05:09)")]
+    [InlineData("en-US", "Web - (12/9/2026 - 2:05:09 PM)")]
+    [InlineData("en-GB", "Web - (09/12/2026 - 14:05:09)")]
+    public void Checkpoint_Vorschlag_JeSprache(string culture, string expected)
+    {
+        using var _ = new CultureScope(culture);
+        Assert.Equal(expected, HyperVAreaViewModel.SuggestCheckpointName("Web", new DateTime(2026, 12, 9, 14, 5, 9)));
+    }
+
+    [Fact]
+    public void Checkpoint_Vorschlag_VmNameMitSonderzeichenBleibtUnveraendert() =>
+        Assert.StartsWith("A {b} 'c' # - (", HyperVAreaViewModel.SuggestCheckpointName("A {b} 'c' #", new DateTime(2026, 1, 2, 3, 4, 5)));
+
+    // ---------- Ordnernamen in der Sandbox ----------
+
+    private static SandboxShare Drive(char letter, DriveKind kind, string? label = null) =>
+        new() { Path = $@"{letter}:\", Kind = ShareKind.Drive, DriveKind = kind, Label = label };
+
+    [Theory]
+    [InlineData(DriveKind.Fixed, null, "Laufwerk D", "Drive D")]
+    [InlineData(DriveKind.Fixed, "Daten", "Laufwerk D (Daten)", "Drive D (Daten)")]
+    [InlineData(DriveKind.Usb, "Stick", "USB D (Stick)", "USB D (Stick)")]
+    [InlineData(DriveKind.Network, "Team", "Netzlaufwerk D (Team)", "Network drive D (Team)")]
+    [InlineData(DriveKind.Optical, null, "CD-DVD D", "CD-DVD D")]
+    public void Laufwerksname_JeSprache(DriveKind kind, string? label, string german, string english)
+    {
+        Assert.Equal(german, SandboxConfigBuilder.GetDesktopName(Drive('D', kind, label), De));
+        Assert.Equal(english, SandboxConfigBuilder.GetDesktopName(Drive('D', kind, label), En));
+    }
+
+    [Fact]
+    public void Laufwerksname_FolgtDerOberflaechensprache()
+    {
+        using (new CultureScope("en-US"))
+            Assert.Equal("Drive E", SandboxConfigBuilder.GetFolderName(@"E:\"));
+        Assert.Equal("Laufwerk E", SandboxConfigBuilder.GetFolderName(@"E:\"));
+    }
+
+    [Fact]
+    public void Freigabename_JeSprache()
+    {
+        Assert.Equal("Freigabe", SandboxConfigBuilder.GetFolderName(@"\\server\", De));
+        Assert.Equal("Share", SandboxConfigBuilder.GetFolderName(@"\\server\", En));
+    }
+
+    [Fact]
+    public void Ordner_BehaltenIhrenNamen_InJederSprache()
+    {
+        Assert.Equal("Projekte", SandboxConfigBuilder.GetFolderName(@"D:\Projekte", De));
+        Assert.Equal("Projekte", SandboxConfigBuilder.GetFolderName(@"D:\Projekte", En));
+    }
+
+    [Fact]
+    public void Laufwerksname_UnzulaessigeZeichenAusDerBezeichnungWerdenErsetzt() =>
+        Assert.Equal("Drive D (A_B_C)", SandboxConfigBuilder.GetDesktopName(Drive('D', DriveKind.Fixed, "A/B:C"), En));
+
+    // ---------- Standard-Startbefehl in allen Sprachen ----------
+
+    [Fact]
+    public void BekannteSprachen_EnthaltenMindestensDeutschUndEnglisch()
+    {
+        var names = SandboxConfigBuilder.KnownNameCultures.Select(c => c.Name).ToList();
+        Assert.Contains("de", names);
+        Assert.Contains("en", names);
+    }
+
+    [Theory]
+    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Laufwerk D""", true)]
+    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Drive D""", true)]
+    [InlineData(@"EXPLORER.EXE ""C:\Users\WDAGUtilityAccount\Desktop\drive d""", true)]
+    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Lecteur D""", false)]
+    [InlineData(@"cmd.exe /c start ""C:\Users\WDAGUtilityAccount\Desktop\Drive D""", false)]
+    [InlineData("", false)]
+    public void StandardStartbefehl_InAllenSprachenErkannt(string command, bool expected) =>
+        Assert.Equal(expected, SandboxConfigBuilder.IsDefaultLogonCommand(command, [Drive('D', DriveKind.Fixed)]));
+
+    [Theory]
+    [InlineData("de-DE")]
+    [InlineData("en-US")]
+    public void ProfilAusAndererSprache_HatKeinenEigenenBefehl(string savedIn)
+    {
+        // Profil unter einer Sprache speichern, unter der anderen wieder einlesen.
+        var settings = new SandboxSettings { Shares = [Drive('E', DriveKind.Usb, "Stick")] };
+        string xml;
+        using (new CultureScope(savedIn))
+            xml = SandboxConfigBuilder.BuildXml(settings);
+
+        var other = savedIn.StartsWith("de", StringComparison.Ordinal) ? "en-US" : "de-DE";
+        using (new CultureScope(other))
+        {
+            var read = SandboxProfileStore.FromElementsOf(XElement.Parse(xml));
+            Assert.Null(read.LogonCommand);
+        }
+    }
+
+    [Fact]
+    public void EigenerBefehl_BleibtErhalten()
+    {
+        var settings = new SandboxSettings { Shares = [Drive('E', DriveKind.Usb)], LogonCommand = "notepad.exe" };
+        var read = SandboxProfileStore.FromElementsOf(XElement.Parse(SandboxConfigBuilder.BuildXml(settings)));
+        Assert.Equal("notepad.exe", read.LogonCommand);
+    }
+
+    [Fact]
+    public void NeueKonfiguration_NutztDieOberflaechensprache()
+    {
+        var settings = new SandboxSettings { Shares = [Drive('D', DriveKind.Network, "Team")] };
+        using (new CultureScope("en-US"))
+            Assert.Contains(@"Desktop\Network drive D (Team)", SandboxConfigBuilder.BuildXml(settings));
+        Assert.Contains(@"Desktop\Netzlaufwerk D (Team)", SandboxConfigBuilder.BuildXml(settings));
+    }
+
+    // ---------- Uhrzeit „Aktualisiert um …“ ----------
+
+    [Theory]
+    [InlineData("de-DE", "Aktualisiert um 14:05:09")]
+    [InlineData("en-US", "Updated at 2:05:09 PM")]
+    [InlineData("en-GB", "Updated at 14:05:09")]
+    public void AktualisiertUm_FolgtDerSprache(string culture, string expected)
+    {
+        using var _ = new CultureScope(culture);
+        var time = new DateTime(2026, 12, 9, 14, 5, 9).ToString("T", CultureInfo.CurrentCulture);
+        Assert.Equal(expected, Isolarium.Core.Localization.Loc.Format(AppStrings.Overview_LastRefresh, ("time", time)));
+    }
+}

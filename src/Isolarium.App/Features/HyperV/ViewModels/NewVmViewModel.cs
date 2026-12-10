@@ -66,7 +66,7 @@ public sealed partial class NewVmViewModel : ObservableObject
                          ?? SwitchOptions.Skip(2).FirstOrDefault()
                          ?? SwitchOption.NotConnected;
 
-        Name = UniqueName("Neue virtuelle Maschine");
+        Name = UniqueName(AppStrings.NewVm_DefaultName);
         Path = host.VirtualMachinePath;
         ProcessorCount = Math.Min(2, Math.Max(1, host.LogicalProcessorCount)).ToString(CultureInfo.CurrentCulture);
 

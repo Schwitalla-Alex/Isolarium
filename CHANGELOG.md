@@ -9,12 +9,16 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 ## [Unveröffentlicht]
 
 ### Neu
-- **Sprache der Oberfläche:** Knopf in der Statusleiste mit „Wie System“, Deutsch und Englisch; der Wechsel wirkt sofort, die Einstellung steht in `einstellungen.json`. Alle Bereiche (Übersicht, neue VM, Checkpoints, Sandbox, Übernahme, Systemabbild, Fehlermeldungen) gibt es jetzt auch auf Englisch; Zahlen, Größen und Datumsangaben folgen der gewählten Sprache.
+- **Sprache der Oberfläche:** Knopf in der Statusleiste mit „Wie System“, Deutsch und Englisch; der Wechsel wirkt sofort, die Einstellung steht in `einstellungen.json`. Alle Bereiche (Übersicht, neue VM, Checkpoints, Sandbox, Übernahme, Systemabbild, Fehlermeldungen) gibt es jetzt auch auf Englisch; Zahlen, Größen, Datum und Uhrzeit folgen der gewählten Sprache, ebenso die Vorschläge für Namen neuer VMs und Checkpoints sowie die Ordnernamen auf dem Desktop der Sandbox („Laufwerk D“ / „Drive D“).
 - **Menü „Hilfe“** in der Aktionsleiste: „Über Isolarium“ (Version mit Commit-Kennung, Lizenz, Quellcode, Kontakt), „Übersetzungsfehler melden“ (öffnet ein vorausgefülltes GitHub-Issue) und „Isolarium unterstützen ❤“ (PayPal, Ko-fi, Überweisung, Karte / Google Pay / Apple Pay).
 
 ### Geändert
 - **Aktionsleiste:** „Hilfe ▾“ steht als allgemeiner Knopf in Blau direkt neben „+ Neu ▾“; nach einem Trennstrich folgen die Aktionen für den ausgewählten Eintrag.
 - Hinweise zu Snapshots bei der Übernahme nennen Einzahl und Mehrzahl richtig („eine Differenzplatte“ statt „1 Differenzplatte(n)“).
+### Behoben
+- Fehler von Hyper-V werden auch auf einem englischen oder anderssprachigen Windows erkannt (über Fehlerkennungen und -codes statt über deutsche Meldungstexte), ebenso eine schon vorhandene VM-Kennung beim Import und der Ordnername „Neuer Ordner“ im Ordnerdialog.
+- Eigene Meldungen der PowerShell-Skripte (VM nicht gefunden, Datei gibt es schon, Import nicht möglich …) erscheinen in der gewählten Sprache statt immer auf Deutsch.
+- Eine .wsb-Datei ohne Angaben der App, deren Startbefehl nur den ersten freigegebenen Ordner öffnet, wird nicht mehr als „eigener Befehl“ angezeigt – auch nicht bei USB- oder Netzlaufwerken mit Bezeichnung.
 ## [0.1.0] – 2026-12-10
 
 Erste öffentliche Fassung: Hyper-V-VMs, Windows Sandbox, Systemabbilder und die Übernahme aus VirtualBox/VMware in einer Oberfläche.
