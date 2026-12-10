@@ -1,8 +1,10 @@
 using System.IO;
 using Isolarium.App.Features.HyperV.ViewModels;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Services;
 using Isolarium.SystemImage;
 
@@ -20,7 +22,7 @@ public sealed class SystemImageEntryActions(
     IDialogService dialogs,
     IHyperVService hyperV)
 {
-    private const string VhdxFilter = "Virtuelle Festplatten (*.vhdx)|*.vhdx";
+    private static string VhdxFilter => AppStrings.SystemImage_VhdxFilter;
 
     public IReadOnlyList<SystemImageEntry> List()
     {
@@ -42,7 +44,7 @@ public sealed class SystemImageEntryActions(
     /// </summary>
     public string? AddExisting()
     {
-        var file = filePicker.PickFile("Vorhandenes Abbild hinzufügen", VhdxFilter, null);
+        var file = filePicker.PickFile(AppStrings.Overview_New_Image_ExistingName, VhdxFilter, null);
         if (file is null)
             return null;
         try
@@ -50,8 +52,8 @@ public sealed class SystemImageEntryActions(
             if (!registry.Add(file, DateTime.Now))
             {
                 var existing = registry.List().First(e => SystemImageRegistry.SamePath(e.Path, file));
-                dialogs.ShowInfo("Abbild hinzufügen",
-                    $"Das Abbild „{Path.GetFileName(file)}“ steht schon in der Liste. Der Eintrag ist jetzt ausgewählt.");
+                dialogs.ShowInfo(AppStrings.ImageActions_AddTitle,
+                    Loc.Format(AppStrings.ImageActions_AlreadyListed, ("name", Path.GetFileName(file))));
                 return existing.Path;
             }
 
@@ -59,7 +61,7 @@ public sealed class SystemImageEntryActions(
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            dialogs.ShowError("Abbild hinzufügen", $"Das Abbild konnte nicht in die Liste eingetragen werden: {ex.Message}");
+            dialogs.ShowError(AppStrings.ImageActions_AddTitle, Loc.Format(AppStrings.SystemImage_RegisterFailed, ("error", ex.Message)));
             return null;
         }
     }
@@ -70,20 +72,20 @@ public sealed class SystemImageEntryActions(
     /// </summary>
     public string? Locate(SystemImageItemViewModel item)
     {
-        var file = filePicker.PickFile($"Abbild „{item.Name}“ suchen", VhdxFilter, item.FilePath);
+        var file = filePicker.PickFile(Loc.Format(AppStrings.ImageActions_LocatePick, ("name", item.Name)), VhdxFilter, item.FilePath);
         if (file is null || SystemImageRegistry.SamePath(file, item.FilePath))
             return file is null ? null : item.FilePath; // gleiche Datei: nur neu prüfen
         try
         {
             if (registry.Reassign(item.FilePath, file))
                 return registry.List().First(e => SystemImageRegistry.SamePath(e.Path, file)).Path;
-            dialogs.ShowInfo("Abbild suchen",
-                $"Die Datei „{file}“ steht schon als anderer Eintrag in der Liste. Es wurde nichts geändert.");
+            dialogs.ShowInfo(AppStrings.ImageActions_LocateTitle,
+                Loc.Format(AppStrings.ImageActions_OtherEntry, ("path", file)));
             return null;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            dialogs.ShowError("Abbild suchen", $"Der Eintrag konnte nicht geändert werden: {ex.Message}");
+            dialogs.ShowError(AppStrings.ImageActions_LocateTitle, Loc.Format(AppStrings.ImageActions_ChangeFailed, ("error", ex.Message)));
             return null;
         }
     }
@@ -98,7 +100,7 @@ public sealed class SystemImageEntryActions(
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            dialogs.ShowError("Eintrag entfernen", $"Der Eintrag konnte nicht entfernt werden: {ex.Message}");
+            dialogs.ShowError(AppStrings.ImageActions_RemoveTitle, Loc.Format(AppStrings.ImageActions_RemoveFailed, ("error", ex.Message)));
             return false;
         }
     }
@@ -132,25 +134,23 @@ public sealed class SystemImageEntryActions(
         }
         catch (HyperVException ex)
         {
-            dialogs.ShowError("Abbild löschen",
-                $"Es ließ sich nicht prüfen, ob eine VM das Abbild benutzt. Deshalb wurde nichts gelöscht.\n\n{ex.Message}");
+            dialogs.ShowError(AppStrings.ImageActions_DeleteTitle,
+                Loc.Format(AppStrings.ImageActions_UsageUnknown, ("error", ex.Message)));
             return false;
         }
 
         item.SetUsedBy(usedBy);
         if (usedBy is not null)
         {
-            dialogs.ShowError("Abbild löschen",
-                $"Das Abbild „{item.Name}“ lässt sich nicht löschen, weil die VM „{usedBy}“ es als Festplatte benutzt. " +
-                "So beheben: erst die VM löschen oder ihr eine andere Festplatte geben.");
+            dialogs.ShowError(AppStrings.ImageActions_DeleteTitle,
+                Loc.Format(AppStrings.ImageActions_InUse, ("name", item.Name), ("vm", usedBy)));
             return false;
         }
 
-        var size = item.Status?.SizeBytes is { } bytes ? DisplayFormat.Bytes(bytes) : "unbekannt";
-        if (!dialogs.Confirm("Abbild löschen",
-                $"Diese Datei wird endgültig gelöscht (nicht in den Papierkorb):\n\n{item.FilePath}\nGröße: {size}\n\n" +
-                "Das lässt sich nicht rückgängig machen.",
-                "Löschen", isDangerous: true))
+        var size = item.Status?.SizeBytes is { } bytes ? DisplayFormat.Bytes(bytes) : AppStrings.ImageActions_SizeUnknown;
+        if (!dialogs.Confirm(AppStrings.ImageActions_DeleteTitle,
+                Loc.Format(AppStrings.ImageActions_DeleteConfirm, ("path", item.FilePath), ("size", size)),
+                AppStrings.Common_Delete, isDangerous: true))
             return false;
 
         try
@@ -161,7 +161,7 @@ public sealed class SystemImageEntryActions(
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            dialogs.ShowError("Abbild löschen", $"Die Datei „{item.FilePath}“ konnte nicht gelöscht werden: {ex.Message}");
+            dialogs.ShowError(AppStrings.ImageActions_DeleteTitle, Loc.Format(AppStrings.ImageActions_DeleteFailed, ("path", item.FilePath), ("error", ex.Message)));
             return false;
         }
     }

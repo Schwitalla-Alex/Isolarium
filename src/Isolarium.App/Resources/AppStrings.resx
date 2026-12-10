@@ -1728,4 +1728,246 @@ Danach hier „Erneut prüfen“ wählen.</value>
   <data name="Import_Register_Warning_Action" xml:space="preserve">
     <value>Den Ordner danach nicht verschieben oder löschen. Für eine unabhängige Kopie „Kopieren mit neuer ID“ wählen.</value>
   </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Systemabbild erstellen</value>
+    <comment>Fenstertitel, Überschrift und Titel der Rückfragen</comment>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Erstellt mit Sysinternals Disk2vhd eine VHDX-Kopie des laufenden Windows, die später als Festplatte einer Hyper-V-VM dienen kann. Nur der Abbild-Vorgang läuft mit Administratorrechten (UAC-Abfrage).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Ziel</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Zielordner</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Dateiname</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Erneut prüfen</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Prüfungen vor dem Start</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Prüfungen</value>
+    <comment>Name der Prüfliste für Bildschirmleser</comment>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd installieren (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Sysinternals Suite von Microsoft per winget installieren</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Download-Seite öffnen</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd-Pfad wählen …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>In Disk2vhd auswählen</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Pfad kopieren</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Anhaken</value>
+    <comment>Volumes, die in Disk2vhd angehakt werden</comment>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Nicht anhaken</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Fortschritt</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Der Fortschritt ist eine Schätzung aus der Dateigröße. Disk2vhd zeigt den genauen Stand in seinem eigenen Fenster.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Ergebnis</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>VM aus diesem Abbild anlegen</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Öffnet „Neue VM“: Generation 2, diese VHDX, TPM an, ohne Netzwerk</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>VHDX wählen …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Starten</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Disk2vhd beenden und die unvollständige Datei löschen</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Bitte vor dem Start lesen:
+
+• Das Abbild enthält ALLE Daten dieses Rechners – Dokumente, gespeicherte Kennwörter, Zertifikate – und zwar unverschlüsselt. Die VHDX-Datei entsprechend schützen und nicht weitergeben.
+
+• Auf einem Arbeitsrechner ist eine solche Kopie gegebenenfalls mit dem Arbeitgeber abzustimmen.
+
+• Eine VM aus diesem Abbild hat denselben Computernamen und dieselbe Domänenmitgliedschaft wie dieser Rechner. Sie darf deshalb nicht ins selbe Netzwerk wie dieser Rechner – die App legt sie ohne Netzwerk an.
+
+• Die VHDX vor dem ersten Start der VM nicht auf diesem Rechner öffnen (Doppelklick bindet sie ein und kann die Startkonfiguration verändern).
+
+Danach erscheint eine UAC-Abfrage für den Abbild-Vorgang, und Disk2vhd öffnet sich.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Verstanden – starten</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Mindestens eine Prüfung ist fehlgeschlagen – „Starten“ ist gesperrt.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Alle Pflichtprüfungen bestanden.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>In Disk2vhd: „Use Vhdx“ und „Use Volume Shadow Copy“ anhaken, als „VHD File name“ „{path}“ eintragen (Button „Pfad kopieren“), nur die Volumes links anhaken und dann „Create“ wählen.</value>
+    <comment>Use Vhdx, Use Volume Shadow Copy, VHD File name, Create: Beschriftungen in Disk2vhd (englisch), nicht übersetzen</comment>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Die Prüfungen ließen sich nicht ausführen: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Zielordner für das Systemabbild wählen</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Disk2vhd installieren</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd gehört zur „Sysinternals Suite“ von Microsoft. Sie wird jetzt mit winget installiert:
+
+{command}
+
+Es öffnet sich ein Konsolenfenster. Bitte dort gegebenenfalls die Bedingungen der Quelle bestätigen. Die Lizenzbedingungen von Disk2vhd erscheinen beim ersten Start von Disk2vhd.
+
+Danach hier „Erneut prüfen“ wählen.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Installieren</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd wählen</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programme (*.exe)|*.exe</value>
+    <comment>Dateidialog-Filter: nur die Beschriftungen übersetzen</comment>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Die UAC-Abfrage wurde nicht bestätigt – es wurde nichts gestartet.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Warte auf die UAC-Abfrage und Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Wird abgebrochen …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Warte auf die UAC-Abfrage …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Signatur von Disk2vhd wird geprüft …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd ist geöffnet – bitte dort die Einstellungen vornehmen und „Create“ wählen.</value>
+    <comment>Create: Knopf in Disk2vhd (englisch)</comment>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd schreibt das Abbild …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>{written} von ungefähr {expected} geschrieben (etwa {percent} %)</value>
+    <comment>{percent} = ganze Zahl</comment>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Der Abbild-Vorgang ist fehlgeschlagen.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Es wurde kein Abbild erstellt.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Abgebrochen.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd ist beendet. Das Abbild liegt unter „{path}“ ({size}). Es ist vollständig, wenn Disk2vhd zuletzt „Completed“ gemeldet hat.</value>
+    <comment>Completed: Meldung von Disk2vhd (englisch)</comment>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd wurde geschlossen, unter „{path}“ liegt aber keine Datei. Wurde in Disk2vhd ein anderer Pfad angegeben oder dort abgebrochen? Eine andere VHDX lässt sich mit „VHDX wählen …“ angeben.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Abbild abbrechen</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd wird beendet und die unvollständige Abbild-Datei gelöscht.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Abbild (VHDX) wählen</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Virtuelle Festplatten (*.vhdx)|*.vhdx</value>
+    <comment>Dateidialog-Filter</comment>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Das Abbild konnte nicht in die Liste eingetragen werden: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>Das Abbild wird noch erstellt. Bitte warten, bis Disk2vhd fertig ist, oder vorher „Abbrechen“ wählen.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget konnte nicht gestartet werden.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Abbild hinzufügen</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>Das Abbild „{name}“ steht schon in der Liste. Der Eintrag ist jetzt ausgewählt.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Abbild suchen</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Abbild „{name}“ suchen</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Die Datei „{path}“ steht schon als anderer Eintrag in der Liste. Es wurde nichts geändert.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Der Eintrag konnte nicht geändert werden: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Eintrag entfernen</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Der Eintrag konnte nicht entfernt werden: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Abbild löschen</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Es ließ sich nicht prüfen, ob eine VM das Abbild benutzt. Deshalb wurde nichts gelöscht.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>Das Abbild „{name}“ lässt sich nicht löschen, weil die VM „{vm}“ es als Festplatte benutzt. So beheben: erst die VM löschen oder ihr eine andere Festplatte geben.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Diese Datei wird endgültig gelöscht (nicht in den Papierkorb):
+
+{path}
+Größe: {size}
+
+Das lässt sich nicht rückgängig machen.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>unbekannt</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Die Datei „{path}“ konnte nicht gelöscht werden: {error}</value>
+  </data>
 </root>

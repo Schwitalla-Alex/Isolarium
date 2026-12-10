@@ -330,4 +330,16 @@
   <data name="DriveKind_Other" xml:space="preserve">
     <value>Laufwerk</value>
   </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – Exitcode {code}</value>
+    <comment>Technische Details: Befehl und Exitcode von wsb.exe</comment>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfiguration:</value>
+    <comment>Technische Details: Überschrift vor der .wsb-Konfiguration</comment>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>„{file}“ konnte nicht gestartet werden.</value>
+    <comment>Prozess ließ sich nicht starten (technische Details)</comment>
+  </data>
 </root>

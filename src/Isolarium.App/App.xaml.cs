@@ -32,6 +32,8 @@ public partial class App : Application
         // Hilfsmodus für das Systemabbild: läuft mit Administratorrechten, ohne Fenster und ohne Host.
         if (_isHelper)
         {
+            // Meldungen des Hilfsprozesses zeigt die App an – daher in deren Sprache (Einstellung des Kontos bzw. Windows).
+            UiLanguageService.CreateForApp();
             var helper = new Disk2VhdHelper(new AuthenticodeVerifier(), new ProcessStarter());
             Shutdown(helper.Run(e.Args[1..]));
             return;

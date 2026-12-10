@@ -121,10 +121,10 @@ public sealed record SystemImageStatus(SystemImageState State, string Location, 
 
     public string Text => State switch
     {
-        SystemImageState.Present => $"{DisplayFormat.Bytes(SizeBytes ?? 0)} · {ModifiedAt:dd.MM.yyyy}",
-        SystemImageState.FileMissing => "Datei nicht gefunden",
-        _ when IsUnc => $"Netzwerkpfad {Location} nicht erreichbar",
-        _ => $"Laufwerk {Location} nicht angeschlossen",
+        SystemImageState.Present => $"{DisplayFormat.Bytes(SizeBytes ?? 0)} · {ModifiedAt?.ToString("d", System.Globalization.CultureInfo.CurrentCulture)}",
+        SystemImageState.FileMissing => SystemImageStrings.Status_FileMissing,
+        _ when IsUnc => Loc.Format(SystemImageStrings.Status_NetworkUnreachable, ("location", Location)),
+        _ => Loc.Format(SystemImageStrings.Status_DriveMissing, ("location", Location)),
     };
 }
 

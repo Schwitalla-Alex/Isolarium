@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(no label)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Virtual drive without a partition (e.g. cloud storage) – do not select.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows drive – select.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>On a different disk – do not select.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI system partition – select, otherwise the VM will not start.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows Recovery (WinRE) – select.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Other partition (e.g. manufacturer recovery) – not needed for the VM, do not select.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd available</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) was not found.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Install the Sysinternals Suite with "Install Disk2vhd (winget)", or download Disk2vhd via "Open download page" and specify it with "Choose Disk2vhd path …".</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Disk2vhd signature</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Only use Disk2vhd from a trusted source (winget or learn.microsoft.com) and download the file again.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Administrator rights</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>The app is already running with administrator rights.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Only the imaging process is started with administrator rights – a UAC prompt appears for this.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Your account is not an administrator. The UAC prompt asks for the name and password of an administrator.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volumes for the image</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>The Windows drive was not found.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>No EFI system partition found. A generation 2 VM probably cannot start from the image.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Select {include, plural, one {# volume} other {# volumes}}, not {exclude} – see list. Disk2vhd asks for the selection itself.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker on {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Turn off BitLocker and wait until the drive is fully decrypted. Disk2vhd does not support BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Off.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker is turned on.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker is suspended – but the data is still encrypted.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>The drive is being encrypted.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>The drive is being decrypted.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Wait until decryption is complete.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>The BitLocker state could not be determined.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Please check yourself (Control Panel › BitLocker Drive Encryption).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Target folder</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Please choose a target folder.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Please enter a full path (e.g. E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>The target is a mapped network drive. The imaging process runs with administrator rights and cannot see this drive letter.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Enter the UNC path instead (\\Server\Share\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>This folder does not exist.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Please enter a file name.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>The file name contains invalid characters.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>The file name must end with ".vhdx".</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>This file already exists.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Choose a different name.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Target on a separate drive</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>The image would be saved on {drive}, the drive that is being copied.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Better use a different drive, e.g. an external hard disk.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Target is not on {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Target file system</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT can store large files but has no journal – the file is more easily damaged if the process is interrupted.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Use an NTFS drive if possible.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} only allows files up to 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Use an NTFS drive.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Network share – the file system cannot be checked.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Unknown file system "{fileSystem}".</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Free space at the target</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>{free} free at the target; needed: {used} in use, about {required} with reserve.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Choose a target with more free space.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} free; needed: {used} in use, about {required} with reserve.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>The file does not exist.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>The file is empty or only a link (app alias) and cannot be checked. Please specify the path of the actual program file.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>The file does not have a valid signature ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>The signing certificate could not be read: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>The file is signed, but not by Microsoft (signer: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Validly signed by {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>no signature present</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>file was changed after signing</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>root certificate not trusted</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>certificate expired</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>certificate was revoked</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>signer is explicitly not trusted</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>code {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd could not be opened: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd was not started because the program file is not validly signed by Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd could not be started: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Cancelled. The incomplete file was deleted.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>The helper process ended unexpectedly (exit code {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>The cancellation could not be requested.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>The imaging process could not be started with administrator rights.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>File not found</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Network path {location} not reachable</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Drive {location} not connected</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>The process was not started.</value>
+  </data>
+</root>

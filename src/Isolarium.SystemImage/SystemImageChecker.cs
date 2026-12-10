@@ -44,17 +44,17 @@ public sealed class SystemImageChecker(ISystemInfo system, IDisk2VhdLocator loca
         var disk2Vhd = locator.Find();
         if (disk2Vhd is null)
         {
-            checks.Add(new("Disk2vhd vorhanden", CheckStatus.Error, "Disk2vhd (Sysinternals) wurde nicht gefunden.",
-                "Mit „Disk2vhd installieren (winget)“ die Sysinternals Suite installieren oder Disk2vhd über „Download-Seite öffnen“ laden und mit „Disk2vhd-Pfad wählen …“ angeben."));
+            checks.Add(new(SystemImageStrings.Check_Disk2Vhd_Title, CheckStatus.Error, SystemImageStrings.Check_Disk2Vhd_Missing,
+                SystemImageStrings.Check_Disk2Vhd_MissingAction));
         }
         else
         {
-            checks.Add(new("Disk2vhd vorhanden", CheckStatus.Ok, disk2Vhd));
+            checks.Add(new(SystemImageStrings.Check_Disk2Vhd_Title, CheckStatus.Ok, disk2Vhd));
             var signature = signatures.Verify(disk2Vhd);
             checks.Add(signature.IsValidMicrosoftSignature
-                ? new("Signatur von Disk2vhd", CheckStatus.Ok, signature.Message)
-                : new("Signatur von Disk2vhd", CheckStatus.Error, signature.Message,
-                    "Disk2vhd nur aus einer vertrauenswürdigen Quelle verwenden (winget oder learn.microsoft.com) und die Datei neu laden."));
+                ? new(SystemImageStrings.Check_Signature_Title, CheckStatus.Ok, signature.Message)
+                : new(SystemImageStrings.Check_Signature_Title, CheckStatus.Error, signature.Message,
+                    SystemImageStrings.Check_Signature_Action));
         }
 
         // 2. Volumes
@@ -74,11 +74,11 @@ public sealed class SystemImageChecker(ISystemInfo system, IDisk2VhdLocator loca
         // 5. Administratorrechte
         checks.Add(system.GetElevationKind() switch
         {
-            ElevationKind.AlreadyElevated => new("Administratorrechte", CheckStatus.Ok, "Die Anwendung läuft bereits mit Administratorrechten."),
-            ElevationKind.ConsentPrompt => new("Administratorrechte", CheckStatus.Info,
-                "Nur der Abbild-Vorgang wird mit Administratorrechten gestartet – dafür erscheint eine UAC-Abfrage."),
-            _ => new("Administratorrechte", CheckStatus.Warning,
-                "Ihr Konto ist kein Administrator. Die UAC-Abfrage verlangt Name und Kennwort eines Administrators."),
+            ElevationKind.AlreadyElevated => new(SystemImageStrings.Check_Admin_Title, CheckStatus.Ok, SystemImageStrings.Check_Admin_AlreadyElevated),
+            ElevationKind.ConsentPrompt => new(SystemImageStrings.Check_Admin_Title, CheckStatus.Info,
+                SystemImageStrings.Check_Admin_Consent),
+            _ => new(SystemImageStrings.Check_Admin_Title, CheckStatus.Warning,
+                SystemImageStrings.Check_Admin_Credentials),
         });
 
         return new SystemImageCheckReport(checks, volumes, disk2Vhd, required);
@@ -97,17 +97,17 @@ public sealed class SystemImageChecker(ISystemInfo system, IDisk2VhdLocator loca
         var result = volumes.Select(v =>
         {
             if (v.DiskNumber is null)
-                return new VolumeChoice(v, VolumeRole.Virtual, false, "Virtuelles Laufwerk ohne Partition (z. B. Cloud-Speicher) – nicht anhaken.");
+                return new VolumeChoice(v, VolumeRole.Virtual, false, SystemImageStrings.Volume_Reason_Virtual);
             if (ReferenceEquals(v, windows))
-                return new VolumeChoice(v, VolumeRole.Windows, true, "Windows-Laufwerk – anhaken.");
+                return new VolumeChoice(v, VolumeRole.Windows, true, SystemImageStrings.Volume_Reason_Windows);
             if (v.DiskNumber != systemDisk)
-                return new VolumeChoice(v, VolumeRole.OtherDisk, false, "Liegt auf einem anderen Datenträger – nicht anhaken.");
+                return new VolumeChoice(v, VolumeRole.OtherDisk, false, SystemImageStrings.Volume_Reason_OtherDisk);
             if (v.IsSystemPartition || string.Equals(v.GptType, EfiSystemGpt, StringComparison.OrdinalIgnoreCase))
-                return new VolumeChoice(v, VolumeRole.System, true, "EFI-Systempartition – anhaken, sonst startet die VM nicht.");
+                return new VolumeChoice(v, VolumeRole.System, true, SystemImageStrings.Volume_Reason_System);
             if (string.Equals(v.GptType, RecoveryGpt, StringComparison.OrdinalIgnoreCase) || v.MbrType == RecoveryMbr)
-                return new VolumeChoice(v, VolumeRole.Recovery, true, "Windows-Wiederherstellung (WinRE) – anhaken.");
+                return new VolumeChoice(v, VolumeRole.Recovery, true, SystemImageStrings.Volume_Reason_Recovery);
             return new VolumeChoice(v, VolumeRole.OtherOnSystemDisk, false,
-                "Weitere Partition (z. B. Hersteller-Wiederherstellung) – für die VM nicht nötig, nicht anhaken.");
+                SystemImageStrings.Volume_Reason_OtherOnSystemDisk);
         });
 
         return result.OrderByDescending(c => c.Include).ThenBy(c => c.Role).ToList();
@@ -115,34 +115,34 @@ public sealed class SystemImageChecker(ISystemInfo system, IDisk2VhdLocator loca
 
     private static CheckResult CheckVolumes(IReadOnlyList<VolumeChoice> volumes)
     {
-        const string title = "Volumes für das Abbild";
+        var title = SystemImageStrings.Check_Volumes_Title;
         if (!volumes.Any(v => v.Role == VolumeRole.Windows))
-            return new(title, CheckStatus.Error, "Das Windows-Laufwerk wurde nicht gefunden.");
+            return new(title, CheckStatus.Error, SystemImageStrings.Check_Volumes_NoWindows);
         if (!volumes.Any(v => v.Role == VolumeRole.System))
             return new(title, CheckStatus.Warning,
-                "Keine EFI-Systempartition gefunden. Eine VM der Generation 2 kann aus dem Abbild vermutlich nicht starten.");
+                SystemImageStrings.Check_Volumes_NoEfi);
 
         var include = volumes.Count(v => v.Include);
         var exclude = volumes.Count - include;
         return new(title, CheckStatus.Ok,
-            $"{include} Volumes anhaken, {exclude} nicht – siehe Liste. Disk2vhd fragt die Auswahl selbst ab.");
+            Loc.Format(SystemImageStrings.Check_Volumes_Ok, ("include", include), ("exclude", exclude)));
     }
 
     private static CheckResult CheckBitLocker(string drive, BitLockerState state)
     {
-        var title = $"BitLocker auf {drive}";
-        const string action = "BitLocker ausschalten und warten, bis das Laufwerk vollständig entschlüsselt ist. Disk2vhd unterstützt kein BitLocker.";
+        var title = Loc.Format(SystemImageStrings.Check_BitLocker_Title, ("drive", drive));
+        var action = SystemImageStrings.Check_BitLocker_Action;
         return state switch
         {
-            BitLockerState.Off => new(title, CheckStatus.Ok, "Aus."),
-            BitLockerState.On => new(title, CheckStatus.Error, "BitLocker ist eingeschaltet.", action),
+            BitLockerState.Off => new(title, CheckStatus.Ok, SystemImageStrings.Check_BitLocker_Off),
+            BitLockerState.On => new(title, CheckStatus.Error, SystemImageStrings.Check_BitLocker_On, action),
             BitLockerState.Suspended => new(title, CheckStatus.Error,
-                "BitLocker ist angehalten – die Daten sind aber weiterhin verschlüsselt.", action),
-            BitLockerState.Encrypting => new(title, CheckStatus.Error, "Das Laufwerk wird gerade verschlüsselt.", action),
+                SystemImageStrings.Check_BitLocker_Suspended, action),
+            BitLockerState.Encrypting => new(title, CheckStatus.Error, SystemImageStrings.Check_BitLocker_Encrypting, action),
             BitLockerState.Decrypting => new(title, CheckStatus.Error,
-                "Das Laufwerk wird gerade entschlüsselt.", "Warten, bis die Entschlüsselung abgeschlossen ist."),
-            _ => new(title, CheckStatus.Warning, "Der BitLocker-Zustand ließ sich nicht ermitteln.",
-                "Bitte selbst prüfen (Systemsteuerung › BitLocker-Laufwerkverschlüsselung)."),
+                SystemImageStrings.Check_BitLocker_Decrypting, SystemImageStrings.Check_BitLocker_DecryptingAction),
+            _ => new(title, CheckStatus.Warning, SystemImageStrings.Check_BitLocker_Unknown,
+                SystemImageStrings.Check_BitLocker_UnknownAction),
         };
     }
 
@@ -154,82 +154,82 @@ public sealed class SystemImageChecker(ISystemInfo system, IDisk2VhdLocator loca
         // Zielordner
         if (folder.Length == 0)
         {
-            yield return new("Zielordner", CheckStatus.Error, "Bitte wählen Sie einen Zielordner.");
+            yield return new(SystemImageStrings.Check_TargetFolder_Title, CheckStatus.Error, SystemImageStrings.Check_TargetFolder_Empty);
             yield break;
         }
 
         if (!Path.IsPathFullyQualified(folder))
         {
-            yield return new("Zielordner", CheckStatus.Error, "Bitte geben Sie einen vollständigen Pfad an (z. B. E:\\Abbilder).");
+            yield return new(SystemImageStrings.Check_TargetFolder_Title, CheckStatus.Error, SystemImageStrings.Check_TargetFolder_NotFull);
             yield break;
         }
 
         var target = system.GetTargetInfo(folder);
         if (target.IsMappedNetworkDrive)
         {
-            yield return new("Zielordner", CheckStatus.Error,
-                "Das Ziel ist ein verbundenes Netzlaufwerk. Der Abbild-Vorgang läuft mit Administratorrechten und sieht diesen Laufwerksbuchstaben nicht.",
-                $"Stattdessen den UNC-Pfad angeben (\\\\Server\\Freigabe\\…).");
+            yield return new(SystemImageStrings.Check_TargetFolder_Title, CheckStatus.Error,
+                SystemImageStrings.Check_TargetFolder_MappedDrive,
+                SystemImageStrings.Check_TargetFolder_MappedDriveAction);
             yield break;
         }
 
         if (!target.Exists)
         {
-            yield return new("Zielordner", CheckStatus.Error, "Diesen Ordner gibt es nicht.");
+            yield return new(SystemImageStrings.Check_TargetFolder_Title, CheckStatus.Error, SystemImageStrings.Check_TargetFolder_Missing);
             yield break;
         }
 
-        yield return new("Zielordner", CheckStatus.Ok, folder);
+        yield return new(SystemImageStrings.Check_TargetFolder_Title, CheckStatus.Ok, folder);
 
         // Dateiname
         if (fileName.Length == 0)
-            yield return new("Dateiname", CheckStatus.Error, "Bitte geben Sie einen Dateinamen an.");
+            yield return new(SystemImageStrings.Check_FileName_Title, CheckStatus.Error, SystemImageStrings.Check_FileName_Empty);
         else if (fileName.IndexOfAny(Path.GetInvalidFileNameChars()) >= 0)
-            yield return new("Dateiname", CheckStatus.Error, "Der Dateiname enthält unzulässige Zeichen.");
+            yield return new(SystemImageStrings.Check_FileName_Title, CheckStatus.Error, SystemImageStrings.Check_FileName_InvalidChars);
         else if (!fileName.EndsWith(".vhdx", StringComparison.OrdinalIgnoreCase))
-            yield return new("Dateiname", CheckStatus.Error, "Der Dateiname muss auf „.vhdx“ enden.");
+            yield return new(SystemImageStrings.Check_FileName_Title, CheckStatus.Error, SystemImageStrings.Check_FileName_NotVhdx);
         else if (system.FileExists(request.TargetPath))
-            yield return new("Dateiname", CheckStatus.Error, "Diese Datei gibt es schon.", "Einen anderen Namen wählen.");
+            yield return new(SystemImageStrings.Check_FileName_Title, CheckStatus.Error, SystemImageStrings.Check_FileName_Exists, SystemImageStrings.Check_FileName_ExistsAction);
         else
-            yield return new("Dateiname", CheckStatus.Ok, fileName);
+            yield return new(SystemImageStrings.Check_FileName_Title, CheckStatus.Ok, fileName);
 
         // Gleiches Laufwerk wie Windows
         var windowsRoot = system.WindowsDrive.TrimEnd('\\') + "\\";
         if (string.Equals(target.Root, windowsRoot, StringComparison.OrdinalIgnoreCase))
-            yield return new("Ziel auf eigenem Laufwerk", CheckStatus.Warning,
-                $"Das Abbild landet auf {system.WindowsDrive}, also auf dem Laufwerk, das kopiert wird.",
-                "Besser ein anderes Laufwerk verwenden, z. B. eine externe Festplatte.");
+            yield return new(SystemImageStrings.Check_OwnDrive_Title, CheckStatus.Warning,
+                Loc.Format(SystemImageStrings.Check_OwnDrive_Same, ("drive", system.WindowsDrive)),
+                SystemImageStrings.Check_OwnDrive_SameAction);
         else
-            yield return new("Ziel auf eigenem Laufwerk", CheckStatus.Ok, $"Ziel liegt nicht auf {system.WindowsDrive}.");
+            yield return new(SystemImageStrings.Check_OwnDrive_Title, CheckStatus.Ok, Loc.Format(SystemImageStrings.Check_OwnDrive_Ok, ("drive", system.WindowsDrive)));
 
         // Dateisystem
         yield return CheckFileSystem(target);
 
         // Platz
-        var needed = $"belegt {DisplayFormat.Bytes(usedBytes)}, mit Reserve etwa {DisplayFormat.Bytes(requiredBytes)}";
+        var (free, used, required) = (DisplayFormat.Bytes(target.FreeBytes), DisplayFormat.Bytes(usedBytes), DisplayFormat.Bytes(requiredBytes));
         if (target.FreeBytes < requiredBytes)
-            yield return new("Freier Platz am Ziel", CheckStatus.Error,
-                $"Am Ziel sind {DisplayFormat.Bytes(target.FreeBytes)} frei, nötig sind {needed}.",
-                "Ein Ziel mit mehr freiem Platz wählen.");
+            yield return new(SystemImageStrings.Check_Space_Title, CheckStatus.Error,
+                Loc.Format(SystemImageStrings.Check_Space_TooLittle, ("free", free), ("used", used), ("required", required)),
+                SystemImageStrings.Check_Space_TooLittleAction);
         else
-            yield return new("Freier Platz am Ziel", CheckStatus.Ok,
-                $"{DisplayFormat.Bytes(target.FreeBytes)} frei, nötig sind {needed}.");
+            yield return new(SystemImageStrings.Check_Space_Title, CheckStatus.Ok,
+                Loc.Format(SystemImageStrings.Check_Space_Ok, ("free", free), ("used", used), ("required", required)));
     }
 
     private static CheckResult CheckFileSystem(TargetInfo target)
     {
-        const string title = "Dateisystem des Ziels";
+        var title = SystemImageStrings.Check_FileSystem_Title;
         var fs = target.FileSystem.ToUpperInvariant();
         return fs switch
         {
             "NTFS" or "REFS" => new(title, CheckStatus.Ok, target.FileSystem),
             "EXFAT" => new(title, CheckStatus.Warning,
-                "exFAT kann große Dateien speichern, hat aber kein Journal – bei einem Abbruch wird die Datei leichter beschädigt.",
-                "Wenn möglich ein NTFS-Laufwerk verwenden."),
+                SystemImageStrings.Check_FileSystem_ExFat,
+                SystemImageStrings.Check_FileSystem_UseNtfsIfPossible),
             "FAT32" or "FAT" or "FAT16" or "FAT12" => new(title, CheckStatus.Error,
-                $"{target.FileSystem} erlaubt nur Dateien bis 4 GB.", "Ein NTFS-Laufwerk verwenden."),
-            "" when target.IsUncPath => new(title, CheckStatus.Info, "Netzwerkfreigabe – das Dateisystem lässt sich nicht prüfen."),
-            _ => new(title, CheckStatus.Warning, $"Unbekanntes Dateisystem „{target.FileSystem}“.", "Wenn möglich ein NTFS-Laufwerk verwenden."),
+                Loc.Format(SystemImageStrings.Check_FileSystem_Fat, ("fileSystem", target.FileSystem)), SystemImageStrings.Check_FileSystem_UseNtfs),
+            "" when target.IsUncPath => new(title, CheckStatus.Info, SystemImageStrings.Check_FileSystem_Network),
+            _ => new(title, CheckStatus.Warning, Loc.Format(SystemImageStrings.Check_FileSystem_Unknown, ("fileSystem", target.FileSystem)), SystemImageStrings.Check_FileSystem_UseNtfsIfPossible),
         };
     }
 }

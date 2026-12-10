@@ -45,7 +45,7 @@ public sealed class Disk2VhdHelper(ISignatureVerifier signatures, IProcessStarte
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            HelperProtocol.WriteStatus(runFolder, new HelperStatus(HelperState.Failed, $"Disk2vhd ließ sich nicht öffnen: {ex.Message}"));
+            HelperProtocol.WriteStatus(runFolder, new HelperStatus(HelperState.Failed, Loc.Format(SystemImageStrings.Helper_OpenFailed, ("error", ex.Message))));
             return ExitStartFailed;
         }
 
@@ -56,7 +56,7 @@ public sealed class Disk2VhdHelper(ISignatureVerifier signatures, IProcessStarte
             if (!signature.IsValidMicrosoftSignature)
             {
                 HelperProtocol.WriteStatus(runFolder, new HelperStatus(HelperState.Failed,
-                    "Disk2vhd wurde nicht gestartet, weil die Programmdatei nicht gültig von Microsoft signiert ist. " + signature.Message));
+                    Loc.Format(SystemImageStrings.Helper_SignatureInvalid, ("details", signature.Message))));
                 return ExitSignatureInvalid;
             }
 
@@ -66,7 +66,7 @@ public sealed class Disk2VhdHelper(ISignatureVerifier signatures, IProcessStarte
             }
             catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
             {
-                HelperProtocol.WriteStatus(runFolder, new HelperStatus(HelperState.Failed, $"Disk2vhd konnte nicht gestartet werden: {ex.Message}"));
+                HelperProtocol.WriteStatus(runFolder, new HelperStatus(HelperState.Failed, Loc.Format(SystemImageStrings.Helper_StartFailed, ("error", ex.Message))));
                 return ExitStartFailed;
             }
         }
@@ -85,7 +85,7 @@ public sealed class Disk2VhdHelper(ISignatureVerifier signatures, IProcessStarte
                 process.WaitForExit(TimeSpan.FromSeconds(30));
                 var deleted = DeletePartialImage(target, startTime);
                 HelperProtocol.WriteStatus(runFolder, new HelperStatus(HelperState.Cancelled,
-                    deleted ? "Abgebrochen. Die unvollständige Datei wurde gelöscht." : "Abgebrochen."));
+                    deleted ? SystemImageStrings.Helper_CancelledDeleted : SystemImageStrings.Helper_Cancelled));
                 return ExitCancelled;
             }
 
@@ -121,7 +121,7 @@ public sealed class ProcessStarter : IProcessStarter
         {
             UseShellExecute = false,
             WorkingDirectory = Path.GetDirectoryName(fileName),
-        }) ?? throw new InvalidOperationException("Der Prozess wurde nicht gestartet.");
+        }) ?? throw new InvalidOperationException(SystemImageStrings.Helper_ProcessNotStarted);
         return new StartedProcess(process);
     }
 

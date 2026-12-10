@@ -461,3 +461,24 @@ Danach folgt ein Trennstrich, dann die Aktionen für den ausgewählten Eintrag (
 Aktualisieren). So sieht man sofort, was allgemein gilt und was sich auf VMs, Sandboxen und Abbilder
 bezieht. Die Tab-Reihenfolge folgt der Reihenfolge in der Leiste (Neu → Hilfe → Starten …); der
 Bildschirmleser-Hilfetext beider Knöpfe beginnt mit „Allgemeiner Knopf“.
+## Texte aller Bereiche in Ressourcen (Schritt D)
+
+- Jedes Projekt hat einen eigenen Satz `Resources\<Name>Strings.resx` (neutral Deutsch) + `.en.resx`:
+  `AppStrings` (Oberfläche), `CoreStrings`, `HyperVStrings`, `SandboxStrings`, `MigrationStrings`,
+  `SystemImageStrings`. Die typisierte Klasse entsteht automatisch über `Directory.Build.targets`
+  (Ziel `IsolariumStronglyTypedStrings`) – ein neuer Satz braucht keinen Eintrag im csproj.
+- Bewusst deutsch bleiben: Erkennungsmuster für Ausgaben von Hyper-V, wsb.exe und Windows; die PowerShell-Skripte
+  in `HyperVScripts.cs` (deren `Write-Error`-Texte werden meist über die Fehlerkategorie übersetzt, „Der Import ist
+  so nicht möglich …“ erscheint aber deutsch); Namen, die in Hyper-V landen („Neue virtuelle Maschine“,
+  Checkpoint-Name, „Name (2)“); die Desktop-Namen der Sandbox-Freigaben in `SandboxConfigBuilder` („Laufwerk D“ …),
+  weil sie in .wsb-Dateien stehen und den Standard-Startbefehl erkennen – eine Übersetzung würde vorhandene Profile als
+  „eigener Befehl“ zeigen; Log-Texte, Datei- und Ordnernamen; Beschriftungen von Disk2vhd („Use Vhdx“ …).
+- `DisplayFormat` formatiert nach `CultureInfo.CurrentCulture` (vorher fest de-DE). Die Tests setzen deshalb auch
+  `CurrentCulture` auf de-DE (`TestCulture`).
+- Der erhöhte Hilfsprozess des Systemabbilds schreibt Meldungen in `status.json`, die die App anzeigt. Er ruft deshalb
+  zuerst `UiLanguageService.CreateForApp()` auf und läuft in der gewählten App-Sprache. Grenzfall: Gibt ein
+  Standardbenutzer die Anmeldedaten eines anderen Administrators ein, liest der Hilfsprozess dessen
+  `%LOCALAPPDATA%` und meldet in der Windows-Sprache.
+- Werte, die im Modell entstehen und angezeigt werden (Prüfergebnisse, Hinweise zu Snapshots), werden bei jeder
+  Prüfung neu gebildet; die Dialoge sind modal, ein Sprachwechsel währenddessen ist nicht möglich.
+- Englisch ohne Apostroph-Kurzformen in Texten mit Platzhaltern („cannot“), damit das ICU-Quoting nichts verändert.

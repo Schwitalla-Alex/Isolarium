@@ -76,7 +76,9 @@ public sealed class WsbSandboxService : ISandboxService
                 throw new SandboxException(AlreadyRunningMessage) { TechnicalDetails = result.Combined };
             throw new SandboxException(StartErrorMessage(result.Combined))
             {
-                TechnicalDetails = $"wsb start – Exitcode {result.ExitCode}{Environment.NewLine}{result.Combined}{Environment.NewLine}{Environment.NewLine}Konfiguration:{Environment.NewLine}{config}",
+                TechnicalDetails = ExitCodeLine("wsb start", result.ExitCode) + Environment.NewLine + result.Combined
+                                   + Environment.NewLine + Environment.NewLine + SandboxStrings.Details_Configuration
+                                   + Environment.NewLine + config,
             };
         }
 
@@ -119,10 +121,16 @@ public sealed class WsbSandboxService : ISandboxService
         if (result.ExitCode != 0)
             throw new SandboxException(message)
             {
-                TechnicalDetails = $"wsb {string.Join(' ', arguments)} – Exitcode {result.ExitCode}{Environment.NewLine}{result.Combined}",
+                TechnicalDetails = ExitCodeLine("wsb " + string.Join(' ', arguments), result.ExitCode)
+                                   + Environment.NewLine + result.Combined,
             };
         return result;
     }
+
+    /// <summary>Zeile „Befehl – Exitcode n“ der technischen Details (Exitcode ohne Tausendertrenner).</summary>
+    private static string ExitCodeLine(string command, int code) =>
+        Isolarium.Core.Localization.Loc.Format(SandboxStrings.Details_ExitCode,
+            ("command", command), ("code", code.ToString(System.Globalization.CultureInfo.InvariantCulture)));
 
     /// <summary>Verständliche Meldung zu bekannten Fehlercodes von „wsb start“.</summary>
     public static string StartErrorMessage(string output)

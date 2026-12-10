@@ -1696,4 +1696,237 @@ Afterwards choose “Check again” here.</value>
   <data name="Import_Register_Warning_Action" xml:space="preserve">
     <value>Do not move or delete the folder afterwards. For an independent copy, choose “Copy with new ID”.</value>
   </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Create system image</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Creates a VHDX copy of the running Windows with Sysinternals Disk2vhd that can later serve as the hard disk of a Hyper-V VM. Only the imaging process runs with administrator rights (UAC prompt).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Target</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Target folder</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>File name</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Check again</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Checks before starting</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Checks</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Install Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Install the Sysinternals Suite from Microsoft with winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Open download page</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Choose Disk2vhd path …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Select in Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Copy path</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Select</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Do not select</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Progress</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>The progress is an estimate based on the file size. Disk2vhd shows the exact status in its own window.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Create VM from this image</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Opens "New VM": generation 2, this VHDX, TPM on, no network</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Choose VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Close Disk2vhd and delete the incomplete file</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Please read before starting:
+
+• The image contains ALL data of this computer – documents, saved passwords, certificates – unencrypted. Protect the VHDX file accordingly and do not pass it on.
+
+• On a work computer, such a copy may need to be agreed with your employer.
+
+• A VM from this image has the same computer name and the same domain membership as this computer. It must therefore not be connected to the same network as this computer – the app creates it without a network.
+
+• Do not open the VHDX on this computer before the VM starts for the first time (double-clicking mounts it and can change the boot configuration).
+
+Then a UAC prompt for the imaging process appears, and Disk2vhd opens.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Understood – start</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>At least one check failed – "Start" is disabled.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>All required checks passed.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>In Disk2vhd: select "Use Vhdx" and "Use Volume Shadow Copy", enter "{path}" as "VHD File name" ("Copy path" button), select only the volumes on the left and then choose "Create".</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>The checks could not be run: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Choose target folder for the system image</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Install Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd is part of the "Sysinternals Suite" from Microsoft. It will now be installed with winget:
+
+{command}
+
+A console window opens. If asked, please accept the source agreements there. The Disk2vhd license terms appear when Disk2vhd is started for the first time.
+
+Then choose "Check again" here.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Choose Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programs (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>The UAC prompt was not confirmed – nothing was started.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Waiting for the UAC prompt and Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Cancelling …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Waiting for the UAC prompt …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Checking the Disk2vhd signature …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd is open – please make the settings there and choose "Create".</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd is writing the image …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>{written} of about {expected} written (about {percent}%)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>The imaging process failed.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>No image was created.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Cancelled.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd has finished. The image is at "{path}" ({size}). It is complete if Disk2vhd last reported "Completed".</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd was closed, but there is no file at "{path}". Was a different path entered in Disk2vhd, or was it cancelled there? You can specify a different VHDX with "Choose VHDX …".</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Cancel image</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd will be closed and the incomplete image file deleted.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Choose image (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Virtual hard disks (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>The image could not be added to the list: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>The image is still being created. Please wait until Disk2vhd has finished, or choose "Cancel" first.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget could not be started.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Add image</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>The image "{name}" is already in the list. The entry is now selected.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Locate image</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Locate image "{name}"</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>The file "{path}" is already in the list as a different entry. Nothing was changed.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>The entry could not be changed: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Remove entry</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>The entry could not be removed: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Delete image</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>It could not be checked whether a VM uses the image. Therefore nothing was deleted.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>The image "{name}" cannot be deleted because the VM "{vm}" uses it as a hard disk. To fix: first delete the VM or give it a different hard disk.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>This file will be permanently deleted (not moved to the Recycle Bin):
+
+{path}
+Size: {size}
+
+This cannot be undone.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>unknown</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>The file "{path}" could not be deleted: {error}</value>
+  </data>
 </root>

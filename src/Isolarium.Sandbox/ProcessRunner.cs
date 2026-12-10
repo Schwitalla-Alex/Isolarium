@@ -36,7 +36,8 @@ public sealed class ProcessRunner : IProcessRunner
             startInfo.ArgumentList.Add(argument);
 
         using var process = Process.Start(startInfo)
-                            ?? throw new InvalidOperationException($"„{fileName}“ konnte nicht gestartet werden.");
+                            ?? throw new InvalidOperationException(
+                          Isolarium.Core.Localization.Loc.Format(Resources.SandboxStrings.Process_StartFailed, ("file", fileName)));
         var output = process.StandardOutput.ReadToEndAsync(CancellationToken.None);
         var error = process.StandardError.ReadToEndAsync(CancellationToken.None);
         try

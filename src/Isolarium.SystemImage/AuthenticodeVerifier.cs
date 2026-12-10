@@ -13,13 +13,13 @@ public sealed class AuthenticodeVerifier : ISignatureVerifier
     public SignatureResult Verify(string path)
     {
         if (!File.Exists(path))
-            return new(false, "Die Datei gibt es nicht.");
+            return new(false, SystemImageStrings.Signature_FileMissing);
         if (new FileInfo(path).Length == 0)
-            return new(false, "Die Datei ist leer bzw. nur ein Verweis (App-Alias) und lässt sich nicht prüfen. Bitte den Pfad der eigentlichen Programmdatei angeben.");
+            return new(false, SystemImageStrings.Signature_EmptyFile);
 
         var trust = WinVerifyTrustFile(path);
         if (trust != 0)
-            return new(false, $"Die Datei hat keine gültige Signatur ({DescribeTrustError(trust)}).");
+            return new(false, Loc.Format(SystemImageStrings.Signature_Invalid, ("reason", DescribeTrustError(trust))));
 
         X509Certificate2 signer;
         try
@@ -30,7 +30,7 @@ public sealed class AuthenticodeVerifier : ISignatureVerifier
         }
         catch (System.Security.Cryptography.CryptographicException ex)
         {
-            return new(false, "Das Signierzertifikat ließ sich nicht lesen: " + ex.Message);
+            return new(false, Loc.Format(SystemImageStrings.Signature_CertificateUnreadable, ("error", ex.Message)));
         }
 
         using (signer)
@@ -46,9 +46,9 @@ public sealed class AuthenticodeVerifier : ISignatureVerifier
             var isMicrosoftRoot = root.Contains("Microsoft Root", StringComparison.OrdinalIgnoreCase);
 
             if (!isMicrosoftSigner || !isMicrosoftRoot)
-                return new(false, $"Die Datei ist signiert, aber nicht von Microsoft (Signierer: {organization}).", organization);
+                return new(false, Loc.Format(SystemImageStrings.Signature_NotMicrosoft, ("signer", organization)), organization);
 
-            return new(true, $"Gültig signiert von {organization} ({commonName}).", organization);
+            return new(true, Loc.Format(SystemImageStrings.Signature_Valid, ("signer", organization), ("name", commonName)), organization);
         }
     }
 
@@ -67,13 +67,13 @@ public sealed class AuthenticodeVerifier : ISignatureVerifier
 
     private static string DescribeTrustError(int code) => unchecked((uint)code) switch
     {
-        0x800B0100 => "keine Signatur vorhanden",
-        0x80096010 => "Datei wurde nach dem Signieren verändert",
-        0x800B0109 => "Stammzertifikat nicht vertrauenswürdig",
-        0x800B0101 => "Zertifikat abgelaufen",
-        0x800B010C => "Zertifikat wurde gesperrt",
-        0x800B0111 => "Signierer ist ausdrücklich nicht vertrauenswürdig",
-        var c => $"Code 0x{c:X8}",
+        0x800B0100 => SystemImageStrings.Signature_Reason_NoSignature,
+        0x80096010 => SystemImageStrings.Signature_Reason_Modified,
+        0x800B0109 => SystemImageStrings.Signature_Reason_UntrustedRoot,
+        0x800B0101 => SystemImageStrings.Signature_Reason_Expired,
+        0x800B010C => SystemImageStrings.Signature_Reason_Revoked,
+        0x800B0111 => SystemImageStrings.Signature_Reason_Distrusted,
+        var c => Loc.Format(SystemImageStrings.Signature_Reason_Code, ("code", $"0x{c:X8}")),
     };
 
     // ------------------------------------------------------------------ WinVerifyTrust

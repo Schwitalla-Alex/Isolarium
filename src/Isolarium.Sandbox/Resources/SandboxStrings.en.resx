@@ -318,4 +318,13 @@
   <data name="DriveKind_Other" xml:space="preserve">
     <value>Drive</value>
   </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – exit code {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Configuration:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>"{file}" could not be started.</value>
+  </data>
 </root>

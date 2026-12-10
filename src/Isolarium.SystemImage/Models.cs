@@ -1,4 +1,6 @@
 global using Isolarium.Core.Checks;
+global using Isolarium.Core.Localization;
+global using Isolarium.SystemImage.Resources;
 
 namespace Isolarium.SystemImage;
 
@@ -83,7 +85,7 @@ public sealed record VolumeChoice(VolumeInfo Volume, VolumeRole Role, bool Inclu
     /// <summary>So erscheint das Volume in Disk2vhd: Buchstabe oder Bezeichnung, dazu die Größe.</summary>
     public string DisplayName =>
         (Volume.DriveLetter is { } l ? l + " " : "")
-        + (Volume.Label.Length > 0 ? Volume.Label : "(ohne Bezeichnung)")
+        + (Volume.Label.Length > 0 ? Volume.Label : SystemImageStrings.Volume_NoLabel)
         + $" – {Isolarium.Core.Formatting.DisplayFormat.Bytes(Volume.CapacityBytes)}"
         + (Volume.FileSystem.Length > 0 ? $", {Volume.FileSystem}" : "");
 }

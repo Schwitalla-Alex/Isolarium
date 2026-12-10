@@ -81,7 +81,7 @@ public sealed class SystemImageRunner(IElevatedLauncher launcher, string helperE
                 status = HelperProtocol.ReadStatus(runFolder);
                 finished = true;
                 if (status?.State is not (HelperState.Exited or HelperState.Cancelled or HelperState.Failed))
-                    status = new HelperStatus(HelperState.Failed, $"Der Hilfsprozess wurde unerwartet beendet (Exitcode {helper.ExitCode}).");
+                    status = new HelperStatus(HelperState.Failed, Loc.Format(SystemImageStrings.Runner_HelperExited, ("code", helper.ExitCode)));
             }
 
             return new SystemImageProgress(status?.State, written, expectedBytes, finished, status?.Message, status?.ExitCode);
@@ -95,7 +95,7 @@ public sealed class SystemImageRunner(IElevatedLauncher launcher, string helperE
             }
             catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
             {
-                throw new HyperVException("Der Abbruch konnte nicht angefordert werden.", ex) { TechnicalDetails = ex.Message };
+                throw new HyperVException(SystemImageStrings.Runner_CancelFailed, ex) { TechnicalDetails = ex.Message };
             }
         }
 
@@ -142,7 +142,7 @@ public sealed class UacElevatedLauncher : IElevatedLauncher
         }
         catch (Win32Exception ex)
         {
-            throw new HyperVException("Der Abbild-Vorgang konnte nicht mit Administratorrechten gestartet werden.", ex)
+            throw new HyperVException(SystemImageStrings.Runner_ElevationFailed, ex)
             {
                 TechnicalDetails = ex.Message,
             };

@@ -2,6 +2,7 @@ using System.Diagnostics;
 using System.Windows;
 using Isolarium.App.Features.SystemImage.ViewModels;
 using Isolarium.App.Features.SystemImage.Views;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core;
 using Isolarium.Core.Services;
@@ -36,7 +37,7 @@ public sealed class SystemImageShell : ISystemImageShell
         }
         catch (System.ComponentModel.Win32Exception ex)
         {
-            throw new HyperVException("winget konnte nicht gestartet werden.", ex) { TechnicalDetails = ex.Message };
+            throw new HyperVException(AppStrings.SystemImage_WingetFailed, ex) { TechnicalDetails = ex.Message };
         }
     }
 

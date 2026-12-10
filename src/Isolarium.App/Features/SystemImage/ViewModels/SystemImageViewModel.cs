@@ -4,10 +4,12 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using Isolarium.App.Features.SystemImage.Services;
 using Isolarium.App.Controls;
+using Isolarium.App.Resources;
 using Isolarium.App.Services;
 using Isolarium.Core;
 using Isolarium.Core.Checks;
 using Isolarium.Core.Formatting;
+using Isolarium.Core.Localization;
 using Isolarium.SystemImage;
 
 namespace Isolarium.App.Features.SystemImage.ViewModels;
@@ -28,18 +30,9 @@ public enum SystemImagePhase
 /// <summary>ViewModel des Dialogs „Systemabbild erstellen“.</summary>
 public sealed partial class SystemImageViewModel : ObservableObject
 {
-    public const string ConfirmTitle = "Systemabbild erstellen";
+    public static string ConfirmTitle => AppStrings.SystemImage_Title;
 
-    public const string ConfirmMessage =
-        "Bitte vor dem Start lesen:\n\n" +
-        "• Das Abbild enthält ALLE Daten dieses Rechners – Dokumente, gespeicherte Kennwörter, Zertifikate – " +
-        "und zwar unverschlüsselt. Die VHDX-Datei entsprechend schützen und nicht weitergeben.\n\n" +
-        "• Auf einem Arbeitsrechner ist eine solche Kopie gegebenenfalls mit dem Arbeitgeber abzustimmen.\n\n" +
-        "• Eine VM aus diesem Abbild hat denselben Computernamen und dieselbe Domänenmitgliedschaft wie dieser " +
-        "Rechner. Sie darf deshalb nicht ins selbe Netzwerk wie dieser Rechner – die App legt sie ohne Netzwerk an.\n\n" +
-        "• Die VHDX vor dem ersten Start der VM nicht auf diesem Rechner öffnen (Doppelklick bindet sie ein und " +
-        "kann die Startkonfiguration verändern).\n\n" +
-        "Danach erscheint eine UAC-Abfrage für den Abbild-Vorgang, und Disk2vhd öffnet sich.";
+    public static string ConfirmMessage => AppStrings.SystemImage_ConfirmMessage;
 
     private readonly SystemImageChecker _checker;
     private readonly IDisk2VhdLocator _locator;
@@ -113,13 +106,12 @@ public sealed partial class SystemImageViewModel : ObservableObject
     public partial bool IsDisk2VhdMissing { get; private set; }
 
     public string CheckSummary => HasCheckErrors
-        ? "Mindestens eine Prüfung ist fehlgeschlagen – „Starten“ ist gesperrt."
-        : "Alle Pflichtprüfungen bestanden.";
+        ? AppStrings.SystemImage_Summary_Errors
+        : AppStrings.SystemImage_Summary_Ok;
 
     /// <summary>Was in Disk2vhd einzustellen ist.</summary>
     public string Disk2VhdHint =>
-        "In Disk2vhd: „Use Vhdx“ und „Use Volume Shadow Copy“ anhaken, als „VHD File name“ " +
-        $"„{TargetPath}“ eintragen (Button „Pfad kopieren“), nur die Volumes links anhaken und dann „Create“ wählen.";
+        Loc.Format(AppStrings.SystemImage_Disk2VhdHint, ("path", TargetPath));
 
     private void ScheduleCheck()
     {
@@ -157,7 +149,7 @@ public sealed partial class SystemImageViewModel : ObservableObject
         catch (Exception ex) when (ex is System.Management.ManagementException or System.Runtime.InteropServices.COMException or UnauthorizedAccessException or IOException)
         {
             Checks.Clear();
-            Checks.Add(new CheckItemViewModel(new CheckResult("Prüfungen", CheckStatus.Error, "Die Prüfungen ließen sich nicht ausführen: " + ex.Message)));
+            Checks.Add(new CheckItemViewModel(new CheckResult(AppStrings.SystemImage_Checks, CheckStatus.Error, Loc.Format(AppStrings.SystemImage_ChecksFailed, ("error", ex.Message)))));
             HasCheckErrors = true;
         }
         finally
@@ -185,20 +177,17 @@ public sealed partial class SystemImageViewModel : ObservableObject
     [RelayCommand(CanExecute = nameof(IsPreparing))]
     private void BrowseTargetFolder()
     {
-        if (_filePicker.PickFolder("Zielordner für das Systemabbild wählen", TargetFolder) is { } folder)
+        if (_filePicker.PickFolder(AppStrings.SystemImage_PickTargetFolder, TargetFolder) is { } folder)
             TargetFolder = folder;
     }
 
     [RelayCommand]
     private void InstallDisk2Vhd()
     {
-        if (!_dialogs.Confirm("Disk2vhd installieren",
-                "Disk2vhd gehört zur „Sysinternals Suite“ von Microsoft. Sie wird jetzt mit winget installiert:\n\n" +
-                $"winget install --id {Disk2VhdLocator.WingetPackageId} --exact --source winget\n\n" +
-                "Es öffnet sich ein Konsolenfenster. Bitte dort gegebenenfalls die Bedingungen der Quelle bestätigen. " +
-                "Die Lizenzbedingungen von Disk2vhd erscheinen beim ersten Start von Disk2vhd.\n\n" +
-                "Danach hier „Erneut prüfen“ wählen.",
-                "Installieren"))
+        if (!_dialogs.Confirm(AppStrings.SystemImage_InstallTitle,
+                Loc.Format(AppStrings.SystemImage_InstallMessage,
+                    ("command", $"winget install --id {Disk2VhdLocator.WingetPackageId} --exact --source winget")),
+                AppStrings.SystemImage_Install))
             return;
 
         try
@@ -217,8 +206,8 @@ public sealed partial class SystemImageViewModel : ObservableObject
     [RelayCommand]
     private async Task ChooseDisk2VhdAsync()
     {
-        var file = _filePicker.PickFile("Disk2vhd wählen",
-            "Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programme (*.exe)|*.exe", _locator.CustomPath);
+        var file = _filePicker.PickFile(AppStrings.SystemImage_PickDisk2Vhd,
+            AppStrings.SystemImage_PickDisk2VhdFilter, _locator.CustomPath);
         if (file is null)
             return;
         _locator.CustomPath = file;
@@ -300,7 +289,7 @@ public sealed partial class SystemImageViewModel : ObservableObject
         if (HasCheckErrors || _report?.Disk2VhdPath is not { } disk2Vhd)
             return;
 
-        if (!_dialogs.Confirm(ConfirmTitle, ConfirmMessage, "Verstanden – starten", isDangerous: true))
+        if (!_dialogs.Confirm(ConfirmTitle, ConfirmMessage, AppStrings.SystemImage_ConfirmStart, isDangerous: true))
             return;
 
         var expected = _report.Volumes.Where(v => v.Include).Sum(v => v.Volume.UsedBytes);
@@ -317,13 +306,13 @@ public sealed partial class SystemImageViewModel : ObservableObject
 
         if (run is null)
         {
-            ErrorMessage = "Die UAC-Abfrage wurde nicht bestätigt – es wurde nichts gestartet.";
+            ErrorMessage = AppStrings.SystemImage_UacDeclined;
             return;
         }
 
         _run = run;
         IsCancelRequested = false;
-        StateText = "Warte auf die UAC-Abfrage und Disk2vhd …";
+        StateText = AppStrings.SystemImage_State_WaitingUacAndDisk2Vhd;
         Phase = SystemImagePhase.Running;
         _ = MonitorAsync();
     }
@@ -352,19 +341,20 @@ public sealed partial class SystemImageViewModel : ObservableObject
             return true;
         }
 
-        StateText = IsCancelRequested ? "Wird abgebrochen …"
+        StateText = IsCancelRequested ? AppStrings.SystemImage_State_Cancelling
             : p.State switch
             {
-                null => "Warte auf die UAC-Abfrage …",
-                HelperState.Checking => "Signatur von Disk2vhd wird geprüft …",
-                _ when p.WrittenBytes == 0 => "Disk2vhd ist geöffnet – bitte dort die Einstellungen vornehmen und „Create“ wählen.",
-                _ => "Disk2vhd schreibt das Abbild …",
+                null => AppStrings.SystemImage_State_WaitingUac,
+                HelperState.Checking => AppStrings.SystemImage_State_Checking,
+                _ when p.WrittenBytes == 0 => AppStrings.SystemImage_State_Open,
+                _ => AppStrings.SystemImage_State_Writing,
             };
 
         IsProgressIndeterminate = p.Percent is null || p.WrittenBytes == 0;
         ProgressPercent = p.Percent ?? 0;
         ProgressText = p.WrittenBytes == 0 ? null
-            : $"{DisplayFormat.Bytes(p.WrittenBytes)} von ungefähr {DisplayFormat.Bytes(p.ExpectedBytes)} geschrieben (etwa {p.Percent:0} %)";
+            : Loc.Format(AppStrings.SystemImage_ProgressText, ("written", DisplayFormat.Bytes(p.WrittenBytes)),
+                ("expected", DisplayFormat.Bytes(p.ExpectedBytes)), ("percent", (int)Math.Round(p.Percent ?? 0)));
         return false;
     }
 
@@ -374,11 +364,11 @@ public sealed partial class SystemImageViewModel : ObservableObject
         switch (p.State)
         {
             case HelperState.Failed:
-                ErrorMessage = p.Message ?? "Der Abbild-Vorgang ist fehlgeschlagen.";
-                ResultText = "Es wurde kein Abbild erstellt.";
+                ErrorMessage = p.Message ?? AppStrings.SystemImage_Failed;
+                ResultText = AppStrings.SystemImage_NoImage;
                 break;
             case HelperState.Cancelled:
-                ResultText = p.Message ?? "Abgebrochen.";
+                ResultText = p.Message ?? AppStrings.SystemImage_Cancelled;
                 break;
             default:
                 if (p.WrittenBytes > 0)
@@ -387,13 +377,12 @@ public sealed partial class SystemImageViewModel : ObservableObject
                     ProgressPercent = 100;
                     ResultVhdxPath = _run!.TargetPath;
                     Register(_run.TargetPath);
-                    ResultText = $"Disk2vhd ist beendet. Das Abbild liegt unter „{_run.TargetPath}“ ({DisplayFormat.Bytes(p.WrittenBytes)}). " +
-                                 "Es ist vollständig, wenn Disk2vhd zuletzt „Completed“ gemeldet hat.";
+                    ResultText = Loc.Format(AppStrings.SystemImage_Done,
+                        ("path", _run.TargetPath), ("size", DisplayFormat.Bytes(p.WrittenBytes)));
                 }
                 else
                 {
-                    ResultText = $"Disk2vhd wurde geschlossen, unter „{_run!.TargetPath}“ liegt aber keine Datei. " +
-                                 "Wurde in Disk2vhd ein anderer Pfad angegeben oder dort abgebrochen? Eine andere VHDX lässt sich mit „VHDX wählen …“ angeben.";
+                    ResultText = Loc.Format(AppStrings.SystemImage_NoFile, ("path", _run!.TargetPath));
                 }
 
                 break;
@@ -410,15 +399,15 @@ public sealed partial class SystemImageViewModel : ObservableObject
     {
         if (_run is null)
             return;
-        if (!_dialogs.Confirm("Abbild abbrechen",
-                "Disk2vhd wird beendet und die unvollständige Abbild-Datei gelöscht.", "Abbrechen", isDangerous: true))
+        if (!_dialogs.Confirm(AppStrings.SystemImage_CancelTitle,
+                AppStrings.SystemImage_CancelMessage, AppStrings.Common_Cancel, isDangerous: true))
             return;
 
         try
         {
             _run.Cancel();
             IsCancelRequested = true;
-            StateText = "Wird abgebrochen …";
+            StateText = AppStrings.SystemImage_State_Cancelling;
         }
         catch (HyperVException ex)
         {
@@ -429,7 +418,7 @@ public sealed partial class SystemImageViewModel : ObservableObject
     [RelayCommand]
     private void ChooseOtherVhdx()
     {
-        if (_filePicker.PickFile("Abbild (VHDX) wählen", "Virtuelle Festplatten (*.vhdx)|*.vhdx", TargetPath) is { } file)
+        if (_filePicker.PickFile(AppStrings.SystemImage_PickVhdx, AppStrings.SystemImage_VhdxFilter, TargetPath) is { } file)
         {
             ResultVhdxPath = file;
             Register(file);
@@ -445,7 +434,7 @@ public sealed partial class SystemImageViewModel : ObservableObject
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
-            ErrorMessage = $"Das Abbild konnte nicht in die Liste eingetragen werden: {ex.Message}";
+            ErrorMessage = Loc.Format(AppStrings.SystemImage_RegisterFailed, ("error", ex.Message));
         }
     }
 
@@ -467,7 +456,7 @@ public sealed partial class SystemImageViewModel : ObservableObject
         if (!IsRunning)
             return true;
         _dialogs.ShowInfo(ConfirmTitle,
-            "Das Abbild wird noch erstellt. Bitte warten, bis Disk2vhd fertig ist, oder vorher „Abbrechen“ wählen.");
+            AppStrings.SystemImage_StillRunning);
         return false;
     }
 }
