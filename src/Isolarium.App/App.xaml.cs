@@ -48,6 +48,7 @@ public partial class App : Application
         var identity = DisplayIdentity.FromArgs(e.Args);
         var builder = Host.CreateApplicationBuilder(e.Args.Where(a => !DisplayIdentity.IsScreenshotSwitch(a)).ToArray());
         builder.Services.AddSingleton(identity);
+        ScreenshotMasking.Enable(identity);
         builder.Services.AddSingleton<IUiLanguageService>(language);
         builder.Services.AddIsolarium();
         _host = builder.Build();
@@ -152,7 +153,7 @@ public partial class App : Application
     {
         try
         {
-            MessageBox.Show(message, "Isolarium", MessageBoxButton.OK, MessageBoxImage.Error);
+            MessageBox.Show(ScreenshotMasking.MaskText(message), "Isolarium", MessageBoxButton.OK, MessageBoxImage.Error);
         }
         catch (Exception)
         {

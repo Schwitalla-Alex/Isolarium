@@ -2,6 +2,8 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:res="clr-namespace:Isolarium.App.Resources"
+        xmlns:svc="clr-namespace:Isolarium.App.Services"
+        svc:ScreenshotMasking.Exclude="True"
         xmlns:core="clr-namespace:Isolarium.Core;assembly=Isolarium.Core"
         Title="{x:Static res:AppStrings.About_Title}"
         Width="500" SizeToContent="Height" MaxHeight="760"

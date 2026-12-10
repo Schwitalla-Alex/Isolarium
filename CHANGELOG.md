@@ -17,6 +17,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 - **Aktionsleiste:** „Hilfe ▾“ steht als allgemeiner Knopf in Blau direkt neben „+ Neu ▾“; nach einem Trennstrich folgen die Aktionen für den ausgewählten Eintrag.
 - Hinweise zu Snapshots bei der Übernahme nennen Einzahl und Mehrzahl richtig („eine Differenzplatte“ statt „1 Differenzplatte(n)“).
 ### Behoben
+- **Screenshot-Modus (`--screenshot`):** Pfade im Benutzerprofil (z. B. „Speicherort“ in den Details) zeigen jetzt `C:\Users\Benutzer\…` statt des echten Profilordners; Benutzer-, Domänen-, Rechner- und Servernamen werden an jeder Stelle der Oberfläche ersetzt – auch in Tooltips, Dialogen, Fehlermeldungen, Fenstertiteln und Pfadfeldern.
 - **Filter der Übersicht:** Die Auswahlknöpfe „Alle / VMs / Sandboxen / Abbilder“ richten sich nach ihrer Beschriftung und haben gleichmäßige Abstände; lange Übersetzungen berühren den nächsten Knopf nicht mehr.
 - Nach einem Sprachwechsel blieb die Angabe „Aktualisiert um …“ der Übersicht (ebenso Meldungen der Sandbox-Anzeige und des Systemabbild-Fortschritts) nach wenigen Sekunden wieder in der vorherigen Sprache.
 - Screenreader lesen in der Import-Vorschau die Netzwerkkarten und im Systemabbild-Dialog die Volumes mit ihrem Namen vor statt mit dem Klassennamen bzw. allen technischen Angaben.

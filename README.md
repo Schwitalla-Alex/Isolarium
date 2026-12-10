@@ -112,9 +112,12 @@ The executable is `src\Isolarium.App\bin\Debug\net10.0-windows\Isolarium.exe`.
 Isolarium.exe --screenshot
 ```
 
-Shows the placeholders "PC01" and "Benutzer" instead of the real computer and user name (status
-bar, overview header, suggested image file name), so screenshots can be published without
-editing.
+Replaces personal names everywhere in the user interface – details, lists, tooltips, dialogs,
+error messages, window titles and path fields – so screenshots can be published without editing:
+paths in the user profile become `C:\Users\User\…` ("Benutzer" in German), the computer name
+becomes "PC01", the domain "DOMAIN" and server names in network paths "SERVER". Paths you type
+or pick are still used with their real location. Only "About Isolarium" and "Support Isolarium"
+keep the developer's public contact details.
 
 ## Data folder
 

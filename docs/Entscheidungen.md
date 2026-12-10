@@ -387,6 +387,30 @@ Fremdpaket ein modernes Aussehen, das dem hellen oder dunklen Windows-Design fol
   entfernt, weil der .NET-Host `--schlüssel` sonst als Konfigurationswert auslegt.
 - Absichtlich ein Startparameter und keine gespeicherte Einstellung: Er wirkt nur für diesen Lauf
   und kann nicht versehentlich eingeschaltet bleiben.
+- Seit Dezember 2026 maskiert der Modus **jeden Text der Oberfläche**, nicht nur die drei Stellen:
+  Der echte Profilpfad (`C:\Users\<Benutzer>.<Domäne>\…`) wird zu `C:\Users\Benutzer\…`, dazu
+  `Domäne\Benutzer` → Benutzer, Profilordner- und Benutzername als ganze Wörter → Benutzer, Domäne
+  (NetBIOS und DNS) → „DOMAIN“, Rechnername → „PC01“, Server in UNC-Pfaden (`\\server\…`, nicht
+  `localhost`/`\\?\`/`wsl$`) → „SERVER“. Regeln in `Isolarium.Core.IdentityMasker` (Angaben über
+  `IdentityFacts`, in Tests erfunden); `DisplayIdentity.Mask`/`UnmaskPath` bilden den Maskierer mit
+  dem Platzhalter der aktuellen Sprache. Reihenfolge wichtig: Rechner vor Benutzer, sonst träfe
+  „anna“ den Teil „ANNA“ in „PC-ANNA“ („-“ trennt Wörter).
+- Umsetzung an der Oberfläche statt in jedem ViewModel (eine vergessene Stelle fiele erst auf dem
+  veröffentlichten Bild auf): `Isolarium.App.Services.ScreenshotMasking` hängt sich per
+  Klassen-Handler an `Loaded` von `TextBlock`, `TextBox` und `Window` und ersetzt Text/Runs/Titel per
+  `SetCurrentValue` – auch nach jeder späteren Änderung (`DependencyPropertyDescriptor.AddValueChanged`).
+  Damit sind Details, Tabellen, Tooltips, Dialoge (`MessageWindow`) und Fehlermeldungen erfasst.
+  Eingabefelder mit Rückschreiben bekommen eine neue Bindung mit `MaskingConverter`: ins ViewModel
+  geht nie ein maskierter Wert (unverändert → letzter echter Wert, sonst Profilpfad wieder
+  eingesetzt). Win32-`MessageBox.Show` ist kein WPF – jeder Aufruf geht über
+  `ScreenshotMasking.MaskText` (Test prüft alle Aufrufe).
+- Stolperfalle: Elemente in einem beim Laden ausgeblendeten Bereich (`Visibility=Collapsed`)
+  bekommen **nie** ein `Loaded`, auch nicht beim späteren Einblenden (so stand der Quellpfad im
+  Dialog „Übernehmen“ unmaskiert da). Beim `Loaded` des Fensters wird deshalb der ganze logische
+  und visuelle Baum durchgegangen.
+- Ausgenommen (`ScreenshotMasking.Exclude="True"`) sind nur „Über Isolarium“ und „Unterstützen“ –
+  dort stehen absichtlich die öffentlichen Angaben des Entwicklers. Tests:
+  `ScreenshotMaskingTests` (Regeln, Rückweg, WPF auf eigenem STA-Thread, Einbindung).
 
 ## Tests: keine knappen Zeitlimits
 
