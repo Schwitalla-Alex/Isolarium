@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Sandlådan kan inte starta eftersom Windows-sandlåda inte är installerad på den här datorn. Åtgärd: aktivera ”Windows-sandlåda” under ”Aktivera eller inaktivera Windows-funktioner”.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>En ny sandlåda kan inte starta eftersom en Windows-sandlåda redan körs och bara en kan köras åt gången. Åtgärd: stoppa sandlådan som körs, t.ex. med ”Stoppa” i statusfältet.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-enhet {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Nätverksenhet {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD-enhet {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Enhet {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Den delade mappen ”{path}”</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>den delade mappen ”{path}”</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Delade mappar kan inte användas eftersom delning av mappar med sandlådan har blockerats av din IT-avdelning (grupprincip). Åtgärd: ta bort alla delade mappar eller fråga din IT-avdelning.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} kan inte delas eftersom sökvägen inte är fullständig. Åtgärd: välj en fullständig sökväg, t.ex. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} kan inte delas eftersom sökvägen redan finns i listan. Åtgärd: ta bort en av de två posterna.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} kan troligen inte delas eftersom det är en virtuell enhet från ett program (t.ex. Google Drive) – Windows-sandlåda nekar oftast åtkomst till den. Åtgärd: dela en mapp på en riktig hårddisk eller en USB-enhet.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# delad mapp med skrivåtkomst} other {# delade mappar med skrivåtkomst}}: program i sandlådan kan ändra eller ta bort filer där. Åtgärd: låt ”Skrivåtkomst” vara markerat bara där sandlådan verkligen behöver skriva.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} kan inte delas eftersom USB-enheten inte är ansluten. Åtgärd: anslut enheten – kontrollen körs då igen av sig själv – eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} kan inte delas eftersom nätverksenhet {letter}: inte är ansluten. Åtgärd: anslut nätverksenheten i Utforskaren eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} kan inte delas eftersom enhet {letter}: inte finns just nu. Åtgärd: anslut CD/DVD-enheten eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} kan inte delas eftersom enhet {letter}: inte finns på den här datorn. Åtgärd: anslut enheten eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} kan inte delas eftersom nätverksenhet {letter}: inte är ansluten. Åtgärd: anslut nätverksenheten i Utforskaren (t.ex. via VPN) och välj sedan ”Kontrollera igen” – eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} kan inte delas eftersom serversökvägen för nätverksenhet {letter}: inte kan fastställas. Åtgärd: lägg till serversökvägen (\\server\resurs) som mapp i stället för enhetsbokstaven.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} kan inte delas eftersom det inte finns någon skiva eller något medium i enhet {letter}:. Åtgärd: sätt i en skiva eller ett medium eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} kan inte delas eftersom sökvägen inte svarar inom {seconds, plural, one {# sekund} other {# sekunder}}. Åtgärd: kontrollera nätverket eller VPN och välj sedan ”Kontrollera igen” – eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} kan inte delas eftersom servern ”{server}” inte svarar inom {seconds, plural, one {# sekund} other {# sekunder}}. Åtgärd: kontrollera nätverket eller VPN och välj sedan ”Kontrollera igen” – eller ta bort posten.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} kan inte delas eftersom ”{path}” inte längre finns. Åtgärd: ta bort posten och välj mappen igen.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Skrivåtkomst till {what} är inte möjlig eftersom skrivning till delade mappar har blockerats av din IT-avdelning (grupprincip). Åtgärd: avmarkera ”Skrivåtkomst”.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Skrivåtkomst till {what} är inte möjlig eftersom mediet bara kan läsas (CD/DVD eller skrivskydd). Åtgärd: avmarkera ”Skrivåtkomst” eller ta bort skrivskyddet från mediet.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Varning, skrivåtkomst till {what}: program i sandlådan kan då ändra eller ta bort filer på servern med dina behörigheter. Åtgärd: avmarkera ”Skrivåtkomst” om det räcker att läsa.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Varning, skrivåtkomst till {what}: program i sandlådan kan då ändra eller ta bort filer på USB-enheten. Åtgärd: avmarkera ”Skrivåtkomst” om det räcker att läsa.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Internetåtkomst är inte möjlig eftersom den har blockerats av din IT-avdelning (grupprincip). Åtgärd: avmarkera ”Internetåtkomst”.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Minnet {memory} MB är inte möjligt eftersom sandlådan behöver minst {minimum} MB. Åtgärd: ange minst {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Minnet {memory} MB är inte möjligt eftersom den här datorn bara har totalt {total}. Åtgärd: ange högst {maximum} MB, helst mycket mindre.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Minnet {memory} MB är snålt tilltaget eftersom bara {free} är ledigt just nu – datorn och sandlådan kan bli långsamma. Åtgärd: ange mindre minne eller stäng program.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} är inte tillgänglig eftersom den har blockerats av din IT-avdelning (grupprincip). Åtgärd: avmarkera ”{device}”.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Urklipp</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Skrivare</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafikkort (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofon är inte tillgänglig eftersom ingen mikrofon hittades på den här datorn. Åtgärd: anslut eller slå på en mikrofon eller avmarkera ”Mikrofon”.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera är inte tillgänglig eftersom ingen kamera hittades på den här datorn. Åtgärd: anslut eller slå på en kamera eller avmarkera ”Kamera”.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Skrivare är inte tillgänglig eftersom ingen skrivare har konfigurerats på den här datorn. Åtgärd: lägg till en skrivare i Windows-inställningarna eller avmarkera ”Skrivare”.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafikkort (vGPU) är inte tillgängligt eftersom den här datorns grafikkort inte kan delas med virtuella datorer. Åtgärd: avmarkera ”Grafikkort (vGPU)” – sandlådan använder då programvarurendering.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Inloggningskommandot kan inte köras eftersom ”{path}” inte finns i någon delad mapp (den här mappen finns inte på sandlådans skrivbord). Åtgärd: dela mappen som innehåller filen eller korrigera sökvägen.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Inloggningskommandot kan inte köras eftersom filen ”{path}” inte finns i den delade mappen. Åtgärd: korrigera sökvägen i inloggningskommandot.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Inloggningskommandot kan inte köras eftersom ”{path}” är en sökväg på den här datorn – den är annorlunda i sandlådan. Åtgärd: använd ”{sandboxPath}”.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Inloggningskommandot kan inte köras eftersom ”{path}” inte finns i någon delad mapp – sandlådan ser bara sina egna filer och de delade mapparna. Åtgärd: dela mappen som innehåller filen och använd sökvägen i sandlådan ({desktop}\&lt;namnet på den delade mappen&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Inloggningskommando</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Okända poster</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Inställningar som inte tas över</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Poster</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Delade mappar</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Skrivåtkomst</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Sökväg saknas</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Sökvägen kan inte nås</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Filen är inte giltig XML (rad {line}, kolumn {column}) och kan därför inte användas.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Välj en annan fil eller reparera filen i en textredigerare.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Filen är ingen konfiguration för Windows-sandlåda (elementet på översta nivån är ”{element}” i stället för ”Configuration”).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Välj en annan fil.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Giltig konfiguration för Windows-sandlåda.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Det går inte att läsa inställningarna: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Inget inloggningskommando – inget körs automatiskt efter starten.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Efter starten kör sandlådan automatiskt: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Kontrollera om du litar på det här kommandot. Du kan ändra det senare under ”Redigera”.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>”{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>”{name}” med okänt värde ”{value}”</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>”MemoryInMB” med ogiltigt värde ”{value}”</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>”{name}” i ”{parent}”</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Appen känner inte till de här posterna: {entries}. Windows-sandlåda ignorerar dem eller vägrar att starta.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>De tas bort när du redigerar och sparar profilen i den här appen.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows-sandlåda känner till {entries}, men den här appen stöder det inte. Filen kopieras oförändrad, så inställningen gäller tills vidare.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Inställningen tas bort när du redigerar och sparar profilen i den här appen.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Alla poster är kända.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Inga mappar på den här datorn delas.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {En delad mapp har ingen sökväg (HostFolder) och hoppas över.} other {# delade mappar har ingen sökväg (HostFolder) och hoppas över.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Sandlådan får skriva till ”{path}”: program i sandlådan kan ändra och ta bort filer där.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Om det inte behövs kan du ställa in den som skrivskyddad senare under ”Redigera”.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {En delad mapp, skrivskyddad.} other {# delade mappar, alla skrivskyddade.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>”{path}” finns inte på den här datorn. Utan sökvägen startar inte sandlådan.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>”{path}” svarar inte (t.ex. servern eller nätverksenheten kan inte nås).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Kan justeras senare under ”Redigera”.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>En Windows-sandlåda körs redan. Bara en kan köras åt gången – stoppa först sandlådan som körs.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Det gick inte att fråga efter tillståndet för Windows-sandlåda.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows-sandlåda är inte installerad på den här datorn. Du kan aktivera den under ”Aktivera eller inaktivera Windows-funktioner”.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows-sandlåda startades, men dess ID är okänt.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Utan wsb.exe kan sandlådans fönster inte öppnas igen.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Det gick inte att öppna fönstret för Windows-sandlåda.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Utan wsb.exe kan sandlådan bara stoppas från sitt eget fönster.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Det gick inte att stoppa Windows-sandlåda.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Det gick inte att starta Windows-sandlåda eftersom den inte får åtkomst till en delad mapp (t.ex. en virtuell enhet som Google Drive). Åtgärd: ta bort den delade mappen.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Det gick inte att starta Windows-sandlåda eftersom en delad mapp inte hittades. Åtgärd: välj ”Kontrollera igen” och korrigera den delade mapp som rapporteras.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Det gick inte att starta Windows-sandlåda.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Ange ett namn för profilen.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Namnet är för långt (högst {max} tecken).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Namnet får inte innehålla något av de här tecknen: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profilen är skadad och kan inte läsas.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Hårddisk</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB-/flyttbar enhet</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Nätverksenhet</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtuell enhet</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Enhet</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – slutkod {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfiguration:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Det gick inte att starta ”{file}”.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Nätverksenhet} other {Enhet}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Nätverksenhet} other {Enhet}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Delad resurs</value>
+  </data>
+</root>

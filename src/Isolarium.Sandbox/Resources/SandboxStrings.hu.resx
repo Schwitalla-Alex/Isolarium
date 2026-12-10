@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>A homokozó nem indítható el, mert a Windows-homokozó nincs telepítve ezen a számítógépen. Megoldás: kapcsolja be a „Windows-homokozó” elemet a „Windows-szolgáltatások be- és kikapcsolása” ablakban.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Új homokozó nem indítható el, mert már fut egy Windows-homokozó, és egyszerre csak egy futhat. Megoldás: állítsa le a futó homokozót, például az állapotsor „Leállítás” gombjával.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-meghajtó {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Hálózati meghajtó {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD-meghajtó {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Meghajtó {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>A megosztott mappa („{path}”)</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>a megosztott mappa („{path}”)</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Megosztott mappák nem használhatók, mert az informatikai részleg letiltotta a mappák megosztását a homokozóval (csoportházirend). Megoldás: távolítsa el az összes megosztott mappát, vagy forduljon az informatikai részleghez.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} nem osztható meg, mert az elérési út nem teljes. Megoldás: adjon meg teljes elérési utat, pl. D:\Adatok.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} nem osztható meg, mert ez az elérési út már szerepel a listában. Megoldás: távolítsa el a két bejegyzés egyikét.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} valószínűleg nem osztható meg, mert egy program virtuális meghajtója (pl. Google Drive) – a Windows-homokozó általában megtagadja a hozzáférést. Megoldás: ossza meg egy valódi merevlemezen vagy USB-meghajtón lévő mappát.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# megosztott mappa írási hozzáféréssel} other {# megosztott mappa írási hozzáféréssel}}: a homokozóban futó programok módosíthatják vagy törölhetik az ott lévő fájlokat. Megoldás: csak ott hagyja bejelölve az „Írási hozzáférés” jelölőnégyzetet, ahol a homokozónak valóban írnia kell.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} nem osztható meg, mert az USB-meghajtó nincs csatlakoztatva. Megoldás: csatlakoztassa a meghajtót – az ellenőrzés ezután magától újra lefut –, vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} nem osztható meg, mert a hálózati meghajtó ({letter}:) nincs csatlakoztatva. Megoldás: csatlakoztassa a hálózati meghajtót a Fájlkezelőben, vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} nem osztható meg, mert a meghajtó ({letter}:) jelenleg nem létezik. Megoldás: csatlakoztassa a CD/DVD-meghajtót, vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} nem osztható meg, mert a meghajtó ({letter}:) nem létezik ezen a számítógépen. Megoldás: csatlakoztassa a meghajtót, vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} nem osztható meg, mert a hálózati meghajtó ({letter}:) nincs csatlakoztatva. Megoldás: csatlakoztassa a hálózati meghajtót a Fájlkezelőben (pl. VPN-en keresztül), majd válassza az „Újraellenőrzés” lehetőséget – vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} nem osztható meg, mert a hálózati meghajtó ({letter}:) kiszolgálói elérési útja nem állapítható meg. Megoldás: a meghajtóbetűjel helyett a kiszolgálói elérési utat (\\kiszolgáló\megosztás) adja hozzá mappaként.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} nem osztható meg, mert a meghajtóban ({letter}:) nincs lemez vagy adathordozó. Megoldás: helyezzen be lemezt vagy adathordozót, vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} nem osztható meg, mert az elérési út nem válaszol {seconds, plural, one {# másodpercen} other {# másodpercen}} belül. Megoldás: ellenőrizze a hálózatot vagy a VPN-t, majd válassza az „Újraellenőrzés” lehetőséget – vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} nem osztható meg, mert a kiszolgáló („{server}”) nem válaszol {seconds, plural, one {# másodpercen} other {# másodpercen}} belül. Megoldás: ellenőrizze a hálózatot vagy a VPN-t, majd válassza az „Újraellenőrzés” lehetőséget – vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} nem osztható meg, mert ez az elérési út már nem létezik: „{path}”. Megoldás: távolítsa el a bejegyzést, és válassza ki újra a mappát.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Írási hozzáférés nem lehetséges, mert az informatikai részleg letiltotta a megosztott mappák írását (csoportházirend). Érintett: {what}. Megoldás: törölje a jelet az „Írási hozzáférés” jelölőnégyzetből.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Írási hozzáférés nem lehetséges, mert az adathordozó csak olvasható (CD/DVD vagy írásvédelem). Érintett: {what}. Megoldás: törölje a jelet az „Írási hozzáférés” jelölőnégyzetből, vagy szüntesse meg az adathordozó írásvédelmét.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Figyelem, írási hozzáférés – érintett: {what}. A homokozóban futó programok ekkor az Ön jogosultságaival módosíthatják vagy törölhetik a kiszolgálón lévő fájlokat. Megoldás: törölje a jelet az „Írási hozzáférés” jelölőnégyzetből, ha elég az olvasás.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Figyelem, írási hozzáférés – érintett: {what}. A homokozóban futó programok ekkor módosíthatják vagy törölhetik az USB-meghajtón lévő fájlokat. Megoldás: törölje a jelet az „Írási hozzáférés” jelölőnégyzetből, ha elég az olvasás.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Internet-hozzáférés nem lehetséges, mert az informatikai részleg letiltotta (csoportházirend). Megoldás: törölje a jelet az „Internet-hozzáférés” jelölőnégyzetből.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>{memory} MB memória nem lehetséges, mert a homokozónak legalább {minimum} MB kell. Megoldás: adjon meg legalább {minimum} MB értéket.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>{memory} MB memória nem lehetséges, mert ennek a számítógépnek összesen csak ennyi van: {total}. Megoldás: adjon meg legfeljebb {maximum} MB értéket, lehetőleg jóval kevesebbet.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>{memory} MB memória szűkös, mert jelenleg csak ennyi szabad: {free} – a számítógép és a homokozó lelassulhat. Megoldás: adjon meg kevesebb memóriát, vagy zárjon be programokat.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: nem érhető el, mert az informatikai részleg letiltotta (csoportházirend). Megoldás: törölje a jelet ebből a jelölőnégyzetből: „{device}”.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Vágólap</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Nyomtató</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafikus kártya (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofon: nem érhető el, mert ezen a számítógépen nem található mikrofon. Megoldás: csatlakoztasson vagy kapcsoljon be egy mikrofont, vagy törölje a jelet a „Mikrofon” jelölőnégyzetből.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera: nem érhető el, mert ezen a számítógépen nem található kamera. Megoldás: csatlakoztasson vagy kapcsoljon be egy kamerát, vagy törölje a jelet a „Kamera” jelölőnégyzetből.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Nyomtató: nem érhető el, mert ezen a számítógépen nincs beállítva nyomtató. Megoldás: adjon hozzá egy nyomtatót a Gépházban, vagy törölje a jelet a „Nyomtató” jelölőnégyzetből.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafikus kártya (vGPU): nem érhető el, mert a számítógép grafikus kártyája nem osztható meg virtuális gépekkel. Megoldás: törölje a jelet a „Grafikus kártya (vGPU)” jelölőnégyzetből – a homokozó ekkor szoftveres megjelenítést használ.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>A bejelentkezési parancs nem futtatható, mert a fájl egyik megosztott mappában sincs (ez a mappa nem létezik a homokozó asztalán): „{path}”. Megoldás: ossza meg a fájlt tartalmazó mappát, vagy javítsa ki az elérési utat.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>A bejelentkezési parancs nem futtatható, mert a fájl nem létezik a megosztott mappában: „{path}”. Megoldás: javítsa ki az elérési utat a bejelentkezési parancsban.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>A bejelentkezési parancs nem futtatható, mert ez egy elérési út ezen a számítógépen – a homokozóban más: „{path}”. Megoldás: használja ezt: „{sandboxPath}”.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>A bejelentkezési parancs nem futtatható, mert a fájl egyik megosztott mappában sincs – a homokozó csak a saját fájljait és a megosztott mappákat látja: „{path}”. Megoldás: ossza meg a fájlt tartalmazó mappát, és a homokozóbeli elérési utat használja ({desktop}\&lt;megosztott mappa neve&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Formátum</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Bejelentkezési parancs</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Ismeretlen bejegyzések</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Át nem vett beállítások</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Bejegyzések</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Megosztott mappák</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Írási hozzáférés</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Hiányzó elérési út</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Nem elérhető elérési út</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>A fájl nem érvényes XML ({line}. sor, {column}. oszlop), ezért nem használható.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Válasszon másik fájlt, vagy javítsa ki a fájlt egy szövegszerkesztőben.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>A fájl nem Windows-homokozó-konfiguráció (a legfelső szintű elem „Configuration” helyett: „{element}”).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Válasszon másik fájlt.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Érvényes Windows-homokozó-konfiguráció.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>A beállítások nem olvashatók: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Nincs bejelentkezési parancs – indítás után semmi sem fut automatikusan.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Indítás után a homokozó automatikusan futtatja: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Ellenőrizze, hogy megbízik-e ebben a parancsban. Később a „Szerkesztés” alatt módosíthatja.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}” ismeretlen értékkel: „{value}”</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB” érvénytelen értékkel: „{value}”</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}” (itt: „{parent}”)</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Az alkalmazás nem ismeri ezeket a bejegyzéseket: {entries}. A Windows-homokozó figyelmen kívül hagyja őket, vagy nem indul el.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Eltávolítjuk őket, amikor a profilt ebben az alkalmazásban szerkeszti és menti.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>A Windows-homokozó ismeri a következőt, de ez az alkalmazás nem támogatja: {entries}. A fájl változatlanul lesz átmásolva, így a beállítás egyelőre érvényes.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>A beállítás eltávolításra kerül, amikor a profilt ebben az alkalmazásban szerkeszti és menti.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Minden bejegyzés ismert.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>A számítógép egyetlen mappája sincs megosztva.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Egy megosztott mappának nincs elérési útja (HostFolder), ezért kimarad.} other {# megosztott mappának nincs elérési útja (HostFolder), ezért kimaradnak.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>A homokozó írhat ide: „{path}”. A homokozóban futó programok módosíthatják és törölhetik az ott lévő fájlokat.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Ha erre nincs szükség, később a „Szerkesztés” alatt állítsa csak olvashatóra.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Egy megosztott mappa, csak olvasható.} other {# megosztott mappa, mind csak olvasható.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>Ez az elérési út nem létezik ezen a számítógépen: „{path}”. Az elérési út nélkül a homokozó nem indul el.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>Ez az elérési út nem válaszol (pl. a kiszolgáló vagy a hálózati meghajtó nem érhető el): „{path}”.</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Később a „Szerkesztés” alatt módosítható.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Már fut egy Windows-homokozó. Egyszerre csak egy futhat – először állítsa le a futó homokozót.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>A Windows-homokozó állapota nem kérdezhető le.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>A Windows-homokozó nincs telepítve ezen a számítógépen. A „Windows-szolgáltatások be- és kikapcsolása” ablakban kapcsolhatja be.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>A Windows-homokozó elindult, de az azonosítója ismeretlen.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>A wsb.exe nélkül a homokozó ablaka nem nyitható meg újra.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>A Windows-homokozó ablaka nem nyitható meg.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>A wsb.exe nélkül a homokozó csak a saját ablakából állítható le.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>A Windows-homokozó nem állítható le.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>A Windows-homokozó nem indítható el, mert nem férhet hozzá egy megosztott mappához (pl. egy virtuális meghajtóhoz, mint a Google Drive). Megoldás: távolítsa el ezt a megosztott mappát.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>A Windows-homokozó nem indítható el, mert egy megosztott mappa nem található. Megoldás: válassza az „Újraellenőrzés” lehetőséget, és javítsa ki a jelzett megosztott mappát.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>A Windows-homokozó nem indítható el.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Adjon meg egy nevet a profil számára.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>A név túl hosszú (legfeljebb {max} karakter).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>A név nem tartalmazhatja a következő karaktereket: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>A profil sérült, és nem olvasható.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Merevlemez</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB-/cserélhető meghajtó</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Hálózati meghajtó</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtuális meghajtó</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Meghajtó</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – kilépési kód: {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfiguráció:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Nem sikerült elindítani: „{file}”.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Hálózati meghajtó} other {Meghajtó}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Hálózati meghajtó} other {Meghajtó}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Megosztás</value>
+  </data>
+</root>

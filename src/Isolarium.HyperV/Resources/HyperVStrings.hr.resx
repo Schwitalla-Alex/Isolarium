@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Pristup je odbijen. Potrebna su vam administratorska prava ili članstvo u grupi „Hyper-V administratori“.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Modul Hyper-V za PowerShell nije dostupan. Provjerite jesu li instalirani „Alati za upravljanje sustavom Hyper-V“.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Gostujući operacijski sustav nije moguće isključiti jer se njegova usluga integracije za isključivanje ne izvodi (npr. tijekom instalacije). Umjesto toga upotrijebite „Ugasi“.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Na ovom računalu nema dovoljno slobodne memorije. Zatvorite druge programe ili virtualne strojeve ili smanjite memoriju virtualnog stroja.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Objekt nije pronađen. Možda je u međuvremenu izbrisan ili preimenovan.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Datoteka ili objekt s tim nazivom već postoji.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Ta radnja nije moguća u trenutačnom stanju virtualnog stroja.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Sustavu Hyper-V odbijen je pristup datoteci ili mapi. Odaberite lokaciju na kojoj vaš korisnički račun ima pristup za pisanje (ili zadanu lokaciju) ili pokrenite aplikaciju kao administrator. U pojedinostima piše o kojoj je datoteci riječ.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V javlja: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V nije naveo razlog.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Zapisnik događaja za Hyper-V (upozorenja i pogreške od početka radnje):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Poruka: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>ID pogreške: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Kategorija: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Naredba: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Preporuka: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Iznimke:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Ugrađeni PowerShell nije moguće pokrenuti.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Put do aplikacije nije moguće utvrditi.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Aplikaciju nije moguće ponovno pokrenuti kao administrator.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>„vmconnect.exe“ nije pronađen. Provjerite jesu li instalirani alati za upravljanje sustavom Hyper-V.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Vezu s virtualnim strojem „{name}“ nije moguće otvoriti.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Podatke o glavnom računalu Hyper-V nije moguće pročitati.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Podatke o glavnom računalu Hyper-V nije moguće pročitati. Hyper-V nije vratio podatke.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Popis virtualnih strojeva nije moguće pročitati.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Virtualne prekidače nije moguće pročitati.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Virtualni stroj nije moguće pokrenuti.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Virtualni stroj nije moguće isključiti.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Virtualni stroj nije moguće ugasiti.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Virtualni stroj nije moguće pauzirati.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Virtualni stroj nije moguće nastaviti.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Virtualni stroj „{name}“ nije moguće stvoriti.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Tvrde diskove virtualnog stroja nije moguće utvrditi.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Virtualni stroj nije moguće izbrisati.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Kontrolne točke nije moguće pročitati.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Kontrolnu točku „{name}“ nije moguće stvoriti.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Kontrolnu točku nije moguće primijeniti.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Kontrolnu točku nije moguće izbrisati.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>„{file}“ nije moguće pretvoriti u VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Izvoz Hyper-V nije moguće provjeriti.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM nije vratio rezultat.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Virtualni stroj nije moguće uvesti.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Virtualni stroj nije pronađen. Možda je u međuvremenu izbrisan.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Kontrolna točka nije pronađena. Možda je u međuvremenu izbrisana.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Datoteka „{path}“ već postoji.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V ne može ovako uvesti virtualni stroj. Prijavljeni problemi:{issues}</value>
+  </data>
+</root>

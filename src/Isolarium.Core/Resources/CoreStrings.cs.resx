@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Vypnuto</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Spuštěno</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Pozastaveno</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Uloženo</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Spouštění</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Zastavování</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Ukládání</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Pozastavování</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Pokračování</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Jiný stav</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Neznámý</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Externí</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Interní</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Privátní</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} d {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Uživatel</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Generace musí být 1 nebo 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Počet procesorů musí být v rozsahu 1 až {max} (logické procesory tohoto počítače).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Virtuální čip TPM je možný jen u generace 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Zadejte název virtuálního počítače.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Název nesmí začínat ani končit mezerou.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Maximální délka názvu: {max} znaků.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Název nesmí obsahovat žádný z těchto znaků: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Název nesmí končit tečkou.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Virtuální počítač s názvem „{name}“ již existuje.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Zadejte umístění.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Zadejte úplnou cestu, například „D:\Hyper-V“.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Jednotka „{drive}“ neexistuje.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Váš uživatelský účet nemůže ve složce „{folder}“ nic vytvořit. Zvolte jinou složku (například „D:\Hyper-V“), výchozí umístění, nebo spusťte aplikaci jako správce.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Paměť} minimum {Minimum} other {Maximum}} musí být v rozsahu {min} MB až {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Paměť} minimum {Minimum} other {Maximum}} musí být násobkem 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Minimum nesmí být větší než paměť při spuštění.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Maximum nesmí být menší než paměť při spuštění.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Tento počítač nemá tolik paměti (celkem {total}). Virtuální počítač by se nikdy nespustil.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Velikost pevného disku musí být v rozsahu 1 GB až {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Soubor „{path}“ již existuje. Zvolte jiný název nebo umístění, nebo použijte existující pevný disk.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Vyberte soubor existujícího pevného disku.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Pevný disk musí být soubor .vhdx nebo .vhd.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Soubor „{path}“ nebyl nalezen.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>Virtuální počítače generace 2 podporují jen soubory .vhdx.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>„{path}“ není soubor .vhdx ani .vhd.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Další pevný disk „{path}“ nebyl nalezen.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Vyberte soubor ISO – nebo zvolte „Bez instalačního média“.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Instalační médium musí být soubor .iso.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Soubor ISO „{path}“ nebyl nalezen.</value>
+  </data>
+</root>

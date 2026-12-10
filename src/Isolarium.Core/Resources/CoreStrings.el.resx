@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Απενεργοποιημένη</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Σε λειτουργία</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Σε παύση</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Αποθηκευμένη</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Εκκίνηση</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Παύση</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Συνέχιση</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Άλλη κατάσταση</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Άγνωστη</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Εξωτερικός</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Εσωτερικός</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Ιδιωτικός</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} ημ. {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Χρήστης</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Η γενιά πρέπει να είναι 1 ή 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Ο αριθμός επεξεργαστών πρέπει να είναι μεταξύ 1 και {max} (λογικοί επεξεργαστές αυτού του υπολογιστή).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Το εικονικό TPM είναι δυνατό μόνο με τη γενιά 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Πληκτρολογήστε ένα όνομα για την εικονική μηχανή.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Το όνομα δεν πρέπει να ξεκινά ή να τελειώνει με κενό διάστημα.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Το όνομα μπορεί να έχει έως {max} χαρακτήρες.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Το όνομα δεν πρέπει να περιέχει κανέναν από αυτούς τους χαρακτήρες: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Το όνομα δεν πρέπει να τελειώνει με τελεία.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Υπάρχει ήδη εικονική μηχανή με το όνομα «{name}».</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Καθορίστε μια θέση.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Καθορίστε μια πλήρη διαδρομή, π.χ. «D:\Hyper-V».</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Η μονάδα δίσκου «{drive}» δεν υπάρχει.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Ο λογαριασμός χρήστη σας δεν μπορεί να δημιουργήσει τίποτα στον φάκελο «{folder}». Επιλέξτε άλλον φάκελο (π.χ. «D:\Hyper-V»), την προεπιλεγμένη θέση ή εκκινήστε την εφαρμογή ως διαχειριστής.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Η μνήμη} minimum {Η ελάχιστη τιμή} other {Η μέγιστη τιμή}} πρέπει να είναι μεταξύ {min} MB και {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Η μνήμη} minimum {Η ελάχιστη τιμή} other {Η μέγιστη τιμή}} πρέπει να είναι πολλαπλάσιο των 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Η ελάχιστη τιμή δεν πρέπει να είναι μεγαλύτερη από τη μνήμη εκκίνησης.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Η μέγιστη τιμή δεν πρέπει να είναι μικρότερη από τη μνήμη εκκίνησης.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής δεν έχει τόση μνήμη ({total} συνολικά). Η εικονική μηχανή δεν θα μπορούσε ποτέ να ξεκινήσει.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Το μέγεθος του σκληρού δίσκου πρέπει να είναι μεταξύ 1 GB και {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Το αρχείο «{path}» υπάρχει ήδη. Επιλέξτε άλλο όνομα ή θέση ή χρησιμοποιήστε τον υπάρχοντα σκληρό δίσκο.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Επιλέξτε ένα υπάρχον αρχείο σκληρού δίσκου.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Ο σκληρός δίσκος πρέπει να είναι αρχείο .vhdx ή .vhd.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Το αρχείο «{path}» δεν βρέθηκε.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>Οι εικονικές μηχανές γενιάς 2 υποστηρίζουν μόνο αρχεία .vhdx.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>Το «{path}» δεν είναι αρχείο .vhdx ή .vhd.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Ο πρόσθετος σκληρός δίσκος «{path}» δεν βρέθηκε.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Επιλέξτε ένα αρχείο ISO – ή επιλέξτε «Χωρίς μέσο εγκατάστασης».</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Το μέσο εγκατάστασης πρέπει να είναι αρχείο .iso.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Το αρχείο ISO «{path}» δεν βρέθηκε.</value>
+  </data>
+</root>

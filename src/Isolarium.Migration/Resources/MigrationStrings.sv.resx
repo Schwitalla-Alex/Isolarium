@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>”{file}” innehåller ingen VirtualBox-dator.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>En ansluten disk ({uuid}) finns inte med i den här konfigurationen (troligen i det globala medieregistret i VirtualBox) och migreras inte.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Den virtuella datorn har en ögonblicksbild.} other {Den virtuella datorn har # ögonblicksbilder.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>”{file}” är skadad och kan inte läsas.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>”{file}” innehåller ingen virtuell dator (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Disken ”{disk}” beskrivs inte i OVF-filen och migreras inte.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Disken ”{disk}” har ingen fil (tom disk) och migreras inte.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Virtuella datorer och diskar (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Alla filer (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Filer av typen ”{extension}” stöds inte. Typer som stöds är .vbox, .vmx, .ovf, .ova, .vdi, .vmdk och .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>”{file}” är för stor för en konfigurationsfil.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>Det går inte att läsa ”{file}”: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>”{file}” är inte ett giltigt OVA-arkiv.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Arkivet innehåller en ogiltig sökväg (”{entry}”) och extraheras inte.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>”{file}” innehåller ingen .ovf-fil.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>Det gick inte att extrahera ”{file}”.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Det gick inte att läsa huvudet i ”{file}”: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mappen ”Snapshots” innehåller en differentierande disk.} other {Mappen ”Snapshots” innehåller # differentierande diskar.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Enligt ”{file}” har den virtuella datorn en ögonblicksbild.} other {Enligt ”{file}” har den virtuella datorn # ögonblicksbilder.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mappen innehåller en disk för ögonblicksbilder (”…-000001.vmdk”).} other {Mappen innehåller # diskar för ögonblicksbilder (”…-000001.vmdk”).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>”{path}” finns redan och skrivs inte över.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Okänt diskformat.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img hittades inte.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>Det gick inte att konvertera ”{file}” (qemu-img rapporterar fel {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>Det gick inte att konvertera ”{file}”: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>Det gick inte att starta ”{file}”.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Källa</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Anmärkning om källan</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Diskar</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Disk saknas</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Konverteringsverktyg</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Ögonblicksbilder</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Virtuell källdator</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Målmapp</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Målfil</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Diskutrymme</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generation</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Gästoperativsystem</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Bara disken ”{file}” – det finns ingen matchande konfiguration (.vbox, .vmx, .ovf) i samma mapp.</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Välj själv minne, processorer och generation.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {VirtualBox-konfigurationen} vmware {VMware-konfigurationen} other {OVF-beskrivningen}} ”{file}” har lästs: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} minne</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# processor} other {# processorer}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# disk} other {# diskar}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Källan innehåller ingen disk som kan migreras.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>”{path}” (eller en av dess delar) finns inte.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Kopiera alla filer för den virtuella datorn till den här platsen eller välj disken själv.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Formatet för ”{file}” är okänt och kan inte konverteras.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>”{file}” – totalt {size} används.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>{count} diskar, den första (”{file}”) blir startdisk – totalt {size} används.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD konverteras med det inbyggda Windows-verktyget Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img hittades: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>VDI- och VMDK-diskar kräver qemu-img (ingår i QEMU, fri programvara under GPL-2). Det är inte installerat.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Installera det med ”Installera QEMU (winget)”, öppna nedladdningssidan eller välj sökvägen till qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Inga ögonblicksbilder eller differentierande diskar hittades.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>”{file}” är en differentierande disk.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>”{file}” är en differentierande disk (överordnad disk ”{parent}”).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Källan har ögonblicksbilder: {hints} Om bara basdisken konverterades skulle det aktuella tillståndet saknas.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Sammanfoga först ögonblicksbilderna i {kind, select, vmware {VMware (Snapshot Manager → ta bort ögonblicksbilder; det aktuella tillståndet behålls)} virtualbox {VirtualBox (ta bort ögonblicksbilder; det aktuella tillståndet behålls)} other {den gamla programvaran}} och kontrollera sedan igen.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Den virtuella källdatorn körs troligen fortfarande: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>”{file}” är öppen i ett annat program</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>låsmappen ”{folder}” finns</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Stäng ned den virtuella datorn i VirtualBox eller VMware (pausa den inte bara) och stäng programmet. Om en låsmapp (*.lck) finns kvar efter stängningen kan den tas bort.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Den virtuella källdatorn är i ett ”sparat tillstånd” i stället för avstängd. Hyper-V tar inte över det tillståndet – gästen startar som efter ett strömavbrott.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Bättre: starta den virtuella datorn i den gamla programvaran, stäng ned den normalt och kontrollera sedan igen.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Källfilerna används inte.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Välj en målmapp för VHDX-filerna.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Enheten för ”{folder}” kan inte nås.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Det här kontot får inte skriva till ”{folder}”.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Välj en annan mapp, till exempel standardmappen för virtuella hårddiskar i Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (skapas)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Välj ett annat namn för den virtuella datorn eller en annan målmapp.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Ledigt på målet: {free}; cirka {required} behövs (källan plus reserv).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Frigör utrymme eller välj en annan målmapp.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Ledigt på målet: {free}. Diskarna i OVF/OVA är komprimerade; uppackade kan de ta upp till {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Ledigt: {free}; cirka {required} behövs.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Fel generation är den vanligaste orsaken till att en migrerad virtuell dator inte startar: generation 1 startar bara system med BIOS (MBR-disk), generation 2 bara system med UEFI (GPT-disk).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Källans inbyggda programvara (BIOS eller UEFI) är okänd. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Välj generation nedan. Vid tveksamhet: äldre virtuella datorer och Linux-datorer oftast generation 1, Windows 11 alltid generation 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Inbyggd programvara okänd – vald: generation {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Om den virtuella datorn inte startar tar du bort den (behåll disken) och skapar den igen med den andra generationen.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Källan använder {firmware}, vilket passar generation {suggested}; generation {chosen} är vald. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → generation {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Windows-gäst identifierad. {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions eller VMware Tools}} bör först avinstalleras i den gamla programvaran – de är oanvändbara i Hyper-V och kan störa mus och grafik. På grund av den nya virtuella maskinvaran kan Windows behöva aktiveras igen.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Windows-gäst identifierad (”{os}”). {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions eller VMware Tools}} bör först avinstalleras i den gamla programvaran – de är oanvändbara i Hyper-V och kan störa mus och grafik. På grund av den nya virtuella maskinvaran kan Windows behöva aktiveras igen.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Om det fortfarande går: starta den virtuella datorn i den gamla programvaran, avinstallera verktygen och stäng ned den.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-gäst identifierad. Säker start är förinställd med mallen ”Microsoft UEFI Certificate Authority”.} other {Linux-gäst identifierad.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-gäst identifierad (”{os}”). Säker start är förinställd med mallen ”Microsoft UEFI Certificate Authority”.} other {Linux-gäst identifierad (”{os}”).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Gästoperativsystemet är okänt. Kontrollera mallen för säker start i nästa steg om du väljer generation 2.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Gästoperativsystemet är okänt (”{os}”). Kontrollera mallen för säker start i nästa steg om du väljer generation 2.</value>
+  </data>
+</root>

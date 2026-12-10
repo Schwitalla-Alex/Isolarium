@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>Το «{file}» δεν περιέχει μηχανή VirtualBox.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Ένας συνδεδεμένος δίσκος ({uuid}) δεν περιλαμβάνεται σε αυτή τη διαμόρφωση (πιθανώς στο καθολικό μητρώο μέσων του VirtualBox) και δεν θα μεταφερθεί.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Η εικονική μηχανή έχει ένα στιγμιότυπο.} other {Η εικονική μηχανή έχει # στιγμιότυπα.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>Το «{file}» είναι κατεστραμμένο και δεν μπορεί να διαβαστεί.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>Το «{file}» δεν περιέχει εικονική μηχανή (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Ο δίσκος «{disk}» δεν περιγράφεται στο αρχείο OVF και δεν θα μεταφερθεί.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Ο δίσκος «{disk}» δεν έχει αρχείο (κενός δίσκος) και δεν θα μεταφερθεί.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Εικονικές μηχανές και δίσκοι (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Όλα τα αρχεία (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Τα αρχεία τύπου «{extension}» δεν υποστηρίζονται. Υποστηριζόμενοι τύποι: .vbox, .vmx, .ovf, .ova, .vdi, .vmdk και .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>Το «{file}» είναι πολύ μεγάλο για αρχείο διαμόρφωσης.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση του «{file}»: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>Το «{file}» δεν είναι έγκυρο αρχείο OVA.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Το αρχείο περιέχει μη έγκυρη διαδρομή («{entry}») και δεν θα εξαχθεί.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>Το «{file}» δεν περιέχει αρχείο .ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εξαγωγή του «{file}».</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση της κεφαλίδας του «{file}»: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Ο φάκελος «Snapshots» περιέχει έναν δίσκο διαφορών.} other {Ο φάκελος «Snapshots» περιέχει # δίσκους διαφορών.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Σύμφωνα με το «{file}», η εικονική μηχανή έχει ένα στιγμιότυπο.} other {Σύμφωνα με το «{file}», η εικονική μηχανή έχει # στιγμιότυπα.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Ο φάκελος περιέχει έναν δίσκο στιγμιότυπου («…-000001.vmdk»).} other {Ο φάκελος περιέχει # δίσκους στιγμιότυπων («…-000001.vmdk»).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>Το «{path}» υπάρχει ήδη και δεν θα αντικατασταθεί.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Άγνωστη μορφή δίσκου.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>Το qemu-img δεν βρέθηκε.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η μετατροπή του «{file}» (το qemu-img αναφέρει σφάλμα {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η μετατροπή του «{file}»: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του «{file}».</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Προέλευση</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Σημείωση για την προέλευση</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Δίσκοι</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Λείπει δίσκος</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Μορφή</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Εργαλείο μετατροπής</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Στιγμιότυπα</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Εικονική μηχανή προέλευσης</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Φάκελος προορισμού</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Αρχείο προορισμού</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Χώρος στον δίσκο</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Γενιά</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Λειτουργικό σύστημα επισκέπτη</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Μόνο ο δίσκος «{file}» – δεν υπάρχει αντίστοιχη διαμόρφωση (.vbox, .vmx, .ovf) στον ίδιο φάκελο.</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Επιλέξτε μόνοι σας μνήμη, επεξεργαστές και γενιά.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>Αναγνώστηκε {kind, select, virtualbox {η διαμόρφωση VirtualBox} vmware {η διαμόρφωση VMware} other {ο περιγραφέας OVF}} «{file}»: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>μνήμη {size}</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# επεξεργαστής} other {# επεξεργαστές}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# δίσκος} other {# δίσκοι}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Η προέλευση δεν περιέχει δίσκο που μπορεί να μεταφερθεί.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>Το «{path}» (ή ένα από τα τμήματά του) δεν υπάρχει.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Αντιγράψτε όλα τα αρχεία της εικονικής μηχανής σε αυτή τη θέση ή επιλέξτε μόνοι σας τον δίσκο.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Η μορφή του «{file}» είναι άγνωστη και δεν μπορεί να μετατραπεί.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>«{file}» – συνολικά σε χρήση: {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Δίσκοι: {count}· ο πρώτος («{file}») γίνεται δίσκος εκκίνησης – συνολικά σε χρήση: {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>Το VHD μετατρέπεται με το ενσωματωμένο εργαλείο των Windows Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>Βρέθηκε το qemu-img: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>Οι δίσκοι VDI και VMDK απαιτούν το qemu-img (μέρος του QEMU, ελεύθερο λογισμικό με άδεια GPL-2). Δεν είναι εγκατεστημένο.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Εγκαταστήστε το με την «Εγκατάσταση QEMU (winget)», ανοίξτε τη σελίδα λήψης ή επιλέξτε τη διαδρομή του qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Δεν βρέθηκαν στιγμιότυπα ή δίσκοι διαφορών.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>Το «{file}» είναι δίσκος διαφορών.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>Το «{file}» είναι δίσκος διαφορών (γονικός δίσκος «{parent}»).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Η προέλευση έχει στιγμιότυπα: {hints} Αν μετατρεπόταν μόνο ο βασικός δίσκος, θα έλειπε η τρέχουσα κατάσταση.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Συγχωνεύστε πρώτα τα στιγμιότυπα {kind, select, vmware {στο VMware (Snapshot Manager → διαγραφή στιγμιότυπων· η τρέχουσα κατάσταση διατηρείται)} virtualbox {στο VirtualBox (διαγραφή στιγμιότυπων· η τρέχουσα κατάσταση διατηρείται)} other {στο παλιό λογισμικό}} και, στη συνέχεια, κάντε ξανά έλεγχο.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Η εικονική μηχανή προέλευσης πιθανώς εκτελείται ακόμα: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>το «{file}» είναι ανοιχτό σε άλλο πρόγραμμα</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>υπάρχει ο φάκελος κλειδώματος «{folder}»</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Τερματίστε τη λειτουργία της εικονικής μηχανής στο VirtualBox ή στο VMware (όχι απλώς παύση) και κλείστε το πρόγραμμα. Αν μετά το κλείσιμο παραμείνει φάκελος κλειδώματος (*.lck), μπορεί να διαγραφεί.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Η εικονική μηχανή προέλευσης βρίσκεται σε «αποθηκευμένη κατάσταση» αντί να έχει τερματιστεί. Το Hyper-V δεν μεταφέρει αυτή την κατάσταση – ο επισκέπτης ξεκινά σαν μετά από διακοπή ρεύματος.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Καλύτερα: εκκινήστε την εικονική μηχανή στο παλιό λογισμικό, τερματίστε τη λειτουργία της κανονικά και κάντε ξανά έλεγχο.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Τα αρχεία προέλευσης δεν χρησιμοποιούνται.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Επιλέξτε φάκελο προορισμού για τα αρχεία VHDX.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Η μονάδα δίσκου του «{folder}» δεν είναι προσβάσιμη.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Αυτός ο λογαριασμός δεν επιτρέπεται να γράψει στο «{folder}».</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Επιλέξτε άλλον φάκελο, π.χ. τον προεπιλεγμένο φάκελο για εικονικούς σκληρούς δίσκους του Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (θα δημιουργηθεί)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Επιλέξτε άλλο όνομα εικονικής μηχανής ή άλλον φάκελο προορισμού.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Ελεύθερος χώρος στον προορισμό: {free}· απαιτούνται περίπου {required} (προέλευση και απόθεμα).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Ελευθερώστε χώρο ή επιλέξτε άλλον φάκελο προορισμού.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Ελεύθερος χώρος στον προορισμό: {free}. Οι δίσκοι στο OVF/OVA είναι συμπιεσμένοι· αποσυμπιεσμένοι μπορεί να καταλάβουν έως {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Ελεύθερα: {free}, απαιτούνται περίπου {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Η λάθος γενιά είναι η πιο συχνή αιτία για την οποία μια μεταφερμένη εικονική μηχανή δεν ξεκινά: η γενιά 1 ξεκινά μόνο συστήματα με BIOS (δίσκος MBR), η γενιά 2 μόνο συστήματα με UEFI (δίσκος GPT).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Το υλικολογισμικό της προέλευσης (BIOS ή UEFI) είναι άγνωστο. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Επιλέξτε τη γενιά παρακάτω. Σε περίπτωση αμφιβολίας: παλαιότερες ή Linux εικονικές μηχανές συνήθως γενιά 1, τα Windows 11 πάντα γενιά 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Άγνωστο υλικολογισμικό – επιλεγμένη: γενιά {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Αν η εικονική μηχανή δεν ξεκινά, διαγράψτε την (διατηρήστε τον δίσκο) και δημιουργήστε την ξανά με την άλλη γενιά.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Η προέλευση χρησιμοποιεί {firmware}, που αντιστοιχεί στη γενιά {suggested}· έχει επιλεγεί η γενιά {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → γενιά {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Εντοπίστηκε επισκέπτης Windows. Τα {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions ή VMware Tools}} θα πρέπει πρώτα να καταργηθούν στο παλιό λογισμικό – στο Hyper-V είναι άχρηστα και μπορεί να επηρεάσουν το ποντίκι και τα γραφικά. Λόγω του νέου εικονικού υλικού, ίσως χρειαστεί νέα ενεργοποίηση των Windows.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Εντοπίστηκε επισκέπτης Windows («{os}»). Τα {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions ή VMware Tools}} θα πρέπει πρώτα να καταργηθούν στο παλιό λογισμικό – στο Hyper-V είναι άχρηστα και μπορεί να επηρεάσουν το ποντίκι και τα γραφικά. Λόγω του νέου εικονικού υλικού, ίσως χρειαστεί νέα ενεργοποίηση των Windows.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Αν είναι ακόμα δυνατό: εκκινήστε την εικονική μηχανή στο παλιό λογισμικό, καταργήστε τα εργαλεία και τερματίστε τη λειτουργία της.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Εντοπίστηκε επισκέπτης Linux. Η ασφαλής εκκίνηση έχει προρυθμιστεί με το πρότυπο «Microsoft UEFI Certificate Authority».} other {Εντοπίστηκε επισκέπτης Linux.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Εντοπίστηκε επισκέπτης Linux («{os}»). Η ασφαλής εκκίνηση έχει προρυθμιστεί με το πρότυπο «Microsoft UEFI Certificate Authority».} other {Εντοπίστηκε επισκέπτης Linux («{os}»).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Το λειτουργικό σύστημα επισκέπτη είναι άγνωστο. Για τη γενιά 2, ελέγξτε το πρότυπο ασφαλούς εκκίνησης στο επόμενο βήμα.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Το λειτουργικό σύστημα επισκέπτη είναι άγνωστο («{os}»). Για τη γενιά 2, ελέγξτε το πρότυπο ασφαλούς εκκίνησης στο επόμενο βήμα.</value>
+  </data>
+</root>

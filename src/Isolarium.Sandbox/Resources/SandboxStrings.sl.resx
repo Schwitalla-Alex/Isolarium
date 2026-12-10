@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Peskovnika ni mogoče zagnati, ker Peskovnik Windows v tem računalniku ni nameščen. Rešitev: vklopite „Peskovnik Windows“ v oknu „Vklop ali izklop funkcij sistema Windows“.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Novega peskovnika ni mogoče zagnati, ker se Peskovnik Windows že izvaja in se lahko hkrati izvaja samo eden. Rešitev: ustavite peskovnik, ki se izvaja, npr. z „Ustavi“ v vrstici stanja.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Pogon USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Omrežni pogon {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Pogon CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Pogon {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Mapa v skupni rabi „{path}“</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>mapa v skupni rabi „{path}“</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Map v skupni rabi ni mogoče uporabiti, ker je skupna raba map s peskovnikom blokirana s strani oddelka IT (pravilnik skupine). Rešitev: odstranite vse mape v skupni rabi ali se obrnite na oddelek IT.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker pot ni popolna. Rešitev: izberite celotno pot, npr. D:\Podatki.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker je ta pot že na seznamu. Rešitev: odstranite enega od obeh vnosov.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: skupna raba verjetno ni mogoča, ker gre za navidezni pogon programa (npr. Google Drive) – Peskovnik Windows do njega običajno zavrne dostop. Rešitev: dajte v skupno rabo mapo na pravem trdem disku ali pogonu USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# mapa v skupni rabi z dostopom za pisanje} two {# mapi v skupni rabi z dostopom za pisanje} few {# mape v skupni rabi z dostopom za pisanje} other {# map v skupni rabi z dostopom za pisanje}}: programi v peskovniku lahko tam spremenijo ali izbrišejo datoteke. Rešitev: „Dostop za pisanje“ pustite označen samo tam, kjer mora peskovnik res pisati.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker pogon USB ni priključen. Rešitev: priključite pogon – preverjanje se nato znova izvede samodejno – ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker omrežni pogon {letter}: ni povezan. Rešitev: povežite omrežni pogon v Raziskovalcu ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker pogon {letter}: trenutno ne obstaja. Rešitev: priključite pogon CD/DVD ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker pogon {letter}: v tem računalniku ne obstaja. Rešitev: priključite pogon ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker omrežni pogon {letter}: ni povezan. Rešitev: povežite omrežni pogon v Raziskovalcu (npr. prek VPN) in nato izberite „Preveri znova“ – ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker strežniške poti omrežnega pogona {letter}: ni mogoče ugotoviti. Rešitev: namesto črke pogona dodajte strežniško pot (\\strežnik\SkupnaRaba) kot mapo.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker v pogonu {letter}: ni diska ali medija. Rešitev: vstavite disk ali medij ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker se pot ne odzove v {seconds, plural, one {# sekundi} two {# sekundah} few {# sekundah} other {# sekundah}}. Rešitev: preverite omrežje ali VPN in nato izberite „Preveri znova“ – ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker se strežnik „{server}“ ne odzove v {seconds, plural, one {# sekundi} two {# sekundah} few {# sekundah} other {# sekundah}}. Rešitev: preverite omrežje ali VPN in nato izberite „Preveri znova“ – ali odstranite vnos.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: skupna raba ni mogoča, ker „{path}“ ne obstaja več. Rešitev: odstranite vnos in znova izberite mapo.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Dostop za pisanje ({what}) ni mogoč, ker je pisanje v mape v skupni rabi blokirano s strani oddelka IT (pravilnik skupine). Rešitev: počistite „Dostop za pisanje“.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Dostop za pisanje ({what}) ni mogoč, ker je medij mogoče samo brati (CD/DVD ali zaščita pred pisanjem). Rešitev: počistite „Dostop za pisanje“ ali odstranite zaščito pred pisanjem z medija.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Pozor, dostop za pisanje ({what}): programi v peskovniku lahko nato z vašimi pravicami spremenijo ali izbrišejo datoteke na strežniku. Rešitev: počistite „Dostop za pisanje“, če zadostuje branje.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Pozor, dostop za pisanje ({what}): programi v peskovniku lahko nato spremenijo ali izbrišejo datoteke na pogonu USB. Rešitev: počistite „Dostop za pisanje“, če zadostuje branje.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Dostop do interneta ni mogoč, ker ga je blokiral oddelek IT (pravilnik skupine). Rešitev: počistite „Dostop do interneta“.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Pomnilnik {memory} MB ni mogoč, ker peskovnik potrebuje najmanj {minimum} MB. Rešitev: vnesite najmanj {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Pomnilnik {memory} MB ni mogoč, ker ima ta računalnik skupaj samo {total}. Rešitev: vnesite največ {maximum} MB, raje precej manj.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Pomnilnik {memory} MB je na meji, ker je trenutno prostega samo {free} – računalnik in peskovnik lahko postaneta počasna. Rešitev: vnesite manj pomnilnika ali zaprite programe.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: ni na voljo, ker je blokirano s strani oddelka IT (pravilnik skupine). Rešitev: počistite „{device}“.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Odložišče</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Tiskalnik</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafična kartica (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofon ni na voljo, ker v tem računalniku ni bil najden noben mikrofon. Rešitev: priključite ali vklopite mikrofon ali počistite „Mikrofon“.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera ni na voljo, ker v tem računalniku ni bila najdena nobena kamera. Rešitev: priključite ali vklopite kamero ali počistite „Kamera“.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Tiskalnik ni na voljo, ker v tem računalniku ni nastavljen noben tiskalnik. Rešitev: dodajte tiskalnik v nastavitvah sistema Windows ali počistite „Tiskalnik“.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafična kartica (vGPU) ni na voljo, ker grafične kartice tega računalnika ni mogoče deliti z navideznimi računalniki. Rešitev: počistite „Grafična kartica (vGPU)“ – peskovnik nato uporablja programsko upodabljanje.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Ukaza ob prijavi ni mogoče izvesti, ker „{path}“ ni v nobeni mapi v skupni rabi (ta mapa na namizju peskovnika ne obstaja). Rešitev: dajte v skupno rabo mapo z datoteko ali popravite pot.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Ukaza ob prijavi ni mogoče izvesti, ker datoteka „{path}“ v mapi v skupni rabi ne obstaja. Rešitev: popravite pot v ukazu ob prijavi.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Ukaza ob prijavi ni mogoče izvesti, ker je „{path}“ pot v tem računalniku – v peskovniku je drugačna. Rešitev: uporabite „{sandboxPath}“.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Ukaza ob prijavi ni mogoče izvesti, ker „{path}“ ni v nobeni mapi v skupni rabi – peskovnik vidi samo svoje datoteke in mape v skupni rabi. Rešitev: dajte v skupno rabo mapo z datoteko in uporabite pot v peskovniku ({desktop}\&lt;ime mape v skupni rabi&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Oblika</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Ukaz ob prijavi</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Neznani vnosi</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Neprevzete nastavitve</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Vnosi</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Mape v skupni rabi</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Dostop za pisanje</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Pot manjka</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Pot ni dosegljiva</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Datoteka ni veljaven XML (vrstica {line}, stolpec {column}), zato je ni mogoče uporabiti.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Izberite drugo datoteko ali jo popravite v urejevalniku besedil.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Datoteka ni konfiguracija Peskovnika Windows (element najvišje ravni „{element}“ namesto „Configuration“).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Izberite drugo datoteko.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Veljavna konfiguracija Peskovnika Windows.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Nastavitev ni mogoče prebrati: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Ni ukaza ob prijavi – po zagonu se samodejno ne izvede nič.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Po zagonu peskovnik samodejno izvede: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Preverite, ali temu ukazu zaupate. Pozneje ga lahko spremenite v „Uredi“.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}“</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}“ z neznano vrednostjo „{value}“</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB“ z neveljavno vrednostjo „{value}“</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}“ v „{parent}“</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Aplikacija ne pozna teh vnosov: {entries}. Peskovnik Windows jih prezre ali pa se ne zažene.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Odstranjeni bodo, ko profil v tej aplikaciji uredite in shranite.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Peskovnik Windows pozna {entries}, vendar ta aplikacija tega ne podpira. Datoteka se kopira nespremenjena, zato nastavitev za zdaj velja.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Nastavitev bo odstranjena, ko profil v tej aplikaciji uredite in shranite.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Vsi vnosi so znani.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Nobena mapa tega računalnika ni v skupni rabi.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {# mapa v skupni rabi nima poti (HostFolder) in bo preskočena.} two {# mapi v skupni rabi nimata poti (HostFolder) in bosta preskočeni.} few {# mape v skupni rabi nimajo poti (HostFolder) in bodo preskočene.} other {# map v skupni rabi nima poti (HostFolder) in bo preskočenih.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Peskovnik sme pisati v „{path}“: programi v peskovniku lahko tam spremenijo in izbrišejo datoteke.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Če to ni potrebno, pozneje v „Uredi“ nastavite samo za branje.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {# mapa v skupni rabi, samo za branje.} two {# mapi v skupni rabi, obe samo za branje.} few {# mape v skupni rabi, vse samo za branje.} other {# map v skupni rabi, vse samo za branje.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>„{path}“ v tem računalniku ne obstaja. Brez poti se peskovnik ne zažene.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>„{path}“ se ne odziva (npr. strežnik ali omrežni pogon ni dosegljiv).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Pozneje je mogoče prilagoditi v „Uredi“.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Peskovnik Windows se že izvaja. Hkrati se lahko izvaja samo eden – najprej ustavite peskovnik, ki se izvaja.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Stanja Peskovnika Windows ni bilo mogoče poizvedeti.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Peskovnik Windows v tem računalniku ni nameščen. Vklopite ga lahko v oknu „Vklop ali izklop funkcij sistema Windows“.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Peskovnik Windows je bil zagnan, vendar njegov ID ni znan.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Brez wsb.exe okna peskovnika ni mogoče znova odpreti.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Okna Peskovnika Windows ni bilo mogoče odpreti.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Brez wsb.exe je peskovnik mogoče ustaviti samo iz njegovega okna.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Peskovnika Windows ni bilo mogoče ustaviti.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Peskovnika Windows ni bilo mogoče zagnati, ker nima dostopa do mape v skupni rabi (npr. navideznega pogona, kot je Google Drive). Rešitev: odstranite to mapo v skupni rabi.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Peskovnika Windows ni bilo mogoče zagnati, ker mape v skupni rabi ni bilo mogoče najti. Rešitev: izberite „Preveri znova“ in popravite navedeno mapo v skupni rabi.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Peskovnika Windows ni bilo mogoče zagnati.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Vnesite ime profila.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Ime je predolgo (največ {max} znakov).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Ime ne sme vsebovati nobenega od teh znakov: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profil je poškodovan in ga ni mogoče prebrati.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Trdi disk</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/izmenljivi pogon</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Omrežni pogon</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Navidezni pogon</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Pogon</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – izhodna koda {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfiguracija:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>„{file}“ ni bilo mogoče zagnati.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Omrežni pogon} other {Pogon}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Omrežni pogon} other {Pogon}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Skupna raba</value>
+  </data>
+</root>

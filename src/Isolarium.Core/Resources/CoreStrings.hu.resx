@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Kikapcsolva</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Fut</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Szüneteltetve</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Mentve</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Szüneteltetés</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Folytatás</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Egyéb állapot</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Ismeretlen</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Külső</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Belső</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Magánhálózati</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} nap {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Felhasználó</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>A generáció csak 1 vagy 2 lehet.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>A processzorok száma 1 és {max} között lehet (a számítógép logikai processzorai).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Virtuális TPM csak a 2. generációban lehetséges.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Adjon meg egy nevet a virtuális gép számára.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>A név nem kezdődhet és nem végződhet szóközzel.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>A név legfeljebb {max} karakter hosszú lehet.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>A név nem tartalmazhatja a következő karaktereket: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>A név nem végződhet ponttal.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Már létezik ilyen nevű virtuális gép: „{name}”.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Adjon meg egy helyet.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Adjon meg egy teljes elérési utat, például: „D:\Hyper-V”.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>A meghajtó nem létezik: „{drive}”.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>A felhasználói fiókja nem hozhat létre semmit ebben a mappában: „{folder}”. Válasszon másik mappát (például „D:\Hyper-V”), az alapértelmezett helyet, vagy indítsa el az alkalmazást rendszergazdaként.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {A memóriának} minimum {A minimumnak} other {A maximumnak}} {min} MB és {max} MB között kell lennie.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {A memóriának} minimum {A minimumnak} other {A maximumnak}} 2 MB többszörösének kell lennie.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>A minimum nem lehet nagyobb az indítási memóriánál.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>A maximum nem lehet kisebb az indítási memóriánál.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Ennek a számítógépnek nincs ennyi memóriája (összesen: {total}). A virtuális gép soha nem tudna elindulni.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>A merevlemez mérete 1 GB és {max} GB között lehet.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>A fájl már létezik: „{path}”. Válasszon másik nevet vagy helyet, vagy használja a meglévő merevlemezt.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Válasszon ki egy meglévő merevlemezfájlt.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>A merevlemeznek .vhdx vagy .vhd fájlnak kell lennie.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>A fájl nem található: „{path}”.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>A 2. generációs virtuális gépek csak .vhdx fájlokat támogatnak.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>Nem .vhdx vagy .vhd fájl: „{path}”.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>A további merevlemez nem található: „{path}”.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Válasszon ki egy ISO-fájlt – vagy válassza a „Nincs telepítési adathordozó” lehetőséget.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>A telepítési adathordozónak .iso fájlnak kell lennie.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Az ISO-fájl nem található: „{path}”.</value>
+  </data>
+</root>

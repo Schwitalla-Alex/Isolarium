@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Доступ заборонено. Потрібні права адміністратора або членство в групі «Адміністратори Hyper-V».</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Модуль PowerShell для Hyper-V недоступний. Перевірте, чи інстальовано «Засоби керування Hyper-V».</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Не вдалося завершити роботу гостьової операційної системи, оскільки її служба інтеграції завершення роботи не працює (наприклад, під час інсталяції). Натомість використайте «Вимкнути».</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>На цьому комп’ютері недостатньо вільної пам’яті. Закрийте інші програми або VM чи зменште пам’ять VM.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Об’єкт не знайдено. Можливо, його тим часом видалено або перейменовано.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Файл або об’єкт із таким іменем уже існує.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Ця дія неможлива в поточному стані VM.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V заборонено доступ до файлу або папки. Виберіть розташування, де ваш обліковий запис має доступ на запис (або розташування за замовчуванням), чи запустіть програму від імені адміністратора. У подробицях указано, якого файлу це стосується.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Повідомлення Hyper-V: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V не вказав причини.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Журнал подій Hyper-V (попередження й помилки від початку дії):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Повідомлення: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>Ідентифікатор помилки: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Категорія: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Команда: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Рекомендація: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Винятки:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Не вдалося запустити вбудований PowerShell.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Не вдалося визначити шлях до програми.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Не вдалося перезапустити програму від імені адміністратора.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>«vmconnect.exe» не знайдено. Перевірте, чи інстальовано засоби керування Hyper-V.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Не вдалося відкрити підключення до VM «{name}».</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Не вдалося прочитати відомості про вузол Hyper-V.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Не вдалося прочитати відомості про вузол Hyper-V. Hyper-V не повернув жодних даних.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Не вдалося прочитати список віртуальних машин.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Не вдалося прочитати віртуальні комутатори.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Не вдалося запустити VM.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Не вдалося завершити роботу VM.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Не вдалося вимкнути VM.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Не вдалося призупинити VM.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Не вдалося відновити VM.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Не вдалося створити VM «{name}».</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Не вдалося визначити жорсткі диски VM.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Не вдалося видалити VM.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Не вдалося прочитати контрольні точки.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Не вдалося створити контрольну точку «{name}».</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Не вдалося застосувати контрольну точку.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Не вдалося видалити контрольну точку.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Не вдалося перетворити «{file}» на VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Не вдалося перевірити експорт Hyper-V.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM не повернув результату.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Не вдалося імпортувати VM.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Віртуальну машину не знайдено. Можливо, її тим часом видалено.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Контрольну точку не знайдено. Можливо, її тим часом видалено.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Файл «{path}» уже існує.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V не може імпортувати віртуальну машину в такому вигляді. Виявлені проблеми:{issues}</value>
+  </data>
+</root>

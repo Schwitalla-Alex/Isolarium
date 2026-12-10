@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>A fájl nem tartalmaz VirtualBox-gépet: „{file}”.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Egy csatolt lemez ({uuid}) nem szerepel ebben a konfigurációban (valószínűleg a VirtualBox globális adathordozó-nyilvántartásában van), ezért nem lesz átvéve.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {A virtuális gépnek van egy pillanatképe.} other {A virtuális gépnek # pillanatképe van.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>A fájl sérült, és nem olvasható: „{file}”.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>A fájl nem tartalmaz virtuális gépet (VirtualSystem): „{file}”.</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Az OVF-fájl nem írja le ezt a lemezt, ezért nem lesz átvéve: „{disk}”.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Ehhez a lemezhez nem tartozik fájl (üres lemez), ezért nem lesz átvéve: „{disk}”.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Virtuális gépek és lemezek (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Minden fájl (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Ez a fájltípus nem támogatott: „{extension}”. Támogatott típusok: .vbox, .vmx, .ovf, .ova, .vdi, .vmdk és .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>A fájl túl nagy ahhoz, hogy konfigurációs fájl legyen: „{file}”.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>A fájl nem olvasható („{file}”): {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>A fájl nem érvényes OVA-archívum: „{file}”.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Az archívum érvénytelen elérési utat tartalmaz („{entry}”), ezért nem lesz kibontva.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>A fájl nem tartalmaz .ovf fájlt: „{file}”.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>A fájl nem bontható ki: „{file}”.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>A fájl fejléce nem olvasható („{file}”): {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {A „Snapshots” mappa egy különbséglemezt tartalmaz.} other {A „Snapshots” mappa # különbséglemezt tartalmaz.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {„{file}” szerint a virtuális gépnek van egy pillanatképe.} other {„{file}” szerint a virtuális gépnek # pillanatképe van.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {A mappa egy pillanatkép-lemezt tartalmaz („…-000001.vmdk”).} other {A mappa # pillanatkép-lemezt tartalmaz („…-000001.vmdk”).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>A cél már létezik, és nem lesz felülírva: „{path}”.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Ismeretlen lemezformátum.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>A qemu-img nem található.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>A fájl nem konvertálható („{file}”; a qemu-img hibakódja: {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>A fájl nem konvertálható („{file}”): {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>Nem sikerült elindítani: „{file}”.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Forrás</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Megjegyzés a forráshoz</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Lemezek</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Hiányzó lemez</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Formátum</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Konvertálóeszköz</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Pillanatképek</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Forrás virtuális gép</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Célmappa</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Célfájl</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Lemezterület</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generáció</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Vendég operációs rendszer</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Csak a lemez („{file}”) – ugyanabban a mappában nincs hozzá tartozó konfiguráció (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Válassza meg saját maga a memóriát, a processzorokat és a generációt.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {VirtualBox-konfiguráció} vmware {VMware-konfiguráció} other {OVF-leíró}} beolvasva („{file}”): {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} memória</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# processzor} other {# processzor}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# lemez} other {# lemez}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>A forrás nem tartalmaz átvehető lemezt.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>A fájl (vagy annak egyik része) nem létezik: „{path}”.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Másolja erre a helyre a virtuális gép összes fájlját, vagy válassza ki saját maga a lemezt.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>A fájl formátuma ismeretlen, ezért nem konvertálható: „{file}”.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>„{file}” – összesen {size} foglalt.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>{count} lemez, az első („{file}”) lesz a rendszerindító lemez – összesen {size} foglalt.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>A VHD-t a Windows beépített Convert-VHD eszköze konvertálja.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>A qemu-img megtalálható: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>A VDI- és VMDK-lemezekhez a qemu-img szükséges (a QEMU része, GPL-2 licencű szabad szoftver). Nincs telepítve.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Telepítse a „QEMU telepítése (winget)” gombbal, nyissa meg a letöltési oldalt, vagy adja meg a qemu-img.exe elérési útját.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Nem található pillanatkép vagy különbséglemez.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>Különbséglemez: „{file}”.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>Különbséglemez: „{file}” (szülőlemez: „{parent}”).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>A forrásnak vannak pillanatképei: {hints} Ha csak az alaplemezt konvertálná, hiányozna a jelenlegi állapot.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Először egyesítse a pillanatképeket {kind, select, vmware {a VMware programban (Snapshot Manager → pillanatképek törlése; a jelenlegi állapot megmarad)} virtualbox {a VirtualBox programban (pillanatképek törlése; a jelenlegi állapot megmarad)} other {a régi szoftverben}}, majd ellenőrizze újra.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>A forrás virtuális gép valószínűleg még fut: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>egy másik program megnyitotta a fájlt: „{file}”</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>létezik zárolási mappa: „{folder}”</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Állítsa le a virtuális gépet a VirtualBox vagy a VMware programban (ne csak szüneteltesse), és zárja be a programot. Ha a bezárás után zárolási mappa (*.lck) marad, az törölhető.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>A forrás virtuális gép leállítás helyett „mentett állapotban” van. A Hyper-V nem veszi át ezt az állapotot – a vendégrendszer úgy indul, mint egy áramkimaradás után.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Jobb megoldás: indítsa el a virtuális gépet a régi szoftverben, állítsa le szabályosan, majd ellenőrizze újra.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>A forrásfájlok nincsenek használatban.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Válasszon célmappát a VHDX-fájlok számára.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>A mappa meghajtója nem érhető el: „{folder}”.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Ez a fiók nem írhat ebbe a mappába: „{folder}”.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Válasszon másik mappát, például a Hyper-V virtuális merevlemezeinek alapértelmezett mappáját.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (létre lesz hozva)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Válasszon másik virtuálisgép-nevet vagy célmappát.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Szabad hely a célhelyen: {free}, szükséges: kb. {required} (forrás plusz tartalék).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Szabadítson fel helyet, vagy válasszon másik célmappát.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Szabad hely a célhelyen: {free}. Az OVF/OVA-ban lévő lemezek tömörítettek; kibontva legfeljebb ennyi helyet foglalhatnak: {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Szabad: {free}, szükséges: kb. {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>A hibás generáció a leggyakoribb oka annak, hogy egy átvett virtuális gép nem indul: az 1. generáció csak BIOS-os rendszereket (MBR-lemez), a 2. generáció csak UEFI-s rendszereket (GPT-lemez) indít.</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>A forrás belső vezérlőprogramja (BIOS vagy UEFI) ismeretlen. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Válassza ki alább a generációt. Kétség esetén: régebbi vagy Linux rendszerű virtuális gépek többnyire 1. generációsak, a Windows 11 mindig 2. generációs.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Ismeretlen belső vezérlőprogram – kiválasztva: {chosen}. generáció. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Ha a virtuális gép nem indul, törölje (a lemezt tartsa meg), és hozza létre újra a másik generációval.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>A forrás belső vezérlőprogramja: {firmware}, ehhez {suggested}. generáció illik; kiválasztva: {chosen}. generáció. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → {suggested}. generáció.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Windows vendégrendszer észlelve. Előbb a régi szoftverben el kell távolítani a következőt: {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions vagy VMware Tools}} – a Hyper-V alatt használhatatlanok, és zavarhatják az egeret és a grafikát. Az új virtuális hardver miatt előfordulhat, hogy a Windows rendszert újra aktiválni kell.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Windows vendégrendszer észlelve („{os}”). Előbb a régi szoftverben el kell távolítani a következőt: {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions vagy VMware Tools}} – a Hyper-V alatt használhatatlanok, és zavarhatják az egeret és a grafikát. Az új virtuális hardver miatt előfordulhat, hogy a Windows rendszert újra aktiválni kell.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Ha még lehetséges: indítsa el a virtuális gépet a régi szoftverben, távolítsa el az eszközöket, majd állítsa le.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux vendégrendszer észlelve. A biztonságos rendszerindítás a „Microsoft UEFI Certificate Authority” sablonnal van előre beállítva.} other {Linux vendégrendszer észlelve.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux vendégrendszer észlelve („{os}”). A biztonságos rendszerindítás a „Microsoft UEFI Certificate Authority” sablonnal van előre beállítva.} other {Linux vendégrendszer észlelve („{os}”).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>A vendég operációs rendszer ismeretlen. 2. generáció esetén a következő lépésben ellenőrizze a biztonságos rendszerindítás sablonját.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>A vendég operációs rendszer ismeretlen („{os}”). 2. generáció esetén a következő lépésben ellenőrizze a biztonságos rendszerindítás sablonját.</value>
+  </data>
+</root>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Δεν επιτρέπεται η πρόσβαση. Χρειάζεστε δικαιώματα διαχειριστή ή πρέπει να είστε μέλος της ομάδας «Διαχειριστές Hyper-V».</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Η λειτουργική μονάδα PowerShell του Hyper-V δεν είναι διαθέσιμη. Ελέγξτε αν είναι εγκατεστημένα τα «Εργαλεία διαχείρισης Hyper-V».</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Δεν είναι δυνατός ο τερματισμός λειτουργίας του λειτουργικού συστήματος επισκέπτη, επειδή η υπηρεσία ενοποίησης τερματισμού λειτουργίας δεν εκτελείται (π.χ. κατά την εγκατάσταση). Χρησιμοποιήστε αντί γι’ αυτό την «Απενεργοποίηση».</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Δεν υπάρχει αρκετή ελεύθερη μνήμη σε αυτόν τον υπολογιστή. Κλείστε άλλα προγράμματα ή εικονικές μηχανές ή μειώστε τη μνήμη της εικονικής μηχανής.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Το αντικείμενο δεν βρέθηκε. Ίσως έχει διαγραφεί ή μετονομαστεί στο μεταξύ.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Υπάρχει ήδη αρχείο ή αντικείμενο με αυτό το όνομα.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Αυτή η ενέργεια δεν είναι δυνατή στην τρέχουσα κατάσταση της εικονικής μηχανής.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Δεν επιτράπηκε στο Hyper-V η πρόσβαση σε ένα αρχείο ή φάκελο. Επιλέξτε μια θέση όπου ο λογαριασμός χρήστη σας έχει δικαίωμα εγγραφής (ή την προεπιλεγμένη θέση) ή εκκινήστε την εφαρμογή ως διαχειριστής. Οι λεπτομέρειες δείχνουν ποιο αρχείο επηρεάζεται.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Το Hyper-V αναφέρει: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Το Hyper-V δεν έδωσε αιτία.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Αρχείο καταγραφής συμβάντων Hyper-V (προειδοποιήσεις και σφάλματα από την έναρξη της ενέργειας):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Μήνυμα: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>Αναγνωριστικό σφάλματος: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Κατηγορία: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Εντολή: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Σύσταση: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Εξαιρέσεις:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Δεν ήταν δυνατή η εκκίνηση του ενσωματωμένου PowerShell.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο προσδιορισμός της διαδρομής της εφαρμογής.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η επανεκκίνηση της εφαρμογής ως διαχειριστής.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>Το «vmconnect.exe» δεν βρέθηκε. Ελέγξτε αν είναι εγκατεστημένα τα «Εργαλεία διαχείρισης Hyper-V».</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα της σύνδεσης με την εικονική μηχανή «{name}».</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση των πληροφοριών του κεντρικού υπολογιστή Hyper-V.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση των πληροφοριών του κεντρικού υπολογιστή Hyper-V. Το Hyper-V δεν επέστρεψε δεδομένα.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση της λίστας εικονικών μηχανών.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση των εικονικών μεταγωγέων.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση της εικονικής μηχανής.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο τερματισμός λειτουργίας της εικονικής μηχανής.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η απενεργοποίηση της εικονικής μηχανής.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η παύση της εικονικής μηχανής.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η συνέχιση της εικονικής μηχανής.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η δημιουργία της εικονικής μηχανής «{name}».</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο προσδιορισμός των σκληρών δίσκων της εικονικής μηχανής.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η διαγραφή της εικονικής μηχανής.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση των σημείων ελέγχου.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η δημιουργία του σημείου ελέγχου «{name}».</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εφαρμογή του σημείου ελέγχου.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η διαγραφή του σημείου ελέγχου.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η μετατροπή του «{file}» σε VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο έλεγχος της εξαγωγής Hyper-V.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Το Compare-VM δεν επέστρεψε αποτέλεσμα.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εισαγωγή της εικονικής μηχανής.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Η εικονική μηχανή δεν βρέθηκε. Ίσως έχει διαγραφεί στο μεταξύ.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Το σημείο ελέγχου δεν βρέθηκε. Ίσως έχει διαγραφεί στο μεταξύ.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Το αρχείο «{path}» υπάρχει ήδη.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Το Hyper-V δεν μπορεί να εισαγάγει την εικονική μηχανή με αυτόν τον τρόπο. Προβλήματα που αναφέρθηκαν:{issues}</value>
+  </data>
+</root>

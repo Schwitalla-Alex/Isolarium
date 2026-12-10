@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Prístup bol odmietnutý. Potrebujete práva správcu alebo musíte byť členom skupiny „Správcovia technológie Hyper-V“.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Modul Hyper-V pre PowerShell nie je k dispozícii. Skontrolujte, či sú nainštalované „Nástroje na správu technológie Hyper-V“.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Hosťovský operačný systém sa nedá ukončiť, pretože jeho integračná služba vypnutia nie je spustená (napríklad počas inštalácie). Namiesto toho použite „Vypnúť“.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>V tomto počítači nie je dostatok voľnej pamäte. Zatvorte iné programy alebo virtuálne počítače, prípadne znížte pamäť virtuálneho počítača.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Objekt sa nenašiel. Medzitým mohol byť odstránený alebo premenovaný.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Súbor alebo objekt s týmto názvom už existuje.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Táto akcia nie je v aktuálnom stave virtuálneho počítača možná.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V nedostal prístup k súboru alebo priečinku. Vyberte umiestnenie, kde má vaše používateľské konto prístup na zápis (alebo predvolené umiestnenie), prípadne spustite aplikáciu ako správca. Podrobnosti ukazujú, ktorého súboru sa to týka.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V hlási: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V neuviedol dôvod.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Denník udalostí Hyper-V (upozornenia a chyby od začiatku akcie):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Správa: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>ID chyby: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Kategória: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Príkaz: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Odporúčanie: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Výnimky:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Vstavaný PowerShell sa nepodarilo spustiť.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Cestu k aplikácii sa nepodarilo zistiť.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Aplikáciu sa nepodarilo reštartovať ako správca.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>Súbor „vmconnect.exe“ sa nenašiel. Skontrolujte, či sú nainštalované Nástroje na správu technológie Hyper-V.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Pripojenie k virtuálnemu počítaču „{name}“ sa nepodarilo otvoriť.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Informácie o hostiteľovi Hyper-V sa nepodarilo načítať.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Informácie o hostiteľovi Hyper-V sa nepodarilo načítať. Hyper-V nevrátil žiadne údaje.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Zoznam virtuálnych počítačov sa nepodarilo načítať.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Virtuálne prepínače sa nepodarilo načítať.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Virtuálny počítač sa nepodarilo spustiť.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Virtuálny počítač sa nepodarilo ukončiť.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Virtuálny počítač sa nepodarilo vypnúť.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Virtuálny počítač sa nepodarilo pozastaviť.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Činnosť virtuálneho počítača sa nepodarilo obnoviť.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Virtuálny počítač „{name}“ sa nepodarilo vytvoriť.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Pevné disky virtuálneho počítača sa nepodarilo zistiť.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Virtuálny počítač sa nepodarilo odstrániť.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Kontrolné body sa nepodarilo načítať.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Kontrolný bod „{name}“ sa nepodarilo vytvoriť.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Kontrolný bod sa nepodarilo použiť.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Kontrolný bod sa nepodarilo odstrániť.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Súbor „{file}“ sa nepodarilo skonvertovať na VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Export Hyper-V sa nepodarilo skontrolovať.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM nevrátil žiadny výsledok.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Virtuálny počítač sa nepodarilo importovať.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Virtuálny počítač sa nenašiel. Medzitým mohol byť odstránený.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Kontrolný bod sa nenašiel. Medzitým mohol byť odstránený.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Súbor „{path}“ už existuje.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V nemôže virtuálny počítač takto importovať. Nahlásené problémy:{issues}</value>
+  </data>
+</root>

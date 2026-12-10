@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(ingen etikett)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Virtuell enhet utan partition (t.ex. molnlagring) – markera inte.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows-enhet – markera.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>På en annan disk – markera inte.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI-systempartition – markera, annars startar inte den virtuella datorn.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows Recovery (WinRE) – markera.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Annan partition (t.ex. tillverkarens återställning) – behövs inte för den virtuella datorn, markera inte.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd tillgängligt</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) hittades inte.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Installera Sysinternals Suite med ”Installera Disk2vhd (winget)”, eller ladda ned Disk2vhd via ”Öppna nedladdningssidan” och ange det med ”Välj sökväg till Disk2vhd …”.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Signatur för Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Använd bara Disk2vhd från en betrodd källa (winget eller learn.microsoft.com) och ladda ned filen igen.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Administratörsbehörighet</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Appen körs redan med administratörsbehörighet.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Bara avbildningsprocessen startas med administratörsbehörighet – en UAC-fråga visas för detta.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Ditt konto är inte administratör. UAC-frågan ber om namn och lösenord för en administratör.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volymer för avbildningen</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Windows-enheten hittades inte.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Ingen EFI-systempartition hittades. En virtuell dator av generation 2 kan troligen inte starta från avbildningen.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Markera {include, plural, one {# volym} other {# volymer}}{exclude, plural, =0 {} one {, men inte den andra} other {, men inte de andra #}} – se listan. Disk2vhd frågar själv efter urvalet.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker på {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Inaktivera BitLocker och vänta tills enheten är helt dekrypterad. Disk2vhd stöder inte BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Av.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker är aktiverat.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker är pausat – men data är fortfarande krypterade.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Enheten krypteras.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Enheten dekrypteras.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Vänta tills dekrypteringen är klar.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Det gick inte att fastställa BitLocker-tillståndet.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Kontrollera själv (Kontrollpanelen › BitLocker-diskkryptering).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Målmapp</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Välj en målmapp.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Ange en fullständig sökväg (t.ex. E:\Avbildningar).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Målet är en mappad nätverksenhet. Avbildningsprocessen körs med administratörsbehörighet och kan inte se den här enhetsbokstaven.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Ange UNC-sökvägen i stället (\\Server\Resurs\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Den här mappen finns inte.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Filnamn</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Ange ett filnamn.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Filnamnet innehåller ogiltiga tecken.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Filnamnet måste sluta med ”.vhdx”.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Den här filen finns redan.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Välj ett annat namn.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Mål på en separat enhet</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Avbildningen skulle sparas på {drive}, den enhet som kopieras.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Använd hellre en annan enhet, t.ex. en extern hårddisk.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Målet ligger inte på {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Målets filsystem</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT kan lagra stora filer men har ingen journal – filen skadas lättare om processen avbryts.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Använd en NTFS-enhet om möjligt.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} tillåter bara filer upp till 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Använd en NTFS-enhet.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Nätverksresurs – filsystemet kan inte kontrolleras.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Okänt filsystem ”{fileSystem}”.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Ledigt utrymme på målet</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Ledigt på målet: {free}; behövs: {used} används, cirka {required} med reserv.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Välj ett mål med mer ledigt utrymme.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Ledigt: {free}; behövs: {used} används, cirka {required} med reserv.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Filen finns inte.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Filen är tom eller bara en länk (appalias) och kan inte kontrolleras. Ange sökvägen till den faktiska programfilen.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Filen har ingen giltig signatur ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Det gick inte att läsa signeringscertifikatet: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Filen är signerad, men inte av Microsoft (signerare: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Giltigt signerad av {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>ingen signatur finns</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>filen har ändrats efter signeringen</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>rotcertifikatet är inte betrott</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>certifikatet har upphört att gälla</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>certifikatet har återkallats</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>signeraren är uttryckligen inte betrodd</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>kod {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Det gick inte att öppna Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd startades inte eftersom programfilen inte är giltigt signerad av Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Det gick inte att starta Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Avbrutet. Den ofullständiga filen har tagits bort.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Avbrutet.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Hjälpprocessen avslutades oväntat (slutkod {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Det gick inte att begära avbrottet.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Det gick inte att starta avbildningsprocessen med administratörsbehörighet.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Filen hittades inte</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Nätverkssökvägen {location} kan inte nås</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Enhet {location} är inte ansluten</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Processen startades inte.</value>
+  </data>
+</root>

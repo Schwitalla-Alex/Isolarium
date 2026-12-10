@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(ingen etikett)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Virtuell stasjon uten partisjon (f.eks. skylagring) – ikke velg.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows-stasjon – velg.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>På en annen disk – ikke velg.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI-systempartisjon – velg, ellers starter ikke VM-en.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows-gjenoppretting (WinRE) – velg.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Annen partisjon (f.eks. produsentens gjenoppretting) – trengs ikke for VM-en, ikke velg.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd tilgjengelig</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Finner ikke Disk2vhd (Sysinternals).</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Installer Sysinternals Suite med «Installer Disk2vhd (winget)», eller last ned Disk2vhd via «Åpne nedlastingssiden» og angi programmet med «Velg Disk2vhd-bane …».</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Signatur for Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Bruk bare Disk2vhd fra en klarert kilde (winget eller learn.microsoft.com), og last ned filen på nytt.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Administratorrettigheter</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Appen kjører allerede med administratorrettigheter.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Bare avbildingsprosessen startes med administratorrettigheter – det vises en UAC-forespørsel for dette.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Kontoen din er ikke administrator. UAC-forespørselen ber om navnet og passordet til en administrator.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volumer for bildet</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Finner ikke Windows-stasjonen.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Fant ingen EFI-systempartisjon. En VM av generasjon 2 kan sannsynligvis ikke starte fra bildet.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Velg {include, plural, one {# volum} other {# volumer}}{exclude, plural, =0 {} one {, men ikke det andre} other {, men ikke de # andre}} – se listen. Disk2vhd ber selv om valget.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker på {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Slå av BitLocker og vent til stasjonen er helt dekryptert. Disk2vhd støtter ikke BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Av.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker er slått på.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker er midlertidig deaktivert – men dataene er fortsatt kryptert.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Stasjonen blir kryptert.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Stasjonen blir dekryptert.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Vent til dekrypteringen er fullført.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Kunne ikke fastslå BitLocker-tilstanden.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Kontroller selv (Kontrollpanel › BitLocker-stasjonskryptering).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Målmappe</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Velg en målmappe.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Angi en fullstendig bane (f.eks. E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Målet er en tilordnet nettverksstasjon. Avbildingsprosessen kjører med administratorrettigheter og kan ikke se denne stasjonsbokstaven.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Angi UNC-banen i stedet (\\Server\Share\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Denne mappen finnes ikke.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Filnavn</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Skriv inn et filnavn.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Filnavnet inneholder ugyldige tegn.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Filnavnet må slutte med «.vhdx».</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Denne filen finnes allerede.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Velg et annet navn.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Mål på en egen stasjon</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Bildet ville blitt lagret på {drive}, stasjonen som kopieres.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Bruk heller en annen stasjon, f.eks. en ekstern harddisk.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Målet er ikke på {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Filsystem på målet</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT kan lagre store filer, men har ingen journal – filen blir lettere skadet hvis prosessen avbrytes.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Bruk en NTFS-stasjon hvis mulig.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} tillater bare filer på opptil 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Bruk en NTFS-stasjon.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Delt nettverksressurs – filsystemet kan ikke kontrolleres.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Ukjent filsystem «{fileSystem}».</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Ledig plass på målet</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>{free} ledig på målet; trengs: {used} i bruk, ca. {required} med reserve.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Velg et mål med mer ledig plass.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} ledig; trengs: {used} i bruk, ca. {required} med reserve.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Filen finnes ikke.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Filen er tom eller bare en kobling (appalias) og kan ikke kontrolleres. Angi banen til selve programfilen.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Filen har ingen gyldig signatur ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Kunne ikke lese signeringssertifikatet: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Filen er signert, men ikke av Microsoft (signert av: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Gyldig signert av {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>ingen signatur</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>filen ble endret etter signering</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>rotsertifikatet er ikke klarert</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>sertifikatet er utløpt</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>sertifikatet er tilbakekalt</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>signerer er uttrykkelig ikke klarert</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>kode {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Kunne ikke åpne Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd ble ikke startet fordi programfilen ikke er gyldig signert av Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Kunne ikke starte Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Avbrutt. Den ufullstendige filen ble slettet.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Avbrutt.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Hjelpeprosessen ble avsluttet uventet (avslutningskode {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Kunne ikke be om avbrytelse.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Avbildingsprosessen kunne ikke startes med administratorrettigheter.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Finner ikke filen</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Nettverksbanen {location} er ikke tilgjengelig</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Stasjon {location} er ikke tilkoblet</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Prosessen ble ikke startet.</value>
+  </data>
+</root>

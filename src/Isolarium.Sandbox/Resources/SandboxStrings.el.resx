@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Το sandbox δεν μπορεί να ξεκινήσει, επειδή το Windows Sandbox δεν είναι εγκατεστημένο σε αυτόν τον υπολογιστή. Λύση: ενεργοποιήστε το «Windows Sandbox» στην επιλογή «Ενεργοποίηση ή απενεργοποίηση λειτουργιών των Windows».</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Δεν μπορεί να ξεκινήσει νέο sandbox, επειδή εκτελείται ήδη ένα Windows Sandbox και μπορεί να εκτελείται μόνο ένα κάθε φορά. Λύση: διακόψτε το sandbox που εκτελείται, π.χ. με τη «Διακοπή» στη γραμμή κατάστασης.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Μονάδα USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Μονάδα δικτύου {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Μονάδα CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Μονάδα δίσκου {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Κοινόχρηστος φάκελος «{path}»</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>κοινόχρηστος φάκελος «{path}»</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Δεν είναι δυνατή η χρήση κοινόχρηστων φακέλων, επειδή η κοινή χρήση φακέλων με το sandbox αποκλείεται από το τμήμα IT σας (πολιτική ομάδας). Λύση: καταργήστε όλους τους κοινόχρηστους φακέλους ή απευθυνθείτε στο τμήμα IT σας.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή η διαδρομή δεν είναι πλήρης. Λύση: επιλέξτε μια πλήρη διαδρομή, π.χ. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή αυτή η διαδρομή υπάρχει ήδη στη λίστα. Λύση: καταργήστε μία από τις δύο καταχωρήσεις.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: πιθανώς δεν είναι δυνατή η κοινή χρήση, επειδή πρόκειται για εικονική μονάδα δίσκου ενός προγράμματος (π.χ. Google Drive) – το Windows Sandbox συνήθως αρνείται την πρόσβαση σε αυτήν. Λύση: κάντε κοινή χρήση ενός φακέλου σε πραγματικό σκληρό δίσκο ή σε μονάδα USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# κοινόχρηστος φάκελος με πρόσβαση εγγραφής} other {# κοινόχρηστοι φάκελοι με πρόσβαση εγγραφής}}: τα προγράμματα στο sandbox μπορούν να αλλάξουν ή να διαγράψουν αρχεία εκεί. Λύση: αφήστε επιλεγμένη την «Πρόσβαση εγγραφής» μόνο όπου το sandbox χρειάζεται πραγματικά να γράφει.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή η μονάδα USB δεν είναι συνδεδεμένη. Λύση: συνδέστε τη μονάδα – ο έλεγχος εκτελείται τότε ξανά αυτόματα – ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή η μονάδα δικτύου {letter}: δεν είναι συνδεδεμένη. Λύση: συνδέστε τη μονάδα δικτύου στην Εξερεύνηση αρχείων ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή η μονάδα {letter}: δεν υπάρχει αυτή τη στιγμή. Λύση: συνδέστε τη μονάδα CD/DVD ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή η μονάδα {letter}: δεν υπάρχει σε αυτόν τον υπολογιστή. Λύση: συνδέστε τη μονάδα ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή η μονάδα δικτύου {letter}: δεν είναι συνδεδεμένη. Λύση: συνδέστε τη μονάδα δικτύου στην Εξερεύνηση αρχείων (π.χ. μέσω VPN) και, στη συνέχεια, επιλέξτε «Επανέλεγχος» – ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή δεν είναι δυνατός ο προσδιορισμός της διαδρομής διακομιστή της μονάδας δικτύου {letter}:. Λύση: προσθέστε τη διαδρομή διακομιστή (\\server\share) ως φάκελο αντί για το γράμμα μονάδας δίσκου.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή δεν υπάρχει δίσκος ή μέσο στη μονάδα {letter}:. Λύση: τοποθετήστε δίσκο ή μέσο ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή η διαδρομή δεν αποκρίνεται μέσα σε {seconds, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}. Λύση: ελέγξτε το δίκτυο ή το VPN και, στη συνέχεια, επιλέξτε «Επανέλεγχος» – ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή ο διακομιστής «{server}» δεν αποκρίνεται μέσα σε {seconds, plural, one {# δευτερόλεπτο} other {# δευτερόλεπτα}}. Λύση: ελέγξτε το δίκτυο ή το VPN και, στη συνέχεια, επιλέξτε «Επανέλεγχος» – ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: δεν είναι δυνατή η κοινή χρήση, επειδή το «{path}» δεν υπάρχει πλέον. Λύση: καταργήστε την καταχώρηση και επιλέξτε ξανά τον φάκελο.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Πρόσβαση εγγραφής ({what}): δεν είναι δυνατή, επειδή η εγγραφή σε κοινόχρηστους φακέλους αποκλείεται από το τμήμα IT σας (πολιτική ομάδας). Λύση: καταργήστε την επιλογή «Πρόσβαση εγγραφής».</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Πρόσβαση εγγραφής ({what}): δεν είναι δυνατή, επειδή το μέσο είναι μόνο για ανάγνωση (CD/DVD ή προστασία εγγραφής). Λύση: καταργήστε την επιλογή «Πρόσβαση εγγραφής» ή αφαιρέστε την προστασία εγγραφής από το μέσο.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Προσοχή, πρόσβαση εγγραφής ({what}): τα προγράμματα στο sandbox μπορούν τότε να αλλάξουν ή να διαγράψουν αρχεία στον διακομιστή με τα δικά σας δικαιώματα. Λύση: καταργήστε την επιλογή «Πρόσβαση εγγραφής», αν αρκεί η ανάγνωση.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Προσοχή, πρόσβαση εγγραφής ({what}): τα προγράμματα στο sandbox μπορούν τότε να αλλάξουν ή να διαγράψουν αρχεία στη μονάδα USB. Λύση: καταργήστε την επιλογή «Πρόσβαση εγγραφής», αν αρκεί η ανάγνωση.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Η πρόσβαση στο Internet δεν είναι δυνατή, επειδή αποκλείεται από το τμήμα IT σας (πολιτική ομάδας). Λύση: καταργήστε την επιλογή «Πρόσβαση στο Internet».</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Μνήμη {memory} MB: δεν είναι δυνατή, επειδή το sandbox χρειάζεται τουλάχιστον {minimum} MB. Λύση: πληκτρολογήστε τουλάχιστον {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Μνήμη {memory} MB: δεν είναι δυνατή, επειδή αυτός ο υπολογιστής έχει συνολικά μόνο {total}. Λύση: πληκτρολογήστε έως {maximum} MB, κατά προτίμηση πολύ λιγότερα.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Μνήμη {memory} MB: οριακή, επειδή αυτή τη στιγμή είναι ελεύθερα μόνο {free} – ο υπολογιστής και το sandbox μπορεί να γίνουν αργά. Λύση: πληκτρολογήστε λιγότερη μνήμη ή κλείστε προγράμματα.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: δεν είναι διαθέσιμο, επειδή αποκλείεται από το τμήμα IT σας (πολιτική ομάδας). Λύση: καταργήστε την επιλογή «{device}».</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Πρόχειρο</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Εκτυπωτής</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Μικρόφωνο</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Κάμερα</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Κάρτα γραφικών (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Το μικρόφωνο δεν είναι διαθέσιμο, επειδή δεν βρέθηκε μικρόφωνο σε αυτόν τον υπολογιστή. Λύση: συνδέστε ή ενεργοποιήστε ένα μικρόφωνο ή καταργήστε την επιλογή «Μικρόφωνο».</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Η κάμερα δεν είναι διαθέσιμη, επειδή δεν βρέθηκε κάμερα σε αυτόν τον υπολογιστή. Λύση: συνδέστε ή ενεργοποιήστε μια κάμερα ή καταργήστε την επιλογή «Κάμερα».</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Ο εκτυπωτής δεν είναι διαθέσιμος, επειδή δεν έχει ρυθμιστεί εκτυπωτής σε αυτόν τον υπολογιστή. Λύση: προσθέστε έναν εκτυπωτή στις Ρυθμίσεις των Windows ή καταργήστε την επιλογή «Εκτυπωτής».</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Η κάρτα γραφικών (vGPU) δεν είναι διαθέσιμη, επειδή η κάρτα γραφικών αυτού του υπολογιστή δεν μπορεί να χρησιμοποιηθεί από κοινού με εικονικές μηχανές. Λύση: καταργήστε την επιλογή «Κάρτα γραφικών (vGPU)» – το sandbox χρησιμοποιεί τότε απόδοση μέσω λογισμικού.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Η εντολή σύνδεσης δεν μπορεί να εκτελεστεί, επειδή το «{path}» δεν βρίσκεται σε κανέναν κοινόχρηστο φάκελο (αυτός ο φάκελος δεν υπάρχει στην επιφάνεια εργασίας του sandbox). Λύση: κάντε κοινή χρήση του φακέλου που περιέχει το αρχείο ή διορθώστε τη διαδρομή.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Η εντολή σύνδεσης δεν μπορεί να εκτελεστεί, επειδή το αρχείο «{path}» δεν υπάρχει στον κοινόχρηστο φάκελο. Λύση: διορθώστε τη διαδρομή στην εντολή σύνδεσης.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Η εντολή σύνδεσης δεν μπορεί να εκτελεστεί, επειδή το «{path}» είναι διαδρομή αυτού του υπολογιστή – στο sandbox είναι διαφορετική. Λύση: χρησιμοποιήστε το «{sandboxPath}».</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Η εντολή σύνδεσης δεν μπορεί να εκτελεστεί, επειδή το «{path}» δεν βρίσκεται σε κανέναν κοινόχρηστο φάκελο – το sandbox βλέπει μόνο τα δικά του αρχεία και τους κοινόχρηστους φακέλους. Λύση: κάντε κοινή χρήση του φακέλου που περιέχει το αρχείο και χρησιμοποιήστε τη διαδρομή στο sandbox ({desktop}\&lt;όνομα του κοινόχρηστου φακέλου&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Μορφή</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Εντολή σύνδεσης</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Άγνωστες καταχωρήσεις</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Ρυθμίσεις που δεν μεταφέρθηκαν</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Καταχωρήσεις</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Κοινόχρηστοι φάκελοι</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Πρόσβαση εγγραφής</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Λείπει η διαδρομή</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Η διαδρομή δεν είναι προσβάσιμη</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Το αρχείο δεν είναι έγκυρο XML (γραμμή {line}, στήλη {column}) και επομένως δεν μπορεί να χρησιμοποιηθεί.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Επιλέξτε άλλο αρχείο ή επιδιορθώστε το αρχείο σε ένα πρόγραμμα επεξεργασίας κειμένου.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Το αρχείο δεν είναι διαμόρφωση του Windows Sandbox (στοιχείο ανώτατου επιπέδου «{element}» αντί για «Configuration»).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Επιλέξτε άλλο αρχείο.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Έγκυρη διαμόρφωση του Windows Sandbox.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση των ρυθμίσεων: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Καμία εντολή σύνδεσης – τίποτα δεν εκτελείται αυτόματα μετά την εκκίνηση.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Μετά την εκκίνηση, το sandbox εκτελεί αυτόματα: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Ελέγξτε αν εμπιστεύεστε αυτή την εντολή. Μπορείτε να την αλλάξετε αργότερα στην «Επεξεργασία».</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>«{name}»</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>«{name}» με άγνωστη τιμή «{value}»</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>«MemoryInMB» με μη έγκυρη τιμή «{value}»</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>«{name}» μέσα σε «{parent}»</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Η εφαρμογή δεν αναγνωρίζει αυτές τις καταχωρήσεις: {entries}. Το Windows Sandbox τις αγνοεί ή αρνείται να ξεκινήσει.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Καταργούνται όταν επεξεργαστείτε και αποθηκεύσετε το προφίλ σε αυτή την εφαρμογή.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Το Windows Sandbox αναγνωρίζει τα εξής: {entries}, αλλά αυτή η εφαρμογή δεν τα υποστηρίζει. Το αρχείο αντιγράφεται αμετάβλητο, οπότε η ρύθμιση ισχύει προς το παρόν.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Η ρύθμιση καταργείται όταν επεξεργαστείτε και αποθηκεύσετε το προφίλ σε αυτή την εφαρμογή.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Όλες οι καταχωρήσεις είναι γνωστές.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Δεν υπάρχουν κοινόχρηστοι φάκελοι αυτού του υπολογιστή.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Ένας κοινόχρηστος φάκελος δεν έχει διαδρομή (HostFolder) και παραλείπεται.} other {# κοινόχρηστοι φάκελοι δεν έχουν διαδρομή (HostFolder) και παραλείπονται.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Το sandbox μπορεί να γράφει στο «{path}»: τα προγράμματα στο sandbox μπορούν να αλλάξουν και να διαγράψουν αρχεία εκεί.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Αν δεν είναι απαραίτητο, ορίστε το αργότερα ως μόνο για ανάγνωση στην «Επεξεργασία».</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Ένας κοινόχρηστος φάκελος, μόνο για ανάγνωση.} other {# κοινόχρηστοι φάκελοι, όλοι μόνο για ανάγνωση.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>Το «{path}» δεν υπάρχει σε αυτόν τον υπολογιστή. Χωρίς τη διαδρομή, το sandbox δεν ξεκινά.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>Το «{path}» δεν αποκρίνεται (π.χ. ο διακομιστής ή η μονάδα δικτύου δεν είναι προσβάσιμη).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Μπορεί να προσαρμοστεί αργότερα στην «Επεξεργασία».</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Εκτελείται ήδη ένα Windows Sandbox. Μπορεί να εκτελείται μόνο ένα κάθε φορά – διακόψτε πρώτα το sandbox που εκτελείται.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η υποβολή ερωτήματος για την κατάσταση του Windows Sandbox.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Το Windows Sandbox δεν είναι εγκατεστημένο σε αυτόν τον υπολογιστή. Μπορείτε να το ενεργοποιήσετε στην επιλογή «Ενεργοποίηση ή απενεργοποίηση λειτουργιών των Windows».</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Το Windows Sandbox ξεκίνησε, αλλά το αναγνωριστικό του είναι άγνωστο.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Χωρίς το wsb.exe, το παράθυρο του sandbox δεν μπορεί να ανοίξει ξανά.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα του παραθύρου του Windows Sandbox.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Χωρίς το wsb.exe, το sandbox μπορεί να διακοπεί μόνο από το δικό του παράθυρο.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η διακοπή του Windows Sandbox.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του Windows Sandbox, επειδή δεν επιτρέπεται η πρόσβασή του σε έναν κοινόχρηστο φάκελο (π.χ. σε εικονική μονάδα δίσκου όπως το Google Drive). Λύση: καταργήστε αυτόν τον κοινόχρηστο φάκελο.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του Windows Sandbox, επειδή δεν βρέθηκε ένας κοινόχρηστος φάκελος. Λύση: επιλέξτε «Επανέλεγχος» και διορθώστε τον κοινόχρηστο φάκελο που αναφέρθηκε.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του Windows Sandbox.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Πληκτρολογήστε ένα όνομα για το προφίλ.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Το όνομα είναι πολύ μεγάλο (έως {max} χαρακτήρες).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Το όνομα δεν πρέπει να περιέχει κανέναν από αυτούς τους χαρακτήρες: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Το προφίλ είναι κατεστραμμένο και δεν μπορεί να διαβαστεί.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Σκληρός δίσκος</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/αφαιρούμενη μονάδα</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Μονάδα δικτύου</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Εικονική μονάδα δίσκου</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Μονάδα δίσκου</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – κωδικός εξόδου {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Διαμόρφωση:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του «{file}».</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Μονάδα δικτύου} other {Μονάδα δίσκου}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Μονάδα δικτύου} other {Μονάδα δίσκου}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Κοινόχρηστο</value>
+  </data>
+</root>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Sandbox sa nedá spustiť, pretože Windows Sandbox nie je v tomto počítači nainštalovaný. Riešenie: zapnite „Windows Sandbox“ v okne „Zapnúť alebo vypnúť súčasti systému Windows“.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Nový sandbox sa nedá spustiť, pretože už je spustený Windows Sandbox a naraz môže bežať iba jeden. Riešenie: zastavte spustený sandbox, napr. pomocou „Zastaviť“ v stavovom riadku.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Jednotka USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Sieťová jednotka {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Jednotka CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Jednotka {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Zdieľaný priečinok „{path}“</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>zdieľaný priečinok „{path}“</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Zdieľané priečinky sa nedajú použiť, pretože zdieľanie priečinkov so sandboxom zablokovalo oddelenie IT (skupinová politika). Riešenie: odstráňte všetky zdieľané priečinky alebo sa obráťte na oddelenie IT.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože cesta nie je úplná. Riešenie: vyberte úplnú cestu, napr. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože táto cesta už je v zozname. Riešenie: odstráňte jednu z dvoch položiek.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} sa pravdepodobne nedá zdieľať, pretože ide o virtuálnu jednotku programu (napr. Google Drive) – Windows Sandbox k nej zvyčajne odmietne prístup. Riešenie: zdieľajte priečinok na skutočnom pevnom disku alebo na jednotke USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# zdieľaný priečinok s prístupom na zápis} few {# zdieľané priečinky s prístupom na zápis} many {# zdieľaného priečinka s prístupom na zápis} other {# zdieľaných priečinkov s prístupom na zápis}}: programy v sandboxe tam môžu meniť alebo odstraňovať súbory. Riešenie: nechajte „Prístup na zápis“ začiarknutý iba tam, kde sandbox naozaj potrebuje zapisovať.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože jednotka USB nie je pripojená. Riešenie: pripojte jednotku – kontrola sa potom spustí znova sama – alebo odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože sieťová jednotka {letter}: nie je pripojená. Riešenie: pripojte sieťovú jednotku v Prieskumníkovi alebo odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože jednotka {letter}: momentálne neexistuje. Riešenie: pripojte jednotku CD/DVD alebo odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože jednotka {letter}: v tomto počítači neexistuje. Riešenie: pripojte jednotku alebo odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože sieťová jednotka {letter}: nie je pripojená. Riešenie: pripojte sieťovú jednotku v Prieskumníkovi (napr. cez VPN) a potom zvoľte „Skontrolovať znova“ – alebo odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože cestu k serveru sieťovej jednotky {letter}: sa nepodarilo zistiť. Riešenie: namiesto písmena jednotky pridajte ako priečinok cestu k serveru (\\server\share).</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože v jednotke {letter}: nie je disk ani médium. Riešenie: vložte disk alebo médium, prípadne odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože cesta neodpovie do {seconds, plural, one {# sekundy} few {# sekúnd} many {# sekundy} other {# sekúnd}}. Riešenie: skontrolujte sieť alebo VPN a potom zvoľte „Skontrolovať znova“ – alebo odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože server „{server}“ neodpovie do {seconds, plural, one {# sekundy} few {# sekúnd} many {# sekundy} other {# sekúnd}}. Riešenie: skontrolujte sieť alebo VPN a potom zvoľte „Skontrolovať znova“ – alebo odstráňte položku.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} sa nedá zdieľať, pretože „{path}“ už neexistuje. Riešenie: odstráňte položku a vyberte priečinok znova.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Prístup na zápis ({what}) nie je možný, pretože zápis do zdieľaných priečinkov zablokovalo oddelenie IT (skupinová politika). Riešenie: zrušte začiarknutie „Prístup na zápis“.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Prístup na zápis ({what}) nie je možný, pretože médium sa dá iba čítať (CD/DVD alebo ochrana proti zápisu). Riešenie: zrušte začiarknutie „Prístup na zápis“ alebo odstráňte ochranu proti zápisu z média.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Pozor, prístup na zápis ({what}): programy v sandboxe potom môžu s vašimi oprávneniami meniť alebo odstraňovať súbory na serveri. Riešenie: zrušte začiarknutie „Prístup na zápis“, ak stačí čítanie.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Pozor, prístup na zápis ({what}): programy v sandboxe potom môžu meniť alebo odstraňovať súbory na jednotke USB. Riešenie: zrušte začiarknutie „Prístup na zápis“, ak stačí čítanie.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Prístup na internet nie je možný, pretože ho zablokovalo oddelenie IT (skupinová politika). Riešenie: zrušte začiarknutie „Prístup na internet“.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Pamäť {memory} MB nie je možná, pretože sandbox potrebuje aspoň {minimum} MB. Riešenie: zadajte aspoň {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Pamäť {memory} MB nie je možná, pretože tento počítač má celkom iba {total}. Riešenie: zadajte najviac {maximum} MB, radšej oveľa menej.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Pamäť {memory} MB je tesná, pretože momentálne je voľné iba {free} – počítač aj sandbox sa môžu spomaliť. Riešenie: zadajte menej pamäte alebo zatvorte programy.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} nie je k dispozícii, pretože to zablokovalo oddelenie IT (skupinová politika). Riešenie: zrušte začiarknutie „{device}“.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Schránka</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Tlačiareň</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofón</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafická karta (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofón nie je k dispozícii, pretože v tomto počítači sa nenašiel žiadny mikrofón. Riešenie: pripojte alebo zapnite mikrofón, prípadne zrušte začiarknutie „Mikrofón“.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera nie je k dispozícii, pretože v tomto počítači sa nenašla žiadna kamera. Riešenie: pripojte alebo zapnite kameru, prípadne zrušte začiarknutie „Kamera“.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Tlačiareň nie je k dispozícii, pretože v tomto počítači nie je nastavená žiadna tlačiareň. Riešenie: pridajte tlačiareň v Nastaveniach systému Windows alebo zrušte začiarknutie „Tlačiareň“.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafická karta (vGPU) nie je k dispozícii, pretože grafickú kartu tohto počítača nemožno zdieľať s virtuálnymi počítačmi. Riešenie: zrušte začiarknutie „Grafická karta (vGPU)“ – sandbox potom použije softvérové vykresľovanie.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Príkaz po prihlásení sa nedá spustiť, pretože „{path}“ nie je v žiadnom zdieľanom priečinku (tento priečinok na pracovnej ploche sandboxu neexistuje). Riešenie: zdieľajte priečinok, ktorý obsahuje súbor, alebo opravte cestu.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Príkaz po prihlásení sa nedá spustiť, pretože súbor „{path}“ v zdieľanom priečinku neexistuje. Riešenie: opravte cestu v príkaze po prihlásení.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Príkaz po prihlásení sa nedá spustiť, pretože „{path}“ je cesta v tomto počítači – v sandboxe je iná. Riešenie: použite „{sandboxPath}“.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Príkaz po prihlásení sa nedá spustiť, pretože „{path}“ nie je v žiadnom zdieľanom priečinku – sandbox vidí iba vlastné súbory a zdieľané priečinky. Riešenie: zdieľajte priečinok, ktorý obsahuje súbor, a použite cestu v sandboxe ({desktop}\&lt;názov zdieľaného priečinka&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Formát</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Príkaz po prihlásení</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Neznáme položky</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Neprevzaté nastavenia</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Položky</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Zdieľané priečinky</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Prístup na zápis</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Chýba cesta</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Cesta nie je dostupná</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Súbor nie je platný súbor XML (riadok {line}, stĺpec {column}), a preto sa nedá použiť.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Vyberte iný súbor alebo súbor opravte v textovom editore.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Súbor nie je konfigurácia Windows Sandbox (koreňový prvok „{element}“ namiesto „Configuration“).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Vyberte iný súbor.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Platná konfigurácia Windows Sandbox.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Nastavenia sa nedajú prečítať: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Žiadny príkaz po prihlásení – po spustení sa automaticky nič nespustí.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Po spustení sandbox automaticky vykoná: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Skontrolujte, či tomuto príkazu dôverujete. Neskôr ho môžete zmeniť v časti „Upraviť“.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}“</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}“ s neznámou hodnotou „{value}“</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB“ s neplatnou hodnotou „{value}“</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}“ v „{parent}“</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Aplikácia nepozná tieto položky: {entries}. Windows Sandbox ich ignoruje alebo sa odmietne spustiť.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Odstránia sa, keď profil v tejto aplikácii upravíte a uložíte.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox pozná položky {entries}, ale táto aplikácia ich nepodporuje. Súbor sa skopíruje bez zmeny, takže nastavenie zatiaľ platí.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Nastavenie sa odstráni, keď profil v tejto aplikácii upravíte a uložíte.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Všetky položky sú známe.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Nie sú zdieľané žiadne priečinky tohto počítača.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Jeden zdieľaný priečinok nemá cestu (HostFolder) a preskočí sa.} few {# zdieľané priečinky nemajú cestu (HostFolder) a preskočia sa.} many {# zdieľaného priečinka nemá cestu (HostFolder) a preskočí sa.} other {# zdieľaných priečinkov nemá cestu (HostFolder) a preskočí sa.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Sandbox môže zapisovať do „{path}“: programy v sandboxe tam môžu meniť a odstraňovať súbory.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Ak to nie je potrebné, neskôr to v časti „Upraviť“ nastavte na iba na čítanie.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Jeden zdieľaný priečinok, iba na čítanie.} few {# zdieľané priečinky, všetky iba na čítanie.} many {# zdieľaného priečinka, všetky iba na čítanie.} other {# zdieľaných priečinkov, všetky iba na čítanie.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>„{path}“ v tomto počítači neexistuje. Bez tejto cesty sa sandbox nespustí.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>„{path}“ neodpovedá (napr. server alebo sieťová jednotka nie je dostupná).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Dá sa neskôr upraviť v časti „Upraviť“.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Windows Sandbox už je spustený. Naraz môže bežať iba jeden – najprv zastavte spustený sandbox.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Stav Windows Sandbox sa nepodarilo zistiť.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandbox nie je v tomto počítači nainštalovaný. Môžete ho zapnúť v okne „Zapnúť alebo vypnúť súčasti systému Windows“.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox sa spustil, ale jeho ID nie je známe.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Bez súboru wsb.exe sa okno sandboxu nedá znova otvoriť.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Okno Windows Sandbox sa nepodarilo otvoriť.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Bez súboru wsb.exe sa sandbox dá zastaviť iba z jeho vlastného okna.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandbox sa nepodarilo zastaviť.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandbox sa nepodarilo spustiť, pretože nemá povolený prístup k zdieľanému priečinku (napr. k virtuálnej jednotke, ako je Google Drive). Riešenie: odstráňte tento zdieľaný priečinok.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandbox sa nepodarilo spustiť, pretože sa nenašiel zdieľaný priečinok. Riešenie: zvoľte „Skontrolovať znova“ a opravte nahlásený zdieľaný priečinok.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandbox sa nepodarilo spustiť.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Zadajte názov profilu.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Názov je príliš dlhý (najviac {max} znakov).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Názov nesmie obsahovať žiadny z týchto znakov: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profil je poškodený a nedá sa prečítať.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Pevný disk</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/vymeniteľná jednotka</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Sieťová jednotka</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtuálna jednotka</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Jednotka</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – ukončovací kód {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfigurácia:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Súbor „{file}“ sa nepodarilo spustiť.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Sieťová jednotka} other {Jednotka}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Sieťová jednotka} other {Jednotka}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Zdieľané</value>
+  </data>
+</root>

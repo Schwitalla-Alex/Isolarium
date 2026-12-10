@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(fără etichetă)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Unitate virtuală fără partiție (de ex. stocare în cloud) – nu selectați.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Unitatea Windows – selectați.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Pe alt disc – nu selectați.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Partiție de sistem EFI – selectați, altfel mașina virtuală nu va porni.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Recuperare Windows (WinRE) – selectați.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Altă partiție (de ex. recuperarea producătorului) – nu este necesară pentru mașina virtuală, nu selectați.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd disponibil</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) nu a fost găsit.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Instalați Sysinternals Suite cu „Instalare Disk2vhd (winget)” sau descărcați Disk2vhd prin „Deschidere pagină de descărcare” și specificați-l cu „Alegere cale Disk2vhd …”.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Semnătura Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Utilizați Disk2vhd doar dintr-o sursă de încredere (winget sau learn.microsoft.com) și descărcați din nou fișierul.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Drepturi de administrator</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Aplicația rulează deja cu drepturi de administrator.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Doar procesul de creare a imaginii este pornit cu drepturi de administrator – pentru aceasta apare o solicitare UAC.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Contul dvs. nu este de administrator. Solicitarea UAC cere numele și parola unui administrator.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volume pentru imagine</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Unitatea Windows nu a fost găsită.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Nu s-a găsit nicio partiție de sistem EFI. Probabil, o mașină virtuală de generația 2 nu poate porni din imagine.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Selectați {include, plural, one {# volum} few {# volume} other {# de volume}}{exclude, plural, =0 {} one {, dar nu și pe celălalt} few {, dar nu și pe celelalte #} other {, dar nu și pe celelalte #}} – vedeți lista. Disk2vhd solicită singur selecția.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker pe {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Dezactivați BitLocker și așteptați până când unitatea este decriptată complet. Disk2vhd nu acceptă BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Dezactivat.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker este activat.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker este suspendat – dar datele sunt în continuare criptate.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Unitatea se criptează.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Unitatea se decriptează.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Așteptați până la finalizarea decriptării.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Starea BitLocker nu a putut fi determinată.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Verificați singur (Panou de control › Criptare unitate BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Folder de destinație</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Alegeți un folder de destinație.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Introduceți o cale completă (de ex. E:\Imagini).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Destinația este o unitate de rețea mapată. Procesul de creare a imaginii rulează cu drepturi de administrator și nu vede această literă de unitate.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Introduceți în schimb calea UNC (\\Server\Partajare\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Acest folder nu există.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Nume fișier</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Introduceți un nume de fișier.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Numele fișierului conține caractere nevalide.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Numele fișierului trebuie să se termine cu „.vhdx”.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Acest fișier există deja.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Alegeți alt nume.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Destinație pe o unitate separată</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Imaginea ar fi salvată pe {drive}, unitatea care se copiază.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Mai bine utilizați altă unitate, de ex. un hard disk extern.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Destinația nu este pe {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Sistemul de fișiere al destinației</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT poate stoca fișiere mari, dar nu are jurnal – fișierul se deteriorează mai ușor dacă procesul este întrerupt.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Utilizați o unitate NTFS, dacă este posibil.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} permite doar fișiere de până la 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Utilizați o unitate NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Partajare de rețea – sistemul de fișiere nu poate fi verificat.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Sistem de fișiere necunoscut „{fileSystem}”.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Spațiu liber la destinație</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Liber la destinație: {free}; necesar: {used} utilizat, cca {required} cu rezervă.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Alegeți o destinație cu mai mult spațiu liber.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Liber: {free}; necesar: {used} utilizat, cca {required} cu rezervă.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Fișierul nu există.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Fișierul este gol sau doar un link (alias de aplicație) și nu poate fi verificat. Specificați calea fișierului de program propriu-zis.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Fișierul nu are o semnătură validă ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Certificatul de semnare nu a putut fi citit: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Fișierul este semnat, dar nu de Microsoft (semnatar: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Semnat valid de {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>nu există nicio semnătură</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>fișierul a fost modificat după semnare</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>certificatul rădăcină nu este de încredere</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>certificatul a expirat</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>certificatul a fost revocat</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>semnatarul este marcat explicit ca nefiind de încredere</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>cod {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd nu a putut fi deschis: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd nu a fost pornit, deoarece fișierul de program nu este semnat valid de Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd nu a putut fi pornit: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Anulat. Fișierul incomplet a fost șters.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Anulat.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Procesul auxiliar s-a încheiat neașteptat (cod de ieșire {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Anularea nu a putut fi solicitată.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Procesul de creare a imaginii nu a putut fi pornit cu drepturi de administrator.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Fișierul nu a fost găsit</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Calea de rețea {location} nu este accesibilă</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Unitatea {location} nu este conectată</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Procesul nu a fost pornit.</value>
+  </data>
+</root>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Käyttö estetty. Tarvitset järjestelmänvalvojan oikeudet tai jäsenyyden ryhmässä ”Hyper-V-järjestelmänvalvojat”.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Hyper-V:n PowerShell-moduuli ei ole käytettävissä. Tarkista, ovatko ”Hyper-V:n hallintatyökalut” asennettu.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Vieraskäyttöjärjestelmää ei voi sammuttaa, koska sen sammutuksen integrointipalvelu ei ole käynnissä (esimerkiksi asennuksen aikana). Käytä sen sijaan toimintoa ”Katkaise virta”.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Tässä tietokoneessa ei ole tarpeeksi vapaata muistia. Sulje muita ohjelmia tai virtuaalikoneita tai pienennä virtuaalikoneen muistia.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Objektia ei löytynyt. Se on ehkä poistettu tai nimetty uudelleen sillä välin.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Samanniminen tiedosto tai objekti on jo olemassa.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Tämä toiminto ei ole mahdollinen virtuaalikoneen nykyisessä tilassa.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V:ltä evättiin tiedoston tai kansion käyttö. Valitse sijainti, johon käyttäjätililläsi on kirjoitusoikeus (tai oletussijainti), tai käynnistä sovellus järjestelmänvalvojana. Tiedoista näet, mitä tiedostoa asia koskee.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V ilmoittaa: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V ei ilmoittanut syytä.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Hyper-V:n tapahtumaloki (varoitukset ja virheet toiminnon alkamisen jälkeen):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Viesti: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>Virhetunnus: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Luokka: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Komento: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Suositus: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Poikkeukset:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Sisäistä PowerShelliä ei voitu käynnistää.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Sovelluksen polkua ei voitu määrittää.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Sovellusta ei voitu käynnistää uudelleen järjestelmänvalvojana.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>Tiedostoa ”vmconnect.exe” ei löytynyt. Tarkista, ovatko Hyper-V:n hallintatyökalut asennettu.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Yhteyttä virtuaalikoneeseen ”{name}” ei voitu avata.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Hyper-V-isännän tietoja ei voitu lukea.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Hyper-V-isännän tietoja ei voitu lukea. Hyper-V ei palauttanut tietoja.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Virtuaalikoneiden luetteloa ei voitu lukea.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Virtuaalikytkimiä ei voitu lukea.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Virtuaalikonetta ei voitu käynnistää.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Virtuaalikonetta ei voitu sammuttaa.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Virtuaalikoneen virtaa ei voitu katkaista.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Virtuaalikonetta ei voitu keskeyttää.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Virtuaalikonetta ei voitu jatkaa.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Virtuaalikonetta ”{name}” ei voitu luoda.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Virtuaalikoneen kiintolevyjä ei voitu määrittää.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Virtuaalikonetta ei voitu poistaa.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Tarkistuspisteitä ei voitu lukea.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Tarkistuspistettä ”{name}” ei voitu luoda.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Tarkistuspistettä ei voitu ottaa käyttöön.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Tarkistuspistettä ei voitu poistaa.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Tiedostoa ”{file}” ei voitu muuntaa VHDX-muotoon.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Hyper-V-vientiä ei voitu tarkistaa.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM ei palauttanut tulosta.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Virtuaalikonetta ei voitu tuoda.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Virtuaalikonetta ei löytynyt. Se on ehkä poistettu sillä välin.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Tarkistuspistettä ei löytynyt. Se on ehkä poistettu sillä välin.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Tiedosto ”{path}” on jo olemassa.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V ei voi tuoda virtuaalikonetta tällaisenaan. Ilmoitetut ongelmat:{issues}</value>
+  </data>
+</root>

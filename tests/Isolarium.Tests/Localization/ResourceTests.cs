@@ -22,8 +22,12 @@ public class ResourceTests
     private static readonly Regex FormatCall = new(@"\bLoc\.Format\(", RegexOptions.Compiled);
     private static readonly Regex TupleName = new(@"^\(\s*""(\w+)""\s*,", RegexOptions.Compiled);
     private static readonly double[] SampleNumbers = [0, 1, 2, 3, 4, 5, 6, 11, 12, 21, 22, 100, 101, 1000000, 1.5];
-    // Vollständig übersetzt (fehlende Schlüssel = Fehler): Englisch und Welle 1. Spätere Sprachen dürfen Lücken haben (Englisch als Rückfall).
-    private static readonly string[] CompleteLanguages = ["en", "fr", "es", "it", "pt", "nl", "pl"];
+    // Vollständig übersetzt (fehlende Schlüssel = Fehler): Englisch, Welle 1 und 2. Spätere Sprachen dürfen Lücken haben (Englisch als Rückfall).
+    private static readonly string[] CompleteLanguages =
+    [
+        "en", "fr", "es", "it", "pt", "nl", "pl",
+        "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "el", "bg", "hr", "sl", "uk", "ru",
+    ];
     private static readonly string[] PluralKeywords = ["zero", "one", "two", "few", "many", "other"];
     private const string NeutralLanguage = "de";
 

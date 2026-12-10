@@ -679,10 +679,32 @@ Weitere Stellen:
   Hinweis); per `ItemsSource` ließen sich die zwei Arten von Einträgen nicht mischen. Der Hinweis steht in einem
   `TextBlock` als Header, damit er umbricht und ein „_“ nicht als Tastenkürzel gilt.
 - Die Erkennung des Standard-Startbefehls der Sandbox und die Ordnernamen gelten automatisch für die neuen Sprachen
-  (Satellitenordner); der Test nimmt jetzt Schwedisch („Enhet D“) als Beispiel einer unbekannten Sprache.
+  (Satellitenordner); der Test nimmt als Beispiel einer unbekannten Sprache seit Welle 2 Türkisch („Sürücü D“).
 - Fluent-RadioButtons haben eine Mindestbreite aus der Vorlage; lange Beschriftungen (polnisch „Maszyny wirtualne“)
   ragten darüber hinaus und berührten den nächsten Knopf. Waagrechte Reihen von RadioButtons setzen `MinWidth="0"` und
   einen festen Abstand (Filter der Übersicht).
 - Oberflächenprüfung in fr und pl (UI Automation, alle Dialoge wie in Punkt 7): keine abgeschnittenen Texte, keine
   deutschen oder unübersetzten englischen Reste; einziger Befund war die Filterzeile (behoben). Das Prüfskript meldet
   für weitere Sprachen deutsche Reste und Texte, die wörtlich einem mehrwörtigen englischen Text entsprechen.
+
+## Welle 2: übrige europäische Sprachen (wie StudyScope)
+
+- sv, da, nb, fi, cs, sk, hu, ro, el, bg, hr, sl, uk, ru – Umfang wie Welle 2 von StudyScope. Je Sprache Glossar
+  (`docs/i18n-glossar/<sprache>.md`, Grundregeln aus StudyScope an Isolarium angepasst) und Review-Liste
+  `docs/i18n-review-welle-2-<sprache>.csv` (nur lokal; Schwerpunkt: Namen von Windows-Gruppen, -Features und -Dialogen
+  sowie Hyper-V-Begriffe, die ohne lokalisiertes Windows nicht sicher sind).
+- Die resx entstehen nicht von Hand: Übersetzungen als JSON (Schlüssel → Text), ein Skript setzt sie in eine Kopie der
+  englischen resx ein (gleiche Reihenfolge, Kommentare und Zeilenenden; meldet fehlende, unbekannte und wortgleich
+  englische Texte). So bleibt die Datei byte-gleich zur englischen Struktur, und kein Schlüssel kann verloren gehen.
+- `ResourceTests.CompleteLanguages` verlangt auch für Welle 2 jeden Schlüssel. Die Mehrzahlprüfung greift für die
+  neuen Kategorien (cs/sk/uk/ru `one/few/many/other`, ro/hr `one/few/other`, sl mit `two`) – gegengeprüft mit einer
+  absichtlich falschen Kategorie.
+- Sprachen weichen bewusst in Anrede und Knopfform voneinander ab, jeweils wie im lokalisierten Windows (z. B. hr, cs,
+  sk, ro, uk, ru, bg, el höflich; Knöpfe als Infinitiv, Imperativ oder Substantiv) – festgehalten im jeweiligen Glossar.
+  Einheitlich bleiben „ …“, MB/GB und „VM“ (auch in Kyrillisch und Griechisch).
+- Tastenkürzel in el, bg, uk, ru liegen auf Buchstaben der eigenen Schrift („_Νέο“) – mit lateinischer Tastatur nicht
+  erreichbar, wie in den lokalisierten Windows-Menüs.
+- Oberflächenprüfung in den zwei längsten Sprachen: Griechisch (121 % der englischen Textlänge) und Ungarisch (114 %).
+  Keine abgeschnittenen Texte, keine deutschen oder englischen Reste; Aktionsleiste bei 1280 und 960 px einzeilig (auch
+  ru). Das Prüfskript hielt ungarische Texte wegen ö/ü zunächst für deutsch – für Sprachen mit eigenen Umlauten prüft es
+  jetzt nur deutsche Wörter.

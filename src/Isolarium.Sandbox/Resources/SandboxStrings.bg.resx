@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Пясъчникът не може да стартира, защото функцията Windows Sandbox не е инсталирана на този компютър. Решение: включете „Windows Sandbox“ в „Включване или изключване на функции на Windows“.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Нов пясъчник не може да стартира, защото вече работи Windows Sandbox, а едновременно може да работи само един. Решение: спрете работещия пясъчник, напр. със „Спри“ в лентата на състоянието.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB устройство {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Мрежово устройство {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD устройство {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Устройство {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Споделената папка „{path}“</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>споделената папка „{path}“</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Не могат да се използват споделени папки, защото споделянето на папки с пясъчника е блокирано от ИТ отдела (групова политика). Решение: премахнете всички споделени папки или се обърнете към ИТ отдела.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото пътят не е пълен. Решение: изберете пълен път, напр. D:\Данни.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото този път вече е в списъка. Решение: премахнете един от двата записа.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: вероятно не може да се сподели, защото е виртуално устройство на програма (напр. Google Drive) – Windows Sandbox обикновено отказва достъп до него. Решение: споделете папка на истински твърд диск или USB устройство.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# споделена папка с достъп за запис} other {# споделени папки с достъп за запис}}: програмите в пясъчника могат да променят или изтриват файлове там. Решение: оставете отметката „Достъп за запис“ само там, където пясъчникът наистина трябва да записва.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото USB устройството не е включено. Решение: включете устройството – проверката ще се изпълни отново сама – или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото мрежовото устройство {letter}: не е свързано. Решение: свържете мрежовото устройство във Файлов мениджър или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото устройство {letter}: в момента не съществува. Решение: свържете CD/DVD устройството или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото устройство {letter}: не съществува на този компютър. Решение: свържете устройството или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото мрежовото устройство {letter}: не е свързано. Решение: свържете мрежовото устройство във Файлов мениджър (напр. чрез VPN) и след това изберете „Провери отново“ – или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото пътят до сървъра на мрежовото устройство {letter}: не може да бъде определен. Решение: добавете пътя до сървъра (\\сървър\споделяне) като папка вместо буквата на устройството.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото в устройство {letter}: няма диск или носител. Решение: поставете диск или носител или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото пътят не отговаря в рамките на {seconds, plural, one {# секунда} other {# секунди}}. Решение: проверете мрежата или VPN и след това изберете „Провери отново“ – или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото сървърът „{server}“ не отговаря в рамките на {seconds, plural, one {# секунда} other {# секунди}}. Решение: проверете мрежата или VPN и след това изберете „Провери отново“ – или премахнете записа.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: не може да се сподели, защото „{path}“ вече не съществува. Решение: премахнете записа и изберете папката отново.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Достъпът за запис ({what}) не е възможен, защото записването в споделени папки е блокирано от ИТ отдела (групова политика). Решение: махнете отметката „Достъп за запис“.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Достъпът за запис ({what}) не е възможен, защото носителят може само да се чете (CD/DVD или защита от запис). Решение: махнете отметката „Достъп за запис“ или премахнете защитата от запис на носителя.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Внимание, достъп за запис ({what}): програмите в пясъчника могат тогава да променят или изтриват файлове на сървъра с вашите права. Решение: махнете отметката „Достъп за запис“, ако четенето е достатъчно.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Внимание, достъп за запис ({what}): програмите в пясъчника могат тогава да променят или изтриват файлове на USB устройството. Решение: махнете отметката „Достъп за запис“, ако четенето е достатъчно.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Достъпът до интернет не е възможен, защото е блокиран от ИТ отдела (групова политика). Решение: махнете отметката „Достъп до интернет“.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Памет от {memory} MB не е възможна, защото пясъчникът се нуждае от поне {minimum} MB. Решение: въведете поне {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Памет от {memory} MB не е възможна, защото този компютър има общо само {total}. Решение: въведете най-много {maximum} MB, за предпочитане много по-малко.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Памет от {memory} MB е на границата, защото в момента са свободни само {free} – компютърът и пясъчникът може да станат бавни. Решение: въведете по-малко памет или затворете програми.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: не е налично, защото е блокирано от ИТ отдела (групова политика). Решение: махнете отметката „{device}“.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Клипборд</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Принтер</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Графична карта (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Микрофонът не е наличен, защото на този компютър не е намерен микрофон. Решение: свържете или включете микрофон или махнете отметката „Микрофон“.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Камерата не е налична, защото на този компютър не е намерена камера. Решение: свържете или включете камера или махнете отметката „Камера“.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Принтерът не е наличен, защото на този компютър не е настроен принтер. Решение: добавете принтер в настройките на Windows или махнете отметката „Принтер“.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Графичната карта (vGPU) не е налична, защото графичната карта на този компютър не може да се споделя с виртуални машини. Решение: махнете отметката „Графична карта (vGPU)“ – пясъчникът тогава използва софтуерно изобразяване.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Командата при влизане не може да се изпълни, защото „{path}“ не е в нито една споделена папка (тази папка не съществува на работния плот на пясъчника). Решение: споделете папката, която съдържа файла, или коригирайте пътя.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Командата при влизане не може да се изпълни, защото файлът „{path}“ не съществува в споделената папка. Решение: коригирайте пътя в командата при влизане.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Командата при влизане не може да се изпълни, защото „{path}“ е път на този компютър – в пясъчника той е различен. Решение: използвайте „{sandboxPath}“.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Командата при влизане не може да се изпълни, защото „{path}“ не е в нито една споделена папка – пясъчникът вижда само собствените си файлове и споделените папки. Решение: споделете папката, която съдържа файла, и използвайте пътя в пясъчника ({desktop}\&lt;име на споделената папка&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Команда при влизане</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Неизвестни записи</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Непренесени настройки</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Записи</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Споделени папки</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Достъп за запис</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Липсва път</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Пътят не е достъпен</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Файлът не е валиден XML (ред {line}, колона {column}) и затова не може да бъде използван.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Изберете друг файл или поправете файла в текстов редактор.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Файлът не е конфигурация на Windows Sandbox (елемент от най-горно ниво „{element}“ вместо „Configuration“).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Изберете друг файл.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Валидна конфигурация на Windows Sandbox.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Настройките не могат да бъдат прочетени: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Няма команда при влизане – след стартирането нищо не се изпълнява автоматично.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>След стартирането пясъчникът автоматично изпълнява: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Проверете дали имате доверие на тази команда. Можете да я промените по-късно чрез „Редактирай“.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}“</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}“ с неизвестна стойност „{value}“</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB“ с невалидна стойност „{value}“</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}“ в „{parent}“</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Приложението не познава тези записи: {entries}. Windows Sandbox ги пренебрегва или отказва да стартира.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Те се премахват, когато редактирате и запишете профила в това приложение.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox познава {entries}, но това приложение не го поддържа. Файлът се копира непроменен, така че засега настройката действа.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Настройката се премахва, когато редактирате и запишете профила в това приложение.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Всички записи са известни.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Няма споделени папки от този компютър.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Една споделена папка няма път (HostFolder) и се пропуска.} other {# споделени папки нямат път (HostFolder) и се пропускат.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Пясъчникът може да записва в „{path}“: програмите в пясъчника могат да променят и изтриват файлове там.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Ако това не е необходимо, задайте по-късно „само за четене“ чрез „Редактирай“.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Една споделена папка, само за четене.} other {# споделени папки, всички само за четене.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>„{path}“ не съществува на този компютър. Без този път пясъчникът не стартира.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>„{path}“ не отговаря (напр. сървърът или мрежовото устройство не е достъпно).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Може да се коригира по-късно чрез „Редактирай“.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Вече работи Windows Sandbox. Едновременно може да работи само един пясъчник – първо спрете работещия.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Състоянието на Windows Sandbox не можа да бъде получено.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Функцията Windows Sandbox не е инсталирана на този компютър. Можете да я включите в „Включване или изключване на функции на Windows“.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox е стартиран, но идентификаторът му е неизвестен.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Без wsb.exe прозорецът на пясъчника не може да бъде отворен отново.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Прозорецът на Windows Sandbox не можа да бъде отворен.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Без wsb.exe пясъчникът може да бъде спрян само от собствения му прозорец.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandbox не можа да бъде спрян.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandbox не можа да бъде стартиран, защото няма право на достъп до споделена папка (напр. виртуално устройство като Google Drive). Решение: премахнете тази споделена папка.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandbox не можа да бъде стартиран, защото споделена папка не е намерена. Решение: изберете „Провери отново“ и коригирайте посочената споделена папка.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandbox не можа да бъде стартиран.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Въведете име за профила.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Името е твърде дълго (най-много {max} знака).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Името не трябва да съдържа нито един от тези знаци: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Профилът е повреден и не може да бъде прочетен.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Твърд диск</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/преносимо устройство</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Мрежово устройство</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Виртуално устройство</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – код на изход {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Конфигурация:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>„{file}“ не можа да бъде стартиран.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Мрежово устройство} other {Устройство}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Мрежово устройство} other {Устройство}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Споделено</value>
+  </data>
+</root>

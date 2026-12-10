@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Adgang nægtet. Du skal have administratorrettigheder eller være medlem af gruppen »Hyper-V-administratorer«.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>PowerShell-modulet til Hyper-V er ikke tilgængeligt. Kontrollér, om »Hyper-V-administrationsværktøjer« er installeret.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Gæsteoperativsystemet kan ikke lukkes, fordi dets integrationstjeneste til lukning ikke kører (f.eks. under installationen). Brug »Sluk« i stedet.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Der er ikke nok ledig hukommelse på denne computer. Luk andre programmer eller VM’er, eller reducer VM’ens hukommelse.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Objektet blev ikke fundet. Det er muligvis blevet slettet eller omdøbt i mellemtiden.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Der findes allerede en fil eller et objekt med dette navn.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Denne handling er ikke mulig i VM’ens aktuelle tilstand.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V blev nægtet adgang til en fil eller mappe. Vælg en placering, hvor din brugerkonto har skriveadgang (eller standardplaceringen), eller start appen som administrator. Detaljerne viser, hvilken fil der er berørt.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V melder: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V angav ingen årsag.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Hyper-V-hændelseslog (advarsler og fejl siden handlingen startede):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Meddelelse: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>Fejl-id: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Kategori: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Kommando: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Anbefaling: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Undtagelser:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Den indbyggede PowerShell kunne ikke startes.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Programmets sti kunne ikke bestemmes.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Programmet kunne ikke genstartes som administrator.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>»vmconnect.exe« blev ikke fundet. Kontrollér, om Hyper-V-administrationsværktøjerne er installeret.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Forbindelsen til VM’en »{name}« kunne ikke åbnes.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Oplysningerne om Hyper-V-værten kunne ikke læses.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Oplysningerne om Hyper-V-værten kunne ikke læses. Hyper-V returnerede ingen data.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Listen over virtuelle maskiner kunne ikke læses.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>De virtuelle switches kunne ikke læses.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>VM’en kunne ikke startes.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>VM’en kunne ikke lukkes.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>VM’en kunne ikke slukkes.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>VM’en kunne ikke sættes på pause.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>VM’en kunne ikke genoptages.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>VM’en »{name}« kunne ikke oprettes.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>VM’ens harddiske kunne ikke bestemmes.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>VM’en kunne ikke slettes.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Kontrolpunkterne kunne ikke læses.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Kontrolpunktet »{name}« kunne ikke oprettes.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Kontrolpunktet kunne ikke anvendes.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Kontrolpunktet kunne ikke slettes.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>»{file}« kunne ikke konverteres til VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Hyper-V-eksporten kunne ikke kontrolleres.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM returnerede intet resultat.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>VM’en kunne ikke importeres.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Den virtuelle maskine blev ikke fundet. Den er muligvis blevet slettet i mellemtiden.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Kontrolpunktet blev ikke fundet. Det er muligvis blevet slettet i mellemtiden.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Filen »{path}« findes allerede.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V kan ikke importere den virtuelle maskine på denne måde. Rapporterede problemer:{issues}</value>
+  </data>
+</root>

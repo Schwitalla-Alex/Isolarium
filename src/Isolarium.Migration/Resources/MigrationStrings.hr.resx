@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>„{file}“ ne sadrži VirtualBox stroj.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Priključeni disk ({uuid}) nije naveden u ovoj konfiguraciji (vjerojatno je u globalnom registru medija programa VirtualBox) i neće se preuzeti.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Virtualni stroj ima # snimku.} few {Virtualni stroj ima # snimke.} other {Virtualni stroj ima # snimaka.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>Datoteka „{file}“ je oštećena i ne može se pročitati.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>„{file}“ ne sadrži virtualni stroj (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Disk „{disk}“ nije opisan u datoteci OVF i neće se preuzeti.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Disk „{disk}“ nema datoteku (prazan disk) i neće se preuzeti.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Virtualni strojevi i diskovi (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Sve datoteke (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Datoteke vrste „{extension}“ nisu podržane. Podržane vrste su .vbox, .vmx, .ovf, .ova, .vdi, .vmdk i .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>Datoteka „{file}“ prevelika je za konfiguracijsku datoteku.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>„{file}“ nije moguće pročitati: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>„{file}“ nije valjana arhiva OVA.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Arhiva sadrži nevaljan put („{entry}“) i neće se raspakirati.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>„{file}“ ne sadrži datoteku .ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>„{file}“ nije moguće raspakirati.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Zaglavlje datoteke „{file}“ nije moguće pročitati: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mapa „Snapshots“ sadrži # diferencijalni disk.} few {Mapa „Snapshots“ sadrži # diferencijalna diska.} other {Mapa „Snapshots“ sadrži # diferencijalnih diskova.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Prema datoteci „{file}“ virtualni stroj ima # snimku.} few {Prema datoteci „{file}“ virtualni stroj ima # snimke.} other {Prema datoteci „{file}“ virtualni stroj ima # snimaka.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mapa sadrži # disk snimke („…-000001.vmdk“).} few {Mapa sadrži # diska snimke („…-000001.vmdk“).} other {Mapa sadrži # diskova snimke („…-000001.vmdk“).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>„{path}“ već postoji i neće se prebrisati.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Nepoznat format diska.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img nije pronađen.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>„{file}“ nije moguće pretvoriti (qemu-img javlja pogrešku {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>„{file}“ nije moguće pretvoriti: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>„{file}“ nije moguće pokrenuti.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Izvor</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Napomena o izvoru</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Diskovi</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Disk nedostaje</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Alat za pretvorbu</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Snimke</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Izvorni virtualni stroj</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Odredišna mapa</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Odredišna datoteka</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Prostor na disku</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generacija</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Gostujući operacijski sustav</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Samo disk „{file}“ – u istoj mapi nema odgovarajuće konfiguracije (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Sami odaberite memoriju, procesore i generaciju.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {Konfiguracija VirtualBox} vmware {Konfiguracija VMware} other {Opisnik OVF}} „{file}“ – pročitano: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>Memorija: {size}</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# procesor} few {# procesora} other {# procesora}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# disk} few {# diska} other {# diskova}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Izvor ne sadrži disk koji se može preuzeti.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>„{path}“ (ili neki od njegovih dijelova) ne postoji.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Kopirajte sve datoteke virtualnog stroja na ovu lokaciju ili sami odaberite disk.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Format datoteke „{file}“ nije poznat i ne može se pretvoriti.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>„{file}“ – ukupno zauzeto: {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Diskovi: {count}; prvi („{file}“) postaje disk za pokretanje – ukupno zauzeto: {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD se pretvara ugrađenim alatom sustava Windows Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img pronađen: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>Za diskove VDI i VMDK potreban je qemu-img (dio paketa QEMU, besplatni softver pod licencom GPL-2). Nije instaliran.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Instalirajte ga pomoću „Instaliraj QEMU (winget)“, otvorite stranicu za preuzimanje ili odaberite put do datoteke qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Nisu pronađene snimke ni diferencijalni diskovi.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>„{file}“ je diferencijalni disk.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>„{file}“ je diferencijalni disk (nadređeni disk „{parent}“).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Izvor ima snimke: {hints} Kad bi se pretvorio samo osnovni disk, trenutačno bi stanje nedostajalo.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Najprije spojite snimke u {kind, select, vmware {programu VMware (Snapshot Manager → izbrišite snimke; trenutačno stanje ostaje)} virtualbox {programu VirtualBox (izbrišite snimke; trenutačno stanje ostaje)} other {starom softveru}}, a zatim ponovno provjerite.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Izvorni virtualni stroj vjerojatno se još izvodi: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>datoteka „{file}“ otvorena je u drugom programu</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>postoji mapa zaključavanja „{folder}“</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Isključite virtualni stroj u programu VirtualBox ili VMware (nemojte ga samo pauzirati) i zatvorite program. Ako nakon zatvaranja ostane mapa zaključavanja (*.lck), možete je izbrisati.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Izvorni virtualni stroj nalazi se u „spremljenom stanju“ umjesto da je isključen. Hyper-V ne preuzima to stanje – gost se pokreće kao nakon nestanka struje.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Bolje: pokrenite virtualni stroj u starom softveru, normalno ga isključite, a zatim ponovno provjerite.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Izvorne datoteke nisu u upotrebi.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Odaberite odredišnu mapu za datoteke VHDX.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Pogon mape „{folder}“ nije dostupan.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Ovaj račun ne smije pisati u mapu „{folder}“.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Odaberite drugu mapu, npr. zadanu mapu za virtualne tvrde diskove sustava Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (bit će stvorena)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Odaberite drugi naziv virtualnog stroja ili drugu odredišnu mapu.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Slobodno na odredištu: {free}, potrebno pribl. {required} (izvor i rezerva).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Oslobodite prostor ili odaberite drugu odredišnu mapu.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Slobodno na odredištu: {free}. Diskovi u OVF/OVA su komprimirani; raspakirani mogu zauzeti do {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Slobodno: {free}, potrebno pribl. {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Pogrešna generacija najčešći je razlog zašto se preuzeti virtualni stroj ne pokreće: generacija 1 pokreće samo sustave s BIOS-om (disk MBR), generacija 2 samo sustave s UEFI-jem (disk GPT).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Firmver izvora (BIOS ili UEFI) nije poznat. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Odaberite generaciju u nastavku. U slučaju sumnje: stariji ili Linux virtualni strojevi uglavnom generacija 1, Windows 11 uvijek generacija 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Firmver nepoznat – odabrano: generacija {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Ako se virtualni stroj ne pokrene, izbrišite ga (zadržite disk) i ponovno ga stvorite s drugom generacijom.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Firmver izvora: {firmware}, što odgovara generaciji {suggested}; odabrana je generacija {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → generacija {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Otkriven je gost sa sustavom Windows. U starom softveru najprije treba deinstalirati {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions ili VMware Tools}} – u sustavu Hyper-V su beskorisni i mogu ometati miš i grafiku. Zbog novog virtualnog hardvera Windows će možda trebati ponovno aktivirati.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Otkriven je gost sa sustavom Windows („{os}“). U starom softveru najprije treba deinstalirati {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions ili VMware Tools}} – u sustavu Hyper-V su beskorisni i mogu ometati miš i grafiku. Zbog novog virtualnog hardvera Windows će možda trebati ponovno aktivirati.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Ako je još moguće: pokrenite virtualni stroj u starom softveru, deinstalirajte alate i isključite ga.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Otkriven je gost sa sustavom Linux. Sigurno pokretanje unaprijed je postavljeno s predloškom „Microsoft UEFI Certificate Authority“.} other {Otkriven je gost sa sustavom Linux.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Otkriven je gost sa sustavom Linux („{os}“). Sigurno pokretanje unaprijed je postavljeno s predloškom „Microsoft UEFI Certificate Authority“.} other {Otkriven je gost sa sustavom Linux („{os}“).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Gostujući operacijski sustav nije poznat. Za generaciju 2 u sljedećem koraku provjerite predložak za sigurno pokretanje.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Gostujući operacijski sustav nije poznat („{os}“). Za generaciju 2 u sljedećem koraku provjerite predložak za sigurno pokretanje.</value>
+  </data>
+</root>

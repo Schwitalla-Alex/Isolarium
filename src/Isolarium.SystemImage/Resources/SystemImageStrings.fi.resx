@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(ei nimeä)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Virtuaalinen asema ilman osiota (esim. pilvitallennus) – älä valitse.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows-asema – valitse.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Eri levyllä – älä valitse.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI-järjestelmäosio – valitse, muuten virtuaalikone ei käynnisty.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windowsin palautusympäristö (WinRE) – valitse.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Muu osio (esim. valmistajan palautusosio) – ei tarpeen virtuaalikoneelle, älä valitse.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd käytettävissä</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd-ohjelmaa (Sysinternals) ei löytynyt.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Asenna Sysinternals Suite valinnalla ”Asenna Disk2vhd (winget)” tai lataa Disk2vhd valinnalla ”Avaa lataussivu” ja määritä se valinnalla ”Valitse Disk2vhd-polku …”.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Disk2vhd-allekirjoitus</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Käytä vain luotettavasta lähteestä (winget tai learn.microsoft.com) peräisin olevaa Disk2vhd-ohjelmaa ja lataa tiedosto uudelleen.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Järjestelmänvalvojan oikeudet</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Sovellus on jo käynnissä järjestelmänvalvojan oikeuksin.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Vain näköistiedoston luontiprosessi käynnistetään järjestelmänvalvojan oikeuksin – sitä varten tulee näkyviin UAC-kehote.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Tilisi ei ole järjestelmänvalvoja. UAC-kehote kysyy järjestelmänvalvojan nimeä ja salasanaa.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Näköistiedoston taltiot</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Windows-asemaa ei löytynyt.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>EFI-järjestelmäosiota ei löytynyt. Sukupolven 2 virtuaalikone ei todennäköisesti voi käynnistyä näköistiedostosta.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Valitse {include, plural, one {# taltio} other {# taltiota}}{exclude, plural, =0 {} one {, mutta ei toista} other {, mutta ei # muuta}} – katso luettelo. Disk2vhd kysyy valinnan itse.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker asemassa {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Poista BitLocker käytöstä ja odota, kunnes aseman salaus on kokonaan purettu. Disk2vhd ei tue BitLockeria.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Ei käytössä.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker on käytössä.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker on keskeytetty – mutta tiedot ovat yhä salattuja.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Asemaa salataan.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Aseman salausta puretaan.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Odota, kunnes salauksen purku on valmis.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>BitLockerin tilaa ei voitu määrittää.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Tarkista itse (Ohjauspaneeli › BitLocker-aseman salaus).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Kohdekansio</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Valitse kohdekansio.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Anna koko polku (esim. E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Kohde on yhdistetty verkkoasema. Näköistiedoston luontiprosessi suoritetaan järjestelmänvalvojan oikeuksin, eikä se näe tätä asematunnusta.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Anna sen sijaan UNC-polku (\\Palvelin\Jako\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Tätä kansiota ei ole olemassa.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Tiedostonimi</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Anna tiedostonimi.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Tiedostonimessä on virheellisiä merkkejä.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Tiedostonimen on päätyttävä tunnisteeseen ”.vhdx”.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Tämä tiedosto on jo olemassa.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Valitse toinen nimi.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Kohde erillisellä asemalla</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Näköistiedosto tallennettaisiin asemaan {drive}, eli asemaan, jota kopioidaan.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Käytä mieluummin toista asemaa, esim. ulkoista kiintolevyä.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Kohde ei ole asemassa {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Kohteen tiedostojärjestelmä</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT voi tallentaa suuria tiedostoja, mutta siinä ei ole lokia – tiedosto vioittuu helpommin, jos prosessi keskeytyy.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Käytä NTFS-asemaa, jos mahdollista.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} sallii vain enintään 4 GB:n tiedostot.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Käytä NTFS-asemaa.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Verkkojako – tiedostojärjestelmää ei voi tarkistaa.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Tuntematon tiedostojärjestelmä ”{fileSystem}”.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Vapaa tila kohteessa</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Vapaana kohteessa: {free}; tarvitaan: {used} käytössä, noin {required} varauksen kanssa.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Valitse kohde, jossa on enemmän vapaata tilaa.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Vapaana: {free}; tarvitaan: {used} käytössä, noin {required} varauksen kanssa.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Tiedostoa ei ole olemassa.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Tiedosto on tyhjä tai vain linkki (sovellusalias), eikä sitä voi tarkistaa. Määritä varsinaisen ohjelmatiedoston polku.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Tiedostolla ei ole kelvollista allekirjoitusta ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Allekirjoitusvarmennetta ei voitu lukea: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Tiedosto on allekirjoitettu, mutta ei Microsoftin toimesta (allekirjoittaja: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Kelvollisesti allekirjoitettu, allekirjoittaja: {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>allekirjoitusta ei ole</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>tiedostoa on muutettu allekirjoittamisen jälkeen</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>päävarmenteeseen ei luoteta</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>varmenne on vanhentunut</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>varmenne on kumottu</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>allekirjoittajaan ei nimenomaisesti luoteta</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>koodi {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd-ohjelmaa ei voitu avata: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd-ohjelmaa ei käynnistetty, koska ohjelmatiedostoa ei ole kelvollisesti allekirjoittanut Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd-ohjelmaa ei voitu käynnistää: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Peruutettu. Keskeneräinen tiedosto poistettiin.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Peruutettu.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Apuprosessi päättyi odottamatta (lopetuskoodi {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Peruutusta ei voitu pyytää.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Näköistiedoston luontiprosessia ei voitu käynnistää järjestelmänvalvojan oikeuksin.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Tiedostoa ei löytynyt</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Verkkopolkuun {location} ei saada yhteyttä</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Asemaa {location} ei ole yhdistetty</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Prosessia ei käynnistetty.</value>
+  </data>
+</root>

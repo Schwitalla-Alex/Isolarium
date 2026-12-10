@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Ca sistemul ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Limba interfeței cu utilizatorul</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Limbile în afară de germană și engleză sunt traduse automat. Ați găsit o greșeală? Raportați o eroare de traducere …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Ajutor</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>Despre Isolarium, raportare eroare de traducere, susținere Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Despre Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Raportare eroare de traducere</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Susțineți Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Browserul nu a putut fi deschis.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Despre Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Configurați și utilizați cu ușurință Hyper-V și Windows Sandbox.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Dezvoltator:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Funcții:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Mașini virtuale Hyper-V, Windows Sandbox, imagini de sistem, import/migrare</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Arhitectură:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Creat pentru ca Hyper-V să poată fi utilizat fără cunoștințe de PowerShell – cu mașini virtuale, puncte de control, comutatoare virtuale, profiluri Windows Sandbox, imagini de sistem cu Disk2vhd și migrarea mașinilor virtuale din VirtualBox și VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licență:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Licențiat sub</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Cod sursă:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Contact / feedback:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Susțineți Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium este un proiect open-source gratuit, sub licența Apache License 2.0. Software-ul rămâne gratuit – fără reclame, fără abonament și fără funcții deblocate doar după o donație.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Dacă Isolarium vă ajută să lucrați cu Hyper-V și Windows Sandbox, m-aș bucura de o contribuție voluntară. Aceasta ajută la dezvoltarea și întreținerea programului.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Alegeți modul în care doriți să contribuiți. Pentru un serviciu de plată precum PayPal, pagina acestuia se deschide în browser; Isolarium nu procesează date de plată.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Metodă de plată</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Și cu cardul, fără cont PayPal</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>O singură dată sau lunar</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Transfer bancar</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Afișare date bancare (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Card / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Deschide pagina furnizorului de plăți</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Continuare</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Browserul nu a putut fi deschis. Puteți copia adresa:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Introduceți aceste date în formularul de transfer al băncii dvs. În zona SEPA nu este necesar un cod BIC.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Titularul contului</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Detalii plată</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium nu este o organizație caritabilă înregistrată, așa că nu pot emite o chitanță pentru donație.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Copiere</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Copiere în clipboard: {label}</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Copiat ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Copierea nu a fost posibilă. Selectați textul și copiați-l singur.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Buton general precum „Nou”: deschide un meniu cu Despre Isolarium, Raportare eroare de traducere și Susținere Isolarium</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Copiere</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · Administrator</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Administrator Hyper-V</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · fără drepturi Hyper-V</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Deschidere fereastră</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Oprire</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Oprire sandbox – tot conținutul său se pierde</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – permisiune lipsă</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Nicio permisiune pentru Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>Pentru a afișa și controla mașini virtuale, Isolarium are nevoie de &lt;b&gt;drepturi de administrator&lt;/b&gt; sau contul dvs. de utilizator trebuie să fie membru al grupului &lt;b&gt;„Administratori Hyper-V”&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Puteți reporni acum aplicația ca administrator. Windows vă va cere apoi consimțământul.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Sfat: dacă tocmai ați fost adăugat în grupul „Administratori Hyper-V”, deconectați-vă de la Windows și conectați-vă din nou – abia atunci apartenența are efect.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Repornire ca administrator</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Continuare oricum</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Ieșire</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Afișare detalii</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Ascundere detalii</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Copiați mesajul și detaliile în clipboard</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Copiat în clipboard.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Clipboardul este în uz – încercați din nou.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Informații</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Avertisment</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Eroare</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Acțiune: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>A apărut o eroare neașteptată:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Eroare necunoscută</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Eroarea nu a putut fi înregistrată în jurnal.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>Detaliile tehnice se află în fișierul jurnal:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Prin urmare, aplicația trebuie să se închidă. Reporniți-o.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>Folderul „{path}” nu există. Selectați-l din nou.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>Folderul selectat „{name}” tocmai a fost redenumit și nu poate fi identificat fără ambiguitate. Faceți clic din nou pe folder și alegeți „Selectare folder”.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Folderul „{path}” nu poate fi citit: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Răsfoire …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Prezentare generală</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Actualizat la {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Stare</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generație</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Procesoare</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Atribuită</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Timp de funcționare</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Configurație</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Locație</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Foldere partajate</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Dispozitive</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Comandă de conectare</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Fișier</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Fișier de profil</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Dimensiune</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>În listă din</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Utilizat de</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Cale</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Calea imaginii</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>Lista reține doar calea. „Eliminare intrare” lasă fișierul neatins; „Ștergere” din bara de instrumente șterge fișierul (cu confirmare).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} (utilizare {usage})</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Versiunea {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dinamică: {min} – {max} (la pornire {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Statică: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent} %</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Generația {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Imagine</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Profilul nu poate fi citit: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Profil ilizibil</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Pregătit</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>În execuție</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>În execuție (fereastră închisă)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Niciunul – sandboxul nu vede niciun fișier de pe acest computer.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {citire și scriere} other {doar în citire}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>activat</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>dezactivat</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Imprimantă</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Microfon</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Cameră</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Placă grafică (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>niciunul</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Se verifică …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Hard disk al mașinii virtuale „{vm}”</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>neutilizat de nicio mașină virtuală</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>Imaginea este încă în curs de verificare.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Fișierul nu a fost găsit. Reatribuiți-l cu „Localizare …” din rând sau eliminați intrarea.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – conectați mai întâi unitatea.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Localizare imagine {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Eliminare intrare {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Localizare … – reatribuiți fișierul mutat</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Eliminare intrare – doar din listă, nu se șterge niciun fișier</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Producție</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Punct de control {name}, creat {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Punct de control {name}, creat {time}, starea curentă a mașinii virtuale se bazează pe acesta</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Nou</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Creați o mașină virtuală, un sandbox sau o imagine de sistem nouă</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Buton general: deschide un meniu cu submeniurile Mașină virtuală, Sandbox și Imagine de sistem</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Mașină virtuală</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Mașină virtuală</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Creare nouă …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Creare mașină virtuală nouă</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Importare export Hyper-V …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Importare export Hyper-V</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Preluare din _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Preluare mașină virtuală din VirtualBox sau VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>Profil _nou …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Profil de sandbox nou</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>Adăugare profil _existent (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Adăugare profil de sandbox existent</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>_Imagine de sistem</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Imagine de sistem</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Creare imagine de sistem nouă</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>Adăugare imagine _existentă …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Adăugare imagine existentă</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Pornire</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Închideți corect sistemul de operare invitat (doar mașini virtuale; necesită servicii de integrare în sistemul invitat)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Oprire</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Întrerupere</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>Întrerupeți mașina virtuală (doar mașini virtuale)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Reluare</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Reluați mașina virtuală întreruptă (doar mașini virtuale)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Conectare</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Editare</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Editare profil de sandbox</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>Creare VM din imagine</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Ștergere</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Reîmprospătare</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>Mai multe acțiuni</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Reîncărcați lista (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Filtru</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Afișare:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Toate</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM-uri</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandboxuri</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Imagini</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Stare</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU-uri</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Memorie</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>Încărcare CPU</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Timp de funcționare</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Se conectează la Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Încă nu există intrări</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Utilizați „+ Nou” pentru a crea o mașină virtuală, un sandbox sau o imagine de sistem.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Selectați o intrare în stânga pentru a vedea detaliile.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Puncte de control</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Creare</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Creați un punct de control al stării curente</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Aplicare</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>Readuceți mașina virtuală la punctul de control selectat</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Ștergeți punctul de control selectat</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ Starea curentă a mașinii virtuale se bazează pe acesta</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Această mașină virtuală nu are încă puncte de control.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>Porniți mașina virtuală</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Profilul nu poate fi citit – salvați-l din nou cu „Editare” sau ștergeți-l.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Windows Sandbox nu este instalat pe acest computer.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Porniți un sandbox cu acest profil (cu verificare prealabilă)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>O imagine nu poate fi pornită – utilizați „Creare VM din imagine” pentru a crea o mașină virtuală.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Selectați mai întâi o intrare</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Opriți sandboxul – tot conținutul său se pierde</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>Opriți imediat mașina virtuală (ca la scoaterea din priză)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Momentan nu rulează niciun sandbox cu acest profil.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Nu este posibil pentru imagini</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Fereastra sandboxului este deja deschisă.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Redeschideți fereastra sandboxului</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Deschideți consola mașinii virtuale (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Profilul este în uz – opriți mai întâi sandboxul.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Ștergere profil de sandbox</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Ștergere fișier imagine (cu confirmare)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Ștergere VM</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Creați o mașină virtuală nouă cu această imagine ca hard disk</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Se pornește …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Se închide …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Se oprește …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Se oprește …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Se întrerupe …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Se reia …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Se deschide fereastra …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Se verifică și se pornește …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Se șterge …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Oprire VM</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Sigur doriți să opriți mașina virtuală „{name}”?
+
+Este ca și cum ați scoate-o din priză: datele nesalvate din sistemul de operare invitat se vor pierde.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Hard diskurile nu au fost șterse complet</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>Mașina virtuală „{name}” a fost ștearsă, dar aceste fișiere nu au putut fi eliminate:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Creare punct de control</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Numele noului punct de control pentru „{name}”:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Aplicare punct de control</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Doriți să readuceți mașina virtuală „{vm}” la punctul de control „{checkpoint}”?
+
+Toate modificările de după ultimul punct de control se vor pierde. Creați mai întâi un punct de control nou dacă doriți să păstrați starea curentă.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Ștergere punct de control</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Doriți să ștergeți punctul de control „{checkpoint}”?
+
+Starea curentă a mașinii virtuale se păstrează, dar nu vă mai puteți întoarce la acest punct de control. Punctele de control subordonate se păstrează.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Ștergere VM</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Doriți să ștergeți mașina virtuală „{name}”?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>Configurația mașinii virtuale și punctele sale de control vor fi eliminate din Hyper-V. Acțiunea nu poate fi anulată.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>Mașina virtuală încă rulează. Va fi oprită imediat înainte de a fi ștearsă – datele nesalvate din sistemul de operare invitat se vor pierde.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Ștergeți definitiv și hard diskurile virtuale</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>Mașina virtuală nu are hard diskuri virtuale.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Aceste fișiere vor fi șterse definitiv (nu sunt mutate în Coșul de reciclare):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Aceste fișiere se păstrează și pot fi utilizate din nou mai târziu:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>Ștergere VM</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>Ștergere VM și hard diskuri</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Mașină virtuală nouă</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Valori implicite Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Generația 2, boot securizat, TPM virtual, 4 GB memorie, 2 procesoare, hard disk de 64 GB</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Nume</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Locație</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Implicit</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Utilizați locația implicită Hyper-V</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generație</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Generația 1 (BIOS, sisteme mai vechi)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Generația 2 (UEFI, recomandat)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Memorie și procesor</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Memorie la pornire (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Memoria acestui computer: {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Procesoare</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Cel mult {max} (procesoare logice).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Utilizare memorie dinamică</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minim (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Maxim (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Hard disk</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Creați un hard disk virtual nou (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Dimensiune (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Fișierul crește dinamic și ocupă la început puțin spațiu.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Utilizați un hard disk virtual existent</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Hard diskuri suplimentare (atașate și acestea)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Hard diskuri suplimentare</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Fără hard disk (adăugare ulterioară)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Puncte de control</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Puncte de control automate</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Hyper-V creează atunci un punct de control la fiecare pornire a mașinii virtuale. Implicit dezactivat – puteți crea oricând propriile puncte de control.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Rețea și instalare</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Rețea</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Mediu de instalare</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Instalare din fișier ISO</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Fără mediu de instalare (configurare ulterioară)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Securitate</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Boot securizat</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Șablonul „Microsoft Windows”</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Șablonul „Microsoft UEFI Certificate Authority” (multe sisteme Linux)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Activare TPM virtual (necesar pentru Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Implicit dezactivat – activați doar când este necesar.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>Creare VM</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>Se creează mașina virtuală …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Fără rețea (fără adaptor de rețea)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Neconectat (adaptor de rețea fără comutator)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Locația implicită Hyper-V: Hyper-V stochează singur configurația; hard diskul ajunge în „{folder}”.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V creează în aceasta un subfolder cu numele mașinii virtuale.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Va fi creat ca: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Corectați intrările marcate.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Valori preluate din „{source}”. Rețeaua este dezactivată intenționat („Fără rețea”), astfel încât mașina virtuală să nu ajungă din greșeală în rețea.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Valori preluate din „{source}”. Rețeaua este dezactivată intenționat („Fără rețea”), astfel încât mașina virtuală să nu ajungă din greșeală în rețea. Sistemul de operare invitat este necunoscut: dacă mașina virtuală nu pornește, dezactivați boot-ul securizat sau, pentru Linux, alegeți șablonul „Microsoft UEFI CA”.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Alegeți locația mașinii virtuale</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Alegeți un hard disk virtual existent</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Hard diskuri virtuale (*.vhdx;*.vhd)|*.vhdx;*.vhd|Toate fișierele (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Alegeți un fișier ISO ca mediu de instalare</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>Fișiere ISO (*.iso)|*.iso|Toate fișierele (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Introduceți un număr întreg în MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Introduceți un număr întreg.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Introduceți un număr întreg în GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Salvare</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Adăugare</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Ștergere</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Editare</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Sandbox nou</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Editare profil de sandbox „{name}”</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Un mediu Windows nou și izolat. Tot ce conține se pierde la oprire.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>Nume _profil</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Nume profil</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Profilul este salvat ca fișier .wsb și apare în prezentarea generală. Îl puteți porni și făcând dublu clic pe el.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>Momentan rulează un sandbox cu acest profil. Modificările au efect la următoarea pornire; îl puteți redenumi doar după oprirea sandboxului.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Adăugare folder …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Adăugare unitate …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Foldere partajate</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Se citesc unitățile …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Niciun folder partajat – sandboxul nu vede atunci niciun fișier de pe acest computer.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Acces la scriere</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Acces la scriere pentru {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Eliminare folder partajat</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Eliminare folder partajat {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · pe desktopul din sandbox: „{name}”</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Folderele partajate noi sunt întotdeauna doar în citire. Unitățile întregi apar ca foldere pe desktop; unitățile de rețea sunt mapate prin calea lor de server.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Setări</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Acces la internet</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>Sandboxul poate accesa internetul și rețeaua. Acest lucru nu este necesar pentru folderele partajate (inclusiv unitățile de rețea).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Memorie (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Avansat</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Copiere și lipire între acest computer și sandbox. Implicit: activat (ca în Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Imprimantele acestui computer sunt disponibile în sandbox. Implicit: dezactivat.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Programele din sandbox pot utiliza microfonul. Implicit: dezactivat.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Programele din sandbox pot utiliza camera. Implicit: dezactivat.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>Sandboxul partajează placa grafică – mai rapid, dar mai puțin izolat. Implicit: dezactivat (randare software).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Comandă după conectare (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Comandă după conectare</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Fișierele trebuie să se afle într-un folder partajat și să fie indicate cu calea lor din sandbox, de ex. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Lăsați gol: „{name}” se deschide în Explorer după conectare.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Lăsați gol: după conectare nu se întâmplă nimic special.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Verificare din nou</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Rezultatul verificării</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Puteți salva profilul, dar îl puteți porni doar după remedierea erorilor.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Salvare și pornire</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Se pornește sandboxul …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Se verifică setările …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Totul a fost verificat – gata de pornire.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# avertisment} few {# avertismente} other {# de avertismente}} – pornirea este posibilă.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# eroare – remediați-o; până atunci, pornirea este blocată.} few {# erori – remediați-le; până atunci, pornirea este blocată.} other {# de erori – remediați-le; până atunci, pornirea este blocată.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# eroare} few {# erori} other {# de erori}}, {warnings, plural, one {# avertisment} few {# avertismente} other {# de avertismente}} – remediați erorile; până atunci, pornirea este blocată.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Există deja un profil „{name}”. Alegeți alt nume.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Nu puteți redenumi profilul cât timp rulează un sandbox cu el. Opriți mai întâi sandboxul.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Introduceți mai întâi un nume de profil valid.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Setările sunt încă în curs de verificare.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Remediați mai întâi erorile din lista de verificare. Puteți totuși salva.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Profilul „{name}” nu a putut fi încărcat.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Salvare profil</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Profilul „{name}” nu a putut fi salvat: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Memoria „{value}” nu este posibilă, deoarece nu este un număr întreg. Soluție: introduceți un număr în MB, de ex. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Partajare folder cu sandboxul</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Rulează deja un sandbox („{profile}”) – opriți-l mai întâi.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Rulează deja un sandbox (pornit în afara acestei aplicații) – opriți-l mai întâi.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Eroare: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Avertisment: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Folder în rețea</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Folder pe unitate de rețea</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Folder pe unitate USB/amovibilă</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>cu acces la scriere</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>doar în citire</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, în sandbox „{name}”</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, în sandbox „{name}”, cu eroare</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, în sandbox „{name}”, cu avertisment</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Adăugare unitate</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Unitatea apare în sandbox ca folder pe desktop și este la început doar în citire.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Unități</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Unitate</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Tip</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Etichetă</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Dimensiune</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Notă</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>neconectată sau serverul nu răspunde</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>niciun disc sau mediu introdus</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>unitate virtuală – probabil nu poate fi partajată</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>doar în citire</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>protejată la scriere</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Adăugare profil de sandbox existent</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Adăugare profil existent</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Fișierul este copiat nemodificat în folderul de profiluri al aplicației. Originalul rămâne neschimbat.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Fișier</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Fișier selectat</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Verificare</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Verificări</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Se verifică …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Fișierul nu poate fi utilizat ca profil.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Adăugarea este posibilă – țineți cont de avertismente.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Totul este în regulă.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Există deja un profil „{name}”. Introduceți alt nume.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Cu {size}, fișierul este mult prea mare pentru un fișier .wsb.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Fișierul nu poate fi citit: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Profilul nu a putut fi creat: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Configurație Windows Sandbox (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox rulează</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox continuă să ruleze în fundal – fereastră închisă</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Închiderea ferestrei nu oprește sandboxul – acesta continuă să ruleze în fundal și utilizează memorie. Pentru a-l opri, alegeți „Oprire”.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Oprire sandbox</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Windows Sandbox va fi oprit. Toate programele și modificările din sandbox se vor pierde.
+
+Folderul partajat de pe acest computer se păstrează.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Windows Sandbox „{name}” va fi oprit. Toate programele și modificările din sandbox se vor pierde.
+
+Folderele partajate de pe acest computer se păstrează.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Detalii:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Pornire sandbox</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Profilul „{name}” nu poate fi citit: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>Sandboxul „{name}” nu poate porni astfel:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Note despre sandboxul „{name}”:
+
+• {list}
+
+Porniți oricum?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Pornire oricum</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Ștergere profil de sandbox</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Profilul „{name}” va fi șters:
+
+{path}
+
+Acțiunea nu poate fi anulată.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Profilul „{name}” nu a putut fi șters: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Verificări</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Migrarea unei mașini virtuale din VirtualBox sau VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>Discurile sunt convertite în fișiere VHDX extensibile dinamic. Fișierele sursă sunt doar citite, niciodată modificate. Apoi se deschide „Mașină virtuală nouă” cu valorile preluate.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Se citește sursa: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Sursă</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Fișier selectat</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Detalii sursă</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>VM nouă</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Nume (determină și numele fișierelor VHDX)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Numele noii mașini virtuale</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Folder de destinație pentru fișierele VHDX</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Folder de destinație</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Generația 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Generația 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Verificare din nou</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Verificări înainte de pornire</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Instalați QEMU (include qemu-img) cu winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Instalare QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Deschidere pagină de descărcare</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Alegere cale qemu-img …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Conversie</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Progresul conversiei</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Conversie și creare VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Sugerat: generația {generation} ({firmware} în sursă).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>Firmware-ul sursei este necunoscut – alegeți. O generație greșită este cel mai frecvent motiv pentru care mașina virtuală nu pornește.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Se verifică …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>Migrarea nu este posibilă astfel – remediați erorile.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Migrare posibilă – țineți cont de avertismente.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Totul este pregătit.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>„{file}” nu a putut fi citit: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Sursă: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Sursă: {kind} („{file}”)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>arhivă OVA</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>export OVF</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>disc individual</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Memorie: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Procesoare: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Firmware: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Sistem de operare invitat: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Sistem de operare invitat: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>necunoscut</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>altul</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Discul {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Discul {number} (pornire): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, dimensiune {capacity}, utilizat {used}</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, dimensiune {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, utilizat {used}</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Introduceți un nume.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>Numele este prea lung (cel mult {max} caractere).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>Numele determină numele fișierelor și nu trebuie să conțină niciunul dintre aceste caractere: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Verificările nu au putut fi efectuate: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Instalare QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img face parte din QEMU (software gratuit, licență GPL-2). QEMU va fi instalat acum cu winget:
+
+{command}
+
+Se deschide o fereastră de consolă. Dacă vi se solicită, acceptați acolo condițiile; programul de instalare cere drepturi de administrator.
+
+Apoi alegeți aici „Verificare din nou”.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Instalare</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Alegere qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programe (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Alegeți folderul de destinație pentru fișierele VHDX</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Se pornește conversia …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Discul {index} din {count}: {name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>Conversia a fost anulată. Fișierele de destinație incomplete au fost șterse; sursa este nemodificată.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Fișierele de destinație create au fost șterse; sursa este nemodificată.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>Conversia nu a reușit: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Se anulează …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Anulare conversie</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>Conversia încă rulează. O anulați? Fișierele de destinație incomplete vor fi șterse, sursa rămâne nemodificată.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importare export Hyper-V</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Importă o mașină virtuală salvată cu „Export” în Managerul Hyper-V sau cu Export-VM. Hyper-V verifică mai întâi (Compare-VM) dacă mașina virtuală poate rula pe acest computer.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Folder selectat</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>Folderul conține mai multe mașini virtuale exportate – alegeți una:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Mașină virtuală exportată</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Tip de import</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Copiere cu ID nou (recomandat)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>Fișierele sunt copiate în folderele implicite Hyper-V, iar mașina virtuală primește un ID nou. Exportul rămâne nemodificat și poate fi importat din nou.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Înregistrare pe loc</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Nu se copiază nimic: mașina virtuală utilizează fișierele direct din folderul de export și își păstrează ID-ul. Rapid și fără spațiu suplimentar, dar folderul nu trebuie mutat sau șters ulterior.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Nume și rețea</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>Numele mașinii virtuale</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Numele din export există deja aici – alegeți alt nume (este sugerat unul liber).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Adaptoare de rețea</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Verificare (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Se importă mașina virtuală – poate dura câteva minute, nu închideți.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Import în curs</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Importare</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Alegeți folderul exportului Hyper-V (conține „Virtual Machines”)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Alegeți o mașină virtuală din VirtualBox sau VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Fără rețea (eliminare adaptor de rețea)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Nemodificat: „{switch}”</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Nemodificat: neconectat</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Conectare la „{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – conectat în export la „{switch}”, care nu există aici</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – conectat la „{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – neconectat</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Configurație: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Discuri: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>Mașina virtuală utilizează fișierele direct din „{folder}”.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>Nu s-a găsit nicio mașină virtuală exportată în „{folder}” (folderul „Virtual Machines” cu un fișier .vmcx).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Alegeți folderul creat de „Export” din Managerul Hyper-V sau de Export-VM.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Pe această gazdă este deja înregistrată o mașină virtuală cu același ID. Alegeți „Copiere cu ID nou”.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Dacă este deja înregistrată o mașină virtuală cu același ID, alegeți „Copiere cu ID nou”.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>„{file}”: mașina virtuală „{name}”, generația {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Există deja o mașină virtuală „{name}”. Introduceți alt nume.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>„{original}” este deja utilizat – mașina virtuală va fi importată ca „{name}”.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>Comutatorul „{switch}” nu există aici – adaptorul de rețea va fi eliminat („Fără rețea”).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>„{adapter}”: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>Mașina virtuală nu are adaptor de rețea.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Toate comutatoarele există.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V raportează</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (mesajul {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Spațiu pe disc</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>Liber la destinație: {free}; discurile exportului ocupă {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>Liber: {free}; se copiază: {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Folder de destinație</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>„{folder}” există deja și nu este gol.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Alegeți alt nume pentru mașina virtuală.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>Mașina virtuală rulează direct din „{folder}” și își păstrează ID-ul. Hyper-V continuă să scrie acolo (de exemplu, puncte de control).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Nu mutați și nu ștergeți ulterior folderul. Pentru o copie independentă, alegeți „Copiere cu ID nou”.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Creare imagine de sistem</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Creează cu Sysinternals Disk2vhd o copie VHDX a sistemului Windows care rulează, care poate servi ulterior ca hard disk al unei mașini virtuale Hyper-V. Doar procesul de creare a imaginii rulează cu drepturi de administrator (solicitare UAC).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Destinație</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Folder de destinație</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Nume fișier</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Verificare din nou</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Verificări înainte de pornire</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Verificări</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Instalare Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Instalați Sysinternals Suite de la Microsoft cu winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Deschidere pagină de descărcare</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Alegere cale Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>De selectat în Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Copiere cale</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Selectați</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Nu selectați</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Progres</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Progresul este o estimare bazată pe dimensiunea fișierului. Disk2vhd afișează starea exactă în propria fereastră.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Rezultat</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Creare VM din această imagine</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Deschide „Mașină virtuală nouă”: generația 2, acest VHDX, TPM activat, fără rețea</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Alegere VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Pornire</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Închideți Disk2vhd și ștergeți fișierul incomplet</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Citiți înainte de pornire:
+
+• Imaginea conține TOATE datele acestui computer – documente, parole salvate, certificate – necriptate. Protejați fișierul VHDX în consecință și nu îl dați mai departe.
+
+• Pe un computer de serviciu, o astfel de copie poate necesita acordul angajatorului.
+
+• O mașină virtuală creată din această imagine are același nume de computer și aceeași apartenență la domeniu ca acest computer. Prin urmare, nu trebuie conectată la aceeași rețea ca acest computer – aplicația o creează fără rețea.
+
+• Nu deschideți fișierul VHDX pe acest computer înainte de prima pornire a mașinii virtuale (dublul clic îl montează și poate modifica configurația de pornire).
+
+Apoi apare o solicitare UAC pentru procesul de creare a imaginii și se deschide Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Am înțeles – pornire</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Cel puțin o verificare nu a reușit – „Pornire” este dezactivat.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Toate verificările necesare au reușit.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>În Disk2vhd: bifați „Use Vhdx” și „Use Volume Shadow Copy”, introduceți „{path}” ca „VHD File name” (butonul „Copiere cale”), selectați în stânga doar volumele, apoi alegeți „Create”.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Verificările nu au putut fi efectuate: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Alegeți folderul de destinație pentru imaginea de sistem</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Instalare Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd face parte din „Sysinternals Suite” de la Microsoft. Va fi instalat acum cu winget:
+
+{command}
+
+Se deschide o fereastră de consolă. Dacă vi se solicită, acceptați acolo acordurile sursei. Termenii de licență Disk2vhd apar la prima pornire a Disk2vhd.
+
+Apoi alegeți aici „Verificare din nou”.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Instalare</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Alegere Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programe (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Solicitarea UAC nu a fost confirmată – nu s-a pornit nimic.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Se așteaptă solicitarea UAC și Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Se anulează …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Se așteaptă solicitarea UAC …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Se verifică semnătura Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd este deschis – efectuați setările acolo și alegeți „Create”.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd scrie imaginea …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>Scris: {written} din aproximativ {expected} (cca {percent} %)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Procesul de creare a imaginii nu a reușit.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Nu a fost creată nicio imagine.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Anulat.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd a terminat. Imaginea se află în „{path}” ({size}). Este completă dacă Disk2vhd a raportat ultima dată „Completed”.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd a fost închis, dar nu există niciun fișier în „{path}”. A fost introdusă altă cale în Disk2vhd sau procesul a fost anulat acolo? Puteți specifica alt VHDX cu „Alegere VHDX …”.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Anulare imagine</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd va fi închis, iar fișierul imagine incomplet va fi șters.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Alegere imagine (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Hard diskuri virtuale (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Imaginea nu a putut fi adăugată în listă: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>Imaginea este încă în curs de creare. Așteptați până când Disk2vhd termină sau alegeți mai întâi „Anulare”.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget nu a putut fi pornit.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Adăugare imagine</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>Imaginea „{name}” este deja în listă. Intrarea este acum selectată.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Localizare imagine</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Localizare imagine „{name}”</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Fișierul „{path}” este deja în listă ca altă intrare. Nu s-a modificat nimic.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Intrarea nu a putut fi modificată: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Eliminare intrare</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Intrarea nu a putut fi eliminată: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Ștergere imagine</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Nu s-a putut verifica dacă o mașină virtuală utilizează imaginea. Prin urmare, nu s-a șters nimic.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>Imaginea „{name}” nu poate fi ștearsă, deoarece mașina virtuală „{vm}” o utilizează ca hard disk. Soluție: ștergeți mai întâi mașina virtuală sau atribuiți-i alt hard disk.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Acest fișier va fi șters definitiv (nu este mutat în Coșul de reciclare):
+
+{path}
+Dimensiune: {size}
+
+Acțiunea nu poate fi anulată.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>necunoscută</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Fișierul „{path}” nu a putut fi șters: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Mașină virtuală nouă</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

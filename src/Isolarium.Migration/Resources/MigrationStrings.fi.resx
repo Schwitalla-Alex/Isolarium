@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>Tiedosto ”{file}” ei sisällä VirtualBox-konetta.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Liitettyä levyä ({uuid}) ei ole lueteltu tässä määrityksessä (todennäköisesti se on VirtualBoxin yleisessä medialuettelossa), eikä sitä siirretä.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Virtuaalikoneella on tilannevedos.} other {Virtuaalikoneella on # tilannevedosta.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>Tiedosto ”{file}” on vioittunut, eikä sitä voi lukea.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>Tiedosto ”{file}” ei sisällä virtuaalikonetta (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Levyä ”{disk}” ei ole kuvattu OVF-tiedostossa, eikä sitä siirretä.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Levyllä ”{disk}” ei ole tiedostoa (tyhjä levy), eikä sitä siirretä.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Virtuaalikoneet ja levyt (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Kaikki tiedostot (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Tiedostotyyppiä ”{extension}” ei tueta. Tuetut tyypit ovat .vbox, .vmx, .ovf, .ova, .vdi, .vmdk ja .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>Tiedosto ”{file}” on liian suuri määritystiedostoksi.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>Tiedostoa ”{file}” ei voi lukea: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>Tiedosto ”{file}” ei ole kelvollinen OVA-arkisto.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Arkisto sisältää virheellisen polun (”{entry}”), eikä sitä pureta.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>Tiedosto ”{file}” ei sisällä .ovf-tiedostoa.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>Tiedostoa ”{file}” ei voitu purkaa.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Tiedoston ”{file}” otsikkoa ei voitu lukea: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Kansio ”Snapshots” sisältää erottelevan levyn.} other {Kansio ”Snapshots” sisältää # erottelevaa levyä.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Tiedoston ”{file}” mukaan virtuaalikoneella on tilannevedos.} other {Tiedoston ”{file}” mukaan virtuaalikoneella on # tilannevedosta.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Kansio sisältää tilannevedoslevyn (”…-000001.vmdk”).} other {Kansio sisältää # tilannevedoslevyä (”…-000001.vmdk”).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>Tiedosto ”{path}” on jo olemassa, eikä sitä korvata.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Tuntematon levymuoto.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img-työkalua ei löytynyt.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>Tiedostoa ”{file}” ei voitu muuntaa (qemu-img ilmoittaa virheen {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>Tiedostoa ”{file}” ei voitu muuntaa: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>Tiedostoa ”{file}” ei voitu käynnistää.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Lähde</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Huomautus lähteestä</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Levyt</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Levy puuttuu</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Muoto</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Muuntotyökalu</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Tilannevedokset</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Lähdevirtuaalikone</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Kohdekansio</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Kohdetiedosto</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Levytila</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Sukupolvi</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Vieraskäyttöjärjestelmä</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Vain levy ”{file}” – samassa kansiossa ei ole vastaavaa määritystä (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Valitse muisti, suorittimet ja sukupolvi itse.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {VirtualBox-määritys} vmware {VMware-määritys} other {OVF-kuvaus}} ”{file}” luettu: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>muisti {size}</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# suoritin} other {# suoritinta}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# levy} other {# levyä}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Lähde ei sisällä levyä, jonka voisi siirtää.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>Tiedostoa ”{path}” (tai jotakin sen osaa) ei ole olemassa.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Kopioi kaikki virtuaalikoneen tiedostot tähän sijaintiin tai valitse levy itse.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Tiedoston ”{file}” muoto on tuntematon, eikä sitä voi muuntaa.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>”{file}” – käytössä yhteensä {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Levyjä: {count}; ensimmäisestä (”{file}”) tulee käynnistyslevy – käytössä yhteensä {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD muunnetaan Windowsin sisäisellä Convert-VHD-työkalulla.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img löytyi: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>VDI- ja VMDK-levyt edellyttävät qemu-img-työkalua (osa QEMUa, GPL-2-lisenssin vapaa ohjelmisto). Sitä ei ole asennettu.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Asenna se valinnalla ”Asenna QEMU (winget)”, avaa lataussivu tai valitse qemu-img.exe-tiedoston polku.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Tilannevedoksia tai erottelevia levyjä ei löytynyt.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>”{file}” on erotteleva levy.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>”{file}” on erotteleva levy (päälevy ”{parent}”).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Lähteellä on tilannevedoksia: {hints} Jos vain peruslevy muunnettaisiin, nykyinen tila puuttuisi.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Yhdistä tilannevedokset ensin {kind, select, vmware {VMwaressa (Snapshot Manager → poista tilannevedokset; nykyinen tila säilyy)} virtualbox {VirtualBoxissa (poista tilannevedokset; nykyinen tila säilyy)} other {vanhassa ohjelmistossa}} ja tarkista sitten uudelleen.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Lähdevirtuaalikone on todennäköisesti vielä käynnissä: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>tiedosto ”{file}” on auki toisessa ohjelmassa</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>lukituskansio ”{folder}” on olemassa</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Sammuta virtuaalikone VirtualBoxissa tai VMwaressa (älä vain keskeytä sitä) ja sulje ohjelma. Jos lukituskansio (*.lck) jää jäljelle sulkemisen jälkeen, sen voi poistaa.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Lähdevirtuaalikone on ”tallennetussa tilassa” eikä sammutettu. Hyper-V ei ota tätä tilaa käyttöön – vieras käynnistyy kuin sähkökatkon jälkeen.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Parempi: käynnistä virtuaalikone vanhassa ohjelmistossa, sammuta se normaalisti ja tarkista sitten uudelleen.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Lähdetiedostot eivät ole käytössä.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Valitse kohdekansio VHDX-tiedostoille.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Kansion ”{folder}” asemaan ei saada yhteyttä.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Tällä tilillä ei ole oikeutta kirjoittaa kansioon ”{folder}”.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Valitse toinen kansio, esimerkiksi Hyper-V:n virtuaalisten kiintolevyjen oletuskansio.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (luodaan)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Valitse toinen virtuaalikoneen nimi tai kohdekansio.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Vapaana kohteessa: {free}; tarvitaan noin {required} (lähde ja varaus).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Vapauta tilaa tai valitse toinen kohdekansio.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Vapaana kohteessa: {free}. OVF/OVA-paketin levyt on pakattu; purettuina ne voivat viedä enintään {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Vapaana {free}, tarvitaan noin {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Väärä sukupolvi on yleisin syy siihen, ettei siirretty virtuaalikone käynnisty: sukupolvi 1 käynnistää vain BIOS-järjestelmiä (MBR-levy), sukupolvi 2 vain UEFI-järjestelmiä (GPT-levy).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Lähteen laiteohjelmisto (BIOS tai UEFI) on tuntematon. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Valitse sukupolvi alta. Epävarmassa tapauksessa: vanhemmat tai Linux-virtuaalikoneet useimmiten sukupolvi 1, Windows 11 aina sukupolvi 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Laiteohjelmisto tuntematon – valittu: sukupolvi {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Jos virtuaalikone ei käynnisty, poista se (säilytä levy) ja luo se uudelleen toisella sukupolvella.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Lähde käyttää laiteohjelmistoa {firmware}, joka sopii sukupolveen {suggested}; valittuna on sukupolvi {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → sukupolvi {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Windows-vieras tunnistettu. {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions tai VMware Tools}} kannattaa ensin poistaa vanhassa ohjelmistossa – ne ovat Hyper-V:ssä hyödyttömiä ja voivat häiritä hiirtä ja grafiikkaa. Uuden virtuaalisen laitteiston vuoksi Windows on ehkä aktivoitava uudelleen.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Windows-vieras tunnistettu (”{os}”). {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions tai VMware Tools}} kannattaa ensin poistaa vanhassa ohjelmistossa – ne ovat Hyper-V:ssä hyödyttömiä ja voivat häiritä hiirtä ja grafiikkaa. Uuden virtuaalisen laitteiston vuoksi Windows on ehkä aktivoitava uudelleen.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Jos vielä mahdollista: käynnistä virtuaalikone vanhassa ohjelmistossa, poista työkalut ja sammuta se.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-vieras tunnistettu. Suojattu käynnistys on esiasetettu mallilla ”Microsoft UEFI Certificate Authority”.} other {Linux-vieras tunnistettu.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-vieras tunnistettu (”{os}”). Suojattu käynnistys on esiasetettu mallilla ”Microsoft UEFI Certificate Authority”.} other {Linux-vieras tunnistettu (”{os}”).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Vieraskäyttöjärjestelmä on tuntematon. Tarkista sukupolven 2 tapauksessa suojatun käynnistyksen malli seuraavassa vaiheessa.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Vieraskäyttöjärjestelmä on tuntematon (”{os}”). Tarkista sukupolven 2 tapauksessa suojatun käynnistyksen malli seuraavassa vaiheessa.</value>
+  </data>
+</root>

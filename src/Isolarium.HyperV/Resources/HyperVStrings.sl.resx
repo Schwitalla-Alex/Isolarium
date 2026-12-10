@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Dostop je zavrnjen. Potrebujete skrbniške pravice ali članstvo v skupini „Skrbniki za Hyper-V“.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Modul Hyper-V za PowerShell ni na voljo. Preverite, ali so nameščena „Orodja za upravljanje Hyper-V“.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Gostujočega operacijskega sistema ni mogoče zaustaviti, ker njegova storitev integracije za zaustavitev ne deluje (na primer med namestitvijo). Namesto tega uporabite „Izklopi“.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>V tem računalniku ni dovolj prostega pomnilnika. Zaprite druge programe ali navidezne računalnike ali zmanjšajte pomnilnik navideznega računalnika.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Predmeta ni bilo mogoče najti. Morda je bil medtem izbrisan ali preimenovan.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Datoteka ali predmet s tem imenom že obstaja.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>To dejanje v trenutnem stanju navideznega računalnika ni mogoče.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Dostop do datoteke ali mape je bil za Hyper-V zavrnjen. Izberite mesto, kjer ima vaš uporabniški račun dostop za pisanje (ali privzeto mesto), ali zaženite aplikacijo kot skrbnik. V podrobnostih je navedeno, za katero datoteko gre.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V sporoča: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V ni navedel razloga.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Dnevnik dogodkov Hyper-V (opozorila in napake od začetka dejanja):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Sporočilo: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>ID napake: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Kategorija: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Ukaz: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Priporočilo: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Izjeme:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Vdelanega okolja PowerShell ni bilo mogoče zagnati.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Poti aplikacije ni bilo mogoče ugotoviti.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Aplikacije ni bilo mogoče znova zagnati kot skrbnik.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>Datoteke „vmconnect.exe“ ni bilo mogoče najti. Preverite, ali so nameščena orodja za upravljanje Hyper-V.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Povezave z navideznim računalnikom „{name}“ ni bilo mogoče odpreti.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Podatkov o gostitelju Hyper-V ni bilo mogoče prebrati.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Podatkov o gostitelju Hyper-V ni bilo mogoče prebrati. Hyper-V ni vrnil nobenih podatkov.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Seznama navideznih računalnikov ni bilo mogoče prebrati.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Navideznih stikal ni bilo mogoče prebrati.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče zagnati.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče zaustaviti.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče izklopiti.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče začasno zaustaviti.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče nadaljevati.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Navideznega računalnika „{name}“ ni bilo mogoče ustvariti.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Trdih diskov navideznega računalnika ni bilo mogoče ugotoviti.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče izbrisati.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Kontrolnih točk ni bilo mogoče prebrati.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Kontrolne točke „{name}“ ni bilo mogoče ustvariti.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Kontrolne točke ni bilo mogoče uveljaviti.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Kontrolne točke ni bilo mogoče izbrisati.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Datoteke „{file}“ ni bilo mogoče pretvoriti v VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Izvoza Hyper-V ni bilo mogoče preveriti.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM ni vrnil rezultata.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče uvoziti.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Navideznega računalnika ni bilo mogoče najti. Morda je bil medtem izbrisan.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Kontrolne točke ni bilo mogoče najti. Morda je bila medtem izbrisana.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Datoteka „{path}“ že obstaja.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V navideznega računalnika ne more uvoziti na ta način. Sporočene težave:{issues}</value>
+  </data>
+</root>

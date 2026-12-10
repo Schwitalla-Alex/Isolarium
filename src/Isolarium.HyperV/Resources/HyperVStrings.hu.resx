@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Hozzáférés megtagadva. Rendszergazdai jogosultság vagy a „Hyper-V-rendszergazdák” csoport tagsága szükséges.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>A Hyper-V PowerShell-modul nem érhető el. Ellenőrizze, hogy telepítve vannak-e a „Hyper-V felügyeleti eszközök”.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>A vendég operációs rendszer nem állítható le, mert a leállítási integrációs szolgáltatása nem fut (például telepítés közben). Használja helyette a „Kikapcsolás” lehetőséget.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Nincs elég szabad memória ezen a számítógépen. Zárjon be más programokat vagy virtuális gépeket, vagy csökkentse a virtuális gép memóriáját.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Az objektum nem található. Lehet, hogy időközben törölték vagy átnevezték.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Már létezik ilyen nevű fájl vagy objektum.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Ez a művelet a virtuális gép jelenlegi állapotában nem lehetséges.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>A Hyper-V nem kapott hozzáférést egy fájlhoz vagy mappához. Válasszon olyan helyet, ahol a felhasználói fiókjának írási hozzáférése van (vagy az alapértelmezett helyet), vagy indítsa el az alkalmazást rendszergazdaként. A részletekben látható, melyik fájlról van szó.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>A Hyper-V jelentése: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>A Hyper-V nem adott meg okot.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Hyper-V eseménynapló (figyelmeztetések és hibák a művelet kezdete óta):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Üzenet: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>Hibaazonosító: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Kategória: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Parancs: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Javaslat: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Kivételek:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} A beépített PowerShell nem indítható el.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Az alkalmazás elérési útja nem állapítható meg.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Az alkalmazás nem indítható újra rendszergazdaként.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>A „vmconnect.exe” nem található. Ellenőrizze, hogy telepítve vannak-e a Hyper-V felügyeleti eszközök.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Nem sikerült kapcsolatot nyitni a virtuális géppel: „{name}”.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>A Hyper-V gazdagép adatai nem olvashatók be.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>A Hyper-V gazdagép adatai nem olvashatók be. A Hyper-V nem adott vissza adatokat.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>A virtuális gépek listája nem olvasható be.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>A virtuális kapcsolók nem olvashatók be.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>A virtuális gép nem indítható el.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>A virtuális gép nem állítható le.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>A virtuális gép nem kapcsolható ki.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>A virtuális gép nem szüneteltethető.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>A virtuális gép futása nem folytatható.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Nem sikerült létrehozni a virtuális gépet: „{name}”.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>A virtuális gép merevlemezei nem állapíthatók meg.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>A virtuális gép nem törölhető.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Az ellenőrzőpontok nem olvashatók be.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Nem sikerült létrehozni az ellenőrzőpontot: „{name}”.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Az ellenőrzőpont nem alkalmazható.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Az ellenőrzőpont nem törölhető.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Nem sikerült VHDX formátumba konvertálni a fájlt: „{file}”.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>A Hyper-V-export nem ellenőrizhető.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>A Compare-VM nem adott vissza eredményt.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>A virtuális gép nem importálható.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>A virtuális gép nem található. Lehet, hogy időközben törölték.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Az ellenőrzőpont nem található. Lehet, hogy időközben törölték.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>A fájl már létezik: „{path}”.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>A Hyper-V ebben a formában nem tudja importálni a virtuális gépet. Jelentett problémák:{issues}</value>
+  </data>
+</root>

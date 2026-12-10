@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Hiekkalaatikkoa ei voi käynnistää, koska Windows Sandboxia ei ole asennettu tähän tietokoneeseen. Ratkaisu: ota ”Windows Sandbox” käyttöön kohdassa ”Ota Windowsin ominaisuuksia käyttöön tai poista niitä käytöstä”.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Uutta hiekkalaatikkoa ei voi käynnistää, koska Windows Sandbox on jo käynnissä ja vain yksi voi olla käynnissä kerrallaan. Ratkaisu: pysäytä käynnissä oleva hiekkalaatikko, esim. tilarivin painikkeella ”Pysäytä”.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-asema {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Verkkoasema {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD-asema {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Asema {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Jaettu kansio ”{path}”</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>jaettu kansio ”{path}”</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Jaettuja kansioita ei voi käyttää, koska IT-osasto on estänyt kansioiden jakamisen hiekkalaatikon kanssa (ryhmäkäytäntö). Ratkaisu: poista kaikki jaetut kansiot tai kysy IT-osastolta.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska polku ei ole täydellinen. Ratkaisu: valitse koko polku, esim. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska tämä polku on jo luettelossa. Ratkaisu: poista toinen kahdesta merkinnästä.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: todennäköisesti ei voi jakaa, koska kyseessä on ohjelman virtuaalinen asema (esim. Google Drive) – Windows Sandbox yleensä estää sen käytön. Ratkaisu: jaa kansio todellisella kiintolevyllä tai USB-asemalla.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# jaettu kansio kirjoitusoikeudella} other {# jaettua kansiota kirjoitusoikeudella}}: hiekkalaatikon ohjelmat voivat muuttaa tai poistaa niissä olevia tiedostoja. Ratkaisu: jätä ”Kirjoitusoikeus” valituksi vain siellä, missä hiekkalaatikon todella täytyy kirjoittaa.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska USB-asemaa ei ole liitetty. Ratkaisu: liitä asema – tarkistus suoritetaan sitten automaattisesti uudelleen – tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska verkkoasemaa {letter}: ei ole yhdistetty. Ratkaisu: yhdistä verkkoasema Resurssienhallinnassa tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska asemaa {letter}: ei tällä hetkellä ole. Ratkaisu: liitä CD/DVD-asema tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska asemaa {letter}: ei ole tässä tietokoneessa. Ratkaisu: liitä asema tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska verkkoasemaa {letter}: ei ole yhdistetty. Ratkaisu: yhdistä verkkoasema Resurssienhallinnassa (esim. VPN:n kautta) ja valitse sitten ”Tarkista uudelleen” – tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska verkkoaseman {letter}: palvelinpolkua ei voi määrittää. Ratkaisu: lisää kansioksi palvelinpolku (\\palvelin\jako) asematunnuksen sijaan.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska asemassa {letter}: ei ole levyä tai tallennusvälinettä. Ratkaisu: aseta levy tai tallennusväline asemaan tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska polku ei vastaa {seconds, plural, one {# sekunnin} other {# sekunnin}} kuluessa. Ratkaisu: tarkista verkko tai VPN ja valitse sitten ”Tarkista uudelleen” – tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska palvelin ”{server}” ei vastaa {seconds, plural, one {# sekunnin} other {# sekunnin}} kuluessa. Ratkaisu: tarkista verkko tai VPN ja valitse sitten ”Tarkista uudelleen” – tai poista merkintä.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: ei voi jakaa, koska polkua ”{path}” ei enää ole. Ratkaisu: poista merkintä ja valitse kansio uudelleen.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Kirjoitusoikeus ({what}) ei ole mahdollinen, koska IT-osasto on estänyt kirjoittamisen jaettuihin kansioihin (ryhmäkäytäntö). Ratkaisu: poista valinta ”Kirjoitusoikeus”.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Kirjoitusoikeus ({what}) ei ole mahdollinen, koska tallennusvälinettä voi vain lukea (CD/DVD tai kirjoitussuojaus). Ratkaisu: poista valinta ”Kirjoitusoikeus” tai poista tallennusvälineen kirjoitussuojaus.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Varoitus, kirjoitusoikeus ({what}): hiekkalaatikon ohjelmat voivat silloin muuttaa tai poistaa palvelimen tiedostoja sinun oikeuksillasi. Ratkaisu: poista valinta ”Kirjoitusoikeus”, jos lukeminen riittää.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Varoitus, kirjoitusoikeus ({what}): hiekkalaatikon ohjelmat voivat silloin muuttaa tai poistaa USB-aseman tiedostoja. Ratkaisu: poista valinta ”Kirjoitusoikeus”, jos lukeminen riittää.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Internet-yhteys ei ole mahdollinen, koska IT-osasto on estänyt sen (ryhmäkäytäntö). Ratkaisu: poista valinta ”Internet-yhteys”.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Muisti {memory} MB ei ole mahdollinen, koska hiekkalaatikko tarvitsee vähintään {minimum} MB. Ratkaisu: anna vähintään {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Muisti {memory} MB ei ole mahdollinen, koska tässä tietokoneessa on yhteensä vain {total}. Ratkaisu: anna enintään {maximum} MB, mieluiten paljon vähemmän.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Muisti {memory} MB on niukka, koska vapaana on nyt vain {free} – tietokone ja hiekkalaatikko voivat hidastua. Ratkaisu: anna vähemmän muistia tai sulje ohjelmia.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} ei ole käytettävissä, koska IT-osasto on estänyt sen (ryhmäkäytäntö). Ratkaisu: poista valinta ”{device}”.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Leikepöytä</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Tulostin</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofoni</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Näytönohjain (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofoni ei ole käytettävissä, koska tästä tietokoneesta ei löytynyt mikrofonia. Ratkaisu: liitä mikrofoni tai ota se käyttöön tai poista valinta ”Mikrofoni”.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera ei ole käytettävissä, koska tästä tietokoneesta ei löytynyt kameraa. Ratkaisu: liitä kamera tai ota se käyttöön tai poista valinta ”Kamera”.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Tulostin ei ole käytettävissä, koska tähän tietokoneeseen ei ole määritetty tulostinta. Ratkaisu: lisää tulostin Windowsin asetuksissa tai poista valinta ”Tulostin”.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Näytönohjain (vGPU) ei ole käytettävissä, koska tämän tietokoneen näytönohjainta ei voi jakaa virtuaalikoneiden kanssa. Ratkaisu: poista valinta ”Näytönohjain (vGPU)” – hiekkalaatikko käyttää silloin ohjelmistorenderöintiä.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Kirjautumiskomentoa ei voi suorittaa, koska polku ”{path}” ei ole missään jaetussa kansiossa (tätä kansiota ei ole hiekkalaatikon työpöydällä). Ratkaisu: jaa tiedoston sisältävä kansio tai korjaa polku.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Kirjautumiskomentoa ei voi suorittaa, koska tiedostoa ”{path}” ei ole jaetussa kansiossa. Ratkaisu: korjaa kirjautumiskomennon polku.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Kirjautumiskomentoa ei voi suorittaa, koska ”{path}” on tämän tietokoneen polku – hiekkalaatikossa se on eri. Ratkaisu: käytä polkua ”{sandboxPath}”.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Kirjautumiskomentoa ei voi suorittaa, koska polku ”{path}” ei ole missään jaetussa kansiossa – hiekkalaatikko näkee vain omat tiedostonsa ja jaetut kansiot. Ratkaisu: jaa tiedoston sisältävä kansio ja käytä hiekkalaatikon polkua ({desktop}\&lt;jaetun kansion nimi&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Muoto</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Kirjautumiskomento</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Tuntemattomat merkinnät</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Asetukset, joita ei siirretty</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Merkinnät</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Jaetut kansiot</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Kirjoitusoikeus</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Polku puuttuu</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Polkuun ei saada yhteyttä</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Tiedosto ei ole kelvollista XML:ää (rivi {line}, sarake {column}), joten sitä ei voi käyttää.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Valitse toinen tiedosto tai korjaa tiedosto tekstieditorissa.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Tiedosto ei ole Windows Sandbox -määritys (ylimmän tason elementti ”{element}” eikä ”Configuration”).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Valitse toinen tiedosto.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Kelvollinen Windows Sandbox -määritys.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Asetuksia ei voi lukea: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Ei kirjautumiskomentoa – käynnistyksen jälkeen ei suoriteta mitään automaattisesti.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Käynnistyksen jälkeen hiekkalaatikko suorittaa automaattisesti: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Tarkista, luotatko tähän komentoon. Voit muuttaa sitä myöhemmin kohdassa ”Muokkaa”.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>”{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>”{name}” tuntemattomalla arvolla ”{value}”</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>”MemoryInMB” virheellisellä arvolla ”{value}”</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>”{name}” elementissä ”{parent}”</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Sovellus ei tunne näitä merkintöjä: {entries}. Windows Sandbox ohittaa ne tai ei käynnisty.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Ne poistetaan, kun muokkaat ja tallennat profiilin tässä sovelluksessa.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox tuntee merkinnät {entries}, mutta tämä sovellus ei tue niitä. Tiedosto kopioidaan muuttamattomana, joten asetus on toistaiseksi voimassa.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Asetus poistetaan, kun muokkaat ja tallennat profiilin tässä sovelluksessa.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Kaikki merkinnät tunnetaan.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Tämän tietokoneen kansioita ei ole jaettu.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Yhdellä jaetulla kansiolla ei ole polkua (HostFolder), ja se ohitetaan.} other {# jaetulla kansiolla ei ole polkua (HostFolder), ja ne ohitetaan.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Hiekkalaatikko saa kirjoittaa polkuun ”{path}”: hiekkalaatikon ohjelmat voivat muuttaa ja poistaa siellä olevia tiedostoja.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Jos se ei ole tarpeen, aseta se myöhemmin vain luku -tilaan kohdassa ”Muokkaa”.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Yksi jaettu kansio, vain luku.} other {# jaettua kansiota, kaikki vain luku.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>Polkua ”{path}” ei ole tässä tietokoneessa. Ilman polkua hiekkalaatikko ei käynnisty.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>Polku ”{path}” ei vastaa (esim. palvelimeen tai verkkoasemaan ei saada yhteyttä).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Voidaan muuttaa myöhemmin kohdassa ”Muokkaa”.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Windows Sandbox on jo käynnissä. Vain yksi voi olla käynnissä kerrallaan – pysäytä ensin käynnissä oleva hiekkalaatikko.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Windows Sandboxin tilaa ei voitu kysyä.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandboxia ei ole asennettu tähän tietokoneeseen. Voit ottaa sen käyttöön kohdassa ”Ota Windowsin ominaisuuksia käyttöön tai poista niitä käytöstä”.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox käynnistettiin, mutta sen tunnus on tuntematon.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Ilman wsb.exe-tiedostoa hiekkalaatikon ikkunaa ei voi avata uudelleen.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Windows Sandboxin ikkunaa ei voitu avata.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Ilman wsb.exe-tiedostoa hiekkalaatikon voi pysäyttää vain sen omasta ikkunasta.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandboxia ei voitu pysäyttää.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandboxia ei voitu käynnistää, koska sillä ei ole lupaa käyttää jaettua kansiota (esim. virtuaalinen asema, kuten Google Drive). Ratkaisu: poista tämä jaettu kansio.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandboxia ei voitu käynnistää, koska jaettua kansiota ei löytynyt. Ratkaisu: valitse ”Tarkista uudelleen” ja korjaa ilmoitettu jaettu kansio.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandboxia ei voitu käynnistää.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Anna profiilille nimi.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Nimi on liian pitkä (enintään {max} merkkiä).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Nimessä ei saa olla mitään seuraavista merkeistä: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profiili on vioittunut, eikä sitä voi lukea.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Kiintolevy</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB-/siirrettävä asema</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Verkkoasema</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtuaalinen asema</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Asema</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – lopetuskoodi {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Määritys:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Tiedostoa ”{file}” ei voitu käynnistää.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Verkkoasema} other {Asema}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Verkkoasema} other {Asema}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Jaettu</value>
+  </data>
+</root>

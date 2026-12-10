@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Izklopljen</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Se izvaja</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Začasno zaustavljen</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Shranjen</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Zaganjanje</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Ustavljanje</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Shranjevanje</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Začasno zaustavljanje</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Nadaljevanje</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Drugo stanje</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Neznano</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Zunanje</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Notranje</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Zasebno</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} d {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Uporabnik</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Generacija mora biti 1 ali 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Število procesorjev mora biti med 1 in {max} (logični procesorji tega računalnika).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Navidezni TPM je mogoč samo z generacijo 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Vnesite ime navideznega računalnika.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Ime se ne sme začeti ali končati s presledkom.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Ime je lahko dolgo največ {max} znakov.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Ime ne sme vsebovati nobenega od teh znakov: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Ime se ne sme končati s piko.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Navidezni računalnik z imenom „{name}“ že obstaja.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Določite mesto.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Določite celotno pot, na primer „D:\Hyper-V“.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Pogon „{drive}“ ne obstaja.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Vaš uporabniški račun ne more ničesar ustvariti v mapi „{folder}“. Izberite drugo mapo (na primer „D:\Hyper-V“), privzeto mesto ali zaženite aplikacijo kot skrbnik.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Pomnilnik} minimum {Najmanjša vrednost} other {Največja vrednost}} mora biti med {min} MB in {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Pomnilnik} minimum {Najmanjša vrednost} other {Največja vrednost}} mora biti večkratnik 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Najmanjša vrednost ne sme biti večja od zagonskega pomnilnika.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Največja vrednost ne sme biti manjša od zagonskega pomnilnika.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Ta računalnik nima toliko pomnilnika (skupaj {total}). Navideznega računalnika ne bi bilo nikoli mogoče zagnati.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Velikost trdega diska mora biti med 1 GB in {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Datoteka „{path}“ že obstaja. Izberite drugo ime ali mesto ali uporabite obstoječi trdi disk.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Izberite obstoječo datoteko trdega diska.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Trdi disk mora biti datoteka .vhdx ali .vhd.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Datoteke „{path}“ ni bilo mogoče najti.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>Navidezni računalniki generacije 2 podpirajo samo datoteke .vhdx.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>„{path}“ ni datoteka .vhdx ali .vhd.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Dodatnega trdega diska „{path}“ ni bilo mogoče najti.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Izberite datoteko ISO – ali izberite „Brez namestitvenega medija“.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Namestitveni medij mora biti datoteka .iso.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Datoteke ISO „{path}“ ni bilo mogoče najti.</value>
+  </data>
+</root>

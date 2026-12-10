@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Odustani</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Zatvori</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Kao sustav ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Jezik korisničkog sučelja</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Jezici osim njemačkog i engleskog strojno su prevedeni. Pronašli ste pogrešku? Prijavite pogrešku u prijevodu …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Natrag</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Pomoć</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>O aplikaciji Isolarium, prijava pogreške u prijevodu, podrška za Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>O aplikaciji Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Prijavi pogrešku u prijevodu</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Podržite Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Preglednik nije moguće otvoriti.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>O aplikaciji Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Jednostavno postavljanje i upotreba sustava Hyper-V i značajke Windows Sandbox.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Razvojni programer:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Značajke:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Hyper-V virtualni strojevi, Windows Sandbox, slike sustava, uvoz/preuzimanje</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Arhitektura:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Izrađeno kako bi se Hyper-V mogao upotrebljavati bez poznavanja PowerShella – s virtualnim strojevima, kontrolnim točkama, virtualnim prekidačima, profilima za Windows Sandbox, slikama sustava pomoću alata Disk2vhd i preuzimanjem virtualnih strojeva iz programa VirtualBox i VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licenca:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Licencirano pod licencom</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Izvorni kod:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Kontakt / povratne informacije:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Podržite Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium je besplatan projekt otvorenog koda pod licencom Apache License 2.0. Softver ostaje besplatan – bez oglasa, bez pretplate i bez značajki koje se otključavaju tek nakon donacije.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Ako vam Isolarium pomaže u radu sa sustavom Hyper-V i značajkom Windows Sandbox, bit ću zahvalan na dobrovoljnom prilogu. On pomaže u razvoju i održavanju programa.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Odaberite kako želite pružiti podršku. Za uslugu plaćanja kao što je PayPal njezina se stranica otvara u pregledniku; Isolarium sam ne obrađuje nikakve podatke o plaćanju.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Način plaćanja</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>I karticom, bez računa PayPal</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Jednokratno ili mjesečno</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Bankovni prijenos</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Prikaži bankovne podatke (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Kartica / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Otvara stranicu pružatelja usluge plaćanja</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Nastavi</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Preglednik nije moguće otvoriti. Možete kopirati adresu:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Unesite ove podatke u obrazac za prijenos svoje banke. Unutar područja SEPA BIC nije potreban.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Vlasnik računa</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Opis plaćanja</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium nije registrirana neprofitna organizacija, pa ne mogu izdati potvrdu o donaciji.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Kopiraj u međuspremnik: {label}</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Kopirano ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Kopiranje nije bilo moguće. Označite tekst i sami ga kopirajte.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Opći gumb kao „Novo“: otvara izbornik s „O aplikaciji Isolarium“, „Prijavi pogrešku u prijevodu“ i „Podržite Isolarium“</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopiraj</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · administrator</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Hyper-V administrator</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · bez prava za Hyper-V</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Otvori prozor</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Zaustavi</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Zaustavi sandbox – sve u njemu se odbacuje</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – nedostaje dozvola</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Nema dozvole za Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>Za prikaz i upravljanje virtualnim strojevima Isolarium treba &lt;b&gt;administratorska prava&lt;/b&gt; ili vaš korisnički račun mora biti član grupe &lt;b&gt;„Hyper-V administratori“&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Aplikaciju sada možete ponovno pokrenuti kao administrator. Windows će tada zatražiti vaš pristanak.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Savjet: ako ste upravo dodani u grupu „Hyper-V administratori“, odjavite se iz sustava Windows i ponovno se prijavite – članstvo stupa na snagu tek tada.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Ponovno pokreni kao administrator</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Ipak nastavi</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Izlaz</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Odbaci</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Prikaži pojedinosti</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Sakrij pojedinosti</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Kopiraj poruku i pojedinosti u međuspremnik</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Kopirano u međuspremnik.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Međuspremnik je zauzet – pokušajte ponovno.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>U redu</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Informacije</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Upozorenje</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Pogreška</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Radnja: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Došlo je do neočekivane pogreške:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Nepoznata pogreška</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Pogrešku nije moguće zabilježiti.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>Tehnički detalji nalaze se u datoteci zapisnika:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Aplikacija se stoga mora zatvoriti. Ponovno je pokrenite.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>Mapa „{path}“ ne postoji. Ponovno je odaberite.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>Odabrana mapa „{name}“ upravo je preimenovana i ne može se jednoznačno prepoznati. Ponovno kliknite mapu i odaberite „Odaberi mapu“.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Mapu „{path}“ nije moguće pročitati: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Pregledaj …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Pregled</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Ažurirano u {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Stanje</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generacija</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Procesori</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Memorija</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Dodijeljeno</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Vrijeme rada</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Konfiguracija</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Lokacija</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Zajedničke mape</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Uređaji</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Naredba za prijavu</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Datoteka</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Datoteka profila</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Veličina</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>Na popisu od</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Upotrebljava</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Put</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Put slike</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>Popis pamti samo put. „Ukloni unos“ ne dira datoteku; „Izbriši“ na alatnoj traci briše datoteku (prethodno pita).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} (iskorištenost {usage})</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Verzija {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dinamička: {min} – {max} (pri pokretanju {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Statička: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent} %</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Generacija {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Slika</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Profil nije moguće pročitati: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Profil nečitljiv</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Spremno</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Pokrenuto</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Pokrenuto (prozor zatvoren)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Nijedna – sandbox ne vidi nijednu datoteku na ovom računalu.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {čitanje i pisanje} other {samo za čitanje}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>uklj.</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>isklj.</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Međuspremnik</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Pisač</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Grafička kartica (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>nijedan</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Provjera …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Tvrdi disk virtualnog stroja „{vm}“</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>ne upotrebljava ga nijedan virtualni stroj</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>Slika se još provjerava.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Datoteka nije pronađena. Ponovno je dodijelite pomoću „Pronađi …“ u retku ili uklonite unos.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – najprije priključite pogon.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Pronađi sliku {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Ukloni unos {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Pronađi … – ponovno dodijeli premještenu datoteku</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Ukloni unos – samo s popisa, nijedna se datoteka ne briše</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Standardna</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Produkcijska</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Kontrolna točka {name}, stvorena {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Kontrolna točka {name}, stvorena {time}, trenutačno stanje virtualnog stroja temelji se na njoj</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Novo</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Stvori novi virtualni stroj, sandbox ili sliku sustava</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Opći gumb: otvara izbornik s podizbornicima Virtualni stroj, Sandbox i Slika sustava</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Virtualni stroj</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Virtualni stroj</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Stvori od početka …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Stvori novi virtualni stroj</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Uvezi izvoz Hyper-V …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Uvezi izvoz Hyper-V</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Preuzmi iz _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Preuzmi virtualni stroj iz programa VirtualBox ili VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Novi profil …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Novi profil sandboxa</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>Dodaj _postojeći profil (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Dodaj postojeći profil sandboxa</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>Sl_ika sustava</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Slika sustava</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Stvori novu sliku sustava</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>Dodaj _postojeću sliku …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Dodaj postojeću sliku</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Pokreni</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Isključi</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Pravilno isključi gostujući operacijski sustav (samo virtualni strojevi; potrebne su usluge integracije u gostu)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Ugasi</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Pauziraj</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>Pauziraj virtualni stroj (samo virtualni strojevi)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Nastavi</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Nastavi pauzirani virtualni stroj (samo virtualni strojevi)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Poveži</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Uredi profil sandboxa</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>Stvori VM iz slike</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Izbriši</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Osvježi</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>Više radnji</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Ponovno učitaj popis (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Filtar</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Prikaži:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Sve</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM-ovi</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandboxi</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Slike</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Vrsta</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Stanje</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU-ovi</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Memorija</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>Opterećenje CPU-a</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Vrijeme rada</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Povezivanje sa sustavom Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Još nema unosa</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Pomoću „+ Novo“ stvorite virtualni stroj, sandbox ili sliku sustava.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Odaberite unos s lijeve strane da biste vidjeli pojedinosti.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Kontrolne točke</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Stvori</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Stvori kontrolnu točku trenutačnog stanja</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Primijeni</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>Vrati virtualni stroj na odabranu kontrolnu točku</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Izbriši odabranu kontrolnu točku</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ Trenutačno stanje virtualnog stroja temelji se na ovoj točki</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Ovaj virtualni stroj još nema kontrolnih točaka.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>Pokreni virtualni stroj</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Profil nije moguće pročitati – ponovno ga spremite pomoću „Uredi“ ili ga izbrišite.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Windows Sandbox nije instaliran na ovom računalu.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Pokreni sandbox s ovim profilom (najprije se provjerava)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Slika se ne može pokrenuti – pomoću „Stvori VM iz slike“ stvorite virtualni stroj.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Najprije odaberite unos</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Zaustavi sandbox – sve u njemu se odbacuje</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>Odmah ugasi virtualni stroj (kao izvlačenje utikača)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Trenutačno se ne izvodi nijedan sandbox s ovim profilom.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Nije moguće za slike</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Prozor sandboxa već je otvoren.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Ponovno otvori prozor sandboxa</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Otvori konzolu virtualnog stroja (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Profil je u upotrebi – najprije zaustavite sandbox.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Izbriši profil sandboxa</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Izbriši datoteku slike (prethodno pita)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Izbriši virtualni stroj</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Stvori novi virtualni stroj s ovom slikom kao tvrdim diskom</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Pokretanje …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Isključivanje …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Zaustavljanje …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Gašenje …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Pauziranje …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Nastavljanje …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Otvaranje prozora …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Provjera i pokretanje …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Brisanje …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Ugasi VM</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Želite li zaista ugasiti virtualni stroj „{name}“?
+
+To je kao da izvučete utikač: nespremljeni podaci u gostujućem operacijskom sustavu bit će izgubljeni.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Tvrdi diskovi nisu potpuno izbrisani</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>Virtualni stroj „{name}“ je izbrisan, ali ove datoteke nije bilo moguće ukloniti:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Stvori kontrolnu točku</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Naziv nove kontrolne točke za „{name}“:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Primijeni kontrolnu točku</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Želite li vratiti virtualni stroj „{vm}“ na kontrolnu točku „{checkpoint}“?
+
+Sve promjene od posljednje kontrolne točke bit će izgubljene. Ako želite zadržati trenutačno stanje, najprije stvorite novu kontrolnu točku.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Izbriši kontrolnu točku</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Želite li izbrisati kontrolnu točku „{checkpoint}“?
+
+Trenutačno stanje virtualnog stroja ostaje, ali se više nećete moći vratiti na ovu kontrolnu točku. Podređene kontrolne točke ostaju.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Izbriši VM</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Želite li izbrisati virtualni stroj „{name}“?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>Konfiguracija virtualnog stroja i njegove kontrolne točke uklonit će se iz sustava Hyper-V. To se ne može poništiti.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>Virtualni stroj se još izvodi. Prije brisanja odmah će se ugasiti – nespremljeni podaci u gostujućem operacijskom sustavu bit će izgubljeni.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Trajno izbriši i virtualne tvrde diskove</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>Virtualni stroj nema virtualnih tvrdih diskova.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Ove će se datoteke trajno izbrisati (neće se premjestiti u Koš za smeće):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Ove se datoteke zadržavaju i mogu se kasnije ponovno upotrijebiti:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>Izbriši VM</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>Izbriši VM i tvrde diskove</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Novi virtualni stroj</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Zadane postavke za Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Generacija 2, sigurno pokretanje, virtualni TPM, 4 GB memorije, 2 procesora, tvrdi disk od 64 GB</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Općenito</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Naziv</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Lokacija</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Zadano</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Upotrijebi zadanu lokaciju sustava Hyper-V</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generacija</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Generacija 1 (BIOS, stariji sustavi)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Generacija 2 (UEFI, preporučeno)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Memorija i procesor</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Memorija pri pokretanju (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Memorija ovog računala: {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Procesori</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Najviše {max} (logički procesori).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Upotrijebi dinamičku memoriju</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minimum (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Maksimum (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Tvrdi disk</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Stvori novi virtualni tvrdi disk (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Veličina (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Datoteka raste dinamički i isprva zauzima malo prostora.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Upotrijebi postojeći virtualni tvrdi disk</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Dodatni tvrdi diskovi (također se priključuju)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Dodatni tvrdi diskovi</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Bez tvrdog diska (dodaj kasnije)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Kontrolne točke</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Automatske kontrolne točke</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Hyper-V tada stvara kontrolnu točku pri svakom pokretanju virtualnog stroja. Zadano isključeno – vlastite kontrolne točke možete stvoriti u bilo kojem trenutku.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Mreža i instalacija</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Mreža</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Instalacijski medij</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Instaliraj iz datoteke ISO</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Bez instalacijskog medija (postavi kasnije)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Sigurnost</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Sigurno pokretanje</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Predložak „Microsoft Windows“</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Predložak „Microsoft UEFI Certificate Authority“ (mnogi sustavi Linux)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Omogući virtualni TPM (potrebno za Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Zadano isključeno – uključite samo kad je potrebno.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>Stvori VM</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>Stvaranje virtualnog stroja …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Bez mreže (bez mrežnog adaptera)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Nije povezano (mrežni adapter bez prekidača)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Zadana lokacija sustava Hyper-V: Hyper-V sam sprema konfiguraciju; tvrdi disk ide u mapu „{folder}“.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V u njoj stvara podmapu s nazivom virtualnog stroja.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Bit će stvoreno kao: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Ispravite označene unose.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Vrijednosti preuzete iz „{source}“. Mreža je namjerno isključena („Bez mreže“) kako virtualni stroj ne bi nehotice dospio u mrežu.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Vrijednosti preuzete iz „{source}“. Mreža je namjerno isključena („Bez mreže“) kako virtualni stroj ne bi nehotice dospio u mrežu. Gostujući operacijski sustav nije poznat: ako se virtualni stroj ne pokrene, isključite sigurno pokretanje ili za Linux odaberite predložak „Microsoft UEFI CA“.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Odaberite lokaciju virtualnog stroja</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Odaberite postojeći virtualni tvrdi disk</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Virtualni tvrdi diskovi (*.vhdx;*.vhd)|*.vhdx;*.vhd|Sve datoteke (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Odaberite datoteku ISO kao instalacijski medij</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>Datoteke ISO (*.iso)|*.iso|Sve datoteke (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Unesite cijeli broj u MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Unesite cijeli broj.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Unesite cijeli broj u GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Spremi</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Dodaj</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Izbriši</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Uredi</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Novi sandbox</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Uredi profil sandboxa „{name}“</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Svježe, izolirano okruženje sustava Windows. Sve u njemu odbacuje se kad se zaustavi.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Naziv profila</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Naziv profila</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Profil se sprema kao datoteka .wsb i prikazuje se u pregledu. Možete ga pokrenuti i dvostrukim klikom.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>S ovim se profilom trenutačno izvodi sandbox. Promjene stupaju na snagu pri sljedećem pokretanju; preimenovati ga možete tek nakon zaustavljanja sandboxa.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Dodaj mapu …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Dodaj pogon …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Zajedničke mape</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Čitanje pogona …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Nema zajedničkih mapa – sandbox tada ne vidi nijednu datoteku na ovom računalu.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Pristup za pisanje</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Pristup za pisanje: {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Ukloni zajedničku mapu</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Ukloni zajedničku mapu {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · na radnoj površini u sandboxu: „{name}“</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Nove zajedničke mape uvijek su samo za čitanje. Cijeli pogoni prikazuju se kao mape na radnoj površini; mrežni pogoni mapiraju se putem puta poslužitelja.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Postavke</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Pristup internetu</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>Sandbox smije pristupati internetu i mreži. To nije potrebno za zajedničke mape (uključujući mrežne pogone).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Memorija (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Napredno</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Kopiranje i lijepljenje između ovog računala i sandboxa. Zadano: uključeno (kao u sustavu Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Pisači ovog računala dostupni su u sandboxu. Zadano: isključeno.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Programi u sandboxu mogu upotrebljavati mikrofon. Zadano: isključeno.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Programi u sandboxu mogu upotrebljavati kameru. Zadano: isključeno.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>Sandbox dijeli grafičku karticu – brže, ali manje izolirano. Zadano: isključeno (softversko iscrtavanje).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Naredba nakon prijave (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Naredba nakon prijave</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Datoteke moraju biti u zajedničkoj mapi i navedene s putem u sandboxu, npr. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Ostavite prazno: „{name}“ otvara se u Eksploreru za datoteke nakon prijave.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Ostavite prazno: nakon prijave ne događa se ništa posebno.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Ponovno provjeri</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Rezultat provjere</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Profil možete spremiti, ali pokrenuti ga možete tek kad ispravite pogreške.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Spremi i pokreni</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Pokretanje sandboxa …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Provjera postavki …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Sve je provjereno – spremno za pokretanje.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# upozorenje} few {# upozorenja} other {# upozorenja}} – pokretanje je moguće.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# pogreška – ispravite je; dotad je pokretanje blokirano.} few {# pogreške – ispravite ih; dotad je pokretanje blokirano.} other {# pogrešaka – ispravite ih; dotad je pokretanje blokirano.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# pogreška} few {# pogreške} other {# pogrešaka}}, {warnings, plural, one {# upozorenje} few {# upozorenja} other {# upozorenja}} – ispravite pogreške; dotad je pokretanje blokirano.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Profil „{name}“ već postoji. Odaberite drugi naziv.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Profil ne možete preimenovati dok se s njim izvodi sandbox. Najprije zaustavite sandbox.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Najprije unesite valjan naziv profila.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Postavke se još provjeravaju.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Najprije ispravite pogreške na popisu provjera. Spremiti i dalje možete.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Profil „{name}“ nije moguće učitati.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Spremi profil</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Profil „{name}“ nije moguće spremiti: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Memorija „{value}“ nije moguća jer nije cijeli broj. Rješenje: unesite broj u MB, npr. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Dijeli mapu sa sandboxom</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Sandbox se već izvodi („{profile}“) – najprije ga zaustavite.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Sandbox se već izvodi (pokrenut izvan ove aplikacije) – najprije ga zaustavite.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Pogreška: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Upozorenje: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Mapa na mreži</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Mapa na mrežnom pogonu</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Mapa na USB/prijenosnom pogonu</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>s pristupom za pisanje</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>samo za čitanje</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, u sandboxu „{name}“</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, u sandboxu „{name}“, s pogreškom</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, u sandboxu „{name}“, s upozorenjem</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Dodaj pogon</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Pogon se u sandboxu prikazuje kao mapa na radnoj površini i isprva je samo za čitanje.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Pogoni</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Pogon</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Vrsta</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Oznaka</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Veličina</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Napomena</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>nije povezan ili poslužitelj ne odgovara</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>nije umetnut disk ni medij</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>virtualni pogon – vjerojatno se ne može dijeliti</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>samo za čitanje</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>zaštićen od pisanja</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Dodaj postojeći profil sandboxa</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Dodaj postojeći profil</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Datoteka se nepromijenjena kopira u mapu profila aplikacije. Izvornik ostaje kakav jest.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Datoteka</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Odabrana datoteka</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Provjeri</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Provjere</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Provjera …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Datoteka se ne može upotrijebiti kao profil.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Dodavanje je moguće – obratite pozornost na upozorenja.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Sve je u redu.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Profil „{name}“ već postoji. Unesite drugi naziv.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Veličina datoteke ({size}) prevelika je za datoteku .wsb.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Datoteku nije moguće pročitati: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Profil nije moguće stvoriti: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Konfiguracija za Windows Sandbox (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox se izvodi</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox nastavlja se izvoditi u pozadini – prozor je zatvoren</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Zatvaranjem prozora sandbox se ne zaustavlja – nastavlja se izvoditi u pozadini i troši memoriju. Da biste ga zaustavili, odaberite „Zaustavi“.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Zaustavi sandbox</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Windows Sandbox bit će zaustavljen. Svi programi i promjene u sandboxu bit će izgubljeni.
+
+Zajednička mapa na ovom računalu ostaje.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Windows Sandbox „{name}“ bit će zaustavljen. Svi programi i promjene u sandboxu bit će izgubljeni.
+
+Zajedničke mape na ovom računalu ostaju.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Pojedinosti:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Pokreni sandbox</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Profil „{name}“ nije moguće pročitati: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>Sandbox „{name}“ ne može se ovako pokrenuti:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Napomene o sandboxu „{name}“:
+
+• {list}
+
+Ipak pokrenuti?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Ipak pokreni</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Izbriši profil sandboxa</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Profil „{name}“ bit će izbrisan:
+
+{path}
+
+To se ne može poništiti.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Profil „{name}“ nije moguće izbrisati: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Provjere</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Preuzmi virtualni stroj iz programa VirtualBox ili VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>Diskovi se pretvaraju u dinamički proširive datoteke VHDX. Izvorne datoteke samo se čitaju, nikad se ne mijenjaju. Zatim se otvara „Novi VM“ s preuzetim vrijednostima.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Čitanje izvora: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Izvor</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Odabrana datoteka</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Pojedinosti o izvoru</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Novi VM</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Naziv (određuje i nazive datoteka VHDX)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Naziv novog virtualnog stroja</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Odredišna mapa za datoteke VHDX</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Odredišna mapa</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Generacija 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Generacija 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Ponovno provjeri</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Provjere prije početka</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Instaliraj QEMU (uključuje qemu-img) pomoću alata winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Instaliraj QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Otvori stranicu za preuzimanje</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Odaberi put do qemu-img …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Pretvorba</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Napredak pretvorbe</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Pretvori i stvori VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Predloženo: generacija {generation} ({firmware} u izvoru).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>Firmver izvora nije poznat – odaberite sami. Pogrešna generacija najčešći je razlog zašto se virtualni stroj ne pokreće.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Provjera …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>Preuzimanje ovako nije moguće – ispravite pogreške.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Preuzimanje je moguće – obratite pozornost na upozorenja.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Sve je spremno.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>„{file}“ nije moguće pročitati: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Izvor: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Izvor: {kind} („{file}“)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>Arhiva OVA</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>Izvoz OVF</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>pojedinačni disk</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Memorija: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Procesori: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Firmver: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Gostujući operacijski sustav: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Gostujući operacijski sustav: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>nepoznato</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>drugo</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Disk {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Disk {number} (za pokretanje): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, veličina {capacity}, zauzeto {used}</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, veličina {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, zauzeto {used}</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Unesite naziv.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>Naziv je predug (najviše znakova: {max}).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>Naziv određuje nazive datoteka i ne smije sadržavati nijedan od ovih znakova: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Provjere nije moguće izvršiti: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Instaliraj QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img dio je paketa QEMU (besplatni softver, licenca GPL-2). QEMU će se sada instalirati pomoću alata winget:
+
+{command}
+
+Otvara se prozor konzole. Ako se to zatraži, ondje prihvatite uvjete; instalacijski program traži administratorska prava.
+
+Zatim ovdje odaberite „Ponovno provjeri“.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Instaliraj</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Odaberite qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programi (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Odaberite odredišnu mapu za datoteke VHDX</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Pokretanje pretvorbe …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Disk {index} od {count}: {name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>Pretvorba je otkazana. Nepotpune odredišne datoteke izbrisane su; izvor je nepromijenjen.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Stvorene odredišne datoteke izbrisane su; izvor je nepromijenjen.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>Pretvorba nije uspjela: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Otkazivanje …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Otkaži pretvorbu</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>Pretvorba je još u tijeku. Otkazati je? Nepotpune odredišne datoteke bit će izbrisane, izvor ostaje nepromijenjen.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Uvezi izvoz Hyper-V</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Uvozi virtualni stroj spremljen pomoću „Izvezi“ u Upravitelju za Hyper-V ili pomoću Export-VM. Hyper-V najprije provjerava (Compare-VM) može li se virtualni stroj izvoditi na ovom računalu.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Izvoz</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Odabrana mapa</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>Mapa sadrži nekoliko izvezenih virtualnih strojeva – odaberite jedan:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Izvezeni virtualni stroj</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Vrsta uvoza</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Kopiraj s novim ID-om (preporučeno)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>Datoteke se kopiraju u zadane mape sustava Hyper-V, a virtualni stroj dobiva novi ID. Izvoz ostaje nepromijenjen i može se ponovno uvesti.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Registriraj na mjestu</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Ništa se ne kopira: virtualni stroj upotrebljava datoteke izravno u mapi izvoza i zadržava svoj ID. Brzo i bez dodatnog prostora, ali mapa se poslije ne smije premjestiti ni izbrisati.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Naziv i mreža</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>Naziv virtualnog stroja</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Naziv iz izvoza ovdje već postoji – odaberite drugi naziv (predložen je slobodan).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Mrežni adapteri</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Provjera (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Uvoz virtualnog stroja – to može potrajati nekoliko minuta, nemojte zatvarati.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Uvoz u tijeku</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Uvezi</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Odaberite mapu izvoza Hyper-V (sadrži „Virtual Machines“)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Odaberite virtualni stroj iz programa VirtualBox ili VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Bez mreže (ukloni mrežni adapter)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Nepromijenjeno: „{switch}“</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Nepromijenjeno: nije povezano</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Poveži s „{switch}“</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – u izvozu povezan s „{switch}“, koji ovdje ne postoji</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – povezan s „{switch}“</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – nije povezan</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Konfiguracija: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Diskovi: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>Virtualni stroj upotrebljava datoteke izravno u mapi „{folder}“.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>U mapi „{folder}“ nije pronađen izvezeni virtualni stroj (mapa „Virtual Machines“ s datotekom .vmcx).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Odaberite mapu koju je stvorio „Izvezi“ u Upravitelju za Hyper-V ili Export-VM.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Virtualni stroj s istim ID-om već je registriran na ovom glavnom računalu. Odaberite „Kopiraj s novim ID-om“.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Ako je virtualni stroj s istim ID-om već registriran, odaberite „Kopiraj s novim ID-om“.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>„{file}“: virtualni stroj „{name}“, generacija {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Virtualni stroj „{name}“ već postoji. Unesite drugi naziv.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>„{original}“ već je u upotrebi – virtualni stroj uvest će se kao „{name}“.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>Prekidač „{switch}“ ovdje ne postoji – mrežni adapter bit će uklonjen („Bez mreže“).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>„{adapter}“: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>Virtualni stroj nema mrežni adapter.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Svi prekidači postoje.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V javlja</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (poruka {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Prostor na disku</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>Slobodno na odredištu: {free}, diskovi izvoza zauzimaju {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>Slobodno: {free}, kopirat će se {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Odredišna mapa</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>Mapa „{folder}“ već postoji i nije prazna.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Odaberite drugi naziv za virtualni stroj.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>Virtualni stroj izvodi se izravno iz mape „{folder}“ i zadržava svoj ID. Hyper-V ondje i dalje zapisuje (npr. kontrolne točke).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Mapu poslije nemojte premještati ni brisati. Za neovisnu kopiju odaberite „Kopiraj s novim ID-om“.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Stvori sliku sustava</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Stvara kopiju VHDX pokrenutog sustava Windows pomoću alata Sysinternals Disk2vhd koja kasnije može poslužiti kao tvrdi disk virtualnog stroja Hyper-V. S administratorskim pravima izvodi se samo postupak izrade slike (upit UAC-a).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Cilj</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Ciljna mapa</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Naziv datoteke</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Ponovno provjeri</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Provjere prije početka</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Provjere</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Instaliraj Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Instaliraj Sysinternals Suite tvrtke Microsoft pomoću alata winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Otvori stranicu za preuzimanje</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Odaberi put do programa Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Odabir u programu Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Kopiraj put</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Odaberite</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Nemojte odabrati</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Napredak</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Napredak je procjena na temelju veličine datoteke. Disk2vhd prikazuje točno stanje u vlastitom prozoru.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Rezultat</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Stvori VM iz ove slike</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Otvara „Novi VM“: generacija 2, ovaj VHDX, TPM uključen, bez mreže</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Odaberi VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Pokreni</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Zatvori Disk2vhd i izbriši nepotpunu datoteku</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Pročitajte prije početka:
+
+• Slika sadrži SVE podatke ovog računala – dokumente, spremljene lozinke, certifikate – nešifrirano. Datoteku VHDX zaštitite u skladu s tim i nemojte je prosljeđivati.
+
+• Na poslovnom računalu takvu kopiju možda treba dogovoriti s poslodavcem.
+
+• Virtualni stroj iz ove slike ima isti naziv računala i isto članstvo u domeni kao ovo računalo. Stoga se ne smije povezati s istom mrežom kao ovo računalo – aplikacija ga stvara bez mreže.
+
+• Nemojte otvarati VHDX na ovom računalu prije prvog pokretanja virtualnog stroja (dvostrukim klikom on se montira i to može promijeniti konfiguraciju pokretanja).
+
+Zatim se pojavljuje upit UAC-a za postupak izrade slike i otvara se Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Razumijem – pokreni</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Barem jedna provjera nije uspjela – „Pokreni“ je onemogućeno.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Sve potrebne provjere uspješno su prošle.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>U programu Disk2vhd: odaberite „Use Vhdx“ i „Use Volume Shadow Copy“, kao „VHD File name“ unesite „{path}“ (gumb „Kopiraj put“), lijevo odaberite samo volumene, a zatim odaberite „Create“.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Provjere nije moguće izvršiti: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Odaberite ciljnu mapu za sliku sustava</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Instaliraj Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd dio je paketa „Sysinternals Suite“ tvrtke Microsoft. Sada će se instalirati pomoću alata winget:
+
+{command}
+
+Otvara se prozor konzole. Ako se to zatraži, ondje prihvatite ugovore o izvoru. Licencni uvjeti za Disk2vhd prikazuju se pri prvom pokretanju programa Disk2vhd.
+
+Zatim ovdje odaberite „Ponovno provjeri“.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Instaliraj</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Odaberite Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programi (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Upit UAC-a nije potvrđen – ništa nije pokrenuto.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Čekanje na upit UAC-a i Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Otkazivanje …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Čekanje na upit UAC-a …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Provjera potpisa programa Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd je otvoren – ondje odredite postavke i odaberite „Create“.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd zapisuje sliku …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>Zapisano {written} od pribl. {expected} (pribl. {percent} %)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Postupak izrade slike nije uspio.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Slika nije stvorena.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Otkazano.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd je završio. Slika se nalazi na „{path}“ ({size}). Potpuna je ako je Disk2vhd posljednje javio „Completed“.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd je zatvoren, ali na „{path}“ nema datoteke. Je li u programu Disk2vhd unesen drugi put ili je ondje otkazano? Drugi VHDX možete navesti pomoću „Odaberi VHDX …“.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Otkaži sliku</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd će se zatvoriti, a nepotpuna datoteka slike izbrisati.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Odaberite sliku (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Virtualni tvrdi diskovi (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Sliku nije moguće dodati na popis: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>Slika se još stvara. Pričekajte da Disk2vhd završi ili najprije odaberite „Odustani“.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget nije moguće pokrenuti.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Dodaj sliku</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>Slika „{name}“ već je na popisu. Unos je sada odabran.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Pronađi sliku</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Pronađi sliku „{name}“</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Datoteka „{path}“ već je na popisu kao drugi unos. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Unos nije moguće promijeniti: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Ukloni unos</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Unos nije moguće ukloniti: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Izbriši sliku</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Nije bilo moguće provjeriti upotrebljava li neki virtualni stroj sliku. Stoga ništa nije izbrisano.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>Sliku „{name}“ nije moguće izbrisati jer je virtualni stroj „{vm}“ upotrebljava kao tvrdi disk. Rješenje: najprije izbrišite virtualni stroj ili mu dodijelite drugi tvrdi disk.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Ova će se datoteka trajno izbrisati (neće se premjestiti u Koš za smeće):
+
+{path}
+Veličina: {size}
+
+To se ne može poništiti.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>nepoznato</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Datoteku „{path}“ nije moguće izbrisati: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Novi virtualni stroj</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

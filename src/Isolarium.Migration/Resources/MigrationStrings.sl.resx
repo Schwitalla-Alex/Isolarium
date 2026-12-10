@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>„{file}“ ne vsebuje računalnika VirtualBox.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Priključeni disk ({uuid}) ni naveden v tej konfiguraciji (verjetno je v globalnem registru medijev VirtualBox) in ne bo prenesen.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Navidezni računalnik ima # posnetek.} two {Navidezni računalnik ima # posnetka.} few {Navidezni računalnik ima # posnetke.} other {Navidezni računalnik ima # posnetkov.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>Datoteka „{file}“ je poškodovana in je ni mogoče prebrati.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>„{file}“ ne vsebuje navideznega računalnika (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Disk „{disk}“ ni opisan v datoteki OVF in ne bo prenesen.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Disk „{disk}“ nima datoteke (prazen disk) in ne bo prenesen.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Navidezni računalniki in diski (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Vse datoteke (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Datoteke vrste „{extension}“ niso podprte. Podprte vrste so .vbox, .vmx, .ovf, .ova, .vdi, .vmdk in .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>Datoteka „{file}“ je prevelika za konfiguracijsko datoteko.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>„{file}“ ni mogoče prebrati: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>„{file}“ ni veljaven arhiv OVA.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Arhiv vsebuje neveljavno pot („{entry}“) in ne bo razširjen.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>„{file}“ ne vsebuje datoteke .ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>„{file}“ ni bilo mogoče razširiti.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Glave datoteke „{file}“ ni bilo mogoče prebrati: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mapa „Snapshots“ vsebuje # diferencialni disk.} two {Mapa „Snapshots“ vsebuje # diferencialna diska.} few {Mapa „Snapshots“ vsebuje # diferencialne diske.} other {Mapa „Snapshots“ vsebuje # diferencialnih diskov.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Po podatkih iz „{file}“ ima navidezni računalnik # posnetek.} two {Po podatkih iz „{file}“ ima navidezni računalnik # posnetka.} few {Po podatkih iz „{file}“ ima navidezni računalnik # posnetke.} other {Po podatkih iz „{file}“ ima navidezni računalnik # posnetkov.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mapa vsebuje # disk posnetka („…-000001.vmdk“).} two {Mapa vsebuje # diska posnetkov („…-000001.vmdk“).} few {Mapa vsebuje # diske posnetkov („…-000001.vmdk“).} other {Mapa vsebuje # diskov posnetkov („…-000001.vmdk“).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>Datoteka „{path}“ že obstaja in ne bo prepisana.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Neznana oblika diska.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>Orodja qemu-img ni bilo mogoče najti.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>„{file}“ ni bilo mogoče pretvoriti (qemu-img sporoča napako {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>„{file}“ ni bilo mogoče pretvoriti: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>„{file}“ ni bilo mogoče zagnati.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Vir</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Opomba o viru</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Diski</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Disk manjka</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Oblika</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Orodje za pretvorbo</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Posnetki</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Izvorni navidezni računalnik</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Ciljna mapa</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Ciljna datoteka</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Prostor na disku</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generacija</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Gostujoči operacijski sistem</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Samo disk „{file}“ – v isti mapi ni ustrezne konfiguracije (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Pomnilnik, procesorje in generacijo izberite sami.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {Konfiguracija VirtualBox „{file}“ je prebrana} vmware {Konfiguracija VMware „{file}“ je prebrana} other {Opisnik OVF „{file}“ je prebran}}: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} pomnilnika</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# procesor} two {# procesorja} few {# procesorji} other {# procesorjev}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# disk} two {# diska} few {# diski} other {# diskov}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Vir ne vsebuje diska, ki bi ga bilo mogoče prenesti.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>Datoteka „{path}“ (ali eden od njenih delov) ne obstaja.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Kopirajte vse datoteke navideznega računalnika na to mesto ali sami izberite disk.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Oblika datoteke „{file}“ je neznana in je ni mogoče pretvoriti.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>„{file}“ – skupaj zasedeno {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Število diskov: {count}; prvi („{file}“) postane zagonski disk – skupaj zasedeno {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD se pretvori z vgrajenim orodjem sistema Windows Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>Orodje qemu-img je najdeno: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>Diski VDI in VMDK potrebujejo orodje qemu-img (del QEMU, prosta programska oprema pod licenco GPL-2). Ni nameščeno.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Namestite ga z „Namesti QEMU (winget)“, odprite stran za prenos ali izberite pot do qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Ni najdenih posnetkov ali diferencialnih diskov.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>„{file}“ je diferencialni disk.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>„{file}“ je diferencialni disk (nadrejeni disk „{parent}“).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Vir ima posnetke: {hints} Če bi pretvorili samo osnovni disk, bi trenutno stanje manjkalo.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Najprej združite posnetke v {kind, select, vmware {VMware (Snapshot Manager → izbrišite posnetke; trenutno stanje se ohrani)} virtualbox {VirtualBox (izbrišite posnetke; trenutno stanje se ohrani)} other {starem programu}}, nato znova preverite.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Izvorni navidezni računalnik verjetno še deluje: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>datoteka „{file}“ je odprta v drugem programu</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>obstaja mapa zaklepanja „{folder}“</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Zaustavite navidezni računalnik v VirtualBox ali VMware (ne samo začasno) in zaprite program. Če po zaprtju ostane mapa zaklepanja (*.lck), jo lahko izbrišete.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Izvorni navidezni računalnik je v „shranjenem stanju“ namesto zaustavljen. Hyper-V tega stanja ne prevzame – gost se zažene kot po izpadu električne energije.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Bolje: zaženite navidezni računalnik v starem programu, ga normalno zaustavite in nato znova preverite.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Izvorne datoteke niso v uporabi.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Izberite ciljno mapo za datoteke VHDX.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Pogon mape „{folder}“ ni dosegljiv.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Ta račun ne sme pisati v mapo „{folder}“.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Izberite drugo mapo, na primer privzeto mapo za navidezne trde diske Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (bo ustvarjena)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Izberite drugo ime navideznega računalnika ali drugo ciljno mapo.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Na cilju je prostega {free}, potrebno je pribl. {required} (vir in rezerva).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Sprostite prostor ali izberite drugo ciljno mapo.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Na cilju je prostega {free}. Diski v OVF/OVA so stisnjeni; razširjeni lahko zasedejo do {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Prosto: {free}, potrebno pribl. {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Napačna generacija je najpogostejši razlog, da se preneseni navidezni računalnik ne zažene: generacija 1 zažene samo sisteme z BIOS (disk MBR), generacija 2 samo sisteme z UEFI (disk GPT).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Vdelana programska oprema vira (BIOS ali UEFI) je neznana. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Spodaj izberite generacijo. Če niste prepričani: starejši ali Linuxovi navidezni računalniki večinoma generacija 1, Windows 11 vedno generacija 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Vdelana programska oprema neznana – izbrano: generacija {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Če se navidezni računalnik ne zažene, ga izbrišite (disk ohranite) in ga znova ustvarite z drugo generacijo.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Vir uporablja {firmware}, kar ustreza generaciji {suggested}; izbrana je generacija {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → generacija {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Zaznan je gost s sistemom Windows. V starem programu najprej odstranite {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions ali VMware Tools}} – v Hyper-V so neuporabni in lahko motijo delovanje miške in grafike. Zaradi nove navidezne strojne opreme bo morda treba Windows znova aktivirati.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Zaznan je gost s sistemom Windows („{os}“). V starem programu najprej odstranite {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions ali VMware Tools}} – v Hyper-V so neuporabni in lahko motijo delovanje miške in grafike. Zaradi nove navidezne strojne opreme bo morda treba Windows znova aktivirati.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Če je še mogoče: zaženite navidezni računalnik v starem programu, odstranite orodja in ga zaustavite.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Zaznan je gost s sistemom Linux. Varni zagon je vnaprej nastavljen s predlogo „Microsoft UEFI Certificate Authority“.} other {Zaznan je gost s sistemom Linux.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Zaznan je gost s sistemom Linux („{os}“). Varni zagon je vnaprej nastavljen s predlogo „Microsoft UEFI Certificate Authority“.} other {Zaznan je gost s sistemom Linux („{os}“).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Gostujoči operacijski sistem je neznan. Pri generaciji 2 v naslednjem koraku preverite predlogo za varni zagon.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Gostujoči operacijski sistem je neznan („{os}“). Pri generaciji 2 v naslednjem koraku preverite predlogo za varni zagon.</value>
+  </data>
+</root>

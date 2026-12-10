@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>«{file}» не містить машини VirtualBox.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Підключений диск ({uuid}) не вказано в цій конфігурації (імовірно, він є в глобальному реєстрі носіїв VirtualBox), тому його не буде перенесено.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {VM має # знімок.} few {VM має # знімки.} many {VM має # знімків.} other {VM має # знімка.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>Файл «{file}» пошкоджено, і його не вдається прочитати.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>«{file}» не містить віртуальної машини (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Диск «{disk}» не описано у файлі OVF, тому його не буде перенесено.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Диск «{disk}» не має файлу (порожній диск), тому його не буде перенесено.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>VM і диски (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Усі файли (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Файли типу «{extension}» не підтримуються. Підтримувані типи: .vbox, .vmx, .ovf, .ova, .vdi, .vmdk і .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>«{file}» завеликий для файлу конфігурації.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>Не вдалося прочитати «{file}»: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>«{file}» не є допустимим архівом OVA.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Архів містить неприпустимий шлях («{entry}»), тому його не буде розпаковано.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>«{file}» не містить файлу .ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>Не вдалося розпакувати «{file}».</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Не вдалося прочитати заголовок «{file}»: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Папка «Snapshots» містить # диференційний диск.} few {Папка «Snapshots» містить # диференційні диски.} many {Папка «Snapshots» містить # диференційних дисків.} other {Папка «Snapshots» містить # диференційного диска.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Згідно з «{file}», VM має # знімок.} few {Згідно з «{file}», VM має # знімки.} many {Згідно з «{file}», VM має # знімків.} other {Згідно з «{file}», VM має # знімка.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Папка містить # диск знімка («…-000001.vmdk»).} few {Папка містить # диски знімків («…-000001.vmdk»).} many {Папка містить # дисків знімків («…-000001.vmdk»).} other {Папка містить # диска знімків («…-000001.vmdk»).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>«{path}» уже існує, і його не буде перезаписано.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Невідомий формат диска.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img не знайдено.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>Не вдалося перетворити «{file}» (qemu-img повідомляє про помилку {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>Не вдалося перетворити «{file}»: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>Не вдалося запустити «{file}».</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Джерело</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Примітка щодо джерела</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Диски</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Диск відсутній</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Засіб перетворення</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Знімки</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Вихідна VM</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Цільова папка</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Цільовий файл</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Місце на диску</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Покоління</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Гостьова операційна система</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Лише диск «{file}» – у тій самій папці немає відповідної конфігурації (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Виберіть пам’ять, процесори й покоління самостійно.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {Конфігурацію VirtualBox} vmware {Конфігурацію VMware} other {Дескриптор OVF}} «{file}» прочитано: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} пам’яті</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# процесор} few {# процесори} many {# процесорів} other {# процесора}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# диск} few {# диски} many {# дисків} other {# диска}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Джерело не містить диска, який можна перенести.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>«{path}» (або одна з його частин) не існує.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Скопіюйте всі файли VM у це розташування або виберіть диск самостійно.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Формат «{file}» невідомий, тому його не можна перетворити.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>«{file}» – усього використано {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Дисків: {count}, перший («{file}») стане завантажувальним – усього використано {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD перетворюється вбудованим засобом Windows Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img знайдено: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>Для дисків VDI і VMDK потрібен qemu-img (частина QEMU, вільне програмне забезпечення за ліцензією GPL-2). Його не інстальовано.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Інсталюйте його кнопкою «Інсталювати QEMU (winget)», відкрийте сторінку завантаження або виберіть шлях до qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Знімків або диференційних дисків не знайдено.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>«{file}» – диференційний диск.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>«{file}» – диференційний диск (батьківський диск «{parent}»).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Джерело має знімки: {hints} Якщо перетворити лише базовий диск, поточного стану не буде.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Спочатку об’єднайте знімки в {kind, select, vmware {VMware (Snapshot Manager → видалити знімки; поточний стан збережеться)} virtualbox {VirtualBox (видалити знімки; поточний стан збережеться)} other {старій програмі}}, потім перевірте ще раз.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Вихідна VM, імовірно, ще працює: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>«{file}» відкрито в іншій програмі</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>існує папка блокування «{folder}»</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Завершіть роботу VM у VirtualBox або VMware (не просто призупиніть її) і закрийте програму. Якщо після закриття залишилася папка блокування (*.lck), її можна видалити.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Вихідна VM перебуває у «збереженому стані», а не вимкнена. Hyper-V не переносить цей стан – гостьова система запуститься, як після збою живлення.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Краще: запустіть VM у старій програмі, завершіть її роботу звичайним способом і потім перевірте ще раз.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Вихідні файли не використовуються.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Виберіть цільову папку для файлів VHDX.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Диск, на якому розташовано «{folder}», недоступний.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Цей обліковий запис не має права записувати в «{folder}».</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Виберіть іншу папку, наприклад папку за замовчуванням для віртуальних жорстких дисків Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (буде створено)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Виберіть інше ім’я VM або іншу цільову папку.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Вільно в місці призначення: {free}, потрібно приблизно {required} (джерело плюс резерв).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Звільніть місце або виберіть іншу цільову папку.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Вільно в місці призначення: {free}. Диски в OVF/OVA стиснуто; після розпакування вони можуть займати до {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Вільно: {free}, потрібно приблизно {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Неправильне покоління – найчастіша причина того, що перенесена VM не запускається: покоління 1 запускає лише системи з BIOS (диск MBR), покоління 2 – лише системи з UEFI (диск GPT).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Мікропрограма джерела (BIOS чи UEFI) невідома. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Виберіть покоління нижче. Якщо сумніваєтеся: старіші VM або VM з Linux здебільшого покоління 1, Windows 11 – завжди покоління 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Мікропрограма невідома – вибрано покоління {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Якщо VM не запускається, видаліть VM (диск залиште) і створіть її знову з іншим поколінням.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Джерело використовує {firmware}, що відповідає поколінню {suggested}; вибрано покоління {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → покоління {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Виявлено гостьову систему Windows. {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions або VMware Tools}} слід спочатку видалити в старій програмі – у Hyper-V вони марні й можуть заважати роботі миші та графіки. Через нове віртуальне обладнання Windows, можливо, доведеться активувати знову.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Виявлено гостьову систему Windows («{os}»). {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions або VMware Tools}} слід спочатку видалити в старій програмі – у Hyper-V вони марні й можуть заважати роботі миші та графіки. Через нове віртуальне обладнання Windows, можливо, доведеться активувати знову.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Якщо ще можливо: запустіть VM у старій програмі, видаліть ці засоби й завершіть її роботу.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Виявлено гостьову систему Linux. Для безпечного завантаження попередньо вибрано шаблон «Microsoft UEFI Certificate Authority».} other {Виявлено гостьову систему Linux.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Виявлено гостьову систему Linux («{os}»). Для безпечного завантаження попередньо вибрано шаблон «Microsoft UEFI Certificate Authority».} other {Виявлено гостьову систему Linux («{os}»).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Гостьова операційна система невідома. Для покоління 2 перевірте шаблон безпечного завантаження на наступному кроці.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Гостьова операційна система невідома («{os}»). Для покоління 2 перевірте шаблон безпечного завантаження на наступному кроці.</value>
+  </data>
+</root>

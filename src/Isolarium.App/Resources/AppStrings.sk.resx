@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Zrušiť</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Podľa systému ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Jazyk používateľského rozhrania</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Jazyky okrem nemčiny a angličtiny sú preložené strojovo. Našli ste chybu? Nahláste chybu v preklade …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Pomocník</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>O aplikácii Isolarium, nahlásenie chyby v preklade, podpora Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>O aplikácii Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Nahlásiť chybu v preklade</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Podporiť Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Prehliadač sa nepodarilo otvoriť.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>O aplikácii Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Jednoduché nastavenie a používanie Hyper-V a Windows Sandbox.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Vývojár:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Funkcie:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Virtuálne počítače Hyper-V, Windows Sandbox, obrazy systému, import/prevzatie</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Architektúra:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Vytvorené tak, aby sa Hyper-V dal používať bez znalosti PowerShellu – s virtuálnymi počítačmi, kontrolnými bodmi, virtuálnymi prepínačmi, profilmi Windows Sandbox, obrazmi systému pomocou Disk2vhd a prevzatím virtuálnych počítačov z VirtualBox a VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licencia:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Licencované podľa</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Zdrojový kód:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Kontakt / spätná väzba:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Podporiť Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium je bezplatný open-source projekt s licenciou Apache License 2.0. Softvér zostane bezplatný – bez reklám, bez predplatného a bez funkcií, ktoré sa odomknú až po príspevku.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Ak vám Isolarium pomáha pri práci s Hyper-V a Windows Sandbox, budem rád za dobrovoľný príspevok. Pomáha vyvíjať a udržiavať program.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Vyberte, ako chcete prispieť. Pri platobnej službe, ako je PayPal, sa jej stránka otvorí v prehliadači; Isolarium samo nespracúva žiadne platobné údaje.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Spôsob platby</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Aj kartou, bez konta PayPal</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Jednorazovo alebo mesačne</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Bankový prevod</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Zobraziť bankové údaje (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Karta / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Otvorí stránku poskytovateľa platby</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Pokračovať</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Prehliadač sa nepodarilo otvoriť. Adresu môžete skopírovať:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Zadajte tieto údaje do formulára na prevod vo svojej banke. V rámci oblasti SEPA nie je potrebný kód BIC.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Majiteľ účtu</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Účel platby</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium nie je registrovaná charitatívna organizácia, preto nemôžem vystaviť potvrdenie o dare.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Kopírovať do schránky: {label}</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Skopírované ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Kopírovanie nebolo možné. Označte text a skopírujte ho sami.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Všeobecné tlačidlo ako „Nový“: otvorí ponuku s položkami O aplikácii Isolarium, Nahlásiť chybu v preklade a Podporiť Isolarium</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopírovať</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · správca</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · správca Hyper-V</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · bez práv pre Hyper-V</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Otvoriť okno</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Zastaviť</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Zastaviť sandbox – všetko v ňom sa zahodí</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – chýba oprávnenie</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Žiadne oprávnenie pre Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>Na zobrazenie a ovládanie virtuálnych počítačov potrebuje Isolarium &lt;b&gt;práva správcu&lt;/b&gt; alebo vaše používateľské konto musí byť členom skupiny &lt;b&gt;„Správcovia technológie Hyper-V“&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Aplikáciu teraz môžete reštartovať ako správca. Windows potom požiada o váš súhlas.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Tip: Ak vás práve pridali do skupiny „Správcovia technológie Hyper-V“, odhláste sa zo systému Windows a znova sa prihláste – členstvo sa prejaví až potom.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Reštartovať ako správca</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Napriek tomu pokračovať</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Ukončiť</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Zobraziť podrobnosti</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Skryť podrobnosti</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Kopírovať správu a podrobnosti do schránky</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Skopírované do schránky.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Schránka sa práve používa – skúste to znova.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Informácia</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Upozornenie</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Chyba</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Akcia: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Vyskytla sa neočakávaná chyba:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Neznáma chyba</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Chybu sa nepodarilo zapísať do denníka.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>Technické podrobnosti sú v súbore denníka:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Aplikácia sa preto musí zavrieť. Spustite ju znova.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>Priečinok „{path}“ neexistuje. Vyberte ho znova.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>Vybratý priečinok „{name}“ bol práve premenovaný a nedá sa jednoznačne určiť. Kliknite na priečinok znova a zvoľte „Vybrať priečinok“.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Priečinok „{path}“ sa nedá prečítať: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Prehľadávať …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Prehľad</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Aktualizované o {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generácia</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Procesory</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Pamäť</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Priradená</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Doba prevádzky</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Konfigurácia</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Umiestnenie</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Zdieľané priečinky</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Zariadenia</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Príkaz po prihlásení</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Súbor</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Súbor profilu</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Veľkosť</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>V zozname od</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Používa</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Cesta</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Cesta k obrazu</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>Zoznam si pamätá iba cestu. „Odstrániť položku“ súbor ponechá; „Odstrániť“ na paneli nástrojov súbor odstráni (s potvrdením).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} (využitie {usage})</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Verzia {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dynamická: {min} – {max} (pri spustení {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Statická: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent} %</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Generácia {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Obraz</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Profil sa nedá prečítať: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Profil je nečitateľný</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Pripravený</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Spustený</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Spustený (okno zatvorené)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Žiadne – sandbox nevidí žiadne súbory v tomto počítači.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {čítanie a zápis} other {iba na čítanie}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>zapnuté</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>vypnuté</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Schránka</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Tlačiareň</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Mikrofón</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Grafická karta (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>žiadne</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Kontroluje sa …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Pevný disk virtuálneho počítača „{vm}“</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>nepoužíva ho žiadny virtuálny počítač</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>Obraz sa ešte kontroluje.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Súbor sa nenašiel. Priraďte ho znova pomocou „Vyhľadať …“ v riadku alebo odstráňte položku.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – najprv pripojte jednotku.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Vyhľadať obraz {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Odstrániť položku {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Vyhľadať … – znova priradiť presunutý súbor</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Odstrániť položku – iba zo zoznamu, žiadny súbor sa neodstráni</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Štandardný</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Produkčný</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Kontrolný bod {name}, vytvorený {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Kontrolný bod {name}, vytvorený {time}, aktuálny stav virtuálneho počítača vychádza z neho</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Nový</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Vytvoriť nový virtuálny počítač, sandbox alebo obraz systému</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Všeobecné tlačidlo: otvorí ponuku s podponukami Virtuálny počítač, Sandbox a Obraz systému</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Virtuálny počítač</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Virtuálny počítač</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Vytvoriť nový …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Vytvoriť nový virtuálny počítač</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Importovať export Hyper-V …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Importovať export Hyper-V</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>_Prevziať z VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Prevziať virtuálny počítač z VirtualBox alebo VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Nový profil …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Nový profil sandboxu</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>Pridať _existujúci profil (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Pridať existujúci profil sandboxu</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>_Obraz systému</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Obraz systému</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Vytvoriť nový obraz systému</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>Pridať _existujúci obraz …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Pridať existujúci obraz</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Spustiť</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Ukončiť</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Riadne ukončiť hosťovský operačný systém (iba virtuálne počítače; vyžaduje integračné služby v hosťovi)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Vypnúť</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Pozastaviť</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>Pozastaviť virtuálny počítač (iba virtuálne počítače)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Pokračovať</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Pokračovať v pozastavenom virtuálnom počítači (iba virtuálne počítače)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Pripojiť</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Upraviť</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Upraviť profil sandboxu</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>Vytvoriť VM z obrazu</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Odstrániť</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Obnoviť</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>Ďalšie akcie</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Znova načítať zoznam (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Zobraziť:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Všetko</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandboxy</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Obrazy</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Názov</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Stav</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Pamäť</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>Zaťaženie CPU</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Doba prevádzky</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Pripája sa k Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Zatiaľ žiadne položky</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Pomocou „+ Nový“ vytvoríte virtuálny počítač, sandbox alebo obraz systému.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Vyberte položku vľavo a zobrazia sa jej podrobnosti.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Kontrolné body</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Vytvoriť</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Vytvoriť kontrolný bod aktuálneho stavu</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Použiť</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>Vrátiť virtuálny počítač do vybratého kontrolného bodu</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Odstrániť vybratý kontrolný bod</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ Aktuálny stav virtuálneho počítača vychádza z tohto bodu</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Tento virtuálny počítač zatiaľ nemá žiadne kontrolné body.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>Spustiť virtuálny počítač</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Profil sa nedá prečítať – uložte ho znova pomocou „Upraviť“ alebo ho odstráňte.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Windows Sandbox nie je v tomto počítači nainštalovaný.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Spustiť sandbox s týmto profilom (najprv sa skontroluje)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Obraz sa nedá spustiť – virtuálny počítač vytvoríte pomocou „Vytvoriť VM z obrazu“.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Najprv vyberte položku</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Zastaviť sandbox – všetko v ňom sa zahodí</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>Okamžite vypnúť virtuálny počítač (ako vytiahnutie zástrčky)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>S týmto profilom momentálne nie je spustený žiadny sandbox.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Pri obrazoch nie je možné</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Okno sandboxu už je otvorené.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Znova otvoriť okno sandboxu</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Otvoriť konzolu virtuálneho počítača (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Profil sa používa – najprv zastavte sandbox.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Odstrániť profil sandboxu</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Odstrániť súbor obrazu (s potvrdením)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Odstrániť VM</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Vytvoriť nový virtuálny počítač s týmto obrazom ako pevným diskom</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Spúšťa sa …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Ukončuje sa …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Zastavuje sa …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Vypína sa …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Pozastavuje sa …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Pokračuje sa …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Otvára sa okno …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Kontroluje sa a spúšťa …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Odstraňuje sa …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Vypnúť VM</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Naozaj chcete vypnúť virtuálny počítač „{name}“?
+
+Je to ako vytiahnuť zástrčku: neuložené údaje v hosťovskom operačnom systéme sa stratia.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Pevné disky sa neodstránili úplne</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>Virtuálny počítač „{name}“ sa odstránil, ale tieto súbory sa nepodarilo odstrániť:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Vytvoriť kontrolný bod</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Názov nového kontrolného bodu pre „{name}“:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Použiť kontrolný bod</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Chcete vrátiť virtuálny počítač „{vm}“ do kontrolného bodu „{checkpoint}“?
+
+Všetky zmeny od posledného kontrolného bodu sa stratia. Ak chcete zachovať aktuálny stav, najprv vytvorte nový kontrolný bod.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Odstrániť kontrolný bod</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Chcete odstrániť kontrolný bod „{checkpoint}“?
+
+Aktuálny stav virtuálneho počítača sa zachová, ale k tomuto kontrolnému bodu sa už nebudete môcť vrátiť. Podriadené kontrolné body sa zachovajú.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Odstrániť VM</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Chcete odstrániť virtuálny počítač „{name}“?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>Konfigurácia virtuálneho počítača a jeho kontrolné body sa odstránia z Hyper-V. Túto akciu nemožno vrátiť späť.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>Virtuálny počítač je stále spustený. Pred odstránením sa okamžite vypne – neuložené údaje v hosťovskom operačnom systéme sa stratia.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Natrvalo odstrániť aj virtuálne pevné disky</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>Virtuálny počítač nemá žiadne virtuálne pevné disky.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Tieto súbory sa natrvalo odstránia (nepresunú sa do Koša):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Tieto súbory sa zachovajú a neskôr sa dajú znova použiť:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>Odstrániť VM</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>Odstrániť VM a pevné disky</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Nový virtuálny počítač</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Predvoľby pre Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Generácia 2, zabezpečené spustenie, virtuálny modul TPM, 4 GB pamäte, 2 procesory, pevný disk 64 GB</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Všeobecné</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Názov</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Umiestnenie</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Predvolené</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Použiť predvolené umiestnenie Hyper-V</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generácia</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Generácia 1 (BIOS, staršie systémy)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Generácia 2 (UEFI, odporúčané)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Pamäť a procesor</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Pamäť pri spustení (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Tento počítač má pamäť {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Procesory</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Najviac {max} (logické procesory).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Použiť dynamickú pamäť</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minimum (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Maximum (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Pevný disk</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Vytvoriť nový virtuálny pevný disk (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Veľkosť (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Súbor sa dynamicky zväčšuje a na začiatku zaberá málo miesta.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Použiť existujúci virtuálny pevný disk</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Ďalšie pevné disky (pripoja sa tiež)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Ďalšie pevné disky</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Bez pevného disku (pridať neskôr)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Kontrolné body</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Automatické kontrolné body</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Hyper-V potom pri každom spustení virtuálneho počítača vytvorí kontrolný bod. Predvolene vypnuté – vlastné kontrolné body môžete vytvoriť kedykoľvek.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Sieť a inštalácia</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Sieť</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Inštalačné médium</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Inštalovať zo súboru ISO</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Bez inštalačného média (nastaviť neskôr)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Zabezpečenie</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Zabezpečené spustenie</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Šablóna „Microsoft Windows“</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Šablóna „Microsoft UEFI Certificate Authority“ (mnoho systémov Linux)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Povoliť virtuálny modul TPM (vyžaduje sa pre Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Predvolene vypnuté – zapnite iba v prípade potreby.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>Vytvoriť VM</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>Vytvára sa VM …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Bez siete (bez sieťového adaptéra)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Nepripojené (sieťový adaptér bez prepínača)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Predvolené umiestnenie Hyper-V: konfiguráciu ukladá Hyper-V sám; pevný disk sa uloží do „{folder}“.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V v ňom vytvorí podpriečinok s názvom virtuálneho počítača.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Vytvorí sa ako: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Opravte označené údaje.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Hodnoty prevzaté z „{source}“. Sieť je zámerne vypnutá („Bez siete“), aby sa virtuálny počítač nechtiac nedostal do siete.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Hodnoty prevzaté z „{source}“. Sieť je zámerne vypnutá („Bez siete“), aby sa virtuálny počítač nechtiac nedostal do siete. Hosťovský operačný systém je neznámy: ak sa virtuálny počítač nespustí, vypnite zabezpečené spustenie alebo pre Linux vyberte šablónu „Microsoft UEFI CA“.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Vyberte umiestnenie virtuálneho počítača</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Vyberte existujúci virtuálny pevný disk</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Virtuálne pevné disky (*.vhdx;*.vhd)|*.vhdx;*.vhd|Všetky súbory (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Vyberte súbor ISO ako inštalačné médium</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>Súbory ISO (*.iso)|*.iso|Všetky súbory (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Zadajte celé číslo v MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Zadajte celé číslo.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Zadajte celé číslo v GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Uložiť</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Pridať</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Odstrániť</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Upraviť</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Nový sandbox</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Upraviť profil sandboxu „{name}“</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Čisté, izolované prostredie Windows. Všetko v ňom sa po zastavení zahodí.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Názov profilu</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Názov profilu</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Profil sa uloží ako súbor .wsb a zobrazí sa v prehľade. Spustiť ho môžete aj dvojitým kliknutím.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>S týmto profilom je momentálne spustený sandbox. Zmeny sa prejavia pri ďalšom spustení; premenovať ho môžete až po zastavení sandboxu.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Pridať priečinok …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Pridať jednotku …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Zdieľané priečinky</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Načítavajú sa jednotky …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Žiadne zdieľané priečinky – sandbox potom nevidí žiadne súbory v tomto počítači.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Prístup na zápis</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Prístup na zápis pre {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Odstrániť zdieľaný priečinok</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Odstrániť zdieľaný priečinok {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · na pracovnej ploche v sandboxe: „{name}“</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Nové zdieľané priečinky sú vždy iba na čítanie. Celé jednotky sa zobrazia ako priečinky na pracovnej ploche; sieťové jednotky sa pripoja cez cestu k serveru.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Nastavenia</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Prístup na internet</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>Sandbox môže pristupovať na internet a do siete. Pre zdieľané priečinky (vrátane sieťových jednotiek) to nie je potrebné.</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Pamäť (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Rozšírené</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Kopírovanie a prilepovanie medzi týmto počítačom a sandboxom. Predvolene: zapnuté (ako vo Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Tlačiarne tohto počítača sú k dispozícii v sandboxe. Predvolene: vypnuté.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Programy v sandboxe môžu používať mikrofón. Predvolene: vypnuté.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Programy v sandboxe môžu používať kameru. Predvolene: vypnuté.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>Sandbox zdieľa grafickú kartu – rýchlejšie, ale menej izolované. Predvolene: vypnuté (softvérové vykresľovanie).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Príkaz po prihlásení (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Príkaz po prihlásení</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Súbory musia byť v zdieľanom priečinku a musia sa zadať s cestou v sandboxe, napr. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Nechať prázdne: po prihlásení sa „{name}“ otvorí v Prieskumníkovi.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Nechať prázdne: po prihlásení sa nestane nič zvláštne.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Skontrolovať znova</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Výsledok kontroly</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Profil môžete uložiť, ale spustiť ho môžete až po oprave chýb.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Uložiť a spustiť</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Spúšťa sa sandbox …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Kontrolujú sa nastavenia …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Všetko skontrolované – pripravené na spustenie.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# upozornenie – spustenie je možné.} few {# upozornenia – spustenie je možné.} many {# upozornenia – spustenie je možné.} other {# upozornení – spustenie je možné.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# chyba – opravte ju; dovtedy je spustenie zablokované.} few {# chyby – opravte ich; dovtedy je spustenie zablokované.} many {# chyby – opravte ich; dovtedy je spustenie zablokované.} other {# chýb – opravte ich; dovtedy je spustenie zablokované.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# chyba} few {# chyby} many {# chyby} other {# chýb}}, {warnings, plural, one {# upozornenie} few {# upozornenia} many {# upozornenia} other {# upozornení}} – opravte chyby; dovtedy je spustenie zablokované.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Profil „{name}“ už existuje. Vyberte iný názov.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Profil nemôžete premenovať, kým je s ním spustený sandbox. Najprv zastavte sandbox.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Najprv zadajte platný názov profilu.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Nastavenia sa ešte kontrolujú.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Najprv opravte chyby v zozname kontrol. Uložiť môžete aj tak.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Profil „{name}“ sa nepodarilo načítať.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Uložiť profil</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Profil „{name}“ sa nepodarilo uložiť: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Pamäť „{value}“ nie je možná, pretože to nie je celé číslo. Riešenie: zadajte číslo v MB, napr. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Zdieľať priečinok so sandboxom</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Sandbox už je spustený („{profile}“) – najprv ho zastavte.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Sandbox už je spustený (spustený mimo tejto aplikácie) – najprv ho zastavte.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Chyba: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Upozornenie: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Priečinok v sieti</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Priečinok na sieťovej jednotke</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Priečinok na jednotke USB/vymeniteľnej jednotke</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Priečinok</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>s prístupom na zápis</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>iba na čítanie</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, v sandboxe „{name}“</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, v sandboxe „{name}“, s chybou</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, v sandboxe „{name}“, s upozornením</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Pridať jednotku</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Jednotka sa v sandboxe zobrazí ako priečinok na pracovnej ploche a spočiatku je iba na čítanie.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Jednotky</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Jednotka</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Typ</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Označenie</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Veľkosť</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>nepripojená alebo server neodpovedá</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>nie je vložený disk ani médium</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>virtuálna jednotka – pravdepodobne sa nedá zdieľať</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>iba na čítanie</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>chránená proti zápisu</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Pridať existujúci profil sandboxu</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Pridať existujúci profil</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Súbor sa bez zmeny skopíruje do priečinka profilov aplikácie. Originál zostane bez zmeny.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Súbor</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Vybratý súbor</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Kontrola</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Kontroly</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Kontroluje sa …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Súbor sa nedá použiť ako profil.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Pridanie je možné – všimnite si upozornenia.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Všetko je v poriadku.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Profil „{name}“ už existuje. Zadajte iný názov.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Súbor s veľkosťou {size} je na súbor .wsb príliš veľký.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Súbor sa nedá prečítať: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Profil sa nepodarilo vytvoriť: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Konfigurácia Windows Sandbox (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox je spustený</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox beží ďalej na pozadí – okno je zatvorené</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Zatvorením okna sa sandbox nezastaví – beží ďalej na pozadí a využíva pamäť. Ak ho chcete zastaviť, zvoľte „Zastaviť“.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Zastaviť sandbox</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Windows Sandbox sa zastaví. Všetky programy a zmeny v sandboxe sa stratia.
+
+Zdieľaný priečinok v tomto počítači sa zachová.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Windows Sandbox „{name}“ sa zastaví. Všetky programy a zmeny v sandboxe sa stratia.
+
+Zdieľané priečinky v tomto počítači sa zachovajú.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Podrobnosti:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Spustiť sandbox</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Profil „{name}“ sa nedá prečítať: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>Sandbox „{name}“ sa takto nedá spustiť:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Poznámky k sandboxu „{name}“:
+
+• {list}
+
+Napriek tomu spustiť?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Napriek tomu spustiť</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Odstrániť profil sandboxu</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Profil „{name}“ sa odstráni:
+
+{path}
+
+Túto akciu nemožno vrátiť späť.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Profil „{name}“ sa nepodarilo odstrániť: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Kontroly</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Prevziať virtuálny počítač z VirtualBox alebo VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>Disky sa skonvertujú na dynamicky sa zväčšujúce súbory VHDX. Zdrojové súbory sa iba čítajú, nikdy sa nemenia. Potom sa otvorí „Nový VM“ s prevzatými hodnotami.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Načítava sa zdroj: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Vybratý súbor</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Podrobnosti o zdroji</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Nový VM</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Názov (určuje aj názvy súborov VHDX)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Názov nového virtuálneho počítača</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Cieľový priečinok pre súbory VHDX</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Cieľový priečinok</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Generácia 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Generácia 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Skontrolovať znova</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Kontroly pred spustením</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Nainštalovať QEMU (obsahuje qemu-img) pomocou winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Nainštalovať QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Otvoriť stránku na stiahnutie</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Vybrať cestu k qemu-img …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Konverzia</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Priebeh konverzie</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Skonvertovať a vytvoriť VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Návrh: generácia {generation} ({firmware} v zdroji).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>Firmvér zdroja je neznámy – vyberte generáciu. Nesprávna generácia je najčastejší dôvod, prečo sa virtuálny počítač nespustí.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Kontroluje sa …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>Prevzatie takto nie je možné – opravte chyby.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Prevzatie je možné – všimnite si upozornenia.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Všetko je pripravené.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>Súbor „{file}“ sa nepodarilo prečítať: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Zdroj: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Zdroj: {kind} („{file}“)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>archív OVA</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>export OVF</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>samostatný disk</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Pamäť: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Procesory: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Firmvér: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Hosťovský operačný systém: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Hosťovský operačný systém: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>neznámy</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>iný</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Disk {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Disk {number} (spúšťací): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, veľkosť {capacity}, použité {used}</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, veľkosť {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, použité {used}</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Zadajte názov.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>Názov je príliš dlhý (najviac {max} znakov).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>Názov určuje názvy súborov a nesmie obsahovať žiadny z týchto znakov: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Kontroly sa nepodarilo vykonať: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Nainštalovať QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img je súčasť QEMU (bezplatný softvér, licencia GPL-2). QEMU sa teraz nainštaluje pomocou winget:
+
+{command}
+
+Otvorí sa okno konzoly. Ak sa zobrazí výzva, prijmite tam podmienky; inštalátor si vyžiada práva správcu.
+
+Potom tu zvoľte „Skontrolovať znova“.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Nainštalovať</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Vyberte qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programy (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Vyberte cieľový priečinok pre súbory VHDX</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Spúšťa sa konverzia …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Disk {index} z {count}: {name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>Konverzia sa zrušila. Neúplné cieľové súbory sa odstránili; zdroj sa nezmenil.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Vytvorené cieľové súbory sa odstránili; zdroj sa nezmenil.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>Konverzia zlyhala: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Ruší sa …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Zrušiť konverziu</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>Konverzia stále prebieha. Zrušiť ju? Neúplné cieľové súbory sa odstránia, zdroj zostane bez zmeny.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importovať export Hyper-V</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Importuje virtuálny počítač, ktorý bol uložený pomocou „Exportovať“ v Správcovi technológie Hyper-V alebo pomocou Export-VM. Hyper-V najprv skontroluje (Compare-VM), či virtuálny počítač môže bežať v tomto počítači.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Vybratý priečinok</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>Priečinok obsahuje viac exportovaných virtuálnych počítačov – vyberte jeden:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Exportovaný virtuálny počítač</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Typ importu</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Kopírovať s novým ID (odporúča sa)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>Súbory sa skopírujú do predvolených priečinkov Hyper-V a virtuálny počítač dostane nové ID. Export zostane bez zmeny a dá sa importovať znova.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Zaregistrovať na mieste</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Nič sa nekopíruje: virtuálny počítač používa súbory priamo v priečinku exportu a ponechá si svoje ID. Rýchle a bez ďalšieho miesta, priečinok sa však potom nesmie presunúť ani odstrániť.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Názov a sieť</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>Názov virtuálneho počítača</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Názov z exportu tu už existuje – vyberte iný názov (navrhuje sa voľný).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Sieťové adaptéry</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Kontrola (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Importuje sa virtuálny počítač – môže to trvať niekoľko minút, okno nezatvárajte.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Prebieha import</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Importovať</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Vyberte priečinok exportu Hyper-V (obsahuje „Virtual Machines“)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Vyberte virtuálny počítač z VirtualBox alebo VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Bez siete (odstrániť sieťový adaptér)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Bez zmeny: „{switch}“</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Bez zmeny: nepripojený</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Pripojiť k „{switch}“</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – v exporte pripojený k „{switch}“, ktorý tu neexistuje</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – pripojený k „{switch}“</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – nepripojený</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Konfigurácia: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Disky: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>Virtuálny počítač používa súbory priamo v „{folder}“.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>V „{folder}“ sa nenašiel žiadny exportovaný virtuálny počítač (priečinok „Virtual Machines“ so súborom .vmcx).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Vyberte priečinok, ktorý vytvoril príkaz „Exportovať“ v Správcovi technológie Hyper-V alebo Export-VM.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Virtuálny počítač s rovnakým ID je už v tomto hostiteľovi zaregistrovaný. Zvoľte „Kopírovať s novým ID“.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Ak je už zaregistrovaný virtuálny počítač s rovnakým ID, zvoľte „Kopírovať s novým ID“.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>„{file}“: virtuálny počítač „{name}“, generácia {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Virtuálny počítač „{name}“ už existuje. Zadajte iný názov.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>„{original}“ sa už používa – virtuálny počítač sa importuje ako „{name}“.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>Prepínač „{switch}“ tu neexistuje – sieťový adaptér sa odstráni („Bez siete“).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>„{adapter}“: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>Virtuálny počítač nemá sieťový adaptér.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Všetky prepínače existujú.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V hlási</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (správa {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Miesto na disku</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>V cieli je voľné: {free}, disky exportu zaberajú {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>Voľné: {free}, skopíruje sa {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Cieľový priečinok</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>„{folder}“ už existuje a nie je prázdny.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Vyberte pre virtuálny počítač iný názov.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>Virtuálny počítač beží priamo z „{folder}“ a ponechá si svoje ID. Hyper-V tam ďalej zapisuje (napríklad kontrolné body).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Priečinok potom nepresúvajte ani neodstraňujte. Ak chcete nezávislú kópiu, zvoľte „Kopírovať s novým ID“.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Vytvoriť obraz systému</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Vytvorí kópiu VHDX spusteného systému Windows pomocou Sysinternals Disk2vhd, ktorá môže neskôr slúžiť ako pevný disk virtuálneho počítača Hyper-V. S právami správcu beží iba proces vytvárania obrazu (výzva UAC).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Cieľ</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Cieľový priečinok</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Názov súboru</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Skontrolovať znova</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Kontroly pred spustením</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Kontroly</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Nainštalovať Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Nainštalovať Sysinternals Suite od spoločnosti Microsoft pomocou winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Otvoriť stránku na stiahnutie</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Vybrať cestu k Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Vybrať v Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Kopírovať cestu</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Vybrať</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Nevyberať</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Priebeh</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Priebeh je odhad podľa veľkosti súboru. Presný stav zobrazuje Disk2vhd vo vlastnom okne.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Výsledok</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Vytvoriť VM z tohto obrazu</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Otvorí „Nový VM“: generácia 2, tento VHDX, TPM zapnutý, bez siete</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Vybrať VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Spustiť</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Zavrieť Disk2vhd a odstrániť neúplný súbor</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Pred spustením si prečítajte:
+
+• Obraz obsahuje VŠETKY údaje tohto počítača – dokumenty, uložené heslá, certifikáty – nezašifrované. Súbor VHDX zodpovedajúco chráňte a nikomu ho neodovzdávajte.
+
+• Na pracovnom počítači môže byť potrebné takúto kópiu dohodnúť so zamestnávateľom.
+
+• Virtuálny počítač z tohto obrazu má rovnaký názov počítača a rovnaké členstvo v doméne ako tento počítač. Preto nesmie byť pripojený k rovnakej sieti ako tento počítač – aplikácia ho vytvorí bez siete.
+
+• Neotvárajte VHDX v tomto počítači pred prvým spustením virtuálneho počítača (dvojité kliknutie ho pripojí a môže zmeniť konfiguráciu spúšťania).
+
+Potom sa zobrazí výzva UAC pre proces vytvárania obrazu a otvorí sa Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Rozumiem – spustiť</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Aspoň jedna kontrola zlyhala – „Spustiť“ je zakázané.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Všetky potrebné kontroly prešli.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>V Disk2vhd: vyberte „Use Vhdx“ a „Use Volume Shadow Copy“, ako „VHD File name“ zadajte „{path}“ (tlačidlo „Kopírovať cestu“), vľavo vyberte iba zväzky a potom zvoľte „Create“.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Kontroly sa nepodarilo vykonať: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Vyberte cieľový priečinok pre obraz systému</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Nainštalovať Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd je súčasť balíka „Sysinternals Suite“ od spoločnosti Microsoft. Teraz sa nainštaluje pomocou winget:
+
+{command}
+
+Otvorí sa okno konzoly. Ak sa zobrazí výzva, prijmite tam zmluvy zdroja. Licenčné podmienky Disk2vhd sa zobrazia pri prvom spustení Disk2vhd.
+
+Potom tu zvoľte „Skontrolovať znova“.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Nainštalovať</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Vyberte Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programy (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Výzva UAC nebola potvrdená – nič sa nespustilo.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Čaká sa na výzvu UAC a Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Ruší sa …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Čaká sa na výzvu UAC …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Kontroluje sa podpis Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd je otvorený – vykonajte tam nastavenia a zvoľte „Create“.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd zapisuje obraz …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>Zapísané: {written} z približne {expected} (asi {percent} %)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Proces vytvárania obrazu zlyhal.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Nevytvoril sa žiadny obraz.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Zrušené.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd skončil. Obraz je v „{path}“ ({size}). Je úplný, ak Disk2vhd naposledy hlásil „Completed“.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd bol zatvorený, ale v „{path}“ nie je žiadny súbor. Zadali ste v Disk2vhd inú cestu alebo ste ho tam zrušili? Iný VHDX môžete zadať pomocou „Vybrať VHDX …“.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Zrušiť obraz</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd sa zavrie a neúplný súbor obrazu sa odstráni.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Vyberte obraz (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Virtuálne pevné disky (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Obraz sa nepodarilo pridať do zoznamu: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>Obraz sa ešte vytvára. Počkajte, kým Disk2vhd skončí, alebo najprv zvoľte „Zrušiť“.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget sa nepodarilo spustiť.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Pridať obraz</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>Obraz „{name}“ už je v zozname. Položka je teraz vybratá.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Vyhľadať obraz</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Vyhľadať obraz „{name}“</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Súbor „{path}“ už je v zozname ako iná položka. Nič sa nezmenilo.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Položku sa nepodarilo zmeniť: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Odstrániť položku</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Položku sa nepodarilo odstrániť: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Odstrániť obraz</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Nepodarilo sa skontrolovať, či obraz používa nejaký virtuálny počítač. Preto sa nič neodstránilo.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>Obraz „{name}“ sa nedá odstrániť, pretože ho virtuálny počítač „{vm}“ používa ako pevný disk. Riešenie: najprv odstráňte virtuálny počítač alebo mu priraďte iný pevný disk.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Tento súbor sa natrvalo odstráni (nepresunie sa do Koša):
+
+{path}
+Veľkosť: {size}
+
+Túto akciu nemožno vrátiť späť.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>neznáma</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Súbor „{path}“ sa nepodarilo odstrániť: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Nový virtuálny počítač</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

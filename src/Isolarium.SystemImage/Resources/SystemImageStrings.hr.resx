@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(bez oznake)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Virtualni pogon bez particije (npr. pohrana u oblaku) – nemojte odabrati.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Pogon sa sustavom Windows – odaberite.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Na drugom disku – nemojte odabrati.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Particija sustava EFI – odaberite, inače se virtualni stroj neće pokrenuti.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows Recovery (WinRE) – odaberite.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Druga particija (npr. particija za oporavak proizvođača) – nije potrebna za virtualni stroj, nemojte odabrati.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd dostupan</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) nije pronađen.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Instalirajte Sysinternals Suite pomoću „Instaliraj Disk2vhd (winget)“ ili preuzmite Disk2vhd putem „Otvori stranicu za preuzimanje“ i navedite ga pomoću „Odaberi put do programa Disk2vhd …“.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Potpis programa Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Upotrebljavajte samo Disk2vhd iz pouzdanog izvora (winget ili learn.microsoft.com) i ponovno preuzmite datoteku.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Administratorska prava</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Aplikacija se već izvodi s administratorskim pravima.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>S administratorskim pravima pokreće se samo postupak izrade slike – za to se pojavljuje upit UAC-a.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Vaš račun nije administratorski. Upit UAC-a traži korisničko ime i lozinku administratora.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Volumeni za sliku</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Pogon sa sustavom Windows nije pronađen.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Nije pronađena particija sustava EFI. Virtualni stroj generacije 2 vjerojatno se ne može pokrenuti sa slike.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Odaberite {include, plural, one {# volumen} few {# volumena} other {# volumena}}{exclude, plural, =0 {} one {, ali ne i preostali #} few {, ali ne i preostala #} other {, ali ne i preostalih #}} – pogledajte popis. Disk2vhd sam traži odabir.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker na pogonu {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Isključite BitLocker i pričekajte dok se pogon potpuno ne dešifrira. Disk2vhd ne podržava BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Isključeno.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker je uključen.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker je obustavljen – ali podaci su i dalje šifrirani.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Pogon se šifrira.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Pogon se dešifrira.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Pričekajte da se dešifriranje dovrši.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Stanje značajke BitLocker nije moguće utvrditi.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Provjerite sami (Upravljačka ploča › Šifriranje pogona BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Ciljna mapa</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Odaberite ciljnu mapu.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Unesite potpuni put (npr. E:\Slike).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Cilj je mapirani mrežni pogon. Postupak izrade slike izvodi se s administratorskim pravima i ne vidi to slovo pogona.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Umjesto toga unesite UNC put (\\Poslužitelj\Dijeljenje\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Ta mapa ne postoji.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Naziv datoteke</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Unesite naziv datoteke.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Naziv datoteke sadrži nevaljane znakove.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Naziv datoteke mora završavati s „.vhdx“.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Ta datoteka već postoji.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Odaberite drugi naziv.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Cilj na zasebnom pogonu</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Slika bi se spremila na pogon {drive}, tj. na pogon koji se kopira.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Bolje je upotrijebiti drugi pogon, npr. vanjski tvrdi disk.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Cilj nije na pogonu {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Datotečni sustav cilja</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT može spremati velike datoteke, ali nema dnevnik – datoteka se lakše ošteti ako se postupak prekine.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Ako je moguće, upotrijebite pogon NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} dopušta samo datoteke do 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Upotrijebite pogon NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Mrežno dijeljenje – datotečni sustav nije moguće provjeriti.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Nepoznat datotečni sustav „{fileSystem}“.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Slobodan prostor na cilju</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Slobodno na cilju: {free}; potrebno: {used} zauzeto, pribl. {required} s rezervom.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Odaberite cilj s više slobodnog prostora.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Slobodno: {free}; potrebno: {used} zauzeto, pribl. {required} s rezervom.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Datoteka ne postoji.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Datoteka je prazna ili je samo veza (alias aplikacije) i ne može se provjeriti. Navedite put do stvarne programske datoteke.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Datoteka nema valjan potpis ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Certifikat za potpisivanje nije moguće pročitati: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Datoteka je potpisana, ali ne od tvrtke Microsoft (potpisnik: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Valjano potpisano – potpisnik: {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>potpis ne postoji</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>datoteka je promijenjena nakon potpisivanja</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>korijenski certifikat nije pouzdan</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>certifikat je istekao</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>certifikat je opozvan</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>potpisnik je izričito označen kao nepouzdan</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>kod {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd nije moguće otvoriti: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd nije pokrenut jer programska datoteka nije valjano potpisana od tvrtke Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd nije moguće pokrenuti: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Otkazano. Nepotpuna datoteka je izbrisana.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Otkazano.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Pomoćni proces neočekivano je završio (izlazni kod {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Otkazivanje nije moguće zatražiti.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Postupak izrade slike nije moguće pokrenuti s administratorskim pravima.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Datoteka nije pronađena</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Mrežni put {location} nije dostupan</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Pogon {location} nije povezan</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Proces nije pokrenut.</value>
+  </data>
+</root>

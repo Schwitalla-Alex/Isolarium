@@ -107,7 +107,7 @@ public class LocalizedNamesTests
     [InlineData(@"EXPLORER.EXE ""C:\Users\WDAGUtilityAccount\Desktop\drive d""", true)]
     [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Lecteur D""", true)]
     [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Dysk D""", true)]
-    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Enhet D""", false)]
+    [InlineData(@"explorer.exe ""C:\Users\WDAGUtilityAccount\Desktop\Sürücü D""", false)]
     [InlineData(@"cmd.exe /c start ""C:\Users\WDAGUtilityAccount\Desktop\Drive D""", false)]
     [InlineData("", false)]
     public void StandardStartbefehl_InAllenSprachenErkannt(string command, bool expected) =>

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Изключена</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Работи</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>На пауза</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Записана</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Стартиране</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Спиране</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Записване</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Поставяне на пауза</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Възобновяване</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Друго състояние</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Неизвестно</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Външен</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Вътрешен</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Частен</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} дн. {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Потребител</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Поколението трябва да е 1 или 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Броят процесори трябва да е между 1 и {max} (логически процесори на този компютър).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Виртуален TPM е възможен само при поколение 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Въведете име за виртуалната машина.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Името не трябва да започва или завършва с интервал.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Името може да е най-много {max} знака.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Името не трябва да съдържа нито един от тези знаци: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Името не трябва да завършва с точка.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Вече съществува виртуална машина с име „{name}“.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Посочете местоположение.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Посочете пълен път, например „D:\Hyper-V“.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Устройството „{drive}“ не съществува.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Вашият потребителски акаунт не може да създава нищо в папката „{folder}“. Изберете друга папка (например „D:\Hyper-V“), местоположението по подразбиране или стартирайте приложението като администратор.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Паметта} minimum {Минимумът} other {Максимумът}} трябва да е между {min} MB и {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Паметта} minimum {Минимумът} other {Максимумът}} трябва да е кратно на 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Минимумът не трябва да е по-голям от стартовата памет.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Максимумът не трябва да е по-малък от стартовата памет.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Този компютър няма толкова памет (общо {total}). Виртуалната машина никога не би могла да стартира.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Размерът на твърдия диск трябва да е между 1 GB и {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Файлът „{path}“ вече съществува. Изберете друго име или местоположение или използвайте съществуващия твърд диск.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Изберете файл на съществуващ твърд диск.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Твърдият диск трябва да е файл .vhdx или .vhd.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Файлът „{path}“ не е намерен.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>Виртуалните машини от поколение 2 поддържат само файлове .vhdx.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>Файлът „{path}“ не е файл .vhdx или .vhd.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Допълнителният твърд диск „{path}“ не е намерен.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Изберете ISO файл – или изберете „Без инсталационен носител“.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Инсталационният носител трябва да е файл .iso.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>ISO файлът „{path}“ не е намерен.</value>
+  </data>
+</root>

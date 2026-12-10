@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>„{file}” nu conține o mașină VirtualBox.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Un disc atașat ({uuid}) nu este listat în această configurație (probabil în registrul global de medii al VirtualBox) și nu va fi migrat.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Mașina virtuală are un instantaneu.} few {Mașina virtuală are # instantanee.} other {Mașina virtuală are # de instantanee.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>„{file}” este deteriorat și nu poate fi citit.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>„{file}” nu conține o mașină virtuală (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Discul „{disk}” nu este descris în fișierul OVF și nu va fi migrat.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Discul „{disk}” nu are niciun fișier (disc gol) și nu va fi migrat.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Mașini virtuale și discuri (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Toate fișierele (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Fișierele de tipul „{extension}” nu sunt acceptate. Tipurile acceptate sunt .vbox, .vmx, .ovf, .ova, .vdi, .vmdk și .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>„{file}” este prea mare pentru un fișier de configurare.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>„{file}” nu poate fi citit: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>„{file}” nu este o arhivă OVA validă.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Arhiva conține o cale nevalidă („{entry}”) și nu va fi extrasă.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>„{file}” nu conține niciun fișier .ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>„{file}” nu a putut fi extras.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Antetul fișierului „{file}” nu a putut fi citit: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Folderul „Snapshots” conține un disc de diferențiere.} few {Folderul „Snapshots” conține # discuri de diferențiere.} other {Folderul „Snapshots” conține # de discuri de diferențiere.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Conform „{file}”, mașina virtuală are un instantaneu.} few {Conform „{file}”, mașina virtuală are # instantanee.} other {Conform „{file}”, mașina virtuală are # de instantanee.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Folderul conține un disc de instantaneu („…-000001.vmdk”).} few {Folderul conține # discuri de instantaneu („…-000001.vmdk”).} other {Folderul conține # de discuri de instantaneu („…-000001.vmdk”).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>„{path}” există deja și nu va fi suprascris.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Format de disc necunoscut.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img nu a fost găsit.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>„{file}” nu a putut fi convertit (qemu-img raportează eroarea {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>„{file}” nu a putut fi convertit: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>„{file}” nu a putut fi pornit.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Sursă</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Notă despre sursă</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Discuri</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Disc lipsă</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Instrument de conversie</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Instantanee</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Mașina virtuală sursă</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Folder de destinație</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Fișier de destinație</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Spațiu pe disc</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generație</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Sistem de operare invitat</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Doar discul „{file}” – în același folder nu există nicio configurație potrivită (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Alegeți singur memoria, procesoarele și generația.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>S-a citit {kind, select, virtualbox {configurația VirtualBox} vmware {configurația VMware} other {descriptorul OVF}} „{file}”: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} memorie</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# procesor} few {# procesoare} other {# de procesoare}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# disc} few {# discuri} other {# de discuri}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Sursa nu conține niciun disc care poate fi migrat.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>„{path}” (sau una dintre părțile sale) nu există.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Copiați toate fișierele mașinii virtuale în această locație sau selectați singur discul.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Formatul fișierului „{file}” este necunoscut și nu poate fi convertit.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>„{file}” – total utilizat: {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Discuri: {count}; primul („{file}”) devine disc de pornire – total utilizat: {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD se convertește cu instrumentul Windows încorporat Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img găsit: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>Discurile VDI și VMDK necesită qemu-img (parte din QEMU, software gratuit sub licența GPL-2). Nu este instalat.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Instalați-l cu „Instalare QEMU (winget)”, deschideți pagina de descărcare sau alegeți calea către qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Nu s-au găsit instantanee sau discuri de diferențiere.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>„{file}” este un disc de diferențiere.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>„{file}” este un disc de diferențiere (disc părinte „{parent}”).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Sursa are instantanee: {hints} Dacă s-ar converti doar discul de bază, starea curentă ar lipsi.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Mai întâi îmbinați instantaneele în {kind, select, vmware {VMware (Snapshot Manager → ștergeți instantaneele; starea curentă se păstrează)} virtualbox {VirtualBox (ștergeți instantaneele; starea curentă se păstrează)} other {software-ul vechi}}, apoi verificați din nou.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Probabil mașina virtuală sursă încă rulează: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>„{file}” este deschis în alt program</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>există folderul de blocare „{folder}”</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Închideți mașina virtuală în VirtualBox sau VMware (nu doar întrerupeți-o) și închideți programul. Dacă după închidere rămâne un folder de blocare (*.lck), acesta poate fi șters.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Mașina virtuală sursă este într-o „stare salvată”, nu închisă. Hyper-V nu preia această stare – sistemul invitat pornește ca după o pană de curent.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Mai bine: porniți mașina virtuală în software-ul vechi, închideți-o normal, apoi verificați din nou.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Fișierele sursă nu sunt în uz.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Alegeți un folder de destinație pentru fișierele VHDX.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Unitatea pentru „{folder}” nu este accesibilă.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Acest cont nu are permisiunea de a scrie în „{folder}”.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Alegeți alt folder, de exemplu folderul implicit pentru hard diskurile virtuale Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (va fi creat)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Alegeți alt nume de mașină virtuală sau alt folder de destinație.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Liber la destinație: {free}; este necesar cca {required} (sursa plus rezervă).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Eliberați spațiu sau alegeți alt folder de destinație.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Liber la destinație: {free}. Discurile din OVF/OVA sunt comprimate; dezarhivate, pot ocupa până la {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Liber: {free}, necesar: cca {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>O generație greșită este cel mai frecvent motiv pentru care o mașină virtuală migrată nu pornește: generația 1 pornește doar sisteme cu BIOS (disc MBR), generația 2 doar sisteme cu UEFI (disc GPT).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Firmware-ul sursei (BIOS sau UEFI) este necunoscut. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Alegeți generația mai jos. Dacă aveți dubii: mașinile virtuale mai vechi sau Linux sunt de obicei generația 1, Windows 11 este întotdeauna generația 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Firmware necunoscut – selectat: generația {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Dacă mașina virtuală nu pornește, ștergeți-o (păstrați discul) și creați-o din nou cu cealaltă generație.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Sursa folosește {firmware}, care corespunde generației {suggested}; este selectată generația {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → generația {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Sistem invitat Windows detectat. {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions sau VMware Tools}} ar trebui dezinstalate mai întâi în software-ul vechi – sunt inutile în Hyper-V și pot perturba mouse-ul și grafica. Din cauza noului hardware virtual, poate fi necesară reactivarea Windows.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Sistem invitat Windows detectat („{os}”). {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions sau VMware Tools}} ar trebui dezinstalate mai întâi în software-ul vechi – sunt inutile în Hyper-V și pot perturba mouse-ul și grafica. Din cauza noului hardware virtual, poate fi necesară reactivarea Windows.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Dacă este încă posibil: porniți mașina virtuală în software-ul vechi, dezinstalați instrumentele, apoi închideți-o.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Sistem invitat Linux detectat. Boot-ul securizat este presetat cu șablonul „Microsoft UEFI Certificate Authority”.} other {Sistem invitat Linux detectat.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Sistem invitat Linux detectat („{os}”). Boot-ul securizat este presetat cu șablonul „Microsoft UEFI Certificate Authority”.} other {Sistem invitat Linux detectat („{os}”).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Sistemul de operare invitat este necunoscut. Pentru generația 2, verificați șablonul de boot securizat în pasul următor.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Sistemul de operare invitat este necunoscut („{os}”). Pentru generația 2, verificați șablonul de boot securizat în pasul următor.</value>
+  </data>
+</root>

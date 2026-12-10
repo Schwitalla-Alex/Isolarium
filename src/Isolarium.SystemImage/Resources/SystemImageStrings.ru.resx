@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(без метки)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Виртуальный диск без раздела (например, облачное хранилище) — не выбирайте.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Диск Windows — выберите.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>На другом диске — не выбирайте.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Системный раздел EFI — выберите, иначе виртуальная машина не запустится.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Среда восстановления Windows (WinRE) — выберите.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Другой раздел (например, раздел восстановления производителя) — для виртуальной машины не нужен, не выбирайте.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd доступен</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) не найден.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Установите Sysinternals Suite кнопкой «Установить Disk2vhd (winget)» или скачайте Disk2vhd через «Открыть страницу загрузки» и укажите его с помощью «Выбрать путь к Disk2vhd …».</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Подпись Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Используйте Disk2vhd только из надежного источника (winget или learn.microsoft.com) и скачайте файл заново.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Права администратора</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Приложение уже работает с правами администратора.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>С правами администратора запускается только процесс создания образа — для этого появится запрос UAC.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Ваша учетная запись не является администратором. Запрос UAC попросит ввести имя и пароль администратора.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Тома для образа</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Диск Windows не найден.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Системный раздел EFI не найден. Виртуальная машина поколения 2, вероятно, не сможет запуститься с этого образа.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Выберите {include, plural, one {# том} few {# тома} many {# томов} other {# тома}}{exclude, plural, =0 {} one {, но не # другой том} few {, но не # других тома} many {, но не # других томов} other {, но не # другого тома}} — см. список. Disk2vhd сам запросит выбор.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker на {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Отключите BitLocker и дождитесь полной расшифровки диска. Disk2vhd не поддерживает BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Отключен.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker включен.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker приостановлен, но данные по-прежнему зашифрованы.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Диск шифруется.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Диск расшифровывается.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Дождитесь завершения расшифровки.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Не удалось определить состояние BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Проверьте самостоятельно (Панель управления › Шифрование диска BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Папка назначения</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Выберите папку назначения.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Введите полный путь (например, E:\Образы).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Место назначения — подключенный сетевой диск. Процесс создания образа работает с правами администратора и не видит эту букву диска.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Введите вместо этого UNC-путь (\\Server\Share\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Эта папка не существует.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Имя файла</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Введите имя файла.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Имя файла содержит недопустимые символы.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Имя файла должно заканчиваться на «.vhdx».</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Этот файл уже существует.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Выберите другое имя.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Место назначения на отдельном диске</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Образ будет сохранен на {drive}, то есть на копируемый диск.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Лучше используйте другой диск, например внешний жесткий диск.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Место назначения не на {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Файловая система назначения</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT может хранить большие файлы, но не имеет журнала — при прерывании процесса файл легче повредить.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>По возможности используйте диск NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} допускает файлы размером не более 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Используйте диск NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Сетевой общий ресурс — файловую систему проверить нельзя.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Неизвестная файловая система «{fileSystem}».</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Свободное место в месте назначения</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Свободно в месте назначения: {free}; нужно: занято {used}, с запасом около {required}.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Выберите место назначения с большим объемом свободного места.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Свободно: {free}; нужно: занято {used}, с запасом около {required}.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Файл не существует.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Файл пуст или является только ссылкой (псевдоним приложения), и его нельзя проверить. Укажите путь к самому файлу программы.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>У файла нет действительной подписи ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Не удалось прочитать сертификат подписи: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Файл подписан, но не корпорацией Майкрософт (подписавший: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Действительная подпись: {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>подпись отсутствует</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>файл изменен после подписания</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>корневой сертификат не является доверенным</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>срок действия сертификата истек</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>сертификат отозван</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>подписавшему явно не доверяют</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>код {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Не удалось открыть Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd не запущен, так как файл программы не имеет действительной подписи Майкрософт. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Не удалось запустить Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Отменено. Незавершенный файл удален.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Отменено.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Вспомогательный процесс неожиданно завершился (код выхода {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Не удалось запросить отмену.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Не удалось запустить процесс создания образа с правами администратора.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Файл не найден</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Сетевой путь {location} недоступен</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Диск {location} не подключен</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Процесс не был запущен.</value>
+  </data>
+</root>

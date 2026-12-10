@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Acces refuzat. Aveți nevoie de drepturi de administrator sau trebuie să fiți membru al grupului „Administratori Hyper-V”.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Modulul PowerShell pentru Hyper-V nu este disponibil. Verificați dacă sunt instalate „Instrumente de gestionare Hyper-V”.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Sistemul de operare invitat nu poate fi închis, deoarece serviciul său de integrare pentru închidere nu rulează (de exemplu, în timpul instalării). Utilizați „Oprire” în schimb.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Nu există suficientă memorie liberă pe acest computer. Închideți alte programe sau mașini virtuale ori reduceți memoria mașinii virtuale.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Obiectul nu a fost găsit. Este posibil să fi fost șters sau redenumit între timp.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Există deja un fișier sau un obiect cu acest nume.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Această acțiune nu este posibilă în starea curentă a mașinii virtuale.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V nu a primit acces la un fișier sau folder. Alegeți o locație în care contul dvs. de utilizator are acces la scriere (sau locația implicită) ori porniți aplicația ca administrator. Detaliile arată ce fișier este afectat.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V raportează: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V nu a indicat niciun motiv.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Jurnalul de evenimente Hyper-V (avertismente și erori de la începutul acțiunii):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Mesaj: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>ID eroare: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Categorie: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Comandă: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Recomandare: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Excepții:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} PowerShell încorporat nu a putut fi pornit.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Calea aplicației nu a putut fi determinată.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Aplicația nu a putut fi repornită ca administrator.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>„vmconnect.exe” nu a fost găsit. Verificați dacă sunt instalate Instrumentele de gestionare Hyper-V.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Conexiunea la mașina virtuală „{name}” nu a putut fi deschisă.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Informațiile despre gazda Hyper-V nu au putut fi citite.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Informațiile despre gazda Hyper-V nu au putut fi citite. Hyper-V nu a returnat date.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Lista mașinilor virtuale nu a putut fi citită.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Comutatoarele virtuale nu au putut fi citite.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Mașina virtuală nu a putut fi pornită.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Mașina virtuală nu a putut fi închisă.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Mașina virtuală nu a putut fi oprită.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Mașina virtuală nu a putut fi întreruptă.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Mașina virtuală nu a putut fi reluată.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Mașina virtuală „{name}” nu a putut fi creată.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Hard diskurile mașinii virtuale nu au putut fi determinate.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Mașina virtuală nu a putut fi ștearsă.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Punctele de control nu au putut fi citite.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Punctul de control „{name}” nu a putut fi creat.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Punctul de control nu a putut fi aplicat.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Punctul de control nu a putut fi șters.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>„{file}” nu a putut fi convertit în VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Exportul Hyper-V nu a putut fi verificat.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM nu a returnat niciun rezultat.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Mașina virtuală nu a putut fi importată.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Mașina virtuală nu a fost găsită. Este posibil să fi fost ștearsă între timp.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Punctul de control nu a fost găsit. Este posibil să fi fost șters între timp.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Fișierul „{path}” există deja.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V nu poate importa mașina virtuală în acest mod. Probleme raportate:{issues}</value>
+  </data>
+</root>

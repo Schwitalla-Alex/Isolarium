@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>Файлът „{file}“ не съдържа машина на VirtualBox.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Свързан диск ({uuid}) не е посочен в тази конфигурация (вероятно е в глобалния регистър на носители на VirtualBox) и няма да бъде пренесен.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Виртуалната машина има една моментна снимка.} other {Виртуалната машина има # моментни снимки.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>Файлът „{file}“ е повреден и не може да бъде прочетен.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>Файлът „{file}“ не съдържа виртуална машина (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Дискът „{disk}“ не е описан в OVF файла и няма да бъде пренесен.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Дискът „{disk}“ няма файл (празен диск) и няма да бъде пренесен.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Виртуални машини и дискове (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Всички файлове (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Файлове от тип „{extension}“ не се поддържат. Поддържаните типове са .vbox, .vmx, .ovf, .ova, .vdi, .vmdk и .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>Файлът „{file}“ е твърде голям за конфигурационен файл.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>Файлът „{file}“ не може да бъде прочетен: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>Файлът „{file}“ не е валиден OVA архив.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Архивът съдържа невалиден път („{entry}“) и няма да бъде извлечен.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>Файлът „{file}“ не съдържа файл .ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>Файлът „{file}“ не можа да бъде извлечен.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Заглавката на файла „{file}“ не можа да бъде прочетена: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Папката „Snapshots“ съдържа един диференциращ диск.} other {Папката „Snapshots“ съдържа # диференциращи диска.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Според файла „{file}“ виртуалната машина има една моментна снимка.} other {Според файла „{file}“ виртуалната машина има # моментни снимки.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Папката съдържа един диск на моментна снимка („…-000001.vmdk“).} other {Папката съдържа # диска на моментни снимки („…-000001.vmdk“).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>Файлът „{path}“ вече съществува и няма да бъде презаписан.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Неизвестен формат на диска.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img не е намерен.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>Файлът „{file}“ не можа да бъде преобразуван (qemu-img съобщава грешка {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>Файлът „{file}“ не можа да бъде преобразуван: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>„{file}“ не можа да бъде стартиран.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Източник</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Бележка за източника</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Дискове</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Липсва диск</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Инструмент за преобразуване</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Моментни снимки</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Изходна виртуална машина</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Целева папка</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Целеви файл</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Дисково пространство</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Поколение</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Операционна система за гост</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Само дискът „{file}“ – в същата папка няма съответна конфигурация (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Изберете сами памет, процесори и поколение.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {Конфигурацията на VirtualBox „{file}“ е прочетена} vmware {Конфигурацията на VMware „{file}“ е прочетена} other {OVF дескрипторът „{file}“ е прочетен}}: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} памет</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# процесор} other {# процесора}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# диск} other {# диска}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Източникът не съдържа диск, който може да бъде пренесен.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>„{path}“ (или някоя от частите му) не съществува.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Копирайте всички файлове на виртуалната машина на това място или изберете диска сами.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Форматът на файла „{file}“ е неизвестен и не може да бъде преобразуван.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>„{file}“ – общо заети {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Дискове: {count}; първият („{file}“) става диск за зареждане – общо заети {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD се преобразува с вградения инструмент на Windows Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img е намерен: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>За дисковете VDI и VMDK е нужен qemu-img (част от QEMU, свободен софтуер под GPL-2). Той не е инсталиран.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Инсталирайте го с „Инсталирай QEMU (winget)“, отворете страницата за изтегляне или изберете пътя до qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Не са намерени моментни снимки или диференциращи дискове.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>„{file}“ е диференциращ диск.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>„{file}“ е диференциращ диск (родителски диск „{parent}“).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Източникът има моментни снимки: {hints} Ако се преобразува само базовият диск, текущото състояние ще липсва.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Първо обединете моментните снимки в {kind, select, vmware {VMware (Snapshot Manager → изтрийте моментните снимки; текущото състояние се запазва)} virtualbox {VirtualBox (изтрийте моментните снимки; текущото състояние се запазва)} other {старата програма}}, след това проверете отново.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Изходната виртуална машина вероятно все още работи: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>файлът „{file}“ е отворен в друга програма</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>съществува папка за заключване „{folder}“</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Изключете виртуалната машина във VirtualBox или VMware (не я поставяйте само на пауза) и затворете програмата. Ако след затварянето остане папка за заключване (*.lck), тя може да бъде изтрита.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Изходната виртуална машина е в „записано състояние“, вместо да е изключена. Hyper-V не пренася това състояние – гостът стартира като след спиране на тока.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>По-добре: стартирайте виртуалната машина в старата програма, изключете я нормално и след това проверете отново.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Изходните файлове не се използват.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Изберете целева папка за VHDX файловете.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Устройството на папката „{folder}“ не е достъпно.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Този акаунт няма право да записва в папката „{folder}“.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Изберете друга папка, например папката по подразбиране за виртуалните твърди дискове на Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (ще бъде създадена)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Изберете друго име на виртуалната машина или друга целева папка.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Свободно в целта: {free}, нужно е около {required} (източник плюс резерв).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Освободете място или изберете друга целева папка.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Свободно в целта: {free}. Дисковете в OVF/OVA са компресирани; след разархивиране могат да заемат до {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Свободно: {free}, нужно: около {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Грешното поколение е най-честата причина пренесена виртуална машина да не стартира: поколение 1 стартира само системи с BIOS (MBR диск), поколение 2 – само системи с UEFI (GPT диск).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Фърмуерът на източника (BIOS или UEFI) е неизвестен. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Изберете поколението по-долу. При съмнение: по-стари или Linux виртуални машини обикновено поколение 1, Windows 11 винаги поколение 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Фърмуерът е неизвестен – избрано: поколение {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Ако виртуалната машина не стартира, изтрийте я (запазете диска) и я създайте отново с другото поколение.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Източникът използва {firmware}, което съответства на поколение {suggested}; избрано е поколение {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → поколение {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Открит е гост с Windows. Първо трябва да деинсталирате в старата програма {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions или VMware Tools}} – в Hyper-V те са безполезни и могат да пречат на мишката и графиката. Заради новия виртуален хардуер може да се наложи Windows да бъде активиран отново.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Открит е гост с Windows („{os}“). Първо трябва да деинсталирате в старата програма {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions или VMware Tools}} – в Hyper-V те са безполезни и могат да пречат на мишката и графиката. Заради новия виртуален хардуер може да се наложи Windows да бъде активиран отново.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Ако все още е възможно: стартирайте виртуалната машина в старата програма, деинсталирайте инструментите и я изключете.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Открит е гост с Linux. За защитеното зареждане е зададен шаблонът „Microsoft UEFI Certificate Authority“.} other {Открит е гост с Linux.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Открит е гост с Linux („{os}“). За защитеното зареждане е зададен шаблонът „Microsoft UEFI Certificate Authority“.} other {Открит е гост с Linux („{os}“).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Операционната система за гост е неизвестна. При поколение 2 проверете шаблона за защитено зареждане в следващата стъпка.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Операционната система за гост е неизвестна („{os}“). При поколение 2 проверете шаблона за защитено зареждане в следващата стъпка.</value>
+  </data>
+</root>

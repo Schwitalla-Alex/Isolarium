@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(без мітки)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Віртуальний диск без розділу (напр., хмарне сховище) – не вибирати.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Диск Windows – вибрати.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>На іншому диску – не вибирати.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Системний розділ EFI – вибрати, інакше VM не запуститься.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Середовище відновлення Windows (WinRE) – вибрати.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Інший розділ (напр., розділ відновлення виробника) – для VM не потрібен, не вибирати.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd доступний</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) не знайдено.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Інсталюйте Sysinternals Suite кнопкою «Інсталювати Disk2vhd (winget)» або завантажте Disk2vhd через «Відкрити сторінку завантаження» й укажіть його за допомогою «Вибрати шлях до Disk2vhd …».</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Підпис Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Використовуйте Disk2vhd лише з надійного джерела (winget або learn.microsoft.com) і завантажте файл знову.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Права адміністратора</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Програма вже працює з правами адміністратора.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>З правами адміністратора запускається лише процес створення образу – для цього з’явиться запит UAC.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Ваш обліковий запис не є адміністратором. Запит UAC попросить ім’я та пароль адміністратора.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Томи для образу</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Диск Windows не знайдено.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Системний розділ EFI не знайдено. VM покоління 2, імовірно, не зможе запуститися з цього образу.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Виберіть {include, plural, one {# том} few {# томи} many {# томів} other {# тому}}{exclude, plural, =0 {} one {, але не решту (#)} few {, але не решту (#)} many {, але не решту (#)} other {, але не решту (#)}} – див. список. Disk2vhd сам запитає про вибір.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker на {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Вимкніть BitLocker і зачекайте, доки диск буде повністю розшифровано. Disk2vhd не підтримує BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Вимкнено.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker увімкнено.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker призупинено – але дані все ще зашифровано.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Диск шифрується.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Диск розшифровується.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Зачекайте, доки розшифрування завершиться.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Не вдалося визначити стан BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Перевірте самостійно (Панель керування › Шифрування диска BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Цільова папка</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Виберіть цільову папку.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Введіть повний шлях (напр., E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Ціль – підключений мережний диск. Процес створення образу працює з правами адміністратора й не бачить цієї букви диска.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Натомість введіть шлях UNC (\\Server\Share\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Ця папка не існує.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Ім’я файлу</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Введіть ім’я файлу.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Ім’я файлу містить неприпустимі символи.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Ім’я файлу має закінчуватися на «.vhdx».</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Цей файл уже існує.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Виберіть інше ім’я.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Ціль на окремому диску</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Образ буде збережено на {drive} – на диску, який копіюється.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Краще використайте інший диск, напр. зовнішній жорсткий диск.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Ціль не на {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Файлова система цілі</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT може зберігати великі файли, але не має журналу – якщо процес перерветься, файл легше пошкодити.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>За можливості використовуйте диск NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} дозволяє файли розміром лише до 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Використовуйте диск NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Мережний спільний ресурс – файлову систему неможливо перевірити.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Невідома файлова система «{fileSystem}».</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Вільне місце в цілі</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Вільно в цілі: {free}; потрібно: використовується {used}, приблизно {required} з резервом.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Виберіть ціль із більшим вільним місцем.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Вільно: {free}; потрібно: використовується {used}, приблизно {required} з резервом.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Файл не існує.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Файл порожній або є лише посиланням (псевдонімом програми), тому його неможливо перевірити. Укажіть шлях до справжнього файлу програми.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Файл не має дійсного підпису ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Не вдалося прочитати сертифікат підпису: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Файл підписано, але не корпорацією Microsoft (підписувач: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Дійсний підпис: {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>підпис відсутній</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>файл змінено після підписання</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>кореневий сертифікат не є довіреним</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>термін дії сертифіката минув</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>сертифікат відкликано</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>підписувачу явно не довіряють</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>код {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Не вдалося відкрити Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd не запущено, оскільки файл програми не має дійсного підпису Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Не вдалося запустити Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Скасовано. Незавершений файл видалено.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Скасовано.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Допоміжний процес неочікувано завершився (код виходу {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Не вдалося надіслати запит на скасування.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Не вдалося запустити процес створення образу з правами адміністратора.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Файл не знайдено</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Мережний шлях {location} недоступний</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Диск {location} не підключено</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Процес не запущено.</value>
+  </data>
+</root>

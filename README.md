@@ -4,8 +4,8 @@ A Windows desktop app (WPF, .NET 10) that makes Hyper-V and Windows Sandbox easi
 and use on your own PC: create and manage virtual machines, checkpoints and sandbox profiles,
 import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX system image.
 
-> **Note:** The original user interface is **German**; **English** is reviewed by hand. French, Spanish,
-> Italian, Portuguese (Portugal), Dutch and Polish are available as well – see [Languages](#-languages).
+> **Note:** The original user interface is **German**; **English** is reviewed by hand. 20 more
+> European languages are available as well (machine-translated) – see [Languages](#-languages).
 > Code comments and the design notes in `docs/` are German.
 
 <!-- Screenshots: add images under docs/images/ and reference them here, e.g.
@@ -67,7 +67,8 @@ Start the app with --screenshot so that computer and user name show neutral plac
 ## 🌐 Languages
 
 Isolarium is available in German (original), English, French, Spanish, Italian, Portuguese
-(Portugal), Dutch and Polish. Choose the language with the language button at the bottom right of
+(Portugal), Dutch, Polish, Swedish, Danish, Norwegian (Bokmål), Finnish, Czech, Slovak, Hungarian,
+Romanian, Greek, Bulgarian, Croatian, Slovenian, Ukrainian and Russian. Choose the language with the language button at the bottom right of
 the status bar; the window switches immediately. "As system" (default) follows the Windows display
 language; if Isolarium does not support it, the interface is English.
 

@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Sammutettu</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Käynnissä</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Keskeytetty</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Tallennettu</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Käynnistyy</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Sammuu</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Tallennetaan</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Keskeytetään</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Jatketaan</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Muu tila</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Tuntematon</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Ulkoinen</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Sisäinen</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Yksityinen</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} pv {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Käyttäjä</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Sukupolven on oltava 1 tai 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Suorittimien määrän on oltava 1–{max} (tämän tietokoneen loogiset suorittimet).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Virtuaalinen TPM on mahdollinen vain sukupolvessa 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Anna virtuaalikoneelle nimi.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Nimi ei saa alkaa eikä päättyä välilyöntiin.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Nimessä voi olla enintään {max} merkkiä.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Nimessä ei saa olla mitään seuraavista merkeistä: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Nimi ei saa päättyä pisteeseen.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Virtuaalikone nimeltä ”{name}” on jo olemassa.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Määritä sijainti.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Määritä koko polku, esimerkiksi ”D:\Hyper-V”.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Asemaa ”{drive}” ei ole olemassa.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Käyttäjätililläsi ei voi luoda mitään kansioon ”{folder}”. Valitse toinen kansio (esimerkiksi ”D:\Hyper-V”) tai oletussijainti, tai käynnistä sovellus järjestelmänvalvojana.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Muistin} minimum {Vähimmäismuistin} other {Enimmäismuistin}} on oltava välillä {min} MB – {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Muistin} minimum {Vähimmäismuistin} other {Enimmäismuistin}} on oltava 2 MB:n monikerta.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Vähimmäismuisti ei saa olla suurempi kuin käynnistysmuisti.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Enimmäismuisti ei saa olla pienempi kuin käynnistysmuisti.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Tässä tietokoneessa ei ole niin paljon muistia (yhteensä {total}). Virtuaalikone ei voisi koskaan käynnistyä.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Kiintolevyn koon on oltava välillä 1 GB – {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Tiedosto ”{path}” on jo olemassa. Valitse toinen nimi tai sijainti tai käytä olemassa olevaa kiintolevyä.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Valitse olemassa oleva kiintolevytiedosto.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Kiintolevyn on oltava .vhdx- tai .vhd-tiedosto.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Tiedostoa ”{path}” ei löytynyt.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>Sukupolven 2 virtuaalikoneet tukevat vain .vhdx-tiedostoja.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>Tiedosto ”{path}” ei ole .vhdx- eikä .vhd-tiedosto.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Lisäkiintolevyä ”{path}” ei löytynyt.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Valitse ISO-tiedosto – tai valitse ”Ei asennusmediaa”.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Asennusmedian on oltava .iso-tiedosto.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>ISO-tiedostoa ”{path}” ei löytynyt.</value>
+  </data>
+</root>

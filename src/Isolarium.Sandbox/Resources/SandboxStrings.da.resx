@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Sandkassen kan ikke starte, fordi Windows Sandbox ikke er installeret på denne computer. Løsning: Slå »Windows Sandbox« til under »Slå Windows-funktioner til eller fra«.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>En ny sandkasse kan ikke starte, fordi der allerede kører en Windows Sandbox, og der kan kun køre én ad gangen. Løsning: Stop den kørende sandkasse, f.eks. med »Stop« på statuslinjen.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-drev {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Netværksdrev {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Cd/dvd-drev {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Drev {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Den delte mappe »{path}«</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>den delte mappe »{path}«</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Delte mapper kan ikke bruges, fordi deling af mapper med sandkassen er blokeret af din it-afdeling (Gruppepolitik). Løsning: Fjern alle delte mapper, eller spørg din it-afdeling.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi stien ikke er fuldstændig. Løsning: Vælg en fuldstændig sti, f.eks. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi stien allerede findes på listen. Løsning: Fjern en af de to poster.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} kan sandsynligvis ikke deles, fordi det er et virtuelt drev fra et program (f.eks. Google Drive) – Windows Sandbox nægter som regel adgang til det. Løsning: Del en mappe på en rigtig harddisk eller et USB-drev.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# delt mappe med skriveadgang} other {# delte mapper med skriveadgang}}: Programmer i sandkassen kan ændre eller slette filer der. Løsning: Lad kun »Skriveadgang« være markeret, hvor sandkassen virkelig skal skrive.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi USB-drevet ikke er tilsluttet. Løsning: Tilslut drevet – kontrollen kører derefter igen af sig selv – eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi netværksdrev {letter}: ikke er tilsluttet. Løsning: Tilslut netværksdrevet i Stifinder, eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi drev {letter}: ikke findes lige nu. Løsning: Tilslut cd/dvd-drevet, eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi drev {letter}: ikke findes på denne computer. Løsning: Tilslut drevet, eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi netværksdrev {letter}: ikke er tilsluttet. Løsning: Tilslut netværksdrevet i Stifinder (f.eks. via VPN), og vælg derefter »Kontrollér igen« – eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi serverstien til netværksdrev {letter}: ikke kan bestemmes. Løsning: Tilføj serverstien (\\server\share) som mappe i stedet for drevbogstavet.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi der ikke er nogen disk eller noget medie i drev {letter}:. Løsning: Indsæt en disk eller et medie, eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi stien ikke svarer inden for {seconds, plural, one {# sekund} other {# sekunder}}. Løsning: Kontrollér netværket eller VPN-forbindelsen, og vælg derefter »Kontrollér igen« – eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi serveren »{server}« ikke svarer inden for {seconds, plural, one {# sekund} other {# sekunder}}. Løsning: Kontrollér netværket eller VPN-forbindelsen, og vælg derefter »Kontrollér igen« – eller fjern posten.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} kan ikke deles, fordi »{path}« ikke længere findes. Løsning: Fjern posten, og vælg mappen igen.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Skriveadgang til {what} er ikke mulig, fordi skrivning til delte mapper er blokeret af din it-afdeling (Gruppepolitik). Løsning: Fjern markeringen i »Skriveadgang«.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Skriveadgang til {what} er ikke mulig, fordi mediet kun kan læses (cd/dvd eller skrivebeskyttelse). Løsning: Fjern markeringen i »Skriveadgang«, eller fjern skrivebeskyttelsen fra mediet.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Pas på, skriveadgang til {what}: Programmer i sandkassen kan så ændre eller slette filer på serveren med dine tilladelser. Løsning: Fjern markeringen i »Skriveadgang«, hvis læsning er nok.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Pas på, skriveadgang til {what}: Programmer i sandkassen kan så ændre eller slette filer på USB-drevet. Løsning: Fjern markeringen i »Skriveadgang«, hvis læsning er nok.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Internetadgang er ikke mulig, fordi den er blokeret af din it-afdeling (Gruppepolitik). Løsning: Fjern markeringen i »Internetadgang«.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Hukommelse på {memory} MB er ikke mulig, fordi sandkassen kræver mindst {minimum} MB. Løsning: Angiv mindst {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Hukommelse på {memory} MB er ikke mulig, fordi denne computer kun har {total} i alt. Løsning: Angiv højst {maximum} MB, helst meget mindre.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Hukommelse på {memory} MB er knap, fordi kun {free} er ledig lige nu – computeren og sandkassen kan blive langsomme. Løsning: Angiv mindre hukommelse, eller luk programmer.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} er ikke tilgængelig, fordi den er blokeret af din it-afdeling (Gruppepolitik). Løsning: Fjern markeringen i »{device}«.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Udklipsholder</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Printer</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafikkort (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofon er ikke tilgængelig, fordi der ikke blev fundet en mikrofon på denne computer. Løsning: Tilslut eller tænd en mikrofon, eller fjern markeringen i »Mikrofon«.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera er ikke tilgængeligt, fordi der ikke blev fundet et kamera på denne computer. Løsning: Tilslut eller tænd et kamera, eller fjern markeringen i »Kamera«.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Printer er ikke tilgængelig, fordi der ikke er konfigureret en printer på denne computer. Løsning: Tilføj en printer i Indstillinger i Windows, eller fjern markeringen i »Printer«.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafikkort (vGPU) er ikke tilgængeligt, fordi grafikkortet i denne computer ikke kan deles med virtuelle maskiner. Løsning: Fjern markeringen i »Grafikkort (vGPU)« – sandkassen bruger så softwaregengivelse.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Logonkommandoen kan ikke køre, fordi »{path}« ikke ligger i nogen delt mappe (denne mappe findes ikke på sandkassens skrivebord). Løsning: Del mappen med filen, eller ret stien.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Logonkommandoen kan ikke køre, fordi filen »{path}« ikke findes i den delte mappe. Løsning: Ret stien i logonkommandoen.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Logonkommandoen kan ikke køre, fordi »{path}« er en sti på denne computer – i sandkassen er den anderledes. Løsning: Brug »{sandboxPath}«.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Logonkommandoen kan ikke køre, fordi »{path}« ikke ligger i nogen delt mappe – sandkassen ser kun sine egne filer og de delte mapper. Løsning: Del mappen med filen, og brug stien i sandkassen ({desktop}\&lt;navn på den delte mappe&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Logonkommando</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Ukendte poster</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Indstillinger, der ikke overtages</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Poster</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Delte mapper</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Skriveadgang</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Sti mangler</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Sti kan ikke nås</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Filen er ikke gyldig XML (linje {line}, kolonne {column}) og kan derfor ikke bruges.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Vælg en anden fil, eller ret filen i en teksteditor.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Filen er ikke en Windows Sandbox-konfiguration (elementet på øverste niveau er »{element}« i stedet for »Configuration«).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Vælg en anden fil.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Gyldig Windows Sandbox-konfiguration.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Indstillingerne kan ikke læses: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Ingen logonkommando – intet køres automatisk efter starten.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Efter starten kører sandkassen automatisk: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Kontrollér, om du har tillid til denne kommando. Du kan ændre den senere under »Rediger«.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>»{name}«</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>»{name}« med ukendt værdi »{value}«</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>»MemoryInMB« med ugyldig værdi »{value}«</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>»{name}« i »{parent}«</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Appen kender ikke disse poster: {entries}. Windows Sandbox ignorerer dem eller nægter at starte.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>De fjernes, når du redigerer og gemmer profilen i denne app.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox kender {entries}, men denne app understøtter det ikke. Filen kopieres uændret, så indstillingen virker indtil videre.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Indstillingen fjernes, når du redigerer og gemmer profilen i denne app.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Alle poster er kendte.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Ingen mapper på denne computer deles.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {En delt mappe har ingen sti (HostFolder) og springes over.} other {# delte mapper har ingen sti (HostFolder) og springes over.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Sandkassen må skrive til »{path}«: Programmer i sandkassen kan ændre og slette filer der.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Hvis det ikke er nødvendigt, kan du senere sætte den til skrivebeskyttet under »Rediger«.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {En delt mappe, skrivebeskyttet.} other {# delte mapper, alle skrivebeskyttede.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>»{path}« findes ikke på denne computer. Uden stien starter sandkassen ikke.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>»{path}« svarer ikke (f.eks. server eller netværksdrev kan ikke nås).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Kan tilpasses senere under »Rediger«.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Der kører allerede en Windows Sandbox. Der kan kun køre én ad gangen – stop først den kørende sandkasse.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Tilstanden for Windows Sandbox kunne ikke hentes.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandbox er ikke installeret på denne computer. Du kan slå den til under »Slå Windows-funktioner til eller fra«.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox blev startet, men dens id er ukendt.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Uden wsb.exe kan sandkassevinduet ikke åbnes igen.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Vinduet til Windows Sandbox kunne ikke åbnes.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Uden wsb.exe kan sandkassen kun stoppes fra sit eget vindue.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandbox kunne ikke stoppes.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandbox kunne ikke startes, fordi den ikke har adgang til en delt mappe (f.eks. et virtuelt drev som Google Drive). Løsning: Fjern denne delte mappe.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandbox kunne ikke startes, fordi en delt mappe ikke blev fundet. Løsning: Vælg »Kontrollér igen«, og ret den rapporterede delte mappe.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandbox kunne ikke startes.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Angiv et navn til profilen.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Navnet er for langt (højst {max} tegn).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Navnet må ikke indeholde nogen af disse tegn: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profilen er beskadiget og kan ikke læses.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Harddisk</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/flytbart drev</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>Cd/dvd</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Netværksdrev</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtuelt drev</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Drev</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – slutkode {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfiguration:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>»{file}« kunne ikke startes.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Netværksdrev} other {Drev}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Netværksdrev} other {Drev}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Delt mappe</value>
+  </data>
+</root>

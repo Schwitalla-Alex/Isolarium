@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Пісочницю не можна запустити, оскільки Пісочницю Windows не інстальовано на цьому комп’ютері. Рішення: увімкніть «Пісочниця Windows» у вікні «Увімкнення або вимкнення компонентів Windows».</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Нову пісочницю не можна запустити, оскільки Пісочниця Windows уже працює, а одночасно може працювати лише одна. Рішення: зупиніть запущену пісочницю, напр. кнопкою «Зупинити» в рядку стану.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-диск {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Мережний диск {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Дисковод CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Диск {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Спільна папка «{path}»</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>спільна папка «{path}»</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Спільні папки не можна використовувати, оскільки спільний доступ до папок для пісочниці заблокував ваш ІТ-відділ (групова політика). Рішення: видаліть усі спільні папки або зверніться до ІТ-відділу.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки шлях неповний. Рішення: виберіть повний шлях, напр. D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки цей шлях уже є в списку. Рішення: видаліть один із двох записів.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: спільний доступ, імовірно, неможливий, оскільки це віртуальний диск програми (напр., Google Drive) – Пісочниця Windows зазвичай забороняє до нього доступ. Рішення: надайте спільний доступ до папки на справжньому жорсткому диску або USB-диску.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# спільна папка з доступом на запис} few {# спільні папки з доступом на запис} many {# спільних папок з доступом на запис} other {# спільної папки з доступом на запис}}: програми в пісочниці можуть змінювати або видаляти там файли. Рішення: залишайте позначку «Доступ на запис» лише там, де пісочниці справді потрібно записувати.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки USB-диск не підключено. Рішення: підключіть диск – тоді перевірка запуститься знову автоматично – або видаліть запис.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки мережний диск {letter}: не підключено. Рішення: підключіть мережний диск у Провіднику або видаліть запис.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки диска {letter}: зараз немає. Рішення: підключіть дисковод CD/DVD або видаліть запис.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки диска {letter}: на цьому комп’ютері немає. Рішення: підключіть диск або видаліть запис.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки мережний диск {letter}: не підключено. Рішення: підключіть мережний диск у Провіднику (напр., через VPN) і потім виберіть «Перевірити ще раз» – або видаліть запис.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки не вдається визначити шлях на сервері для мережного диска {letter}:. Рішення: додайте замість букви диска шлях на сервері (\\server\share) як папку.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки в дисководі {letter}: немає диска або носія. Рішення: вставте диск або носій чи видаліть запис.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки шлях не відповідає за {seconds, plural, one {# секунду} few {# секунди} many {# секунд} other {# секунди}}. Рішення: перевірте мережу або VPN і потім виберіть «Перевірити ще раз» – або видаліть запис.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки сервер «{server}» не відповідає за {seconds, plural, one {# секунду} few {# секунди} many {# секунд} other {# секунди}}. Рішення: перевірте мережу або VPN і потім виберіть «Перевірити ще раз» – або видаліть запис.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: спільний доступ неможливий, оскільки «{path}» більше не існує. Рішення: видаліть запис і виберіть папку знову.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Доступ на запис ({what}) неможливий, оскільки запис у спільні папки заблокував ваш ІТ-відділ (групова політика). Рішення: зніміть позначку «Доступ на запис».</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Доступ на запис ({what}) неможливий, оскільки носій доступний лише для читання (CD/DVD або захист від запису). Рішення: зніміть позначку «Доступ на запис» або зніміть захист від запису з носія.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Увага, доступ на запис ({what}): програми в пісочниці зможуть змінювати або видаляти файли на сервері з вашими дозволами. Рішення: зніміть позначку «Доступ на запис», якщо достатньо читання.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Увага, доступ на запис ({what}): програми в пісочниці зможуть змінювати або видаляти файли на USB-диску. Рішення: зніміть позначку «Доступ на запис», якщо достатньо читання.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Доступ до інтернету неможливий, оскільки його заблокував ваш ІТ-відділ (групова політика). Рішення: зніміть позначку «Доступ до інтернету».</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Обсяг пам’яті {memory} MB неможливий, оскільки пісочниці потрібно щонайменше {minimum} MB. Рішення: введіть щонайменше {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Обсяг пам’яті {memory} MB неможливий, оскільки цей комп’ютер має всього {total}. Рішення: введіть не більше {maximum} MB, а краще значно менше.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Обсягу пам’яті {memory} MB може бракувати, оскільки зараз вільно лише {free} – комп’ютер і пісочниця можуть працювати повільно. Рішення: введіть менший обсяг пам’яті або закрийте програми.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: недоступно, оскільки це заблокував ваш ІТ-відділ (групова політика). Рішення: зніміть позначку «{device}».</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Буфер обміну</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Принтер</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Мікрофон</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Відеоадаптер (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Мікрофон недоступний, оскільки на цьому комп’ютері не знайдено мікрофона. Рішення: підключіть або ввімкніть мікрофон чи зніміть позначку «Мікрофон».</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Камера недоступна, оскільки на цьому комп’ютері не знайдено камери. Рішення: підключіть або ввімкніть камеру чи зніміть позначку «Камера».</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Принтер недоступний, оскільки на цьому комп’ютері не налаштовано жодного принтера. Рішення: додайте принтер у Параметрах Windows або зніміть позначку «Принтер».</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Відеоадаптер (vGPU) недоступний, оскільки відеоадаптер цього комп’ютера не можна спільно використовувати з віртуальними машинами. Рішення: зніміть позначку «Відеоадаптер (vGPU)» – тоді пісочниця використовуватиме програмну візуалізацію.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Команду входу неможливо виконати, оскільки «{path}» не входить до жодної спільної папки (на робочому столі пісочниці цієї папки немає). Рішення: надайте спільний доступ до папки з цим файлом або виправте шлях.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Команду входу неможливо виконати, оскільки файл «{path}» не існує в спільній папці. Рішення: виправте шлях у команді входу.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Команду входу неможливо виконати, оскільки «{path}» – це шлях на цьому комп’ютері, а в пісочниці він інший. Рішення: використайте «{sandboxPath}».</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Команду входу неможливо виконати, оскільки «{path}» не входить до жодної спільної папки – пісочниця бачить лише власні файли та спільні папки. Рішення: надайте спільний доступ до папки з цим файлом і використайте шлях у пісочниці ({desktop}\&lt;ім’я спільної папки&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Команда входу</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Невідомі записи</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Неперенесені параметри</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Записи</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Спільні папки</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Доступ на запис</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Шлях відсутній</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Шлях недоступний</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Файл не є допустимим XML (рядок {line}, стовпець {column}), тому його не можна використати.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Виберіть інший файл або виправте файл у текстовому редакторі.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Файл не є конфігурацією Пісочниці Windows (елемент верхнього рівня «{element}» замість «Configuration»).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Виберіть інший файл.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Допустима конфігурація Пісочниці Windows.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Не вдалося прочитати параметри: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Немає команди входу – після запуску нічого не виконується автоматично.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Після запуску пісочниця автоматично виконує: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Перевірте, чи довіряєте ви цій команді. Пізніше її можна змінити в розділі «Редагувати».</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>«{name}»</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>«{name}» з невідомим значенням «{value}»</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>«MemoryInMB» з неприпустимим значенням «{value}»</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>«{name}» у «{parent}»</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Програмі невідомі такі записи: {entries}. Пісочниця Windows ігнорує їх або не запускається.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Їх буде видалено, коли ви відредагуєте й збережете профіль у цій програмі.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Пісочниця Windows знає {entries}, але ця програма цього не підтримує. Файл копіюється без змін, тому поки що параметр діє.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Параметр буде видалено, коли ви відредагуєте й збережете профіль у цій програмі.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Усі записи відомі.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Жодної папки цього комп’ютера не надано у спільний доступ.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {# спільна папка не має шляху (HostFolder) і буде пропущена.} few {# спільні папки не мають шляху (HostFolder) і будуть пропущені.} many {# спільних папок не мають шляху (HostFolder) і будуть пропущені.} other {# спільної папки не мають шляху (HostFolder) і будуть пропущені.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Пісочниця може записувати в «{path}»: програми в пісочниці можуть змінювати й видаляти там файли.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Якщо це не потрібно, пізніше встановіть «лише читання» в розділі «Редагувати».</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {# спільна папка, лише читання.} few {# спільні папки, усі лише для читання.} many {# спільних папок, усі лише для читання.} other {# спільної папки, усі лише для читання.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>«{path}» не існує на цьому комп’ютері. Без цього шляху пісочниця не запуститься.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>«{path}» не відповідає (напр., сервер або мережний диск недоступний).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Можна змінити пізніше в розділі «Редагувати».</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Пісочниця Windows уже працює. Одночасно може працювати лише одна – спочатку зупиніть запущену пісочницю.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Не вдалося запитати стан Пісочниці Windows.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Пісочницю Windows не інстальовано на цьому комп’ютері. Її можна ввімкнути у вікні «Увімкнення або вимкнення компонентів Windows».</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Пісочницю Windows запущено, але її ідентифікатор невідомий.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Без wsb.exe вікно пісочниці не можна відкрити знову.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Не вдалося відкрити вікно Пісочниці Windows.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Без wsb.exe пісочницю можна зупинити лише з її власного вікна.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Не вдалося зупинити Пісочницю Windows.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Не вдалося запустити Пісочницю Windows, оскільки їй заборонено доступ до спільної папки (напр., віртуального диска, як-от Google Drive). Рішення: видаліть цю спільну папку.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Не вдалося запустити Пісочницю Windows, оскільки спільну папку не знайдено. Рішення: виберіть «Перевірити ще раз» і виправте вказану спільну папку.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Не вдалося запустити Пісочницю Windows.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Введіть ім’я профілю.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Ім’я задовге (не більше {max} символів).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Ім’я не може містити жодного з цих символів: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Профіль пошкоджено, і його не вдається прочитати.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Жорсткий диск</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB-/знімний диск</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Мережний диск</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Віртуальний диск</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – код виходу {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Конфігурація:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Не вдалося запустити «{file}».</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Мережний диск} other {Диск}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Мережний диск} other {Диск}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Спільний ресурс</value>
+  </data>
+</root>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Sandboxul nu poate porni, deoarece Windows Sandbox nu este instalat pe acest computer. Soluție: activați „Windows Sandbox” în „Activarea sau dezactivarea caracteristicilor Windows”.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Un sandbox nou nu poate porni, deoarece rulează deja un Windows Sandbox și poate rula doar unul o dată. Soluție: opriți sandboxul care rulează, de ex. cu „Oprire” din bara de stare.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>Unitate USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Unitate de rețea {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>Unitate CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Unitate {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Folderul partajat „{path}”</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>folderul partajat „{path}”</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Folderele partajate nu pot fi utilizate, deoarece partajarea folderelor cu sandboxul este blocată de departamentul IT (politică de grup). Soluție: eliminați toate folderele partajate sau întrebați departamentul IT.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece calea nu este completă. Soluție: alegeți o cale completă, de ex. D:\Date.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece această cale este deja în listă. Soluție: eliminați una dintre cele două intrări.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} probabil nu se poate partaja, deoarece este o unitate virtuală a unui program (de ex. Google Drive) – de obicei, Windows Sandbox refuză accesul la aceasta. Soluție: partajați un folder de pe un hard disk real sau de pe o unitate USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# folder partajat cu acces la scriere} few {# foldere partajate cu acces la scriere} other {# de foldere partajate cu acces la scriere}}: programele din sandbox pot modifica sau șterge fișiere acolo. Soluție: lăsați bifat „Acces la scriere” doar unde sandboxul chiar trebuie să scrie.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece unitatea USB nu este conectată. Soluție: conectați unitatea – verificarea rulează apoi din nou automat – sau eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece unitatea de rețea {letter}: nu este conectată. Soluție: conectați unitatea de rețea în Explorer sau eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece unitatea {letter}: nu există momentan. Soluție: conectați unitatea CD/DVD sau eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece unitatea {letter}: nu există pe acest computer. Soluție: conectați unitatea sau eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece unitatea de rețea {letter}: nu este conectată. Soluție: conectați unitatea de rețea în Explorer (de ex. prin VPN), apoi alegeți „Verificare din nou” – sau eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece calea de server a unității de rețea {letter}: nu poate fi determinată. Soluție: adăugați calea de server (\\server\partajare) ca folder în locul literei de unitate.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece nu există niciun disc sau mediu în unitatea {letter}:. Soluție: introduceți un disc sau un mediu ori eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece calea nu răspunde în {seconds, plural, one {# secundă} few {# secunde} other {# de secunde}}. Soluție: verificați rețeaua sau VPN-ul, apoi alegeți „Verificare din nou” – sau eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece serverul „{server}” nu răspunde în {seconds, plural, one {# secundă} few {# secunde} other {# de secunde}}. Soluție: verificați rețeaua sau VPN-ul, apoi alegeți „Verificare din nou” – sau eliminați intrarea.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what} nu se poate partaja, deoarece „{path}” nu mai există. Soluție: eliminați intrarea și selectați din nou folderul.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Accesul la scriere pentru {what} nu este posibil, deoarece scrierea în folderele partajate este blocată de departamentul IT (politică de grup). Soluție: debifați „Acces la scriere”.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Accesul la scriere pentru {what} nu este posibil, deoarece mediul poate fi doar citit (CD/DVD sau protecție la scriere). Soluție: debifați „Acces la scriere” sau eliminați protecția la scriere a mediului.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Atenție, acces la scriere pentru {what}: programele din sandbox pot modifica sau șterge atunci fișiere de pe server cu permisiunile dvs. Soluție: debifați „Acces la scriere” dacă citirea este suficientă.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Atenție, acces la scriere pentru {what}: programele din sandbox pot modifica sau șterge atunci fișiere de pe unitatea USB. Soluție: debifați „Acces la scriere” dacă citirea este suficientă.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Accesul la internet nu este posibil, deoarece este blocat de departamentul IT (politică de grup). Soluție: debifați „Acces la internet”.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Memoria de {memory} MB nu este posibilă, deoarece sandboxul are nevoie de cel puțin {minimum} MB. Soluție: introduceți cel puțin {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Memoria de {memory} MB nu este posibilă, deoarece acest computer are în total doar {total}. Soluție: introduceți cel mult {maximum} MB, de preferință mult mai puțin.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Memoria de {memory} MB este la limită, deoarece momentan sunt libere doar {free} – computerul și sandboxul pot deveni lente. Soluție: introduceți mai puțină memorie sau închideți programe.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>Opțiunea „{device}” nu este disponibilă, deoarece este blocată de departamentul IT (politică de grup). Soluție: debifați „{device}”.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Clipboard</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Imprimantă</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Microfon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Cameră</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Placă grafică (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Microfonul nu este disponibil, deoarece pe acest computer nu a fost găsit niciun microfon. Soluție: conectați sau porniți un microfon ori debifați „Microfon”.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Camera nu este disponibilă, deoarece pe acest computer nu a fost găsită nicio cameră. Soluție: conectați sau porniți o cameră ori debifați „Cameră”.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Imprimanta nu este disponibilă, deoarece pe acest computer nu este configurată nicio imprimantă. Soluție: adăugați o imprimantă în Setările Windows sau debifați „Imprimantă”.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Placa grafică (vGPU) nu este disponibilă, deoarece placa grafică a acestui computer nu poate fi partajată cu mașini virtuale. Soluție: debifați „Placă grafică (vGPU)” – sandboxul folosește atunci randarea software.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Comanda de conectare nu poate rula, deoarece „{path}” nu se află în niciun folder partajat (acest folder nu există pe desktopul sandboxului). Soluție: partajați folderul care conține fișierul sau corectați calea.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Comanda de conectare nu poate rula, deoarece fișierul „{path}” nu există în folderul partajat. Soluție: corectați calea din comanda de conectare.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Comanda de conectare nu poate rula, deoarece „{path}” este o cale de pe acest computer – în sandbox este diferită. Soluție: utilizați „{sandboxPath}”.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Comanda de conectare nu poate rula, deoarece „{path}” nu se află în niciun folder partajat – sandboxul vede doar propriile fișiere și folderele partajate. Soluție: partajați folderul care conține fișierul și utilizați calea din sandbox ({desktop}\&lt;numele folderului partajat&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Comandă de conectare</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Intrări necunoscute</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Setări nepreluate</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Intrări</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Foldere partajate</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Acces la scriere</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Cale lipsă</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Cale inaccesibilă</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Fișierul nu este un XML valid (linia {line}, coloana {column}) și, prin urmare, nu poate fi utilizat.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Alegeți alt fișier sau reparați fișierul într-un editor de text.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Fișierul nu este o configurație Windows Sandbox (elementul de nivel superior „{element}” în loc de „Configuration”).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Alegeți alt fișier.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Configurație Windows Sandbox validă.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Setările nu pot fi citite: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Nicio comandă de conectare – după pornire nu se execută nimic automat.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>După pornire, sandboxul execută automat: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Verificați dacă aveți încredere în această comandă. O puteți modifica ulterior din „Editare”.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}” cu valoarea necunoscută „{value}”</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB” cu valoarea nevalidă „{value}”</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}” în „{parent}”</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Aplicația nu cunoaște aceste intrări: {entries}. Windows Sandbox le ignoră sau refuză să pornească.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Acestea sunt eliminate când editați și salvați profilul în această aplicație.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox cunoaște {entries}, dar această aplicație nu acceptă setarea. Fișierul este copiat nemodificat, astfel că setarea are efect deocamdată.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Setarea este eliminată când editați și salvați profilul în această aplicație.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Toate intrările sunt cunoscute.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Niciun folder al acestui computer nu este partajat.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {Un folder partajat nu are cale (HostFolder) și este omis.} few {# foldere partajate nu au cale (HostFolder) și sunt omise.} other {# de foldere partajate nu au cale (HostFolder) și sunt omise.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Sandboxul poate scrie în „{path}”: programele din sandbox pot modifica și șterge fișiere acolo.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Dacă nu este necesar, setați ulterior doar în citire din „Editare”.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {Un folder partajat, doar în citire.} few {# foldere partajate, toate doar în citire.} other {# de foldere partajate, toate doar în citire.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>„{path}” nu există pe acest computer. Fără această cale, sandboxul nu pornește.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>„{path}” nu răspunde (de ex. serverul sau unitatea de rețea nu este accesibilă).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Se poate ajusta ulterior din „Editare”.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Rulează deja un Windows Sandbox. Poate rula doar unul o dată – opriți mai întâi sandboxul care rulează.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Starea Windows Sandbox nu a putut fi interogată.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandbox nu este instalat pe acest computer. Îl puteți activa în „Activarea sau dezactivarea caracteristicilor Windows”.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox a fost pornit, dar ID-ul său este necunoscut.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Fără wsb.exe, fereastra sandboxului nu poate fi redeschisă.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Fereastra Windows Sandbox nu a putut fi deschisă.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Fără wsb.exe, sandboxul poate fi oprit doar din propria fereastră.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandbox nu a putut fi oprit.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandbox nu a putut fi pornit, deoarece nu are permisiunea de a accesa un folder partajat (de ex. o unitate virtuală precum Google Drive). Soluție: eliminați acest folder partajat.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandbox nu a putut fi pornit, deoarece un folder partajat nu a fost găsit. Soluție: alegeți „Verificare din nou” și corectați folderul partajat raportat.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandbox nu a putut fi pornit.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Introduceți un nume pentru profil.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Numele este prea lung (cel mult {max} caractere).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Numele nu trebuie să conțină niciunul dintre aceste caractere: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profilul este deteriorat și nu poate fi citit.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Hard disk</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>Unitate USB/amovibilă</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Unitate de rețea</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Unitate virtuală</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Unitate</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – cod de ieșire {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Configurație:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>„{file}” nu a putut fi pornit.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Unitate de rețea} other {Unitate}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Unitate de rețea} other {Unitate}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Partajare</value>
+  </data>
+</root>

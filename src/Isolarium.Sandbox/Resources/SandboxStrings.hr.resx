@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Sandbox se ne može pokrenuti jer Windows Sandbox nije instaliran na ovom računalu. Rješenje: uključite „Windows Sandbox“ u prozoru „Uključivanje ili isključivanje značajki sustava Windows“.</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Novi sandbox ne može se pokrenuti jer se Windows Sandbox već izvodi, a istodobno se može izvoditi samo jedan. Rješenje: zaustavite pokrenuti sandbox, npr. pomoću „Zaustavi“ na traci stanja.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB pogon {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Mrežni pogon {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD pogon {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Pogon {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Zajednička mapa „{path}“</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>zajednička mapa „{path}“</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Zajedničke mape ne mogu se upotrebljavati jer je dijeljenje mapa sa sandboxom blokirao vaš IT odjel (pravila grupe). Rješenje: uklonite sve zajedničke mape ili se obratite IT odjelu.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer put nije potpun. Rješenje: odaberite potpuni put, npr. D:\Podaci.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer je taj put već na popisu. Rješenje: uklonite jedan od dvaju unosa.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: dijeljenje vjerojatno nije moguće jer je riječ o virtualnom pogonu nekog programa (npr. Google Drive) – Windows Sandbox mu obično odbija pristup. Rješenje: dijelite mapu na stvarnom tvrdom disku ili USB pogonu.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# zajednička mapa s pristupom za pisanje} few {# zajedničke mape s pristupom za pisanje} other {# zajedničkih mapa s pristupom za pisanje}}: programi u sandboxu ondje mogu mijenjati ili brisati datoteke. Rješenje: „Pristup za pisanje“ ostavite označenim samo ondje gdje sandbox zaista mora pisati.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer USB pogon nije priključen. Rješenje: priključite pogon – provjera se tada sama ponovno pokreće – ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer mrežni pogon {letter}: nije povezan. Rješenje: povežite mrežni pogon u Eksploreru za datoteke ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer pogon {letter}: trenutačno ne postoji. Rješenje: priključite CD/DVD pogon ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer pogon {letter}: ne postoji na ovom računalu. Rješenje: priključite pogon ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer mrežni pogon {letter}: nije povezan. Rješenje: povežite mrežni pogon u Eksploreru za datoteke (npr. putem VPN-a), a zatim odaberite „Ponovno provjeri“ – ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer se put poslužitelja za mrežni pogon {letter}: ne može utvrditi. Rješenje: umjesto slova pogona dodajte put poslužitelja (\\poslužitelj\dijeljenje) kao mapu.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer u pogonu {letter}: nema diska ni medija. Rješenje: umetnite disk ili medij ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer put ne odgovara {seconds, plural, one {unutar # sekunde} few {unutar # sekunde} other {unutar # sekundi}}. Rješenje: provjerite mrežu ili VPN, a zatim odaberite „Ponovno provjeri“ – ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer poslužitelj „{server}“ ne odgovara {seconds, plural, one {unutar # sekunde} few {unutar # sekunde} other {unutar # sekundi}}. Rješenje: provjerite mrežu ili VPN, a zatim odaberite „Ponovno provjeri“ – ili uklonite unos.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: dijeljenje nije moguće jer „{path}“ više ne postoji. Rješenje: uklonite unos i ponovno odaberite mapu.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Pristup za pisanje ({what}) nije moguć jer je pisanje u zajedničke mape blokirao vaš IT odjel (pravila grupe). Rješenje: poništite odabir „Pristup za pisanje“.</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Pristup za pisanje ({what}) nije moguć jer se medij može samo čitati (CD/DVD ili zaštita od pisanja). Rješenje: poništite odabir „Pristup za pisanje“ ili uklonite zaštitu od pisanja s medija.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Oprez, pristup za pisanje ({what}): programi u sandboxu tada mogu mijenjati ili brisati datoteke na poslužitelju s vašim dozvolama. Rješenje: poništite odabir „Pristup za pisanje“ ako je čitanje dovoljno.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Oprez, pristup za pisanje ({what}): programi u sandboxu tada mogu mijenjati ili brisati datoteke na USB pogonu. Rješenje: poništite odabir „Pristup za pisanje“ ako je čitanje dovoljno.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Pristup internetu nije moguć jer ga je blokirao vaš IT odjel (pravila grupe). Rješenje: poništite odabir „Pristup internetu“.</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Memorija od {memory} MB nije moguća jer sandboxu treba najmanje {minimum} MB. Rješenje: unesite najmanje {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Memorija od {memory} MB nije moguća jer ovo računalo ima ukupno samo {total}. Rješenje: unesite najviše {maximum} MB, po mogućnosti znatno manje.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Memorija od {memory} MB je tijesna jer je trenutačno slobodno samo {free} – računalo i sandbox mogli bi postati spori. Rješenje: unesite manje memorije ili zatvorite programe.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: nije dostupno jer je to blokirao vaš IT odjel (pravila grupe). Rješenje: poništite odabir „{device}“.</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Međuspremnik</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Pisač</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Grafička kartica (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Mikrofon nije dostupan jer na ovom računalu nije pronađen nijedan mikrofon. Rješenje: priključite ili uključite mikrofon ili poništite odabir „Mikrofon“.</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Kamera nije dostupna jer na ovom računalu nije pronađena nijedna kamera. Rješenje: priključite ili uključite kameru ili poništite odabir „Kamera“.</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Pisač nije dostupan jer na ovom računalu nije postavljen nijedan pisač. Rješenje: dodajte pisač u postavkama sustava Windows ili poništite odabir „Pisač“.</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Grafička kartica (vGPU) nije dostupna jer se grafička kartica ovog računala ne može dijeliti s virtualnim strojevima. Rješenje: poništite odabir „Grafička kartica (vGPU)“ – sandbox tada upotrebljava softversko iscrtavanje.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Naredba za prijavu ne može se izvršiti jer „{path}“ nije ni u jednoj zajedničkoj mapi (ta mapa ne postoji na radnoj površini sandboxa). Rješenje: dijelite mapu koja sadrži datoteku ili ispravite put.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Naredba za prijavu ne može se izvršiti jer datoteka „{path}“ ne postoji u zajedničkoj mapi. Rješenje: ispravite put u naredbi za prijavu.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Naredba za prijavu ne može se izvršiti jer je „{path}“ put na ovom računalu – u sandboxu je drukčiji. Rješenje: upotrijebite „{sandboxPath}“.</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Naredba za prijavu ne može se izvršiti jer „{path}“ nije ni u jednoj zajedničkoj mapi – sandbox vidi samo vlastite datoteke i zajedničke mape. Rješenje: dijelite mapu koja sadrži datoteku i upotrijebite put u sandboxu ({desktop}\&lt;naziv zajedničke mape&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Naredba za prijavu</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Nepoznati unosi</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Postavke koje nisu preuzete</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Unosi</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Zajedničke mape</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Pristup za pisanje</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Put nedostaje</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Put nije dostupan</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Datoteka nije valjan XML (redak {line}, stupac {column}) i stoga se ne može upotrijebiti.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Odaberite drugu datoteku ili popravite datoteku u uređivaču teksta.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Datoteka nije konfiguracija za Windows Sandbox (element najviše razine „{element}“ umjesto „Configuration“).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Odaberite drugu datoteku.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Valjana konfiguracija za Windows Sandbox.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Postavke nije moguće pročitati: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Nema naredbe za prijavu – nakon pokretanja ništa se ne izvršava automatski.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>Nakon pokretanja sandbox automatski izvršava: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Provjerite vjerujete li toj naredbi. Možete je kasnije promijeniti u prozoru „Uredi“.</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>„{name}“</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>„{name}“ s nepoznatom vrijednošću „{value}“</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>„MemoryInMB“ s nevaljanom vrijednošću „{value}“</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>„{name}“ u „{parent}“</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Aplikacija ne poznaje ove unose: {entries}. Windows Sandbox ih zanemaruje ili se odbija pokrenuti.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Uklanjaju se kad uredite i spremite profil u ovoj aplikaciji.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows Sandbox poznaje {entries}, ali ova aplikacija to ne podržava. Datoteka se kopira nepromijenjena, pa postavka zasad vrijedi.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Postavka se uklanja kad uredite i spremite profil u ovoj aplikaciji.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Svi su unosi poznati.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Nijedna mapa ovog računala nije zajednička.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {# zajednička mapa nema put (HostFolder) i preskače se.} few {# zajedničke mape nemaju put (HostFolder) i preskaču se.} other {# zajedničkih mapa nema put (HostFolder) i preskače se.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Sandbox smije pisati u „{path}“: programi u sandboxu ondje mogu mijenjati i brisati datoteke.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Ako to nije potrebno, kasnije u prozoru „Uredi“ postavite samo za čitanje.</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {# zajednička mapa, samo za čitanje.} few {# zajedničke mape, sve samo za čitanje.} other {# zajedničkih mapa, sve samo za čitanje.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>„{path}“ ne postoji na ovom računalu. Bez tog puta sandbox se ne pokreće.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>„{path}“ ne odgovara (npr. poslužitelj ili mrežni pogon nije dostupan).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Može se kasnije prilagoditi u prozoru „Uredi“.</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Windows Sandbox već se izvodi. Istodobno se može izvoditi samo jedan – najprije zaustavite pokrenuti sandbox.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Stanje značajke Windows Sandbox nije moguće dohvatiti.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Windows Sandbox nije instaliran na ovom računalu. Možete ga uključiti u prozoru „Uključivanje ili isključivanje značajki sustava Windows“.</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows Sandbox je pokrenut, ali njegov ID nije poznat.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Bez datoteke wsb.exe prozor sandboxa ne može se ponovno otvoriti.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Prozor značajke Windows Sandbox nije moguće otvoriti.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Bez datoteke wsb.exe sandbox se može zaustaviti samo iz vlastitog prozora.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows Sandbox nije moguće zaustaviti.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Windows Sandbox nije moguće pokrenuti jer ne smije pristupiti zajedničkoj mapi (npr. virtualnom pogonu kao što je Google Drive). Rješenje: uklonite tu zajedničku mapu.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Windows Sandbox nije moguće pokrenuti jer zajednička mapa nije pronađena. Rješenje: odaberite „Ponovno provjeri“ i ispravite prijavljenu zajedničku mapu.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows Sandbox nije moguće pokrenuti.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Unesite naziv profila.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Naziv je predug (najviše znakova: {max}).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Naziv ne smije sadržavati nijedan od ovih znakova: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Profil je oštećen i ne može se pročitati.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Tvrdi disk</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/prijenosni pogon</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Mrežni pogon</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Virtualni pogon</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Pogon</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – izlazni kod {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Konfiguracija:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>„{file}“ nije moguće pokrenuti.</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Mrežni pogon} other {Pogon}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Mrežni pogon} other {Pogon}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Zajedničko</value>
+  </data>
+</root>

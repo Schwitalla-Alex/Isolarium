@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>Kjører</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Satt på pause</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Lagret</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Starter</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Stopper</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Lagrer</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Settes på pause</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Fortsetter</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Annen tilstand</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Ukjent</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Ekstern</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} d {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Bruker</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Generasjonen må være 1 eller 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Antall prosessorer må være mellom 1 og {max} (logiske prosessorer på denne datamaskinen).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>En virtuell TPM er bare mulig med generasjon 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Skriv inn et navn på VM-en.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Navnet kan ikke begynne eller slutte med et mellomrom.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Navnet kan være på maksimalt {max} tegn.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Navnet kan ikke inneholde noen av disse tegnene: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Navnet kan ikke slutte med punktum.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Det finnes allerede en VM med navnet «{name}».</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Angi en plassering.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Angi en fullstendig bane, for eksempel «D:\Hyper-V».</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Stasjonen «{drive}» finnes ikke.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Brukerkontoen din kan ikke opprette noe i «{folder}». Velg en annen mappe (for eksempel «D:\Hyper-V»), standardplasseringen, eller start appen som administrator.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Minnet} minimum {Minimumsverdien} other {Maksimumsverdien}} må være mellom {min} MB og {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Minnet} minimum {Minimumsverdien} other {Maksimumsverdien}} må være et multiplum av 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Minimumsverdien kan ikke være større enn oppstartsminnet.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Maksimumsverdien kan ikke være mindre enn oppstartsminnet.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Denne datamaskinen har ikke så mye minne ({total} totalt). VM-en ville aldri kunne starte.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Størrelsen på harddisken må være mellom 1 GB og {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Filen «{path}» finnes allerede. Velg et annet navn eller en annen plassering, eller bruk den eksisterende harddisken.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Velg en eksisterende harddiskfil.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Harddisken må være en .vhdx- eller .vhd-fil.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Finner ikke filen «{path}».</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>VM-er av generasjon 2 støtter bare .vhdx-filer.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>«{path}» er ikke en .vhdx- eller .vhd-fil.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Finner ikke den ekstra harddisken «{path}».</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Velg en ISO-fil – eller velg «Uten installasjonsmedium».</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Installasjonsmediet må være en .iso-fil.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Finner ikke ISO-filen «{path}».</value>
+  </data>
+</root>

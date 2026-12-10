@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Като системата ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Език на интерфейса</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Езиците, различни от немски и английски, са преведени машинно. Открихте грешка? Съобщете за грешка в превода …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Помощ</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>За Isolarium, съобщаване за грешка в превода, подкрепа за Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>За Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Съобщи за грешка в превода</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Подкрепете Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Браузърът не можа да бъде отворен.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>За Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Настройвайте и използвайте лесно Hyper-V и Windows Sandbox.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Разработчик:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Функции:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Виртуални машини на Hyper-V, Windows Sandbox, системни образи, импортиране/пренасяне</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Архитектура:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Създадено, за да може Hyper-V да се използва без познания по PowerShell – с виртуални машини, контролни точки, виртуални комутатори, профили на Windows Sandbox, системни образи с Disk2vhd и пренасяне на виртуални машини от VirtualBox и VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Лиценз:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Лицензирано съгласно</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Изходен код:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Контакт / обратна връзка:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Подкрепете Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium е безплатен проект с отворен код под Apache License 2.0. Софтуерът остава безплатен – без реклами, без абонамент и без функции, които се отключват едва след дарение.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Ако Isolarium ви помага в работата с Hyper-V и Windows Sandbox, ще бъда благодарен за доброволен принос. Той помага програмата да се развива и поддържа.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Изберете как искате да подкрепите проекта. При платежна услуга като PayPal нейната страница се отваря в браузъра ви; самото Isolarium не обработва никакви платежни данни.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Начин на плащане</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>И с карта, без акаунт в PayPal</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Еднократно или месечно</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Банков превод</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Покажи банковите данни (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Карта / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Отваря страницата на доставчика на плащания</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Продължи</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Браузърът не можа да бъде отворен. Можете да копирате адреса:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Въведете тези данни във формуляра за превод на вашата банка. В рамките на зоната SEPA не е нужен BIC.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Титуляр на сметката</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Основание за плащане</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium не е регистрирана благотворителна организация, затова не мога да издам документ за дарение.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Копирай</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Копирай в клипборда: {label}</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Копирано ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Копирането не беше възможно. Маркирайте текста и го копирайте сами.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Общ бутон като „Създай“: отваря меню с „За Isolarium“, „Съобщи за грешка в превода“ и „Подкрепете Isolarium“</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Копирай</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · администратор</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · администратор на Hyper-V</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · без права за Hyper-V</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Отвори прозореца</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Спри</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Спри пясъчника – всичко в него се изхвърля</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – липсва разрешение</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Няма разрешение за Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>За да показва и управлява виртуални машини, Isolarium се нуждае от &lt;b&gt;права на администратор&lt;/b&gt; или вашият потребителски акаунт трябва да е член на групата &lt;b&gt;„Администратори на Hyper-V“&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Можете да рестартирате приложението като администратор сега. Тогава Windows ще поиска вашето съгласие.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Съвет: Ако току-що сте добавени към групата „Администратори на Hyper-V“, излезте от Windows и влезте отново – членството влиза в сила едва тогава.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Рестартирай като администратор</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Продължи въпреки това</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Изход</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Скрий</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Покажи подробностите</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Скрий подробностите</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Копирай съобщението и подробностите в клипборда</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Копирано в клипборда.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Клипбордът се използва – опитайте отново.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Информация</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Предупреждение</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Грешка</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Действие: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Възникна неочаквана грешка:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Неизвестна грешка</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Грешката не можа да бъде записана в регистъра.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>Техническите подробности са в регистрационния файл:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Затова приложението трябва да се затвори. Стартирайте го отново.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>Папката „{path}“ не съществува. Изберете я отново.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>Избраната папка „{name}“ току-що е преименувана и не може да бъде еднозначно определена. Щракнете отново върху папката и изберете „Избор на папка“.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Папката „{path}“ не може да бъде прочетена: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Преглед …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Общ преглед</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Обновено в {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Състояние</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Поколение</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Процесори</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Памет</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Присвоена</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Време на работа</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Конфигурация</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Местоположение</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Споделени папки</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Интернет</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Команда при влизане</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Файл на профила</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>В списъка от</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Използва се от</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Път</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Път до образа</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>Списъкът запомня само пътя. „Премахни записа“ оставя файла непокътнат; „Изтрий“ в лентата с инструменти изтрива файла (след потвърждение).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} ({usage} натоварване)</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Версия {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Динамична: {min} – {max} (стартова {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Статична: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent}%</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Поколение {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Пясъчник</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Образ</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Профилът не може да бъде прочетен: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Профилът не може да се прочете</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Готов</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Работи</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Работи (прозорецът е затворен)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Няма – пясъчникът не вижда никакви файлове на този компютър.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {четене и запис} other {само за четене}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>включено</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>изключено</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Клипборд</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Принтер</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Графична карта (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>няма</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Проверка …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Твърд диск на виртуалната машина „{vm}“</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>не се използва от нито една виртуална машина</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>Образът все още се проверява.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Файлът не е намерен. Посочете го отново с „Намери …“ в реда или премахнете записа.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – първо свържете устройството.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Намери образа {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Премахни записа {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Намери … – посочи отново преместения файл</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Премахни записа – само от списъка, не се изтрива файл</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Стандартна</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Производствена</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Контролна точка {name}, създадена {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Контролна точка {name}, създадена {time}, текущото състояние на виртуалната машина се базира на нея</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Създай</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Създай нова виртуална машина, пясъчник или системен образ</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Общ бутон: отваря меню с подменютата „Виртуална машина“, „Пясъчник“ и „Системен образ“</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Виртуална машина</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Виртуална машина</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Създай отначало …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Създай нова виртуална машина</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Импортирай експорт на Hyper-V …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Импортирай експорт на Hyper-V</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Пренеси от _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Пренеси виртуална машина от VirtualBox или VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Пясъчник</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Пясъчник</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Нов профил …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Нов профил на пясъчник</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>Добави _съществуващ профил (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Добави съществуващ профил на пясъчник</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>_Системен образ</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Системен образ</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Създай нов системен образ</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>Добави _наличен образ …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Добави наличен образ</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Стартирай</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Завърши работа</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Завърши правилно работата на операционната система за гост (само за виртуални машини; изисква услуги за интеграция в госта)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Изключи</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Пауза</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>Постави виртуалната машина на пауза (само за виртуални машини)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Продължи</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Възобнови виртуалната машина, поставена на пауза (само за виртуални машини)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Свържи</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Редактирай</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Редактирай профила на пясъчника</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>Създай VM от образ</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Изтрий</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Обнови</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>Още действия</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Зареди списъка отново (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Филтър</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Покажи:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Всички</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>Виртуални машини</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Пясъчници</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Образи</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Име</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Състояние</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Пок.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>Процесори</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Памет</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>Натоварване на ЦП</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Време на работа</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Свързване с Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Все още няма записи</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Използвайте „+ Създай“, за да създадете виртуална машина, пясъчник или системен образ.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Изберете запис вляво, за да видите подробностите му.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Контролни точки</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Създай</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Създай контролна точка на текущото състояние</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Приложи</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>Върни виртуалната машина към избраната контролна точка</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Изтрий избраната контролна точка</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ Текущото състояние на виртуалната машина се базира на нея</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Тази виртуална машина все още няма контролни точки.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>Стартирай виртуалната машина</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Профилът не може да бъде прочетен – запишете го отново чрез „Редактирай“ или го изтрийте.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Функцията Windows Sandbox не е инсталирана на този компютър.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Стартирай пясъчник с този профил (първо се проверява)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Образ не може да бъде стартиран – използвайте „Създай VM от образ“, за да създадете виртуална машина.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Първо изберете запис</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Спри пясъчника – всичко в него се изхвърля</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>Изключи виртуалната машина веднага (все едно издърпвате щепсела)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>В момента не работи пясъчник с този профил.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Не е възможно за образи</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Прозорецът на пясъчника вече е отворен.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Отвори отново прозореца на пясъчника</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Отвори конзолата на виртуалната машина (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Профилът се използва – първо спрете пясъчника.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Изтрий профила на пясъчника</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Изтрий файла на образа (след потвърждение)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Изтрий виртуалната машина</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Създай нова виртуална машина с този образ като твърд диск</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Стартиране …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Завършване на работата …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Спиране …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Изключване …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Поставяне на пауза …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Възобновяване …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Отваряне на прозореца …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Проверка и стартиране …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Изтриване …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Изключване на виртуалната машина</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Наистина ли искате да изключите виртуалната машина „{name}“?
+
+Това е все едно да издърпате щепсела: незаписаните данни в операционната система за гост ще бъдат загубени.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Твърдите дискове не са изтрити напълно</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>Виртуалната машина „{name}“ е изтрита, но тези файлове не можаха да бъдат премахнати:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Създаване на контролна точка</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Име на новата контролна точка за „{name}“:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Прилагане на контролна точка</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Искате ли да върнете виртуалната машина „{vm}“ към контролната точка „{checkpoint}“?
+
+Всички промени след последната контролна точка ще бъдат загубени. Първо създайте нова контролна точка, ако искате да запазите текущото състояние.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Изтриване на контролна точка</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Искате ли да изтриете контролната точка „{checkpoint}“?
+
+Текущото състояние на виртуалната машина се запазва, но вече няма да можете да се върнете към тази контролна точка. Дъщерните контролни точки се запазват.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Изтриване на виртуалната машина</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Искате ли да изтриете виртуалната машина „{name}“?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>Конфигурацията на виртуалната машина и нейните контролни точки ще бъдат премахнати от Hyper-V. Това действие не може да бъде отменено.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>Виртуалната машина все още работи. Тя ще бъде изключена веднага, преди да бъде изтрита – незаписаните данни в операционната система за гост ще бъдат загубени.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Изтрий окончателно и виртуалните твърди дискове</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>Виртуалната машина няма виртуални твърди дискове.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Тези файлове ще бъдат изтрити окончателно (няма да бъдат преместени в кошчето):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Тези файлове се запазват и могат да бъдат използвани отново по-късно:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>Изтрий VM</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>Изтрий VM и твърдите дискове</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Нова виртуална машина</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Стойности по подразбиране за Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Поколение 2, защитено зареждане, виртуален TPM, 4 GB памет, 2 процесора, 64 GB твърд диск</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Общи</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Име</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Местоположение</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>По подразбиране</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Използвай местоположението по подразбиране на Hyper-V</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Поколение</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Поколение 1 (BIOS, по-стари системи)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Поколение 2 (UEFI, препоръчително)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Памет и процесор</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Стартова памет (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Памет на този компютър: {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Процесори</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Най-много {max} (логически процесори).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Използвай динамична памет</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Минимум (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Максимум (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Твърд диск</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Създай нов виртуален твърд диск (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Размер (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Файлът нараства динамично и в началото заема малко място.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Използвай съществуващ виртуален твърд диск</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Допълнителни твърди дискове (също се свързват)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Допълнителни твърди дискове</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Без твърд диск (добавяне по-късно)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Контролни точки</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Автоматични контролни точки</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Тогава Hyper-V създава контролна точка при всяко стартиране на виртуалната машина. По подразбиране е изключено – можете по всяко време да създавате свои контролни точки.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Мрежа и инсталиране</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Мрежа</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Инсталационен носител</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Инсталирай от ISO файл</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Без инсталационен носител (настройване по-късно)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Защита</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Защитено зареждане</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Шаблон „Microsoft Windows“</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Шаблон „Microsoft UEFI Certificate Authority“ (много Linux системи)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Разреши виртуален TPM (изисква се за Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>По подразбиране е изключено – включвайте само при нужда.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>Създай VM</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>Създаване на VM …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Без мрежа (без мрежов адаптер)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Не е свързан (мрежов адаптер без комутатор)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Местоположение по подразбиране на Hyper-V: Hyper-V сам съхранява конфигурацията; твърдият диск отива в „{folder}“.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V създава в него подпапка с името на виртуалната машина.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Ще бъде създаден като: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Коригирайте маркираните полета.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Стойностите са взети от „{source}“. Мрежата е умишлено изключена („Без мрежа“), за да не попадне виртуалната машина неволно в мрежата.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Стойностите са взети от „{source}“. Мрежата е умишлено изключена („Без мрежа“), за да не попадне виртуалната машина неволно в мрежата. Операционната система за гост е неизвестна: ако виртуалната машина не стартира, изключете защитеното зареждане или за Linux изберете шаблона „Microsoft UEFI CA“.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Изберете местоположение на виртуалната машина</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Изберете съществуващ виртуален твърд диск</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Виртуални твърди дискове (*.vhdx;*.vhd)|*.vhdx;*.vhd|Всички файлове (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Изберете ISO файл като инсталационен носител</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>ISO файлове (*.iso)|*.iso|Всички файлове (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Въведете цяло число в MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Въведете цяло число.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Въведете цяло число в GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Запиши</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Добави</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Изтрий</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Редактирай</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Нов пясъчник</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Редактиране на профила на пясъчника „{name}“</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Чиста, изолирана среда на Windows. Всичко в нея се изхвърля, когато бъде спряна.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Име на профила</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Име на профила</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Профилът се записва като .wsb файл и се показва в общия преглед. Можете да го стартирате и с двукратно щракване.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>В момента работи пясъчник с този профил. Промените влизат в сила при следващото стартиране; можете да го преименувате едва след спиране на пясъчника.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Добави папка …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Добави устройство …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Споделени папки</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Четене на устройствата …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Няма споделени папки – тогава пясъчникът не вижда никакви файлове на този компютър.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Достъп за запис</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Достъп за запис за {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Премахни споделената папка</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Премахни споделената папка {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · на работния плот в пясъчника: „{name}“</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Новите споделени папки винаги са само за четене. Цели устройства се показват като папки на работния плот; мрежовите устройства се свързват чрез пътя до сървъра.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Настройки</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Достъп до интернет</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>Пясъчникът може да има достъп до интернет и до мрежата. Това не е нужно за споделените папки (включително мрежовите устройства).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Памет (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Разширени</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Копиране и поставяне между този компютър и пясъчника. По подразбиране: включено (както в Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Принтерите на този компютър са налични в пясъчника. По подразбиране: изключено.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Програмите в пясъчника могат да използват микрофона. По подразбиране: изключено.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Програмите в пясъчника могат да използват камерата. По подразбиране: изключено.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>Пясъчникът споделя графичната карта – по-бързо, но с по-слаба изолация. По подразбиране: изключено (софтуерно изобразяване).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Команда след влизане (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Команда след влизане</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Файловете трябва да са в споделена папка и да се посочат с пътя си в пясъчника, напр. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Оставете празно: след влизане „{name}“ се отваря във Файлов мениджър.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Оставете празно: след влизане не се случва нищо особено.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Провери отново</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Резултат от проверката</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Можете да запишете профила, но ще можете да го стартирате едва след като грешките бъдат отстранени.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Запиши и стартирай</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Стартиране на пясъчника …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Проверка на настройките …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Всичко е проверено – готово за стартиране.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# предупреждение} other {# предупреждения}} – стартирането е възможно.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# грешка – отстранете я; дотогава стартирането е блокирано.} other {# грешки – отстранете ги; дотогава стартирането е блокирано.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# грешка} other {# грешки}}, {warnings, plural, one {# предупреждение} other {# предупреждения}} – отстранете грешките; дотогава стартирането е блокирано.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Вече съществува профил „{name}“. Изберете друго име.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Не можете да преименувате профила, докато с него работи пясъчник. Първо спрете пясъчника.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Първо въведете валидно име на профила.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Настройките все още се проверяват.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Първо отстранете грешките в списъка с проверки. Записването все пак е възможно.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Профилът „{name}“ не можа да бъде зареден.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Записване на профила</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Профилът „{name}“ не можа да бъде записан: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Памет „{value}“ не е възможна, защото не е цяло число. Решение: въведете число в MB, напр. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Споделяне на папка с пясъчника</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Вече работи пясъчник („{profile}“) – първо го спрете.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Вече работи пясъчник (стартиран извън това приложение) – първо го спрете.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Грешка: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Предупреждение: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Папка в мрежата</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Папка на мрежово устройство</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Папка на USB/преносимо устройство</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>с достъп за запис</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>само за четене</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, в пясъчника „{name}“</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, в пясъчника „{name}“, с грешка</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, в пясъчника „{name}“, с предупреждение</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Добавяне на устройство</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Устройството се показва в пясъчника като папка на работния плот и първоначално е само за четене.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Устройства</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Устройство</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Тип</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Етикет</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Размер</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Бележка</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>не е свързано или сървърът не отговаря</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>няма поставен диск или носител</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>виртуално устройство – вероятно не може да се сподели</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>само за четене</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>защитено от запис</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Добавяне на съществуващ профил на пясъчник</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Добавяне на съществуващ профил</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Файлът се копира непроменен в папката с профили на приложението. Оригиналът остава такъв, какъвто е.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Файл</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Избран файл</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Провери</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Проверки</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Проверка …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Файлът не може да бъде използван като профил.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Добавянето е възможно – обърнете внимание на предупрежденията.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Всичко е наред.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Вече съществува профил „{name}“. Въведете друго име.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>С размер {size} файлът е твърде голям за .wsb файл.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Файлът не може да бъде прочетен: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Профилът не можа да бъде създаден: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Конфигурация на Windows Sandbox (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox работи</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox продължава да работи във фонов режим – прозорецът е затворен</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Затварянето на прозореца не спира пясъчника – той продължава да работи във фонов режим и използва памет. За да го спрете, изберете „Спри“.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Спиране на пясъчника</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Windows Sandbox ще бъде спрян. Всички програми и промени в пясъчника ще бъдат загубени.
+
+Споделената папка на този компютър се запазва.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Windows Sandbox „{name}“ ще бъде спрян. Всички програми и промени в пясъчника ще бъдат загубени.
+
+Споделените папки на този компютър се запазват.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Подробности:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Стартиране на пясъчник</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Профилът „{name}“ не може да бъде прочетен: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>Пясъчникът „{name}“ не може да стартира по този начин:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Бележки за пясъчника „{name}“:
+
+• {list}
+
+Да се стартира ли въпреки това?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Стартирай въпреки това</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Изтриване на профил на пясъчник</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Профилът „{name}“ ще бъде изтрит:
+
+{path}
+
+Това действие не може да бъде отменено.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Профилът „{name}“ не можа да бъде изтрит: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Проверки</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Пренасяне на виртуална машина от VirtualBox или VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>Дисковете се преобразуват в динамично разширяващи се VHDX файлове. Изходните файлове само се четат, никога не се променят. След това се отваря „Нова виртуална машина“ с пренесените стойности.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Четене на източника: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Източник</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Избран файл</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Подробности за източника</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Нова виртуална машина</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Име (определя и имената на VHDX файловете)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Име на новата виртуална машина</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Целева папка за VHDX файловете</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Целева папка</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Поколение 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Поколение 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Провери отново</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Проверки преди стартиране</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Инсталирай QEMU (включва qemu-img) с winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Инсталирай QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Отвори страницата за изтегляне</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Избери пътя до qemu-img …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Преобразуване</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Напредък на преобразуването</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Преобразувай и създай VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Предложено: поколение {generation} ({firmware} в източника).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>Фърмуерът на източника е неизвестен – изберете сами. Грешното поколение е най-честата причина виртуалната машина да не стартира.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Проверка …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>Пренасянето не е възможно по този начин – отстранете грешките.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Пренасянето е възможно – обърнете внимание на предупрежденията.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Всичко е готово.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>Файлът „{file}“ не можа да бъде прочетен: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Източник: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Източник: {kind} („{file}“)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>OVA архив</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>OVF експорт</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>отделен диск</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Памет: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Процесори: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Фърмуер: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Операционна система за гост: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Операционна система за гост: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>неизвестно</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>друга</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Диск {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Диск {number} (за зареждане): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, размер {capacity}, заети {used}</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, размер {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, заети {used}</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Въведете име.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>Името е твърде дълго (най-много {max} знака).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>Името определя имената на файловете и не трябва да съдържа нито един от тези знаци: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Проверките не можаха да бъдат изпълнени: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Инсталиране на QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img е част от QEMU (свободен софтуер, лиценз GPL-2). Сега QEMU ще бъде инсталиран с winget:
+
+{command}
+
+Ще се отвори конзолен прозорец. Ако бъдете попитани, приемете условията там; инсталаторът ще поиска права на администратор.
+
+След това изберете „Провери отново“ тук.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Инсталирай</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Изберете qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Програми (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Изберете целевата папка за VHDX файловете</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Стартиране на преобразуването …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Диск {index} от {count}: {name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>Преобразуването е отменено. Непълните целеви файлове са изтрити; източникът е непроменен.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Създадените целеви файлове са изтрити; източникът е непроменен.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>Преобразуването е неуспешно: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Отказване …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Отказ от преобразуването</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>Преобразуването все още се изпълнява. Да се откаже ли? Непълните целеви файлове ще бъдат изтрити, източникът остава непроменен.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Импортиране на експорт на Hyper-V</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Импортира виртуална машина, записана с „Експортиране“ в диспечера на Hyper-V или с Export-VM. Hyper-V първо проверява (Compare-VM) дали виртуалната машина може да работи на този компютър.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Експорт</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Избрана папка</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>Папката съдържа няколко експортирани виртуални машини – изберете една:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Експортирана виртуална машина</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Тип на импортирането</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Копирай с нов ИД (препоръчително)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>Файловете се копират в папките по подразбиране на Hyper-V и виртуалната машина получава нов ИД. Експортът остава непроменен и може да бъде импортиран отново.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Регистрирай на място</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Нищо не се копира: виртуалната машина използва файловете директно в папката на експорта и запазва своя ИД. Бързо и без допълнително място, но папката не трябва да се премества или изтрива след това.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Име и мрежа</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>Име на виртуалната машина</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Името от експорта вече съществува тук – изберете друго име (предлага се свободно).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Мрежови адаптери</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Проверка (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Импортиране на виртуалната машина – това може да отнеме няколко минути, не затваряйте.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Импортирането е в ход</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Импортирай</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Изберете папката на експорта на Hyper-V (съдържа „Virtual Machines“)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Изберете виртуална машина от VirtualBox или VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Без мрежа (премахване на мрежовия адаптер)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Без промяна: „{switch}“</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Без промяна: не е свързан</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Свързване с „{switch}“</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – в експорта е свързан с „{switch}“, който не съществува тук</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – свързан с „{switch}“</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – не е свързан</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Конфигурация: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Дискове: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>Виртуалната машина използва файловете директно в „{folder}“.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>В „{folder}“ не е намерена експортирана виртуална машина (папка „Virtual Machines“ с .vmcx файл).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Изберете папката, създадена от „Експортиране“ в диспечера на Hyper-V или от Export-VM.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>На този хост вече е регистрирана виртуална машина със същия ИД. Изберете „Копирай с нов ИД“.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Ако вече е регистрирана виртуална машина със същия ИД, изберете „Копирай с нов ИД“.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>„{file}“: виртуална машина „{name}“, поколение {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Вече съществува виртуална машина „{name}“. Въведете друго име.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>„{original}“ вече се използва – виртуалната машина ще бъде импортирана като „{name}“.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>Комутаторът „{switch}“ не съществува тук – мрежовият адаптер ще бъде премахнат („Без мрежа“).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>„{adapter}“: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>Виртуалната машина няма мрежов адаптер.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Всички комутатори съществуват.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V съобщава</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (съобщение {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Дисково пространство</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>Свободно в целта: {free}, дисковете на експорта заемат {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>Свободно: {free}, ще бъдат копирани {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Целева папка</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>„{folder}“ вече съществува и не е празна.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Изберете друго име за виртуалната машина.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>Виртуалната машина работи директно от „{folder}“ и запазва своя ИД. Hyper-V продължава да записва там (например контролни точки).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Не премествайте и не изтривайте папката след това. За независимо копие изберете „Копирай с нов ИД“.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Създаване на системен образ</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Създава VHDX копие на работещия Windows със Sysinternals Disk2vhd, което по-късно може да служи като твърд диск на виртуална машина на Hyper-V. Само процесът за създаване на образа работи с права на администратор (подкана на UAC).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Цел</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Целева папка</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Име на файла</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Провери отново</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Проверки преди стартиране</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Проверки</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Инсталирай Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Инсталирай Sysinternals Suite от Microsoft с winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Отвори страницата за изтегляне</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Избери пътя до Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Избор в Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Копирай пътя</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Изберете</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Не избирайте</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Напредък</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Напредъкът е приблизителна оценка въз основа на размера на файла. Disk2vhd показва точното състояние в собствения си прозорец.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Резултат</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Създай VM от този образ</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Отваря „Нова виртуална машина“: поколение 2, този VHDX, TPM включен, без мрежа</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Избери VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Стартирай</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Затвори Disk2vhd и изтрий непълния файл</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Прочетете преди стартиране:
+
+• Образът съдържа ВСИЧКИ данни на този компютър – документи, записани пароли, сертификати – нешифровани. Защитете VHDX файла по съответния начин и не го предавайте на други.
+
+• На служебен компютър подобно копие може да трябва да бъде съгласувано с работодателя ви.
+
+• Виртуална машина от този образ има същото име на компютъра и същото членство в домейн като този компютър. Затова тя не трябва да се свързва към същата мрежа като този компютър – приложението я създава без мрежа.
+
+• Не отваряйте VHDX файла на този компютър, преди виртуалната машина да стартира за първи път (двукратното щракване го монтира и може да промени конфигурацията за зареждане).
+
+След това ще се появи подкана на UAC за процеса за създаване на образа и ще се отвори Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Разбрах – стартирай</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Поне една проверка е неуспешна – „Стартирай“ е деактивирано.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Всички задължителни проверки са успешни.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>В Disk2vhd: отметнете „Use Vhdx“ и „Use Volume Shadow Copy“, въведете „{path}“ като „VHD File name“ (бутон „Копирай пътя“), изберете вляво само томовете и след това изберете „Create“.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Проверките не можаха да бъдат изпълнени: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Изберете целева папка за системния образ</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Инсталиране на Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd е част от „Sysinternals Suite“ от Microsoft. Сега той ще бъде инсталиран с winget:
+
+{command}
+
+Ще се отвори конзолен прозорец. Ако бъдете попитани, приемете там споразуменията за източника. Лицензионните условия на Disk2vhd се показват при първото стартиране на Disk2vhd.
+
+След това изберете „Провери отново“ тук.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Инсталирай</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Изберете Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Програми (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Подканата на UAC не беше потвърдена – нищо не е стартирано.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Изчакване на подканата на UAC и Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Отказване …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Изчакване на подканата на UAC …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Проверка на подписа на Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd е отворен – направете настройките там и изберете „Create“.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd записва образа …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>Записани: {written} от около {expected} (около {percent}%)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Процесът за създаване на образа е неуспешен.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Не е създаден образ.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Отменено.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd приключи. Образът се намира в „{path}“ ({size}). Той е пълен, ако Disk2vhd последно е съобщил „Completed“.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd е затворен, но в „{path}“ няма файл. Въведен ли е друг път в Disk2vhd или процесът е отменен там? Можете да посочите друг VHDX с „Избери VHDX …“.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Отказ от образа</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd ще бъде затворен, а непълният файл на образа – изтрит.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Изберете образ (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Виртуални твърди дискове (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Образът не можа да бъде добавен към списъка: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>Образът все още се създава. Изчакайте, докато Disk2vhd приключи, или първо изберете „Отказ“.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget не можа да бъде стартиран.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Добавяне на образ</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>Образът „{name}“ вече е в списъка. Записът вече е избран.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Намиране на образ</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Намерете образа „{name}“</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Файлът „{path}“ вече е в списъка като друг запис. Нищо не е променено.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Записът не можа да бъде променен: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Премахване на запис</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Записът не можа да бъде премахнат: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Изтриване на образ</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Не можа да се провери дали виртуална машина използва образа. Затова нищо не е изтрито.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>Образът „{name}“ не може да бъде изтрит, защото виртуалната машина „{vm}“ го използва като твърд диск. Решение: първо изтрийте виртуалната машина или ѝ задайте друг твърд диск.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Този файл ще бъде изтрит окончателно (няма да бъде преместен в кошчето):
+
+{path}
+Размер: {size}
+
+Това действие не може да бъде отменено.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>неизвестен</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Файлът „{path}“ не можа да бъде изтрит: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Нова виртуална машина</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

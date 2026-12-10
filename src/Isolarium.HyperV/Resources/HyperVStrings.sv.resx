@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Åtkomst nekad. Du behöver administratörsbehörighet eller måste vara medlem i gruppen ”Hyper-V-administratörer”.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>PowerShell-modulen för Hyper-V är inte tillgänglig. Kontrollera om ”Hanteringsverktyg för Hyper-V” är installerade.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Gästoperativsystemet kan inte stängas ned eftersom dess integreringstjänst för avstängning inte körs (till exempel under installationen). Använd ”Stäng av” i stället.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>Det finns inte tillräckligt med ledigt minne på den här datorn. Stäng andra program eller virtuella datorer, eller minska den virtuella datorns minne.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Objektet hittades inte. Det kan ha tagits bort eller bytt namn under tiden.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Det finns redan en fil eller ett objekt med det här namnet.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Den här åtgärden är inte möjlig i den virtuella datorns aktuella tillstånd.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V nekades åtkomst till en fil eller mapp. Välj en plats där ditt användarkonto har skrivåtkomst (eller standardplatsen), eller starta appen som administratör. Informationen visar vilken fil det gäller.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V rapporterar: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V angav ingen orsak.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Händelselogg för Hyper-V (varningar och fel sedan åtgärden startade):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Meddelande: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>Fel-ID: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Kategori: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Kommando: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Rekommendation: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Undantag:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Det gick inte att starta den inbyggda PowerShell.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Det gick inte att fastställa programmets sökväg.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Det gick inte att starta om programmet som administratör.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>”vmconnect.exe” hittades inte. Kontrollera om hanteringsverktygen för Hyper-V är installerade.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Det gick inte att öppna anslutningen till den virtuella datorn ”{name}”.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Det gick inte att läsa informationen om Hyper-V-värden.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Det gick inte att läsa informationen om Hyper-V-värden. Hyper-V returnerade inga data.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Det gick inte att läsa listan över virtuella datorer.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Det gick inte att läsa de virtuella växlarna.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Det gick inte att starta den virtuella datorn.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Det gick inte att stänga ned den virtuella datorn.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Det gick inte att stänga av den virtuella datorn.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Det gick inte att pausa den virtuella datorn.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Det gick inte att återuppta den virtuella datorn.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Det gick inte att skapa den virtuella datorn ”{name}”.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Det gick inte att fastställa den virtuella datorns hårddiskar.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Det gick inte att ta bort den virtuella datorn.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Det gick inte att läsa kontrollpunkterna.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Det gick inte att skapa kontrollpunkten ”{name}”.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Det gick inte att tillämpa kontrollpunkten.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Det gick inte att ta bort kontrollpunkten.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Det gick inte att konvertera ”{file}” till VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Det gick inte att kontrollera Hyper-V-exporten.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM returnerade inget resultat.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Det gick inte att importera den virtuella datorn.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Den virtuella datorn hittades inte. Den kan ha tagits bort under tiden.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Kontrollpunkten hittades inte. Den kan ha tagits bort under tiden.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Filen ”{path}” finns redan.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V kan inte importera den virtuella datorn så här. Rapporterade problem:{issues}</value>
+  </data>
+</root>

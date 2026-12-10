@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>, </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>Oprită</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>În execuție</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>Întreruptă</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>Salvată</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>Se pornește</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>Se oprește</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>Se salvează</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>Se întrerupe</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>Se reia</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>Altă stare</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>Necunoscută</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>Extern</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>Intern</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>Privat</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} z {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>Utilizator</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>Generația trebuie să fie 1 sau 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>Numărul de procesoare trebuie să fie între 1 și {max} (procesoarele logice ale acestui computer).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>Un TPM virtual este posibil doar cu generația 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>Introduceți un nume pentru mașina virtuală.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>Numele nu trebuie să înceapă sau să se termine cu un spațiu.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>Numele poate avea cel mult {max} caractere.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>Numele nu trebuie să conțină niciunul dintre aceste caractere: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>Numele nu trebuie să se termine cu punct.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>Există deja o mașină virtuală cu numele „{name}”.</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>Specificați o locație.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>Specificați o cale completă, de exemplu „D:\Hyper-V”.</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>Unitatea „{drive}” nu există.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>Contul dvs. de utilizator nu poate crea nimic în „{folder}”. Alegeți alt folder (de exemplu „D:\Hyper-V”), locația implicită sau porniți aplicația ca administrator.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {Memoria} minimum {Minimul} other {Maximul}} trebuie să fie între {min} MB și {max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {Memoria} minimum {Minimul} other {Maximul}} trebuie să fie un multiplu de 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>Minimul nu trebuie să fie mai mare decât memoria la pornire.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>Maximul nu trebuie să fie mai mic decât memoria la pornire.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>Acest computer nu are atât de multă memorie (în total {total}). Mașina virtuală nu ar putea porni niciodată.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>Dimensiunea hard diskului trebuie să fie între 1 GB și {max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>Fișierul „{path}” există deja. Alegeți alt nume sau altă locație ori utilizați hard diskul existent.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>Selectați un fișier de hard disk existent.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>Hard diskul trebuie să fie un fișier .vhdx sau .vhd.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>Fișierul „{path}” nu a fost găsit.</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>Mașinile virtuale de generația 2 acceptă doar fișiere .vhdx.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>„{path}” nu este un fișier .vhdx sau .vhd.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>Hard diskul suplimentar „{path}” nu a fost găsit.</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>Selectați un fișier ISO – sau alegeți „Fără mediu de instalare”.</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>Mediul de instalare trebuie să fie un fișier .iso.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>Fișierul ISO „{path}” nu a fost găsit.</value>
+  </data>
+</root>

@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>Не удается запустить песочницу, так как Песочница Windows не установлена на этом компьютере. Решение: включите «Песочница Windows» в окне «Включение или отключение компонентов Windows».</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Не удается запустить новую песочницу, так как Песочница Windows уже работает, а одновременно может работать только одна. Решение: остановите работающую песочницу, например кнопкой «Остановить» в строке состояния.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB-диск {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>Сетевой диск {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD-дисковод {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>Диск {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>Общая папка «{path}»</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>общая папка «{path}»</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>Общие папки использовать нельзя, так как предоставление папок песочнице заблокировано вашим ИТ-отделом (групповая политика). Решение: удалите все общие папки или обратитесь в ИТ-отдел.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как путь неполный. Решение: выберите полный путь, например D:\Данные.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как этот путь уже есть в списке. Решение: удалите одну из двух записей.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}: предоставить общий доступ, вероятно, нельзя, так как это виртуальный диск программы (например, Google Drive) — Песочница Windows обычно отказывает в доступе к нему. Решение: предоставьте папку на настоящем жестком диске или USB-диске.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, one {# общая папка с доступом на запись} few {# общие папки с доступом на запись} many {# общих папок с доступом на запись} other {# общей папки с доступом на запись}}: программы в песочнице могут изменять или удалять там файлы. Решение: оставьте флажок «Доступ на запись» только там, где песочнице действительно нужно записывать.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как USB-диск не подключен. Решение: подключите диск (проверка затем запустится сама) или удалите запись.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как сетевой диск {letter}: не подключен. Решение: подключите сетевой диск в проводнике или удалите запись.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как диска {letter}: сейчас нет. Решение: подключите CD/DVD-дисковод или удалите запись.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как диска {letter}: нет на этом компьютере. Решение: подключите диск или удалите запись.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как сетевой диск {letter}: не подключен. Решение: подключите сетевой диск в проводнике (например, через VPN) и нажмите «Проверить снова» или удалите запись.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как не удается определить путь к серверу для сетевого диска {letter}:. Решение: добавьте путь к серверу (\\server\share) как папку вместо буквы диска.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как в дисководе {letter}: нет диска или носителя. Решение: вставьте диск или носитель либо удалите запись.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как путь не отвечает в течение {seconds, plural, one {# секунды} few {# секунд} many {# секунд} other {# секунды}}. Решение: проверьте сеть или VPN и нажмите «Проверить снова» или удалите запись.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как сервер «{server}» не отвечает в течение {seconds, plural, one {# секунды} few {# секунд} many {# секунд} other {# секунды}}. Решение: проверьте сеть или VPN и нажмите «Проверить снова» или удалите запись.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>{what}: предоставить общий доступ нельзя, так как «{path}» больше не существует. Решение: удалите запись и выберите папку снова.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>Доступ на запись ({what}) невозможен, так как запись в общие папки заблокирована вашим ИТ-отделом (групповая политика). Решение: снимите флажок «Доступ на запись».</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>Доступ на запись ({what}) невозможен, так как носитель доступен только для чтения (CD/DVD или защита от записи). Решение: снимите флажок «Доступ на запись» или снимите защиту от записи с носителя.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>Внимание, доступ на запись ({what}): программы в песочнице смогут изменять или удалять файлы на сервере с вашими правами. Решение: снимите флажок «Доступ на запись», если достаточно чтения.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>Внимание, доступ на запись ({what}): программы в песочнице смогут изменять или удалять файлы на USB-диске. Решение: снимите флажок «Доступ на запись», если достаточно чтения.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>Доступ к интернету невозможен, так как он заблокирован вашим ИТ-отделом (групповая политика). Решение: снимите флажок «Доступ к интернету».</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>Память {memory} MB невозможна, так как песочнице нужно не менее {minimum} MB. Решение: введите не менее {minimum} MB.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>Память {memory} MB невозможна, так как у этого компьютера всего {total}. Решение: введите не более {maximum} MB, а лучше значительно меньше.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>Памяти {memory} MB может не хватить, так как сейчас свободно только {free} — компьютер и песочница могут работать медленно. Решение: введите меньше памяти или закройте программы.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device}: недоступно, так как заблокировано вашим ИТ-отделом (групповая политика). Решение: снимите флажок «{device}».</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>Буфер обмена</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>Принтер</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>Микрофон</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>Камера</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>Видеокарта (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>Микрофон недоступен, так как на этом компьютере не найден микрофон. Решение: подключите или включите микрофон либо снимите флажок «Микрофон».</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>Камера недоступна, так как на этом компьютере не найдена камера. Решение: подключите или включите камеру либо снимите флажок «Камера».</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>Принтер недоступен, так как на этом компьютере не настроен принтер. Решение: добавьте принтер в параметрах Windows или снимите флажок «Принтер».</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>Видеокарта (vGPU) недоступна, так как видеокарту этого компьютера нельзя предоставить виртуальным машинам. Решение: снимите флажок «Видеокарта (vGPU)» — тогда песочница будет использовать программную отрисовку.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>Команду входа выполнить нельзя, так как «{path}» не находится ни в одной общей папке (на рабочем столе песочницы этой папки нет). Решение: предоставьте папку с файлом или исправьте путь.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>Команду входа выполнить нельзя, так как файла «{path}» нет в общей папке. Решение: исправьте путь в команде входа.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>Команду входа выполнить нельзя, так как «{path}» — путь на этом компьютере, а в песочнице он другой. Решение: используйте «{sandboxPath}».</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>Команду входа выполнить нельзя, так как «{path}» не находится ни в одной общей папке — песочница видит только свои файлы и общие папки. Решение: предоставьте папку с файлом и используйте путь в песочнице ({desktop}\&lt;имя общей папки&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>Формат</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>Команда входа</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>Неизвестные записи</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>Непринятые параметры</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>Записи</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>Общие папки</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>Доступ на запись</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>Путь отсутствует</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>Путь недоступен</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>Файл не является допустимым XML (строка {line}, столбец {column}), поэтому его нельзя использовать.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>Выберите другой файл или исправьте файл в текстовом редакторе.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>Файл не является конфигурацией Песочницы Windows (элемент верхнего уровня «{element}» вместо «Configuration»).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>Выберите другой файл.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>Допустимая конфигурация Песочницы Windows.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>Не удается прочитать параметры: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>Команды входа нет — после запуска ничего не выполняется автоматически.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>После запуска песочница автоматически выполняет: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>Проверьте, доверяете ли вы этой команде. Позже ее можно изменить в окне «Изменить».</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>«{name}»</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>«{name}» с неизвестным значением «{value}»</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>«MemoryInMB» с недопустимым значением «{value}»</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>«{name}» в «{parent}»</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>Приложению неизвестны следующие записи: {entries}. Песочница Windows их пропускает или отказывается запускаться.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>Они будут удалены, когда вы измените и сохраните профиль в этом приложении.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Песочница Windows поддерживает: {entries}, а это приложение — нет. Файл копируется без изменений, поэтому параметр пока действует.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>Параметр будет удален, когда вы измените и сохраните профиль в этом приложении.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>Все записи известны.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>Папки этого компьютера не предоставлены.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, one {# общая папка не имеет пути (HostFolder) и будет пропущена.} few {# общие папки не имеют пути (HostFolder) и будут пропущены.} many {# общих папок не имеют пути (HostFolder) и будут пропущены.} other {# общей папки не имеют пути (HostFolder) и будут пропущены.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>Песочница может записывать в «{path}»: программы в песочнице могут изменять и удалять там файлы.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>Если это не нужно, позже установите «только для чтения» в окне «Изменить».</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, one {# общая папка, только для чтения.} few {# общие папки, все только для чтения.} many {# общих папок, все только для чтения.} other {# общей папки, все только для чтения.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>«{path}» не существует на этом компьютере. Без этого пути песочница не запустится.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>«{path}» не отвечает (например, сервер или сетевой диск недоступен).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>Можно изменить позже в окне «Изменить».</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Песочница Windows уже работает. Одновременно может работать только одна — сначала остановите работающую песочницу.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Не удалось запросить состояние Песочницы Windows.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>Песочница Windows не установлена на этом компьютере. Ее можно включить в окне «Включение или отключение компонентов Windows».</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Песочница Windows запущена, но ее идентификатор неизвестен.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>Без wsb.exe окно песочницы нельзя открыть снова.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Не удалось открыть окно Песочницы Windows.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>Без wsb.exe песочницу можно остановить только из ее собственного окна.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Не удалось остановить Песочницу Windows.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>Не удалось запустить Песочницу Windows, так как ей запрещен доступ к общей папке (например, к виртуальному диску, такому как Google Drive). Решение: удалите эту общую папку.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>Не удалось запустить Песочницу Windows, так как общая папка не найдена. Решение: нажмите «Проверить снова» и исправьте указанную общую папку.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Не удалось запустить Песочницу Windows.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>Введите имя профиля.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>Имя слишком длинное (не более {max} символов).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>Имя не должно содержать следующие символы: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>Профиль поврежден и не может быть прочитан.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>Жесткий диск</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB-/съемный диск</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>Сетевой диск</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>Виртуальный диск</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>Диск</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} — код выхода {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>Конфигурация:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>Не удалось запустить «{file}».</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Сетевой диск} other {Диск}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {Сетевой диск} other {Диск}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>Общий ресурс</value>
+  </data>
+</root>

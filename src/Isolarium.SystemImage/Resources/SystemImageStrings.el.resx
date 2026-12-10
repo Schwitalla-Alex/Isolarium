@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(χωρίς ετικέτα)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Εικονική μονάδα δίσκου χωρίς διαμέρισμα (π.χ. αποθήκευση στο cloud) – να μην επιλεγεί.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Μονάδα δίσκου των Windows – να επιλεγεί.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Σε άλλο δίσκο – να μην επιλεγεί.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Διαμέρισμα συστήματος EFI – να επιλεγεί, διαφορετικά η εικονική μηχανή δεν θα ξεκινήσει.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Αποκατάσταση των Windows (WinRE) – να επιλεγεί.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Άλλο διαμέρισμα (π.χ. αποκατάσταση του κατασκευαστή) – δεν χρειάζεται για την εικονική μηχανή, να μην επιλεγεί.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Διαθεσιμότητα Disk2vhd</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Το Disk2vhd (Sysinternals) δεν βρέθηκε.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Εγκαταστήστε τη Sysinternals Suite με την «Εγκατάσταση Disk2vhd (winget)» ή κατεβάστε το Disk2vhd μέσω της επιλογής «Άνοιγμα σελίδας λήψης» και καθορίστε το με την «Επιλογή διαδρομής Disk2vhd …».</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Υπογραφή Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Χρησιμοποιείτε μόνο Disk2vhd από αξιόπιστη προέλευση (winget ή learn.microsoft.com) και κατεβάστε ξανά το αρχείο.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Δικαιώματα διαχειριστή</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Η εφαρμογή εκτελείται ήδη με δικαιώματα διαχειριστή.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Μόνο η διαδικασία δημιουργίας ειδώλου ξεκινά με δικαιώματα διαχειριστή – για τον σκοπό αυτό εμφανίζεται ένα μήνυμα UAC.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Ο λογαριασμός σας δεν είναι διαχειριστής. Το μήνυμα UAC ζητά το όνομα και τον κωδικό πρόσβασης ενός διαχειριστή.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Τόμοι για το είδωλο</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Η μονάδα δίσκου των Windows δεν βρέθηκε.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Δεν βρέθηκε διαμέρισμα συστήματος EFI. Μια εικονική μηχανή γενιάς 2 πιθανώς δεν μπορεί να ξεκινήσει από το είδωλο.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Επιλέξτε {include, plural, one {# τόμο} other {# τόμους}}{exclude, plural, =0 {} one {, αλλά όχι τον άλλο} other {, αλλά όχι τους άλλους #}} – δείτε τη λίστα. Το Disk2vhd ζητά μόνο του την επιλογή.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker στη μονάδα {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Απενεργοποιήστε το BitLocker και περιμένετε μέχρι να αποκρυπτογραφηθεί πλήρως η μονάδα δίσκου. Το Disk2vhd δεν υποστηρίζει το BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Απενεργοποιημένο.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>Το BitLocker είναι ενεργοποιημένο.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>Το BitLocker έχει ανασταλεί – αλλά τα δεδομένα εξακολουθούν να είναι κρυπτογραφημένα.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Η μονάδα δίσκου κρυπτογραφείται.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Η μονάδα δίσκου αποκρυπτογραφείται.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Περιμένετε μέχρι να ολοκληρωθεί η αποκρυπτογράφηση.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Δεν ήταν δυνατός ο προσδιορισμός της κατάστασης του BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Ελέγξτε το μόνοι σας (Πίνακας Ελέγχου › Κρυπτογράφηση μονάδας δίσκου BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Φάκελος προορισμού</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Επιλέξτε φάκελο προορισμού.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Πληκτρολογήστε μια πλήρη διαδρομή (π.χ. E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Ο προορισμός είναι αντιστοιχισμένη μονάδα δικτύου. Η διαδικασία δημιουργίας ειδώλου εκτελείται με δικαιώματα διαχειριστή και δεν βλέπει αυτό το γράμμα μονάδας δίσκου.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Πληκτρολογήστε αντί γι’ αυτό τη διαδρομή UNC (\\Server\Share\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Αυτός ο φάκελος δεν υπάρχει.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Όνομα αρχείου</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Πληκτρολογήστε ένα όνομα αρχείου.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Το όνομα αρχείου περιέχει μη έγκυρους χαρακτήρες.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Το όνομα αρχείου πρέπει να τελειώνει σε «.vhdx».</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Αυτό το αρχείο υπάρχει ήδη.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Επιλέξτε άλλο όνομα.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Προορισμός σε ξεχωριστή μονάδα δίσκου</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Το είδωλο θα αποθηκευόταν στη μονάδα {drive}, δηλαδή στη μονάδα δίσκου που αντιγράφεται.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Καλύτερα χρησιμοποιήστε άλλη μονάδα δίσκου, π.χ. έναν εξωτερικό σκληρό δίσκο.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Ο προορισμός δεν βρίσκεται στη μονάδα {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Σύστημα αρχείων προορισμού</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>Το exFAT μπορεί να αποθηκεύσει μεγάλα αρχεία, αλλά δεν έχει ημερολόγιο – το αρχείο καταστρέφεται ευκολότερα αν η διαδικασία διακοπεί.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Χρησιμοποιήστε μια μονάδα δίσκου NTFS, αν είναι δυνατό.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>Το {fileSystem} επιτρέπει μόνο αρχεία έως 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Χρησιμοποιήστε μια μονάδα δίσκου NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Κοινόχρηστο στοιχείο δικτύου – δεν είναι δυνατός ο έλεγχος του συστήματος αρχείων.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Άγνωστο σύστημα αρχείων «{fileSystem}».</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Ελεύθερος χώρος στον προορισμό</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Ελεύθερα στον προορισμό: {free}· απαιτούνται: {used} σε χρήση, περίπου {required} με απόθεμα.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Επιλέξτε προορισμό με περισσότερο ελεύθερο χώρο.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Ελεύθερα: {free}· απαιτούνται: {used} σε χρήση, περίπου {required} με απόθεμα.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Το αρχείο δεν υπάρχει.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Το αρχείο είναι κενό ή απλώς σύνδεση (ψευδώνυμο εφαρμογής) και δεν μπορεί να ελεγχθεί. Καθορίστε τη διαδρομή του πραγματικού αρχείου προγράμματος.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Το αρχείο δεν έχει έγκυρη υπογραφή ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση του πιστοποιητικού υπογραφής: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Το αρχείο είναι υπογεγραμμένο, αλλά όχι από τη Microsoft (υπογράφων: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Έγκυρη υπογραφή από: {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>δεν υπάρχει υπογραφή</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>το αρχείο άλλαξε μετά την υπογραφή</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>το πιστοποιητικό ρίζας δεν είναι αξιόπιστο</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>το πιστοποιητικό έχει λήξει</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>το πιστοποιητικό έχει ανακληθεί</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>ο υπογράφων ρητά δεν θεωρείται αξιόπιστος</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>κωδικός {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα του Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Το Disk2vhd δεν ξεκίνησε, επειδή το αρχείο προγράμματος δεν έχει έγκυρη υπογραφή της Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Ακυρώθηκε. Το ημιτελές αρχείο διαγράφηκε.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Ακυρώθηκε.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Η βοηθητική διαδικασία τερματίστηκε απροσδόκητα (κωδικός εξόδου {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η υποβολή αιτήματος ακύρωσης.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση της διαδικασίας δημιουργίας ειδώλου με δικαιώματα διαχειριστή.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Το αρχείο δεν βρέθηκε</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Η διαδρομή δικτύου {location} δεν είναι προσβάσιμη</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Η μονάδα {location} δεν είναι συνδεδεμένη</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Η διαδικασία δεν ξεκίνησε.</value>
+  </data>
+</root>

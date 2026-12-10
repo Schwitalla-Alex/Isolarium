@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>Soubor „{file}“ neobsahuje virtuální počítač VirtualBox.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>Připojený disk ({uuid}) není uveden v této konfiguraci (pravděpodobně v globálním registru médií VirtualBox) a nebude převzat.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Virtuální počítač má jeden snímek.} few {Virtuální počítač má # snímky.} many {Virtuální počítač má # snímku.} other {Virtuální počítač má # snímků.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>Soubor „{file}“ je poškozený a nelze ho načíst.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>Soubor „{file}“ neobsahuje virtuální počítač (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Disk „{disk}“ není v souboru OVF popsán a nebude převzat.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Disk „{disk}“ nemá žádný soubor (prázdný disk) a nebude převzat.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>Virtuální počítače a disky (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Všechny soubory (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Soubory typu „{extension}“ nejsou podporovány. Podporované typy jsou .vbox, .vmx, .ovf, .ova, .vdi, .vmdk a .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>Soubor „{file}“ je pro konfigurační soubor příliš velký.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>Soubor „{file}“ nelze načíst: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>Soubor „{file}“ není platný archiv OVA.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Archiv obsahuje neplatnou cestu („{entry}“) a nebude rozbalen.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>Soubor „{file}“ neobsahuje soubor .ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>Soubor „{file}“ se nepodařilo rozbalit.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Záhlaví souboru „{file}“ nelze načíst: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Složka „Snapshots“ obsahuje rozdílový disk.} few {Složka „Snapshots“ obsahuje # rozdílové disky.} many {Složka „Snapshots“ obsahuje # rozdílového disku.} other {Složka „Snapshots“ obsahuje # rozdílových disků.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Podle souboru „{file}“ má virtuální počítač jeden snímek.} few {Podle souboru „{file}“ má virtuální počítač # snímky.} many {Podle souboru „{file}“ má virtuální počítač # snímku.} other {Podle souboru „{file}“ má virtuální počítač # snímků.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Složka obsahuje disk snímku („…-000001.vmdk“).} few {Složka obsahuje # disky snímků („…-000001.vmdk“).} many {Složka obsahuje # disku snímků („…-000001.vmdk“).} other {Složka obsahuje # disků snímků („…-000001.vmdk“).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>„{path}“ již existuje a nebude přepsán.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Neznámý formát disku.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>Nástroj qemu-img nebyl nalezen.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>Soubor „{file}“ se nepodařilo převést (qemu-img hlásí chybu {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>Soubor „{file}“ se nepodařilo převést: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>Soubor „{file}“ se nepodařilo spustit.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Zdroj</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Poznámka ke zdroji</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Disky</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Chybí disk</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Formát</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Nástroj pro převod</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Snímky</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Zdrojový virtuální počítač</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Cílová složka</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Cílový soubor</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Místo na disku</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generace</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Hostovaný operační systém</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Pouze disk „{file}“ – ve stejné složce není odpovídající konfigurace (.vbox, .vmx, .ovf).</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Zvolte paměť, procesory a generaci sami.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>Načteno – {kind, select, virtualbox {konfigurace VirtualBox} vmware {konfigurace VMware} other {deskriptor OVF}} „{file}“: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} paměti</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# procesor} few {# procesory} many {# procesoru} other {# procesorů}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# disk} few {# disky} many {# disku} other {# disků}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Zdroj neobsahuje žádný disk, který by bylo možné převzít.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>„{path}“ (nebo některá jeho část) neexistuje.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Zkopírujte všechny soubory virtuálního počítače do tohoto umístění, nebo vyberte disk sami.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Formát souboru „{file}“ je neznámý a nelze ho převést.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>„{file}“ – celkem využito {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>Disky: {count}, první („{file}“) bude spouštěcím diskem – celkem využito {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD se převede vestavěným nástrojem Windows Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>Nástroj qemu-img nalezen: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>Disky VDI a VMDK vyžadují nástroj qemu-img (součást QEMU, svobodný software pod licencí GPL-2). Není nainstalován.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Nainstalujte ho pomocí „Nainstalovat QEMU (winget)“, otevřete stránku pro stažení, nebo zvolte cestu k souboru qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Nebyly nalezeny žádné snímky ani rozdílové disky.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>„{file}“ je rozdílový disk.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>„{file}“ je rozdílový disk (nadřazený disk „{parent}“).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Zdroj má snímky: {hints} Kdyby se převedl jen základní disk, chyběl by aktuální stav.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Nejprve slučte snímky v {kind, select, vmware {programu VMware (Snapshot Manager → odstranit snímky; aktuální stav zůstane zachován)} virtualbox {programu VirtualBox (odstranit snímky; aktuální stav zůstane zachován)} other {původním softwaru}} a pak spusťte kontrolu znovu.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Zdrojový virtuální počítač pravděpodobně stále běží: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>soubor „{file}“ je otevřený v jiném programu</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>existuje zamykací složka „{folder}“</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Vypněte virtuální počítač ve VirtualBox nebo VMware (nejen pozastavit) a zavřete program. Pokud po zavření zůstane zamykací složka (*.lck), lze ji odstranit.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Zdrojový virtuální počítač je místo vypnutí v „uloženém stavu“. Hyper-V tento stav nepřevezme – host se spustí jako po výpadku napájení.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Lepší je: spustit virtuální počítač v původním softwaru, normálně ho vypnout a pak spustit kontrolu znovu.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Zdrojové soubory se nepoužívají.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Zvolte cílovou složku pro soubory VHDX.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Jednotka složky „{folder}“ není dostupná.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Tento účet nemá oprávnění zapisovat do složky „{folder}“.</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Zvolte jinou složku, například výchozí složku pro virtuální pevné disky Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (bude vytvořena)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Zvolte jiný název virtuálního počítače nebo jinou cílovou složku.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Volné místo v cíli: {free}, potřeba asi {required} (zdroj plus rezerva).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Uvolněte místo, nebo zvolte jinou cílovou složku.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>Volné místo v cíli: {free}. Disky v OVF/OVA jsou komprimované; po rozbalení mohou zabrat až {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Volné: {free}, potřeba asi {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Nesprávná generace je nejčastější důvod, proč se převzatý virtuální počítač nespustí: generace 1 spouští jen systémy s BIOS (disk MBR), generace 2 jen systémy s UEFI (disk GPT).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Firmware zdroje (BIOS nebo UEFI) není znám. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Zvolte generaci níže. V případě pochybností: starší virtuální počítače nebo Linux většinou generace 1, Windows 11 vždy generace 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Firmware není znám – vybráno: generace {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Pokud se virtuální počítač nespustí, odstraňte ho (disk ponechte) a vytvořte ho znovu s druhou generací.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Zdroj používá {firmware}, což odpovídá generaci {suggested}; vybrána je generace {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → generace {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Byl zjištěn host s Windows. {kind, select, vmware {Nástroje VMware Tools} virtualbox {Doplňky VirtualBox Guest Additions} other {Doplňky VirtualBox Guest Additions nebo nástroje VMware Tools}} je vhodné nejprve odinstalovat v původním softwaru – v Hyper-V jsou k ničemu a mohou rušit myš a grafiku. Kvůli novému virtuálnímu hardwaru bude možná nutné Windows znovu aktivovat.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Byl zjištěn host s Windows („{os}“). {kind, select, vmware {Nástroje VMware Tools} virtualbox {Doplňky VirtualBox Guest Additions} other {Doplňky VirtualBox Guest Additions nebo nástroje VMware Tools}} je vhodné nejprve odinstalovat v původním softwaru – v Hyper-V jsou k ničemu a mohou rušit myš a grafiku. Kvůli novému virtuálnímu hardwaru bude možná nutné Windows znovu aktivovat.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Pokud je to ještě možné: spusťte virtuální počítač v původním softwaru, odinstalujte nástroje a vypněte ho.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Byl zjištěn host s Linuxem. Zabezpečené spouštění je předvoleno se šablonou „Microsoft UEFI Certificate Authority“.} other {Byl zjištěn host s Linuxem.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Byl zjištěn host s Linuxem („{os}“). Zabezpečené spouštění je předvoleno se šablonou „Microsoft UEFI Certificate Authority“.} other {Byl zjištěn host s Linuxem („{os}“).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Hostovaný operační systém není znám. U generace 2 zkontrolujte v dalším kroku šablonu zabezpečeného spouštění.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Hostovaný operační systém není znám („{os}“). U generace 2 zkontrolujte v dalším kroku šablonu zabezpečeného spouštění.</value>
+  </data>
+</root>

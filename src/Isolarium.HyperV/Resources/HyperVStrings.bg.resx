@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>Достъпът е отказан. Нужни са ви права на администратор или членство в групата „Администратори на Hyper-V“.</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Модулът на Hyper-V за PowerShell не е наличен. Проверете дали са инсталирани „Инструменти за управление на Hyper-V“.</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>Операционната система за гост не може да завърши работа, защото нейната услуга за интеграция за завършване на работата не работи (например по време на инсталиране). Вместо това използвайте „Изключи“.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>На този компютър няма достатъчно свободна памет. Затворете други програми или виртуални машини или намалете паметта на виртуалната машина.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Обектът не е намерен. Възможно е междувременно да е изтрит или преименуван.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>Вече съществува файл или обект с това име.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>Това действие не е възможно в текущото състояние на виртуалната машина.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V няма достъп до файл или папка. Изберете местоположение, в което вашият потребителски акаунт има достъп за запис (или местоположението по подразбиране), или стартирайте приложението като администратор. Подробностите показват кой файл е засегнат.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V съобщава: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V не посочи причина.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Регистър на събитията на Hyper-V (предупреждения и грешки от началото на действието):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>Съобщение: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>ИД на грешката: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>Категория: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>Команда: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>Препоръка: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>Изключения:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} Вграденият PowerShell не можа да бъде стартиран.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>Пътят на приложението не можа да бъде определен.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>Приложението не можа да бъде рестартирано като администратор.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>„vmconnect.exe“ не е намерен. Проверете дали са инсталирани „Инструменти за управление на Hyper-V“.</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>Връзката с виртуалната машина „{name}“ не можа да бъде отворена.</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Информацията за хоста на Hyper-V не можа да бъде прочетена.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Информацията за хоста на Hyper-V не можа да бъде прочетена. Hyper-V не върна данни.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>Списъкът с виртуални машини не можа да бъде прочетен.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>Виртуалните комутатори не можаха да бъдат прочетени.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>Виртуалната машина не можа да бъде стартирана.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>Виртуалната машина не можа да завърши работа.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>Виртуалната машина не можа да бъде изключена.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>Виртуалната машина не можа да бъде поставена на пауза.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>Работата на виртуалната машина не можа да бъде възобновена.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>Виртуалната машина „{name}“ не можа да бъде създадена.</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>Твърдите дискове на виртуалната машина не можаха да бъдат определени.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>Виртуалната машина не можа да бъде изтрита.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>Контролните точки не можаха да бъдат прочетени.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>Контролната точка „{name}“ не можа да бъде създадена.</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>Контролната точка не можа да бъде приложена.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>Контролната точка не можа да бъде изтрита.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>Файлът „{file}“ не можа да бъде преобразуван във VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Експортът на Hyper-V не можа да бъде проверен.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM не върна резултат.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>Виртуалната машина не можа да бъде импортирана.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>Виртуалната машина не е намерена. Възможно е междувременно да е изтрита.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>Контролната точка не е намерена. Възможно е междувременно да е изтрита.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>Файлът „{path}“ вече съществува.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V не може да импортира виртуалната машина по този начин. Съобщени проблеми:{issues}</value>
+  </data>
+</root>

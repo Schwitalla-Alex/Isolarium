@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(bez označenia)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Virtuálna jednotka bez oblasti (napr. cloudové úložisko) – nevyberať.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Jednotka Windows – vybrať.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Na inom disku – nevyberať.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>Systémová oblasť EFI – vybrať, inak sa virtuálny počítač nespustí.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Obnovenie systému Windows (WinRE) – vybrať.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Iná oblasť (napr. obnovenie od výrobcu) – pre virtuálny počítač nie je potrebná, nevyberať.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd je k dispozícii</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) sa nenašiel.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Nainštalujte Sysinternals Suite pomocou „Nainštalovať Disk2vhd (winget)“ alebo si stiahnite Disk2vhd cez „Otvoriť stránku na stiahnutie“ a zadajte ho pomocou „Vybrať cestu k Disk2vhd …“.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Podpis Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Používajte iba Disk2vhd z dôveryhodného zdroja (winget alebo learn.microsoft.com) a stiahnite súbor znova.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Práva správcu</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Aplikácia už je spustená s právami správcu.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>S právami správcu sa spustí iba proces vytvárania obrazu – zobrazí sa pri tom výzva UAC.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Vaše konto nie je správca. Výzva UAC si vyžiada meno a heslo správcu.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Zväzky pre obraz</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Jednotka Windows sa nenašla.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Nenašla sa systémová oblasť EFI. Virtuálny počítač generácie 2 sa z obrazu pravdepodobne nespustí.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Vyberte {include, plural, one {# zväzok} few {# zväzky} many {# zväzku} other {# zväzkov}}{exclude, plural, =0 {} one {, ale nie ten ďalší} few {, ale nie ďalšie #} many {, ale nie ďalších #} other {, ale nie ďalších #}} – pozrite zoznam. Disk2vhd sa na výber spýta sám.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker na {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Vypnite BitLocker a počkajte, kým sa jednotka úplne dešifruje. Disk2vhd nepodporuje BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Vypnutý.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker je zapnutý.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker je pozastavený – údaje sú však stále zašifrované.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Jednotka sa šifruje.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Jednotka sa dešifruje.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Počkajte, kým sa dešifrovanie dokončí.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Stav nástroja BitLocker sa nepodarilo zistiť.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Skontrolujte to sami (Ovládací panel › Šifrovanie jednotiek nástrojom BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Cieľový priečinok</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Vyberte cieľový priečinok.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Zadajte úplnú cestu (napr. E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Cieľ je namapovaná sieťová jednotka. Proces vytvárania obrazu beží s právami správcu a toto písmeno jednotky nevidí.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Namiesto toho zadajte cestu UNC (\\Server\Share\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Tento priečinok neexistuje.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Názov súboru</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Zadajte názov súboru.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Názov súboru obsahuje neplatné znaky.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Názov súboru musí končiť na „.vhdx“.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Tento súbor už existuje.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Vyberte iný názov.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Cieľ na samostatnej jednotke</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Obraz by sa uložil na {drive}, teda na jednotku, ktorá sa kopíruje.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Radšej použite inú jednotku, napr. externý pevný disk.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Cieľ nie je na {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Systém súborov cieľa</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT dokáže uložiť veľké súbory, ale nemá žurnál – pri prerušení procesu sa súbor ľahšie poškodí.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Ak je to možné, použite jednotku NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} povoľuje iba súbory do 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Použite jednotku NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Sieťové zdieľanie – systém súborov sa nedá skontrolovať.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Neznámy systém súborov „{fileSystem}“.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Voľné miesto v cieli</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>V cieli je voľné: {free}; potrebné: používané {used}, s rezervou asi {required}.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Vyberte cieľ s väčším voľným miestom.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Voľné: {free}; potrebné: používané {used}, s rezervou asi {required}.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Súbor neexistuje.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Súbor je prázdny alebo je to iba odkaz (alias aplikácie) a nedá sa skontrolovať. Zadajte cestu k skutočnému súboru programu.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Súbor nemá platný podpis ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Podpisový certifikát sa nepodarilo prečítať: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Súbor je podpísaný, ale nie spoločnosťou Microsoft (podpisovateľ: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Platne podpísaný – podpisovateľ: {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>podpis nie je k dispozícii</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>súbor bol po podpísaní zmenený</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>koreňový certifikát nie je dôveryhodný</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>platnosť certifikátu vypršala</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>certifikát bol odvolaný</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>podpisovateľ je výslovne nedôveryhodný</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>kód {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd sa nepodarilo otvoriť: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd sa nespustil, pretože súbor programu nie je platne podpísaný spoločnosťou Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd sa nepodarilo spustiť: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Zrušené. Neúplný súbor sa odstránil.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Zrušené.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Pomocný proces sa neočakávane ukončil (ukončovací kód {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Zrušenie sa nepodarilo vyžiadať.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Proces vytvárania obrazu sa nepodarilo spustiť s právami správcu.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Súbor sa nenašiel</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Sieťová cesta {location} nie je dostupná</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Jednotka {location} nie je pripojená</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Proces sa nespustil.</value>
+  </data>
+</root>

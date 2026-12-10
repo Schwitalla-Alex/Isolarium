@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>«{file}» inneholder ingen VirtualBox-maskin.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>En tilkoblet disk ({uuid}) er ikke oppført i denne konfigurasjonen (sannsynligvis i det globale medieregisteret til VirtualBox) og blir ikke overført.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, one {VM-en har ett øyeblikksbilde.} other {VM-en har # øyeblikksbilder.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>«{file}» er skadet og kan ikke leses.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>«{file}» inneholder ingen virtuell maskin (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>Disken «{disk}» er ikke beskrevet i OVF-filen og blir ikke overført.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>Disken «{disk}» har ingen fil (tom disk) og blir ikke overført.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>VM-er og disker (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|Alle filer (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>Filer av typen «{extension}» støttes ikke. Støttede typer er .vbox, .vmx, .ovf, .ova, .vdi, .vmdk og .vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>«{file}» er for stor for en konfigurasjonsfil.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>«{file}» kan ikke leses: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>«{file}» er ikke et gyldig OVA-arkiv.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>Arkivet inneholder en ugyldig bane («{entry}») og blir ikke pakket ut.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>«{file}» inneholder ingen .ovf-fil.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>«{file}» kunne ikke pakkes ut.</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>Kunne ikke lese hodet til «{file}»: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mappen «Snapshots» inneholder én differansedisk.} other {Mappen «Snapshots» inneholder # differansedisker.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, one {Ifølge «{file}» har VM-en ett øyeblikksbilde.} other {Ifølge «{file}» har VM-en # øyeblikksbilder.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, one {Mappen inneholder én øyeblikksbildedisk («…-000001.vmdk»).} other {Mappen inneholder # øyeblikksbildedisker («…-000001.vmdk»).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>«{path}» finnes allerede og blir ikke overskrevet.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>Ukjent diskformat.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>Finner ikke qemu-img.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>«{file}» kunne ikke konverteres (qemu-img melder feil {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>«{file}» kunne ikke konverteres: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>«{file}» kunne ikke startes.</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>Kilde</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>Merknad om kilden</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>Disker</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>Disk mangler</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>Format</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>Konverteringsverktøy</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>Øyeblikksbilder</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>Kilde-VM</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>Målmappe</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>Målfil</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>Diskplass</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>Generasjon</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>Gjesteoperativsystem</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>Bare disken «{file}» – det finnes ingen tilhørende konfigurasjon (.vbox, .vmx, .ovf) i samme mappe.</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>Velg minne, prosessorer og generasjon selv.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {VirtualBox-konfigurasjonen} vmware {VMware-konfigurasjonen} other {OVF-beskrivelsen}} «{file}» er lest: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>{size} minne</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, one {# prosessor} other {# prosessorer}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, one {# disk} other {# disker}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>Kilden inneholder ingen disk som kan overføres.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>«{path}» (eller en av delene) finnes ikke.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>Kopier alle filene til VM-en til denne plasseringen, eller velg disken selv.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>Formatet til «{file}» er ukjent og kan ikke konverteres.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>«{file}» – {size} brukt totalt.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>{count} disker, den første («{file}») blir oppstartsdisk – {size} brukt totalt.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD konverteres med det innebygde Windows-verktøyet Convert-VHD.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img funnet: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>VDI- og VMDK-disker krever qemu-img (del av QEMU, fri programvare under GPL-2). Det er ikke installert.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>Installer det med «Installer QEMU (winget)», åpne nedlastingssiden eller velg banen til qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>Fant ingen øyeblikksbilder eller differansedisker.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>«{file}» er en differansedisk.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>«{file}» er en differansedisk (overordnet disk «{parent}»).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>Kilden har øyeblikksbilder: {hints} Hvis bare grunndisken ble konvertert, ville den nåværende tilstanden mangle.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>Slå først sammen øyeblikksbildene i {kind, select, vmware {VMware (Snapshot Manager → slett øyeblikksbilder; den nåværende tilstanden beholdes)} virtualbox {VirtualBox (slett øyeblikksbilder; den nåværende tilstanden beholdes)} other {den gamle programvaren}}, og kontroller deretter på nytt.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>Kilde-VM-en kjører sannsynligvis fortsatt: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>«{file}» er åpen i et annet program</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>låsemappen «{folder}» finnes</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>Avslutt VM-en i VirtualBox eller VMware (ikke bare sett den på pause), og lukk programmet. Hvis en låsemappe (*.lck) blir liggende igjen etter at programmet er lukket, kan den slettes.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>Kilde-VM-en er i «lagret tilstand» i stedet for avsluttet. Hyper-V overtar ikke denne tilstanden – gjesten starter som etter et strømbrudd.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>Bedre: Start VM-en i den gamle programvaren, avslutt den på vanlig måte og kontroller deretter på nytt.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>Kildefilene er ikke i bruk.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>Velg en målmappe for VHDX-filene.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>Stasjonen til «{folder}» er ikke tilgjengelig.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>Denne kontoen har ikke tillatelse til å skrive til «{folder}».</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>Velg en annen mappe, for eksempel standardmappen for virtuelle harddisker i Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (blir opprettet)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>Velg et annet VM-navn eller en annen målmappe.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>{free} ledig på målet, ca. {required} trengs (kilde pluss reserve).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>Frigjør plass eller velg en annen målmappe.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>{free} ledig på målet. Diskene i OVF/OVA er komprimert; utpakket kan de ta opptil {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>{free} ledig, ca. {required} trengs.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>Feil generasjon er den vanligste grunnen til at en overført VM ikke starter: generasjon 1 starter bare systemer med BIOS (MBR-disk), generasjon 2 bare systemer med UEFI (GPT-disk).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>Fastvaren til kilden (BIOS eller UEFI) er ukjent. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>Velg generasjon nedenfor. Hvis du er usikker: eldre VM-er eller Linux-VM-er stort sett generasjon 1, Windows 11 alltid generasjon 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>Fastvare ukjent – valgt: generasjon {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>Hvis VM-en ikke starter, sletter du VM-en (behold disken) og oppretter den på nytt med den andre generasjonen.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>Kilden bruker {firmware}, som passer til generasjon {suggested}; generasjon {chosen} er valgt. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → generasjon {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Windows-gjest oppdaget. {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions eller VMware Tools}} bør først avinstalleres i den gamle programvaren – de er ubrukelige i Hyper-V og kan forstyrre musen og grafikken. På grunn av den nye virtuelle maskinvaren må Windows kanskje aktiveres på nytt.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Windows-gjest oppdaget («{os}»). {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions eller VMware Tools}} bør først avinstalleres i den gamle programvaren – de er ubrukelige i Hyper-V og kan forstyrre musen og grafikken. På grunn av den nye virtuelle maskinvaren må Windows kanskje aktiveres på nytt.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>Hvis det fortsatt er mulig: Start VM-en i den gamle programvaren, avinstaller verktøyene og avslutt den.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-gjest oppdaget. Sikker oppstart er forhåndsinnstilt med malen «Microsoft UEFI Certificate Authority».} other {Linux-gjest oppdaget.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux-gjest oppdaget («{os}»). Sikker oppstart er forhåndsinnstilt med malen «Microsoft UEFI Certificate Authority».} other {Linux-gjest oppdaget («{os}»).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>Gjesteoperativsystemet er ukjent. For generasjon 2 bør du kontrollere malen for sikker oppstart i neste trinn.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>Gjesteoperativsystemet er ukjent («{os}»). For generasjon 2 bør du kontrollere malen for sikker oppstart i neste trinn.</value>
+  </data>
+</root>

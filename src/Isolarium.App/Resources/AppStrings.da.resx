@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Som systemet ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Sprog i brugerfladen</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Andre sprog end tysk og engelsk er maskinoversat. Har du fundet en fejl? Rapportér en oversættelsesfejl …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Hjælp</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>Om Isolarium, rapportér en oversættelsesfejl, støt Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Om Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Rapportér en oversættelsesfejl</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Støt Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Browseren kunne ikke åbnes.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Om Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Konfigurer og brug Hyper-V og Windows Sandbox på en nem måde.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Udvikler:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Funktioner:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Hyper-V-VM’er, Windows Sandbox, systembilleder, import/overførsel</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Arkitektur:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Udviklet, så Hyper-V kan bruges uden kendskab til PowerShell – med virtuelle maskiner, kontrolpunkter, virtuelle switches, profiler til Windows Sandbox, systembilleder med Disk2vhd og overførsel af VM’er fra VirtualBox og VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licens:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Licenseret under</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Kildekode:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Kontakt/feedback:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Støt Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Isolarium er et gratis open source-projekt under Apache License 2.0. Softwaren forbliver gratis – ingen reklamer, intet abonnement og ingen funktioner, der først låses op efter en donation.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Hvis Isolarium hjælper dig med at arbejde med Hyper-V og Windows Sandbox, vil jeg sætte pris på et frivilligt bidrag. Det hjælper med at udvikle og vedligeholde programmet.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Vælg, hvordan du vil støtte. For en betalingstjeneste som PayPal åbnes dens side i din browser; Isolarium behandler ikke selv nogen betalingsdata.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Betalingsmetode</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Også med kort, uden PayPal-konto</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Engangsbeløb eller månedligt</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Bankoverførsel</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Vis bankoplysninger (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Kort / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Åbner betalingsudbyderens side</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Fortsæt</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Browseren kunne ikke åbnes. Du kan kopiere adressen:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Angiv disse oplysninger i din banks overførselsformular. Inden for SEPA-området er der ikke brug for en BIC.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Kontohaver</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Betalingsreference</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Isolarium er ikke en registreret velgørende organisation, så jeg kan ikke udstede en donationskvittering.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Kopiér til udklipsholderen: {label}</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Kopieret ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Kopiering var ikke mulig. Markér teksten, og kopiér den selv.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Generel knap som »Ny«: Åbner en menu med Om Isolarium, Rapportér en oversættelsesfejl og Støt Isolarium</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Kopiér</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · Administrator</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Hyper-V-administrator</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · ingen Hyper-V-rettigheder</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Åbn vindue</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Stop sandkassen – alt i den kasseres</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – manglende tilladelse</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Ingen tilladelse til Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>For at vise og styre virtuelle maskiner skal Isolarium have &lt;b&gt;administratorrettigheder&lt;/b&gt;, eller din brugerkonto skal være medlem af gruppen &lt;b&gt;»Hyper-V-administratorer«&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Du kan genstarte appen som administrator nu. Windows beder dig derefter om dit samtykke.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Tip: Hvis du lige er blevet føjet til gruppen »Hyper-V-administratorer«, skal du logge af Windows og logge på igen – medlemskabet træder først i kraft derefter.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Genstart som administrator</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Fortsæt alligevel</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Afslut</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Vis detaljer</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Skjul detaljer</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Kopiér meddelelsen og detaljerne til udklipsholderen</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Kopieret til udklipsholderen.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Udklipsholderen er i brug – prøv igen.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Oplysninger</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Advarsel</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Fejl</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Handling: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Der opstod en uventet fejl:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Ukendt fejl</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Fejlen kunne ikke logføres.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>De tekniske detaljer findes i logfilen:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Appen skal derfor lukkes. Start den igen.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>Mappen »{path}« findes ikke. Vælg den igen.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>Den valgte mappe »{name}« er lige blevet omdøbt og kan ikke identificeres entydigt. Klik på mappen igen, og vælg »Vælg mappe«.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Mappen »{path}« kan ikke læses: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Gennemse …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Oversigt</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Opdateret kl. {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generation</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Processorer</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Hukommelse</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Tildelt</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Oppetid</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Konfiguration</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Placering</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Delte mapper</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Enheder</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Logonkommando</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Profilfil</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Størrelse</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>På listen siden</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Bruges af</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Sti</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Sti til billede</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>Listen husker kun stien. »Fjern post« lader filen være urørt; »Slet« på værktøjslinjen sletter filen (spørger først).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} ({usage} udnyttelse)</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Version {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dynamisk: {min} – {max} (start {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Statisk: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent} %</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Generation {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandkasse</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Billede</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Profilen kan ikke læses: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Profilen kan ikke læses</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Kører</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Kører (vinduet er lukket)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Ingen – sandkassen kan ikke se nogen filer på denne computer.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {læse og skrive} other {skrivebeskyttet}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>til</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>fra</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Udklipsholder</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Printer</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Grafikkort (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>ingen</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Kontrollerer …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Harddisk for VM’en »{vm}«</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>bruges ikke af nogen VM</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>Billedet kontrolleres stadig.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Filen blev ikke fundet. Tildel den igen med »Find …« i rækken, eller fjern posten.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – tilslut først drevet.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Find billedet {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Fjern posten {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Find … – tildel den flyttede fil igen</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Fjern post – kun fra listen, ingen fil slettes</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Produktion</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Kontrolpunkt {name}, oprettet {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Kontrolpunkt {name}, oprettet {time}, VM’ens aktuelle tilstand er baseret på det</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Ny</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Opret en ny VM, sandkasse eller et nyt systembillede</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Generel knap: Åbner en menu med undermenuerne Virtuel maskine, Sandkasse og Systembillede</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Virtuel maskine</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Virtuel maskine</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Opret ny …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Opret ny VM</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Importér Hyper-V-eksport …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Importér Hyper-V-eksport</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Overfør fra _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Overfør VM fra VirtualBox eller VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandkasse</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandkasse</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Ny profil …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Ny sandkasseprofil</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>Tilføj _eksisterende profil (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Tilføj eksisterende sandkasseprofil</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>System_billede</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Systembillede</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Opret nyt systembillede</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>Tilføj _eksisterende billede …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Tilføj eksisterende billede</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Luk gæsteoperativsystemet korrekt (kun VM’er; kræver integrationstjenester i gæsten)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Sluk</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Sæt på pause</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>Sæt VM’en på pause (kun VM’er)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Genoptag</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Genoptag den VM, der er sat på pause (kun VM’er)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Opret forbindelse</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Rediger sandkasseprofil</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>Opret VM fra billede</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Slet</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Opdater</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>Flere handlinger</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Genindlæs listen (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Filter</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Vis:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Alle</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM’er</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandkasser</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Billeder</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU’er</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Hukommelse</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>CPU-belastning</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Oppetid</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Opretter forbindelse til Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Ingen poster endnu</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Brug »+ Ny« til at oprette en VM, en sandkasse eller et systembillede.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Vælg en post til venstre for at se detaljerne.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Kontrolpunkter</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Opret</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Opret et kontrolpunkt af den aktuelle tilstand</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Anvend</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>Gendan VM’en til det valgte kontrolpunkt</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Slet det valgte kontrolpunkt</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ VM’ens aktuelle tilstand er baseret på dette</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Denne VM har endnu ingen kontrolpunkter.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>Start VM’en</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Profilen kan ikke læses – gem den igen med »Rediger«, eller slet den.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Windows Sandbox er ikke installeret på denne computer.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Start en sandkasse med denne profil (kontrolleres først)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Et billede kan ikke startes – brug »Opret VM fra billede« til at oprette en VM.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Vælg først en post</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Stop sandkassen – alt i den kasseres</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>Sluk VM’en med det samme (som at trække stikket ud)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Der kører i øjeblikket ingen sandkasse med denne profil.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Ikke muligt for billeder</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Sandkassevinduet er allerede åbent.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Åbn sandkassevinduet igen</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Åbn VM-konsollen (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Profilen er i brug – stop først sandkassen.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Slet sandkasseprofil</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Slet billedfil (spørger først)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Slet VM</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Opret en ny VM med dette billede som harddisk</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Starter …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Lukker …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Stopper …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Slukker …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Sætter på pause …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Genoptager …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Åbner vindue …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Kontrollerer og starter …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Sletter …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Sluk VM</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Vil du virkelig slukke VM’en »{name}«?
+
+Det er som at trække stikket ud: Data, der ikke er gemt i gæsteoperativsystemet, går tabt.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Harddiskene blev ikke slettet helt</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>VM’en »{name}« blev slettet, men disse filer kunne ikke fjernes:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Opret kontrolpunkt</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Navn på det nye kontrolpunkt for »{name}«:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Anvend kontrolpunkt</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Vil du gendanne VM’en »{vm}« til kontrolpunktet »{checkpoint}«?
+
+Alle ændringer siden det sidste kontrolpunkt går tabt. Opret først et nyt kontrolpunkt, hvis du vil beholde den aktuelle tilstand.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Slet kontrolpunkt</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Vil du slette kontrolpunktet »{checkpoint}«?
+
+VM’ens aktuelle tilstand bevares, men du kan ikke længere vende tilbage til dette kontrolpunkt. Underordnede kontrolpunkter bevares.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Slet VM</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Vil du slette VM’en »{name}«?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>VM-konfigurationen og dens kontrolpunkter fjernes fra Hyper-V. Dette kan ikke fortrydes.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>VM’en kører stadig. Den slukkes med det samme, før den slettes – data, der ikke er gemt i gæsteoperativsystemet, går tabt.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Slet også de virtuelle harddiske permanent</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>VM’en har ingen virtuelle harddiske.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Disse filer slettes permanent (flyttes ikke til Papirkurv):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Disse filer bevares og kan bruges igen senere:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>Slet VM</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>Slet VM og harddiske</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Ny virtuel maskine</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Standardværdier for Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Generation 2, sikker start, virtuelt TPM, 4 GB hukommelse, 2 processorer, 64 GB harddisk</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Generelt</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Placering</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Brug Hyper-V’s standardplacering</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generation</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Generation 1 (BIOS, ældre systemer)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Generation 2 (UEFI, anbefales)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Hukommelse og processor</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Starthukommelse (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Denne computer har {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Processorer</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Højst {max} (logiske processorer).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Brug dynamisk hukommelse</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minimum (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Maksimum (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Harddisk</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Opret en ny virtuel harddisk (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Størrelse (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Filen vokser dynamisk og fylder kun lidt i starten.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Brug en eksisterende virtuel harddisk</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Ekstra harddiske (tilsluttes også)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Ekstra harddiske</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Ingen harddisk (tilføj senere)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Kontrolpunkter</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Automatiske kontrolpunkter</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Hyper-V opretter så et kontrolpunkt, hver gang VM’en starter. Fra som standard – du kan til enhver tid oprette dine egne kontrolpunkter.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Netværk og installation</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Netværk</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Installationsmedie</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Installer fra ISO-fil</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Intet installationsmedie (konfigurer senere)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Sikkerhed</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Sikker start</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Skabelon »Microsoft Windows«</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Skabelon »Microsoft UEFI Certificate Authority« (mange Linux-systemer)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Aktivér virtuelt TPM (kræves til Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Fra som standard – slå det kun til, når det er nødvendigt.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>Opret VM</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>Opretter VM …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Intet netværk (intet netværkskort)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Ikke tilsluttet (netværkskort uden switch)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Hyper-V’s standardplacering: Hyper-V gemmer selv konfigurationen; harddisken placeres i »{folder}«.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Hyper-V opretter en undermappe med VM’ens navn heri.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Oprettes som: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Ret de markerede angivelser.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Værdier overtaget fra »{source}«. Netværket er bevidst slået fra (»Intet netværk«), så VM’en ikke kommer på netværket utilsigtet.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Værdier overtaget fra »{source}«. Netværket er bevidst slået fra (»Intet netværk«), så VM’en ikke kommer på netværket utilsigtet. Gæsteoperativsystemet er ukendt: Hvis VM’en ikke starter, skal du slå sikker start fra eller vælge skabelonen »Microsoft UEFI CA« til Linux.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Vælg VM’ens placering</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Vælg en eksisterende virtuel harddisk</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Virtuelle harddiske (*.vhdx;*.vhd)|*.vhdx;*.vhd|Alle filer (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Vælg en ISO-fil som installationsmedie</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>ISO-filer (*.iso)|*.iso|Alle filer (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Angiv et helt tal i MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Angiv et helt tal.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Angiv et helt tal i GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Gem</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Tilføj</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Slet</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Ny sandkasse</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Rediger sandkasseprofilen »{name}«</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Et nyt, isoleret Windows-miljø. Alt i det kasseres, når det stoppes.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Profilnavn</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Profilnavn</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Profilen gemmes som .wsb-fil og vises i oversigten. Du kan også starte den ved at dobbeltklikke på den.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>Der kører i øjeblikket en sandkasse med denne profil. Ændringer træder i kraft ved næste start; du kan først omdøbe den, når sandkassen er stoppet.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Tilføj mappe …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Tilføj drev …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Delte mapper</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Læser drev …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Ingen delte mapper – sandkassen kan så ikke se nogen filer på denne computer.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Skriveadgang</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Skriveadgang til {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Fjern delt mappe</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Fjern den delte mappe {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · på skrivebordet i sandkassen: »{name}«</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Nye delte mapper er altid skrivebeskyttede. Hele drev vises som mapper på skrivebordet; netværksdrev tilknyttes via deres serversti.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Internetadgang</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>Sandkassen må få adgang til internettet og netværket. Det er ikke nødvendigt for delte mapper (heller ikke netværksdrev).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Hukommelse (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Avanceret</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Kopiér og indsæt mellem denne computer og sandkassen. Standard: til (som i Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Printerne på denne computer er tilgængelige i sandkassen. Standard: fra.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Programmer i sandkassen kan bruge mikrofonen. Standard: fra.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Programmer i sandkassen kan bruge kameraet. Standard: fra.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>Sandkassen deler grafikkortet – hurtigere, men mindre isoleret. Standard: fra (softwaregengivelse).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Kommando efter logon (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Kommando efter logon</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Filer skal ligge i en delt mappe og angives med deres sti i sandkassen, f.eks. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Lad feltet være tomt: »{name}« åbnes i Stifinder efter logon.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Lad feltet være tomt: Der sker ikke noget særligt efter logon.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Kontrollér igen</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Kontrolresultat</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Du kan gemme profilen, men du kan først starte den, når fejlene er rettet.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Gem og start</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Starter sandkasse …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Kontrollerer indstillinger …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Alt er kontrolleret – klar til start.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# advarsel} other {# advarsler}} – start er mulig.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# fejl – ret den; start er blokeret indtil da.} other {# fejl – ret dem; start er blokeret indtil da.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# fejl} other {# fejl}}, {warnings, plural, one {# advarsel} other {# advarsler}} – ret fejlene; start er blokeret indtil da.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Der findes allerede en profil »{name}«. Vælg et andet navn.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Du kan ikke omdøbe profilen, mens der kører en sandkasse med den. Stop først sandkassen.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Angiv først et gyldigt profilnavn.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Indstillingerne kontrolleres stadig.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Ret først fejlene på kontrollisten. Du kan stadig gemme.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Profilen »{name}« kunne ikke indlæses.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Gem profil</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Profilen »{name}« kunne ikke gemmes: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Hukommelse »{value}« er ikke mulig, fordi det ikke er et helt tal. Løsning: Angiv et tal i MB, f.eks. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Del mappe med sandkassen</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Der kører allerede en sandkasse (»{profile}«) – stop den først.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Der kører allerede en sandkasse (startet uden for denne app) – stop den først.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Fejl: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Advarsel: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Mappe på netværket</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Mappe på netværksdrev</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Mappe på USB/flytbart drev</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>med skriveadgang</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>skrivebeskyttet</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, i sandkassen »{name}«</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, i sandkassen »{name}«, med fejl</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, i sandkassen »{name}«, med advarsel</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Tilføj drev</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Drevet vises i sandkassen som en mappe på skrivebordet og er i første omgang skrivebeskyttet.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Drev</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Drev</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Etiket</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Størrelse</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Bemærkning</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>ikke tilsluttet, eller serveren svarer ikke</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>ingen disk eller intet medie indsat</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>virtuelt drev – kan sandsynligvis ikke deles</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>skrivebeskyttet</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>skrivebeskyttet medie</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Tilføj eksisterende sandkasseprofil</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Tilføj eksisterende profil</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Filen kopieres uændret til appens profilmappe. Originalen forbliver, som den er.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Valgt fil</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Kontrollér</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Kontrollerer …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Filen kan ikke bruges som profil.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Det er muligt at tilføje – bemærk advarslerne.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Alt er i orden.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Der findes allerede en profil »{name}«. Angiv et andet navn.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Med {size} er filen alt for stor til en .wsb-fil.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Filen kan ikke læses: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Profilen kunne ikke oprettes: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Windows Sandbox-konfiguration (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Windows Sandbox kører</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Windows Sandbox kører videre i baggrunden – vinduet er lukket</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Når du lukker vinduet, stopper sandkassen ikke – den kører videre i baggrunden og bruger hukommelse. Vælg »Stop« for at stoppe den.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Stop sandkasse</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Windows Sandbox stoppes. Alle programmer og ændringer i sandkassen går tabt.
+
+Den delte mappe på denne computer bevares.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Windows Sandbox »{name}« stoppes. Alle programmer og ændringer i sandkassen går tabt.
+
+Delte mapper på denne computer bevares.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Detaljer:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Start sandkasse</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Profilen »{name}« kan ikke læses: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>Sandkassen »{name}« kan ikke starte sådan:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Bemærkninger til sandkassen »{name}«:
+
+• {list}
+
+Start alligevel?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Start alligevel</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Slet sandkasseprofil</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Profilen »{name}« slettes:
+
+{path}
+
+Dette kan ikke fortrydes.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Profilen »{name}« kunne ikke slettes: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Overfør en VM fra VirtualBox eller VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>Diskene konverteres til dynamisk voksende VHDX-filer. Kildefilerne læses kun og ændres aldrig. Bagefter åbnes »Ny VM« med de overførte værdier.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Læser kilde: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Kilde</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Valgt fil</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Detaljer om kilden</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Ny VM</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Navn (bestemmer også navnene på VHDX-filerne)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Navn på den nye VM</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Destinationsmappe til VHDX-filerne</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Destinationsmappe</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Generation 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Generation 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Kontrollér igen</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Kontroller før start</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Installer QEMU (indeholder qemu-img) med winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Installer QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Åbn downloadside</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Vælg qemu-img-sti …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Konvertering</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Status for konvertering</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Konvertér og opret VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Forslag: generation {generation} ({firmware} i kilden).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>Kildens firmware er ukendt – vælg selv. En forkert generation er den hyppigste årsag til, at VM’en ikke starter.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Kontrollerer …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>Overførslen er ikke mulig sådan – ret fejlene.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Overførsel mulig – bemærk advarslerne.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Alt er klar.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>»{file}« kunne ikke læses: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Kilde: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Kilde: {kind} (»{file}«)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>OVA-arkiv</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>OVF-eksport</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>enkelt disk</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Hukommelse: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Processorer: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Firmware: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Gæsteoperativsystem: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Gæsteoperativsystem: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>ukendt</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>andet</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Disk {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Disk {number} (start): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, størrelse {capacity}, {used} brugt</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, størrelse {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, {used} brugt</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Angiv et navn.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>Navnet er for langt (højst {max} tegn).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>Navnet bestemmer filnavnene og må ikke indeholde nogen af disse tegn: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Kontrollerne kunne ikke udføres: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Installer QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>qemu-img er en del af QEMU (gratis software, GPL-2-licens). QEMU installeres nu med winget:
+
+{command}
+
+Der åbnes et konsolvindue. Accepter vilkårene der, hvis du bliver spurgt; installationsprogrammet beder om administratorrettigheder.
+
+Vælg derefter »Kontrollér igen« her.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Vælg qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programmer (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Vælg destinationsmappen til VHDX-filerne</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Starter konvertering …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Disk {index} af {count}: {name} – {percent} %</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>Konverteringen blev annulleret. Ufuldstændige destinationsfiler blev slettet; kilden er uændret.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Oprettede destinationsfiler blev slettet; kilden er uændret.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>Konverteringen mislykkedes: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Annullerer …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Annuller konvertering</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>Konverteringen kører stadig. Vil du annullere den? Ufuldstændige destinationsfiler slettes, kilden forbliver uændret.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Importér Hyper-V-eksport</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Importerer en VM, der blev gemt med »Eksportér« i Hyper-V-styring eller med Export-VM. Hyper-V kontrollerer først (Compare-VM), om VM’en kan køre på denne computer.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Eksport</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Valgt mappe</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>Mappen indeholder flere eksporterede VM’er – vælg en:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Eksporteret VM</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Importtype</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Kopiér med nyt id (anbefales)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>Filerne kopieres til Hyper-V’s standardmapper, og VM’en får et nyt id. Eksporten forbliver uændret og kan importeres igen.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Registrer på stedet</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Intet kopieres: VM’en bruger filerne direkte i eksportmappen og beholder sit id. Hurtigt og uden ekstra plads, men mappen må ikke flyttes eller slettes bagefter.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Navn og netværk</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>VM-navn</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Navnet fra eksporten findes allerede her – vælg et andet navn (der foreslås et ledigt).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Netværkskort</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Kontrol (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Importerer VM – det kan tage et par minutter, luk ikke vinduet.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Import i gang</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Importér</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Vælg mappen med Hyper-V-eksporten (indeholder »Virtual Machines«)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Vælg en VM fra VirtualBox eller VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Intet netværk (fjern netværkskort)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Uændret: »{switch}«</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Uændret: ikke tilsluttet</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Tilslut til »{switch}«</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – tilsluttet »{switch}« i eksporten, som ikke findes her</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – tilsluttet »{switch}«</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – ikke tilsluttet</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Konfiguration: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Diske: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>VM’en bruger filerne direkte i »{folder}«.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>Der blev ikke fundet nogen eksporteret VM i »{folder}« (mappen »Virtual Machines« med en .vmcx-fil).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Vælg den mappe, som »Eksportér« i Hyper-V-styring eller Export-VM har oprettet.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Der er allerede registreret en VM med samme id på denne vært. Vælg »Kopiér med nyt id«.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Hvis der allerede er registreret en VM med samme id, skal du vælge »Kopiér med nyt id«.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>»{file}«: VM »{name}«, generation {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Der findes allerede en VM »{name}«. Angiv et andet navn.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>»{original}« er allerede i brug – VM’en importeres som »{name}«.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>Switchen »{switch}« findes ikke her – netværkskortet fjernes (»Intet netværk«).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>»{adapter}«: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>VM’en har intet netværkskort.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Alle switches findes.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Hyper-V melder</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (meddelelse {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Diskplads</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>Ledigt på destinationen: {free}, eksportens diske fylder {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>Ledigt: {free}, der kopieres {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Destinationsmappe</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>»{folder}« findes allerede og er ikke tom.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Vælg et andet navn til VM’en.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>VM’en kører direkte fra »{folder}« og beholder sit id. Hyper-V skriver fortsat derhen (f.eks. kontrolpunkter).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Flyt eller slet ikke mappen bagefter. Vælg »Kopiér med nyt id« for at få en uafhængig kopi.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Opret systembillede</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Opretter med Sysinternals Disk2vhd en VHDX-kopi af det kørende Windows, som senere kan bruges som harddisk til en Hyper-V-VM. Kun afbildningsprocessen kører med administratorrettigheder (UAC-prompt).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Destination</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Destinationsmappe</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Filnavn</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Kontrollér igen</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Kontroller før start</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Kontroller</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Installer Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Installer Sysinternals Suite fra Microsoft med winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Åbn downloadside</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Vælg Disk2vhd-sti …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Vælg i Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Kopiér sti</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Vælg</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Vælg ikke</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Status</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Statussen er et skøn baseret på filstørrelsen. Disk2vhd viser den nøjagtige status i sit eget vindue.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Resultat</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Opret VM fra dette billede</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Åbner »Ny VM«: generation 2, denne VHDX, TPM til, intet netværk</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Vælg VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Luk Disk2vhd, og slet den ufuldstændige fil</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Læs dette før start:
+
+• Billedet indeholder ALLE data på denne computer – dokumenter, gemte adgangskoder, certifikater – ukrypteret. Beskyt VHDX-filen tilsvarende, og giv den ikke videre.
+
+• På en arbejdscomputer skal en sådan kopi muligvis aftales med din arbejdsgiver.
+
+• En VM fra dette billede har samme computernavn og samme domænemedlemskab som denne computer. Den må derfor ikke tilsluttes samme netværk som denne computer – appen opretter den uden netværk.
+
+• Åbn ikke VHDX-filen på denne computer, før VM’en starter første gang (et dobbeltklik tilslutter den og kan ændre startkonfigurationen).
+
+Derefter vises en UAC-prompt til afbildningsprocessen, og Disk2vhd åbnes.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Forstået – start</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Mindst én kontrol mislykkedes – »Start« er deaktiveret.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Alle nødvendige kontroller er bestået.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>I Disk2vhd: Vælg »Use Vhdx« og »Use Volume Shadow Copy«, angiv »{path}« som »VHD File name« (knappen »Kopiér sti«), vælg kun diskenhederne til venstre, og vælg derefter »Create«.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Kontrollerne kunne ikke udføres: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Vælg destinationsmappe til systembilledet</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Installer Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Disk2vhd er en del af »Sysinternals Suite« fra Microsoft. Det installeres nu med winget:
+
+{command}
+
+Der åbnes et konsolvindue. Accepter kildeaftalerne der, hvis du bliver spurgt. Licensvilkårene for Disk2vhd vises, når Disk2vhd startes første gang.
+
+Vælg derefter »Kontrollér igen« her.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Vælg Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programmer (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>UAC-prompten blev ikke bekræftet – intet blev startet.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Venter på UAC-prompten og Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Annullerer …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Venter på UAC-prompten …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Kontrollerer Disk2vhd-signaturen …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Disk2vhd er åben – foretag indstillingerne der, og vælg »Create«.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Disk2vhd skriver billedet …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>{written} af ca. {expected} skrevet (ca. {percent} %)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Afbildningsprocessen mislykkedes.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Der blev ikke oprettet noget billede.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Annulleret.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Disk2vhd er færdig. Billedet ligger i »{path}« ({size}). Det er fuldstændigt, hvis Disk2vhd sidst meldte »Completed«.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Disk2vhd blev lukket, men der findes ingen fil i »{path}«. Blev der angivet en anden sti i Disk2vhd, eller blev det annulleret der? Du kan angive en anden VHDX med »Vælg VHDX …«.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Annuller billede</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Disk2vhd lukkes, og den ufuldstændige billedfil slettes.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Vælg billede (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Virtuelle harddiske (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Billedet kunne ikke føjes til listen: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>Billedet oprettes stadig. Vent, til Disk2vhd er færdig, eller vælg først »Annuller«.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>winget kunne ikke startes.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Tilføj billede</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>Billedet »{name}« er allerede på listen. Posten er nu valgt.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Find billede</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Find billedet »{name}«</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Filen »{path}« er allerede på listen som en anden post. Intet blev ændret.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Posten kunne ikke ændres: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Fjern post</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Posten kunne ikke fjernes: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Slet billede</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Det kunne ikke kontrolleres, om en VM bruger billedet. Derfor blev intet slettet.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>Billedet »{name}« kan ikke slettes, fordi VM’en »{vm}« bruger det som harddisk. Løsning: Slet først VM’en, eller giv den en anden harddisk.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Denne fil slettes permanent (flyttes ikke til Papirkurv):
+
+{path}
+Størrelse: {size}
+
+Dette kan ikke fortrydes.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>ukendt</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Filen »{path}« kunne ikke slettes: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Ny virtuel maskine</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

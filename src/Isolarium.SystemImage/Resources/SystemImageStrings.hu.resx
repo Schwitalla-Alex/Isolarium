@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(nincs címke)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Partíció nélküli virtuális meghajtó (pl. felhőtárhely) – ne jelölje be.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows-meghajtó – jelölje be.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>Másik lemezen van – ne jelölje be.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI rendszerpartíció – jelölje be, különben a virtuális gép nem indul el.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows helyreállítási környezet (WinRE) – jelölje be.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Egyéb partíció (pl. gyártói helyreállítás) – a virtuális géphez nem kell, ne jelölje be.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd elérhető</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>A Disk2vhd (Sysinternals) nem található.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Telepítse a Sysinternals Suite csomagot a „Disk2vhd telepítése (winget)” gombbal, vagy töltse le a Disk2vhd programot a „Letöltési oldal megnyitása” gombbal, és adja meg a „Disk2vhd elérési útja …” gombbal.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Disk2vhd aláírása</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Csak megbízható forrásból (winget vagy learn.microsoft.com) származó Disk2vhd programot használjon, és töltse le újra a fájlt.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Rendszergazdai jogosultság</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Az alkalmazás már rendszergazdai jogosultsággal fut.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>Csak a lemezképkészítő folyamat indul rendszergazdai jogosultsággal – ehhez megjelenik egy UAC-megerősítés.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Az Ön fiókja nem rendszergazdai fiók. Az UAC-megerősítés egy rendszergazda nevét és jelszavát kéri.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Kötetek a lemezképhez</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>A Windows-meghajtó nem található.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Nem található EFI rendszerpartíció. Egy 2. generációs virtuális gép valószínűleg nem tud elindulni a lemezképről.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Jelöljön be {include, plural, one {# kötetet} other {# kötetet}}{exclude, plural, =0 {} one {, a másikat ne} other {, a többi # kötetet ne}} – lásd a listát. A Disk2vhd maga kérdez rá a kiválasztásra.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker – meghajtó: {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Kapcsolja ki a BitLocker titkosítást, és várjon, amíg a meghajtó visszafejtése teljesen befejeződik. A Disk2vhd nem támogatja a BitLocker titkosítást.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Kikapcsolva.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>A BitLocker be van kapcsolva.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>A BitLocker fel van függesztve – de az adatok továbbra is titkosítva vannak.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>A meghajtó titkosítása folyamatban van.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>A meghajtó visszafejtése folyamatban van.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Várjon, amíg a visszafejtés befejeződik.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>A BitLocker állapota nem állapítható meg.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Ellenőrizze saját maga (Vezérlőpult › BitLocker-meghajtótitkosítás).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Célmappa</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Válasszon célmappát.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Adjon meg teljes elérési utat (pl. E:\Lemezképek).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>A cél egy csatlakoztatott hálózati meghajtó. A lemezképkészítő folyamat rendszergazdai jogosultsággal fut, és nem látja ezt a meghajtóbetűjelet.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Adja meg helyette az UNC-elérési utat (\\Kiszolgáló\Megosztás\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Ez a mappa nem létezik.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Fájlnév</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Adjon meg egy fájlnevet.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>A fájlnév érvénytelen karaktereket tartalmaz.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>A fájlnévnek „.vhdx” végződésűnek kell lennie.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Ez a fájl már létezik.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Válasszon másik nevet.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Cél külön meghajtón</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>A lemezkép a másolt meghajtóra kerülne: {drive}.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>Jobb, ha másik meghajtót használ, pl. egy külső merevlemezt.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>A cél nem ezen a meghajtón van: {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>A cél fájlrendszere</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>Az exFAT tud nagy fájlokat tárolni, de nincs naplózása – a fájl könnyebben megsérül, ha a folyamat megszakad.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Lehetőleg NTFS-meghajtót használjon.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>Fájlrendszer: {fileSystem} – csak legfeljebb 4 GB-os fájlokat enged.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Használjon NTFS-meghajtót.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Hálózati megosztás – a fájlrendszer nem ellenőrizhető.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Ismeretlen fájlrendszer: „{fileSystem}”.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Szabad hely a célhelyen</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Szabad a célhelyen: {free}; szükséges: {used} foglalt, tartalékkal kb. {required}.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Válasszon több szabad hellyel rendelkező célhelyet.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Szabad: {free}; szükséges: {used} foglalt, tartalékkal kb. {required}.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>A fájl nem létezik.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>A fájl üres vagy csak egy hivatkozás (alkalmazás-alias), ezért nem ellenőrizhető. Adja meg a tényleges programfájl elérési útját.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>A fájl nem rendelkezik érvényes aláírással ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Az aláíró tanúsítvány nem olvasható: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>A fájl alá van írva, de nem a Microsoft írta alá (aláíró: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Érvényes aláírás – aláíró: {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>nincs aláírás</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>a fájl az aláírás után módosult</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>a főtanúsítvány nem megbízható</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>a tanúsítvány lejárt</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>a tanúsítványt visszavonták</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>az aláíró kifejezetten nem megbízható</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>kód: {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>A Disk2vhd nem nyitható meg: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>A Disk2vhd nem lett elindítva, mert a programfájlt nem a Microsoft írta alá érvényesen. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>A Disk2vhd nem indítható el: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Megszakítva. A befejezetlen fájl törölve.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Megszakítva.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>A segédfolyamat váratlanul leállt (kilépési kód: {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>A megszakítás nem kérhető.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>A lemezképkészítő folyamat nem indítható el rendszergazdai jogosultsággal.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>A fájl nem található</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>A hálózati elérési út nem érhető el: {location}</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>A meghajtó nincs csatlakoztatva: {location}</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>A folyamat nem indult el.</value>
+  </data>
+</root>

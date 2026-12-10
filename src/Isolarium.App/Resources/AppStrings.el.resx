@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Όπως το σύστημα ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>Γλώσσα περιβάλλοντος εργασίας</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>Οι γλώσσες εκτός από τα Γερμανικά και τα Αγγλικά έχουν μεταφραστεί αυτόματα. Βρήκατε κάποιο λάθος; Αναφορά σφάλματος μετάφρασης …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Πίσω</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Βοήθεια</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>Πληροφορίες για το Isolarium, αναφορά σφάλματος μετάφρασης, υποστήριξη του Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Πληροφορίες για το Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Αναφορά σφάλματος μετάφρασης</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Υποστήριξη του Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Πληροφορίες για το Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>Ρυθμίστε και χρησιμοποιήστε εύκολα το Hyper-V και το Windows Sandbox.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Προγραμματιστής:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Λειτουργίες:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Εικονικές μηχανές Hyper-V, Windows Sandbox, είδωλα συστήματος, εισαγωγή/μεταφορά</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Αρχιτεκτονική:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Δημιουργήθηκε ώστε το Hyper-V να μπορεί να χρησιμοποιηθεί χωρίς γνώσεις PowerShell – με εικονικές μηχανές, σημεία ελέγχου, εικονικούς μεταγωγείς, προφίλ του Windows Sandbox, είδωλα συστήματος με το Disk2vhd και μεταφορά εικονικών μηχανών από το VirtualBox και το VMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Άδεια χρήσης:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>Με άδεια χρήσης</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Πηγαίος κώδικας:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Επικοινωνία / σχόλια:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Υποστήριξη του Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Το Isolarium είναι ένα δωρεάν έργο ανοιχτού κώδικα με άδεια Apache License 2.0. Το λογισμικό παραμένει δωρεάν – χωρίς διαφημίσεις, χωρίς συνδρομή και χωρίς λειτουργίες που ξεκλειδώνονται μόνο μετά από δωρεά.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Αν το Isolarium σάς βοηθά στην εργασία με το Hyper-V και το Windows Sandbox, θα εκτιμούσα μια εθελοντική συνεισφορά. Βοηθά στην ανάπτυξη και τη συντήρηση του προγράμματος.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Επιλέξτε πώς θέλετε να υποστηρίξετε. Για μια υπηρεσία πληρωμών όπως το PayPal, η σελίδα της ανοίγει στο πρόγραμμα περιήγησής σας· το ίδιο το Isolarium δεν επεξεργάζεται δεδομένα πληρωμών.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Τρόπος πληρωμής</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Και με κάρτα, χωρίς λογαριασμό PayPal</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Εφάπαξ ή μηνιαία</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Τραπεζική μεταφορά</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Εμφάνιση τραπεζικών στοιχείων (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Κάρτα / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Ανοίγει τη σελίδα του παρόχου πληρωμών</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Συνέχεια</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης. Μπορείτε να αντιγράψετε τη διεύθυνση:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Καταχωρήστε αυτά τα στοιχεία στη φόρμα μεταφοράς της τράπεζάς σας. Εντός της ζώνης SEPA δεν απαιτείται BIC.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Δικαιούχος λογαριασμού</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Αιτιολογία πληρωμής</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Το Isolarium δεν είναι εγγεγραμμένος φιλανθρωπικός οργανισμός, επομένως δεν μπορώ να εκδώσω απόδειξη δωρεάς.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Αντιγραφή στο Πρόχειρο: {label}</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Αντιγράφηκε ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>Η αντιγραφή δεν ήταν δυνατή. Επιλέξτε το κείμενο και αντιγράψτε το μόνοι σας.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Γενικό κουμπί όπως το «Νέο»: ανοίγει ένα μενού με τις επιλογές «Πληροφορίες για το Isolarium», «Αναφορά σφάλματος μετάφρασης» και «Υποστήριξη του Isolarium»</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Αντιγραφή</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · Διαχειριστής</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Διαχειριστής Hyper-V</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · χωρίς δικαιώματα Hyper-V</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Άνοιγμα παραθύρου</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Διακοπή</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>Διακοπή του sandbox – όλο το περιεχόμενό του απορρίπτεται</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – Λείπει δικαίωμα</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Δεν υπάρχει δικαίωμα για το Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>Για να εμφανίζει και να ελέγχει εικονικές μηχανές, το Isolarium χρειάζεται &lt;b&gt;δικαιώματα διαχειριστή&lt;/b&gt; ή ο λογαριασμός χρήστη σας πρέπει να είναι μέλος της ομάδας &lt;b&gt;«Διαχειριστές Hyper-V»&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Μπορείτε τώρα να επανεκκινήσετε την εφαρμογή ως διαχειριστής. Τα Windows θα ζητήσουν τότε τη συγκατάθεσή σας.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Συμβουλή: Αν μόλις προστεθήκατε στην ομάδα «Διαχειριστές Hyper-V», αποσυνδεθείτε από τα Windows και συνδεθείτε ξανά – η συμμετοχή ισχύει μόνο τότε.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Επανεκκίνηση ως διαχειριστής</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Συνέχεια παρ’ όλα αυτά</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Έξοδος</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Απόρριψη</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Εμφάνιση λεπτομερειών</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Απόκρυψη λεπτομερειών</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Αντιγραφή του μηνύματος και των λεπτομερειών στο Πρόχειρο</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Αντιγράφηκε στο Πρόχειρο.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>Το Πρόχειρο χρησιμοποιείται – δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Πληροφορίες</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Προειδοποίηση</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Σφάλμα</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Ενέργεια: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Παρουσιάστηκε ένα μη αναμενόμενο σφάλμα:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Άγνωστο σφάλμα</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η καταγραφή του σφάλματος.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>Οι τεχνικές λεπτομέρειες βρίσκονται στο αρχείο καταγραφής:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Γι’ αυτό η εφαρμογή πρέπει να κλείσει. Εκκινήστε την ξανά.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>Ο φάκελος «{path}» δεν υπάρχει. Επιλέξτε τον ξανά.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>Ο επιλεγμένος φάκελος «{name}» μόλις μετονομάστηκε και δεν μπορεί να αναγνωριστεί με βεβαιότητα. Κάντε ξανά κλικ στον φάκελο και επιλέξτε «Επιλογή φακέλου».</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση του φακέλου «{path}»: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Αναζήτηση …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Επισκόπηση</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Ενημερώθηκε στις {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Κατάσταση</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Γενιά</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Επεξεργαστές</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Μνήμη</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Εκχωρημένη</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Χρόνος λειτουργίας</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Διαμόρφωση</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Θέση</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Κοινόχρηστοι φάκελοι</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Συσκευές</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Εντολή σύνδεσης</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Αρχείο</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Αρχείο προφίλ</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Μέγεθος</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>Στη λίστα από</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Χρησιμοποιείται από</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Διαδρομή</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Διαδρομή ειδώλου</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>Η λίστα θυμάται μόνο τη διαδρομή. Η «Κατάργηση καταχώρησης» αφήνει το αρχείο ανέγγιχτο· η «Διαγραφή» στη γραμμή εργαλείων διαγράφει το αρχείο (ζητά πρώτα επιβεβαίωση).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} (χρήση {usage})</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Έκδοση {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Δυναμική: {min} – {max} (εκκίνηση {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Στατική: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent}%</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>Γενιά {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Είδωλο</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση του προφίλ: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>Μη αναγνώσιμο προφίλ</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Έτοιμο</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Σε λειτουργία</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Σε λειτουργία (κλειστό παράθυρο)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Κανένας – το sandbox δεν βλέπει κανένα αρχείο αυτού του υπολογιστή.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {ανάγνωση και εγγραφή} other {μόνο για ανάγνωση}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>ενεργό</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>ανενεργό</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Πρόχειρο</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Εκτυπωτής</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Μικρόφωνο</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Κάμερα</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Κάρτα γραφικών (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>καμία</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Έλεγχος …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Σκληρός δίσκος της εικονικής μηχανής «{vm}»</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>δεν χρησιμοποιείται από καμία εικονική μηχανή</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>Το είδωλο ελέγχεται ακόμα.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>Το αρχείο δεν βρέθηκε. Αντιστοιχίστε το ξανά με την «Εύρεση …» στη γραμμή ή καταργήστε την καταχώρηση.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – συνδέστε πρώτα τη μονάδα δίσκου.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Εύρεση ειδώλου {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Κατάργηση καταχώρησης {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Εύρεση … – εκ νέου αντιστοίχιση του αρχείου που μετακινήθηκε</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Κατάργηση καταχώρησης – μόνο από τη λίστα, δεν διαγράφεται κανένα αρχείο</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Τυπικό</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Παραγωγής</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Σημείο ελέγχου {name}, δημιουργήθηκε {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Σημείο ελέγχου {name}, δημιουργήθηκε {time}, η τρέχουσα κατάσταση της εικονικής μηχανής βασίζεται σε αυτό</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Νέο</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Δημιουργία νέας εικονικής μηχανής, sandbox ή ειδώλου συστήματος</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Γενικό κουμπί: ανοίγει ένα μενού με τα υπομενού «Εικονική μηχανή», «Sandbox» και «Είδωλο συστήματος»</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>Εικονική _μηχανή</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Εικονική μηχανή</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_Δημιουργία από την αρχή …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Δημιουργία νέας εικονικής μηχανής</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>_Εισαγωγή εξαγωγής Hyper-V …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Εισαγωγή εξαγωγής Hyper-V</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Μεταφορά από _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Μεταφορά εικονικής μηχανής από VirtualBox ή VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>_Νέο προφίλ …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Νέο προφίλ sandbox</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>Προσθήκη _υπάρχοντος προφίλ (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Προσθήκη υπάρχοντος προφίλ sandbox</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>_Είδωλο συστήματος</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Είδωλο συστήματος</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Δημιουργία νέου ειδώλου συστήματος</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>Προσθήκη _υπάρχοντος ειδώλου …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Προσθήκη υπάρχοντος ειδώλου</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Έναρξη</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Τερματισμός</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>Κανονικός τερματισμός λειτουργίας του λειτουργικού συστήματος επισκέπτη (μόνο για εικονικές μηχανές· απαιτεί υπηρεσίες ενοποίησης στον επισκέπτη)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Απενεργοποίηση</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Παύση</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>Παύση της εικονικής μηχανής (μόνο για εικονικές μηχανές)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Συνέχεια</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>Συνέχιση της εικονικής μηχανής σε παύση (μόνο για εικονικές μηχανές)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Σύνδεση</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Επεξεργασία</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Επεξεργασία προφίλ sandbox</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>VM από είδωλο</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Ανανέωση</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>Περισσότερες ενέργειες</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>Επαναφόρτωση της λίστας (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Φίλτρο</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Εμφάνιση:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Όλα</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Sandbox</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Είδωλα</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Τύπος</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Όνομα</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Κατάσταση</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Γεν.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Μνήμη</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>Φόρτος CPU</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Χρόνος λειτουργίας</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Σύνδεση με το Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Δεν υπάρχουν ακόμα καταχωρήσεις</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Χρησιμοποιήστε το «+ Νέο» για να δημιουργήσετε μια εικονική μηχανή, ένα sandbox ή ένα είδωλο συστήματος.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>Επιλέξτε μια καταχώρηση στα αριστερά για να δείτε τις λεπτομέρειές της.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Σημεία ελέγχου</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Δημιουργία</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Δημιουργία σημείου ελέγχου της τρέχουσας κατάστασης</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Εφαρμογή</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>Επαναφορά της εικονικής μηχανής στο επιλεγμένο σημείο ελέγχου</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>Διαγραφή του επιλεγμένου σημείου ελέγχου</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ Η τρέχουσα κατάσταση της εικονικής μηχανής βασίζεται σε αυτό</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Αυτή η εικονική μηχανή δεν έχει ακόμα σημεία ελέγχου.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>Εκκίνηση της εικονικής μηχανής</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση του προφίλ – αποθηκεύστε το ξανά με την «Επεξεργασία» ή διαγράψτε το.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>Το Windows Sandbox δεν είναι εγκατεστημένο σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Εκκίνηση sandbox με αυτό το προφίλ (με προηγούμενο έλεγχο)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Ένα είδωλο δεν μπορεί να εκκινηθεί – χρησιμοποιήστε το «VM από είδωλο» για να δημιουργήσετε μια εικονική μηχανή.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Επιλέξτε πρώτα μια καταχώρηση</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>Διακοπή του sandbox – όλο το περιεχόμενό του απορρίπτεται</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>Άμεση απενεργοποίηση της εικονικής μηχανής (σαν να τραβάτε το καλώδιο ρεύματος)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Δεν εκτελείται αυτή τη στιγμή κανένα sandbox με αυτό το προφίλ.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Δεν είναι δυνατό για είδωλα</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>Το παράθυρο του sandbox είναι ήδη ανοιχτό.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>Νέο άνοιγμα του παραθύρου του sandbox</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>Άνοιγμα της κονσόλας της εικονικής μηχανής (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>Το προφίλ χρησιμοποιείται – διακόψτε πρώτα το sandbox.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Διαγραφή προφίλ sandbox</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Διαγραφή αρχείου ειδώλου (με επιβεβαίωση)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Διαγραφή εικονικής μηχανής</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Δημιουργία νέας εικονικής μηχανής με αυτό το είδωλο ως σκληρό δίσκο</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Εκκίνηση …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Τερματισμός λειτουργίας …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Διακοπή …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Απενεργοποίηση …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Παύση …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Συνέχιση …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Άνοιγμα παραθύρου …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Έλεγχος και εκκίνηση …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Διαγραφή …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Απενεργοποίηση εικονικής μηχανής</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Θέλετε πράγματι να απενεργοποιήσετε την εικονική μηχανή «{name}»;
+
+Αυτό είναι σαν να τραβάτε το καλώδιο ρεύματος: τα μη αποθηκευμένα δεδομένα στο λειτουργικό σύστημα επισκέπτη θα χαθούν.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>Οι σκληροί δίσκοι δεν διαγράφηκαν πλήρως</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>Η εικονική μηχανή «{name}» διαγράφηκε, αλλά δεν ήταν δυνατή η κατάργηση αυτών των αρχείων:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Δημιουργία σημείου ελέγχου</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Όνομα του νέου σημείου ελέγχου για την «{name}»:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Εφαρμογή σημείου ελέγχου</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Θέλετε να επαναφέρετε την εικονική μηχανή «{vm}» στο σημείο ελέγχου «{checkpoint}»;
+
+Όλες οι αλλαγές από το τελευταίο σημείο ελέγχου θα χαθούν. Δημιουργήστε πρώτα ένα νέο σημείο ελέγχου, αν θέλετε να διατηρήσετε την τρέχουσα κατάσταση.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Διαγραφή σημείου ελέγχου</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Θέλετε να διαγράψετε το σημείο ελέγχου «{checkpoint}»;
+
+Η τρέχουσα κατάσταση της εικονικής μηχανής διατηρείται, αλλά δεν θα μπορείτε πλέον να επιστρέψετε σε αυτό το σημείο ελέγχου. Τα θυγατρικά σημεία ελέγχου διατηρούνται.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Διαγραφή εικονικής μηχανής</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Θέλετε να διαγράψετε την εικονική μηχανή «{name}»;</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>Η διαμόρφωση της εικονικής μηχανής και τα σημεία ελέγχου της θα καταργηθούν από το Hyper-V. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>Η εικονική μηχανή εκτελείται ακόμα. Θα απενεργοποιηθεί αμέσως πριν από τη διαγραφή – τα μη αποθηκευμένα δεδομένα στο λειτουργικό σύστημα επισκέπτη θα χαθούν.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>Οριστική διαγραφή και των εικονικών σκληρών δίσκων</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>Η εικονική μηχανή δεν έχει εικονικούς σκληρούς δίσκους.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Αυτά τα αρχεία θα διαγραφούν οριστικά (δεν θα μετακινηθούν στον Κάδο Ανακύκλωσης):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Αυτά τα αρχεία διατηρούνται και μπορούν να χρησιμοποιηθούν ξανά αργότερα:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>Διαγραφή VM</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>Διαγραφή VM και δίσκων</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Νέα εικονική μηχανή</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Προεπιλογές Windows 11</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>Γενιά 2, ασφαλής εκκίνηση, εικονικό TPM, μνήμη 4 GB, 2 επεξεργαστές, σκληρός δίσκος 64 GB</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Γενικά</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Όνομα</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Θέση</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Προεπιλογή</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>Χρήση της προεπιλεγμένης θέσης του Hyper-V</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Γενιά</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>Γενιά 1 (BIOS, παλαιότερα συστήματα)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>Γενιά 2 (UEFI, συνιστάται)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Μνήμη και επεξεργαστής</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Μνήμη εκκίνησης (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Αυτός ο υπολογιστής έχει {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Επεξεργαστές</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Έως {max} (λογικοί επεξεργαστές).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Χρήση δυναμικής μνήμης</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Ελάχιστη (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Μέγιστη (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Σκληρός δίσκος</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Δημιουργία νέου εικονικού σκληρού δίσκου (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Μέγεθος (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>Το αρχείο μεγαλώνει δυναμικά και αρχικά καταλαμβάνει λίγο χώρο.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Χρήση υπάρχοντος εικονικού σκληρού δίσκου</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>Πρόσθετοι σκληροί δίσκοι (συνδέονται επίσης)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>Πρόσθετοι σκληροί δίσκοι</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Χωρίς σκληρό δίσκο (προσθήκη αργότερα)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Σημεία ελέγχου</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Αυτόματα σημεία ελέγχου</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>Το Hyper-V δημιουργεί τότε ένα σημείο ελέγχου σε κάθε εκκίνηση της εικονικής μηχανής. Απενεργοποιημένο από προεπιλογή – μπορείτε να δημιουργείτε δικά σας σημεία ελέγχου ανά πάσα στιγμή.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Δίκτυο και εγκατάσταση</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Δίκτυο</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Μέσο εγκατάστασης</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Εγκατάσταση από αρχείο ISO</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Χωρίς μέσο εγκατάστασης (ρύθμιση αργότερα)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Ασφάλεια</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Ασφαλής εκκίνηση</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>Πρότυπο «Microsoft Windows»</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>Πρότυπο «Microsoft UEFI Certificate Authority» (πολλά συστήματα Linux)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Ενεργοποίηση εικονικού TPM (απαιτείται για τα Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Απενεργοποιημένο από προεπιλογή – ενεργοποιήστε το μόνο όταν χρειάζεται.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>Δημιουργία VM</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>Δημιουργία εικονικής μηχανής …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Χωρίς δίκτυο (χωρίς προσαρμογέα δικτύου)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Μη συνδεδεμένο (προσαρμογέας δικτύου χωρίς μεταγωγέα)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Προεπιλεγμένη θέση του Hyper-V: το Hyper-V αποθηκεύει μόνο του τη διαμόρφωση· ο σκληρός δίσκος τοποθετείται στο «{folder}».</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>Το Hyper-V δημιουργεί σε αυτήν έναν υποφάκελο με το όνομα της εικονικής μηχανής.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Θα δημιουργηθεί ως: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Διορθώστε τις επισημασμένες καταχωρήσεις.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Οι τιμές προέρχονται από το «{source}». Το δίκτυο είναι σκόπιμα απενεργοποιημένο («Χωρίς δίκτυο»), ώστε η εικονική μηχανή να μην συνδεθεί κατά λάθος στο δίκτυο.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Οι τιμές προέρχονται από το «{source}». Το δίκτυο είναι σκόπιμα απενεργοποιημένο («Χωρίς δίκτυο»), ώστε η εικονική μηχανή να μην συνδεθεί κατά λάθος στο δίκτυο. Το λειτουργικό σύστημα επισκέπτη είναι άγνωστο: αν η εικονική μηχανή δεν ξεκινά, απενεργοποιήστε την ασφαλή εκκίνηση ή, για Linux, επιλέξτε το πρότυπο «Microsoft UEFI CA».</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>Επιλογή θέσης της εικονικής μηχανής</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Επιλογή υπάρχοντος εικονικού σκληρού δίσκου</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Εικονικοί σκληροί δίσκοι (*.vhdx;*.vhd)|*.vhdx;*.vhd|Όλα τα αρχεία (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>Επιλογή αρχείου ISO ως μέσου εγκατάστασης</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>Αρχεία ISO (*.iso)|*.iso|Όλα τα αρχεία (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Πληκτρολογήστε έναν ακέραιο αριθμό σε MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Πληκτρολογήστε έναν ακέραιο αριθμό.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Πληκτρολογήστε έναν ακέραιο αριθμό σε GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Αποθήκευση</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Προσθήκη</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Διαγραφή</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Επεξεργασία</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Νέο sandbox</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Επεξεργασία προφίλ sandbox «{name}»</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Ένα νέο, απομονωμένο περιβάλλον Windows. Όλο το περιεχόμενό του απορρίπτεται κατά τη διακοπή του.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>Όνομα _προφίλ</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Όνομα προφίλ</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>Το προφίλ αποθηκεύεται ως αρχείο .wsb και εμφανίζεται στην επισκόπηση. Μπορείτε επίσης να το εκκινήσετε με διπλό κλικ.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>Εκτελείται αυτή τη στιγμή ένα sandbox με αυτό το προφίλ. Οι αλλαγές ισχύουν στην επόμενη εκκίνηση· η μετονομασία είναι δυνατή μόνο μετά τη διακοπή του sandbox.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Προσθήκη φακέλου …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Προσθήκη μονάδας δίσκου …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Κοινόχρηστοι φάκελοι</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Ανάγνωση μονάδων δίσκου …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Χωρίς κοινόχρηστους φακέλους – το sandbox δεν βλέπει τότε κανένα αρχείο αυτού του υπολογιστή.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Πρόσβαση εγγραφής</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Πρόσβαση εγγραφής για {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Κατάργηση κοινόχρηστου φακέλου</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Κατάργηση κοινόχρηστου φακέλου {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · στην επιφάνεια εργασίας του sandbox: «{name}»</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Οι νέοι κοινόχρηστοι φάκελοι είναι πάντα μόνο για ανάγνωση. Ολόκληρες μονάδες δίσκου εμφανίζονται ως φάκελοι στην επιφάνεια εργασίας· οι μονάδες δικτύου αντιστοιχίζονται μέσω της διαδρομής διακομιστή τους.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Ρυθμίσεις</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Πρόσβαση στο Internet</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>Το sandbox μπορεί να έχει πρόσβαση στο Internet και στο δίκτυο. Αυτό δεν χρειάζεται για κοινόχρηστους φακέλους (συμπεριλαμβανομένων των μονάδων δικτύου).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Μνήμη (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Για προχωρημένους</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Αντιγραφή και επικόλληση μεταξύ αυτού του υπολογιστή και του sandbox. Προεπιλογή: ενεργό (όπως στα Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>Οι εκτυπωτές αυτού του υπολογιστή είναι διαθέσιμοι στο sandbox. Προεπιλογή: ανενεργό.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>Τα προγράμματα στο sandbox μπορούν να χρησιμοποιούν το μικρόφωνο. Προεπιλογή: ανενεργό.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>Τα προγράμματα στο sandbox μπορούν να χρησιμοποιούν την κάμερα. Προεπιλογή: ανενεργό.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>Το sandbox χρησιμοποιεί από κοινού την κάρτα γραφικών – ταχύτερα, αλλά με λιγότερη απομόνωση. Προεπιλογή: ανενεργό (απόδοση μέσω λογισμικού).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Εντολή μετά τη σύνδεση (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Εντολή μετά τη σύνδεση</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>Τα αρχεία πρέπει να βρίσκονται σε κοινόχρηστο φάκελο και να δίνονται με τη διαδρομή τους στο sandbox, π.χ. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Αν μείνει κενό: το «{name}» ανοίγει στην Εξερεύνηση αρχείων μετά τη σύνδεση.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Αν μείνει κενό: δεν συμβαίνει τίποτα ιδιαίτερο μετά τη σύνδεση.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Επανέλεγχος</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Αποτέλεσμα ελέγχου</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>Μπορείτε να αποθηκεύσετε το προφίλ, αλλά θα μπορείτε να το εκκινήσετε μόνο αφού διορθωθούν τα σφάλματα.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Αποθήκευση και έναρξη</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Εκκίνηση sandbox …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Έλεγχος ρυθμίσεων …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Όλα ελέγχθηκαν – έτοιμο για εκκίνηση.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# προειδοποίηση} other {# προειδοποιήσεις}} – η εκκίνηση είναι δυνατή.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# σφάλμα – διορθώστε το· μέχρι τότε η εκκίνηση αποκλείεται.} other {# σφάλματα – διορθώστε τα· μέχρι τότε η εκκίνηση αποκλείεται.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# σφάλμα} other {# σφάλματα}}, {warnings, plural, one {# προειδοποίηση} other {# προειδοποιήσεις}} – διορθώστε τα σφάλματα· μέχρι τότε η εκκίνηση αποκλείεται.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Υπάρχει ήδη προφίλ «{name}». Επιλέξτε άλλο όνομα.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>Δεν μπορείτε να μετονομάσετε το προφίλ όσο εκτελείται ένα sandbox με αυτό. Διακόψτε πρώτα το sandbox.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Πληκτρολογήστε πρώτα ένα έγκυρο όνομα προφίλ.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>Οι ρυθμίσεις ελέγχονται ακόμα.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Διορθώστε πρώτα τα σφάλματα στη λίστα ελέγχου. Μπορείτε πάντως να αποθηκεύσετε.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η φόρτωση του προφίλ «{name}».</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Αποθήκευση προφίλ</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αποθήκευση του προφίλ «{name}»: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>Μνήμη «{value}»: δεν είναι δυνατή, επειδή δεν είναι ακέραιος αριθμός. Λύση: πληκτρολογήστε έναν αριθμό σε MB, π.χ. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Κοινή χρήση φακέλου με το sandbox</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Εκτελείται ήδη ένα sandbox («{profile}») – διακόψτε το πρώτα.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Εκτελείται ήδη ένα sandbox (ξεκίνησε εκτός αυτής της εφαρμογής) – διακόψτε το πρώτα.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Σφάλμα: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Προειδοποίηση: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Φάκελος στο δίκτυο</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Φάκελος σε μονάδα δικτύου</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Φάκελος σε USB/αφαιρούμενη μονάδα</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Φάκελος</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>με πρόσβαση εγγραφής</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>μόνο για ανάγνωση</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, στο sandbox «{name}»</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, στο sandbox «{name}», με σφάλμα</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, στο sandbox «{name}», με προειδοποίηση</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Προσθήκη μονάδας δίσκου</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>Η μονάδα δίσκου εμφανίζεται στο sandbox ως φάκελος στην επιφάνεια εργασίας και αρχικά είναι μόνο για ανάγνωση.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Μονάδες δίσκου</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Μονάδα</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Τύπος</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Ετικέτα</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Μέγεθος</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Σημείωση</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>δεν είναι συνδεδεμένη ή ο διακομιστής δεν αποκρίνεται</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>δεν έχει τοποθετηθεί δίσκος ή μέσο</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>εικονική μονάδα δίσκου – πιθανώς δεν είναι δυνατή η κοινή χρήση</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>μόνο για ανάγνωση</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>με προστασία εγγραφής</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Προσθήκη υπάρχοντος προφίλ sandbox</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Προσθήκη υπάρχοντος προφίλ</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>Το αρχείο αντιγράφεται αμετάβλητο στον φάκελο προφίλ της εφαρμογής. Το πρωτότυπο παραμένει ως έχει.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Αρχείο</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Επιλεγμένο αρχείο</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Έλεγχος</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Έλεγχοι</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Έλεγχος …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>Το αρχείο δεν μπορεί να χρησιμοποιηθεί ως προφίλ.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>Η προσθήκη είναι δυνατή – λάβετε υπόψη τις προειδοποιήσεις.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Όλα είναι εντάξει.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Υπάρχει ήδη προφίλ «{name}». Πληκτρολογήστε άλλο όνομα.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>Με μέγεθος {size}, το αρχείο είναι υπερβολικά μεγάλο για αρχείο .wsb.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση του αρχείου: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η δημιουργία του προφίλ: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Διαμόρφωση Windows Sandbox (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>Το Windows Sandbox εκτελείται</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>Το Windows Sandbox συνεχίζει να εκτελείται στο παρασκήνιο – το παράθυρο έκλεισε</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Το κλείσιμο του παραθύρου δεν διακόπτει το sandbox – συνεχίζει να εκτελείται στο παρασκήνιο και χρησιμοποιεί μνήμη. Για να το διακόψετε, επιλέξτε «Διακοπή».</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Διακοπή sandbox</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>Το Windows Sandbox θα διακοπεί. Όλα τα προγράμματα και οι αλλαγές στο sandbox θα χαθούν.
+
+Ο κοινόχρηστος φάκελος σε αυτόν τον υπολογιστή διατηρείται.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>Το Windows Sandbox «{name}» θα διακοπεί. Όλα τα προγράμματα και οι αλλαγές στο sandbox θα χαθούν.
+
+Οι κοινόχρηστοι φάκελοι σε αυτόν τον υπολογιστή διατηρούνται.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Λεπτομέρειες:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Έναρξη sandbox</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>Δεν είναι δυνατή η ανάγνωση του προφίλ «{name}»: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>Το sandbox «{name}» δεν μπορεί να ξεκινήσει έτσι:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Σημειώσεις για το sandbox «{name}»:
+
+• {list}
+
+Εκκίνηση παρ’ όλα αυτά;</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Έναρξη παρ’ όλα αυτά</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Διαγραφή προφίλ sandbox</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>Το προφίλ «{name}» θα διαγραφεί:
+
+{path}
+
+Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η διαγραφή του προφίλ «{name}»: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Έλεγχοι</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Μεταφορά εικονικής μηχανής από VirtualBox ή VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>Οι δίσκοι μετατρέπονται σε δυναμικά επεκτεινόμενα αρχεία VHDX. Τα αρχεία προέλευσης μόνο διαβάζονται, δεν αλλάζουν ποτέ. Στη συνέχεια ανοίγει η «Νέα εικονική μηχανή» με τις τιμές που μεταφέρθηκαν.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Ανάγνωση προέλευσης: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Προέλευση</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Επιλεγμένο αρχείο</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Λεπτομέρειες προέλευσης</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Νέα εικονική μηχανή</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Όνομα (καθορίζει και τα ονόματα των αρχείων VHDX)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Όνομα της νέας εικονικής μηχανής</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Φάκελος προορισμού για τα αρχεία VHDX</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Φάκελος προορισμού</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>Γενιά 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>Γενιά 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Επανέλεγχος</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Έλεγχοι πριν από την έναρξη</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>Εγκατάσταση του QEMU (περιλαμβάνει το qemu-img) με το winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>Εγκατάσταση QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Άνοιγμα σελίδας λήψης</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>Επιλογή διαδρομής qemu-img …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Μετατροπή</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>Πρόοδος μετατροπής</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Μετατροπή και δημιουργία VM …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Προτείνεται: γενιά {generation} ({firmware} στην προέλευση).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>Το υλικολογισμικό της προέλευσης είναι άγνωστο – επιλέξτε. Η λάθος γενιά είναι η πιο συχνή αιτία για την οποία η εικονική μηχανή δεν ξεκινά.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Έλεγχος …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>Η μεταφορά δεν είναι δυνατή έτσι – διορθώστε τα σφάλματα.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Η μεταφορά είναι δυνατή – λάβετε υπόψη τις προειδοποιήσεις.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Όλα είναι έτοιμα.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ανάγνωση του «{file}»: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Προέλευση: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Προέλευση: {kind} («{file}»)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>Αρχείο OVA</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>Εξαγωγή OVF</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>μεμονωμένος δίσκος</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Μνήμη: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Επεξεργαστές: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Υλικολογισμικό: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Λειτουργικό σύστημα επισκέπτη: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Λειτουργικό σύστημα επισκέπτη: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>άγνωστο</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>άλλο</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>Δίσκος {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>Δίσκος {number} (εκκίνηση): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, μέγεθος {capacity}, σε χρήση {used}</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, μέγεθος {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, σε χρήση {used}</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Πληκτρολογήστε ένα όνομα.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>Το όνομα είναι πολύ μεγάλο (έως {max} χαρακτήρες).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>Το όνομα καθορίζει τα ονόματα αρχείων και δεν πρέπει να περιέχει κανέναν από αυτούς τους χαρακτήρες: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκτέλεση των ελέγχων: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>Εγκατάσταση QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>Το qemu-img είναι μέρος του QEMU (ελεύθερο λογισμικό, άδεια GPL-2). Το QEMU θα εγκατασταθεί τώρα με το winget:
+
+{command}
+
+Ανοίγει ένα παράθυρο κονσόλας. Αν σας ζητηθεί, αποδεχτείτε εκεί τους όρους· το πρόγραμμα εγκατάστασης ζητά δικαιώματα διαχειριστή.
+
+Στη συνέχεια επιλέξτε εδώ «Επανέλεγχος».</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>Επιλογή qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Προγράμματα (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Επιλογή φακέλου προορισμού για τα αρχεία VHDX</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Έναρξη μετατροπής …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>Δίσκος {index} από {count}: {name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>Η μετατροπή ακυρώθηκε. Τα ημιτελή αρχεία προορισμού διαγράφηκαν· η προέλευση δεν άλλαξε.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} Τα αρχεία προορισμού που δημιουργήθηκαν διαγράφηκαν· η προέλευση δεν άλλαξε.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>Η μετατροπή απέτυχε: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Ακύρωση …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Ακύρωση μετατροπής</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>Η μετατροπή εκτελείται ακόμα. Να ακυρωθεί; Τα ημιτελή αρχεία προορισμού θα διαγραφούν, η προέλευση παραμένει αμετάβλητη.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Εισαγωγή εξαγωγής Hyper-V</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Εισάγει μια εικονική μηχανή που αποθηκεύτηκε με την «Εξαγωγή» στη Διαχείριση Hyper-V ή με το Export-VM. Το Hyper-V ελέγχει πρώτα (Compare-VM) αν η εικονική μηχανή μπορεί να εκτελεστεί σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Εξαγωγή</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Επιλεγμένος φάκελος</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>Ο φάκελος περιέχει πολλές εικονικές μηχανές που έχουν εξαχθεί – επιλέξτε μία:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Εικονική μηχανή που έχει εξαχθεί</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Τύπος εισαγωγής</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Αντιγραφή με νέο αναγνωριστικό (συνιστάται)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>Τα αρχεία αντιγράφονται στους προεπιλεγμένους φακέλους του Hyper-V και η εικονική μηχανή λαμβάνει νέο αναγνωριστικό. Η εξαγωγή παραμένει αμετάβλητη και μπορεί να εισαχθεί ξανά.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Καταχώρηση στη θέση της</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Δεν αντιγράφεται τίποτα: η εικονική μηχανή χρησιμοποιεί τα αρχεία απευθείας στον φάκελο εξαγωγής και διατηρεί το αναγνωριστικό της. Γρήγορο και χωρίς επιπλέον χώρο, αλλά ο φάκελος δεν πρέπει στη συνέχεια να μετακινηθεί ή να διαγραφεί.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Όνομα και δίκτυο</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>Όνομα εικονικής μηχανής</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Το όνομα από την εξαγωγή υπάρχει ήδη εδώ – επιλέξτε άλλο όνομα (προτείνεται ένα ελεύθερο).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Προσαρμογείς δικτύου</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Έλεγχος (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Εισαγωγή εικονικής μηχανής – αυτό μπορεί να διαρκέσει μερικά λεπτά, μην κλείσετε το παράθυρο.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Εισαγωγή σε εξέλιξη</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Εισαγωγή</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Επιλογή του φακέλου της εξαγωγής Hyper-V (περιέχει το «Virtual Machines»)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Επιλογή εικονικής μηχανής από VirtualBox ή VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Χωρίς δίκτυο (κατάργηση προσαρμογέα δικτύου)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Αμετάβλητο: «{switch}»</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Αμετάβλητο: μη συνδεδεμένος</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Σύνδεση με «{switch}»</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – στην εξαγωγή συνδεδεμένος με «{switch}», που δεν υπάρχει εδώ</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – συνδεδεμένος με «{switch}»</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – μη συνδεδεμένος</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Διαμόρφωση: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Δίσκοι: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>Η εικονική μηχανή χρησιμοποιεί τα αρχεία απευθείας στο «{folder}».</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>Δεν βρέθηκε εικονική μηχανή που έχει εξαχθεί στο «{folder}» (φάκελος «Virtual Machines» με αρχείο .vmcx).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Επιλέξτε τον φάκελο που δημιούργησε η «Εξαγωγή» στη Διαχείριση Hyper-V ή το Export-VM.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Μια εικονική μηχανή με το ίδιο αναγνωριστικό είναι ήδη καταχωρημένη σε αυτόν τον κεντρικό υπολογιστή. Επιλέξτε «Αντιγραφή με νέο αναγνωριστικό».</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Αν μια εικονική μηχανή με το ίδιο αναγνωριστικό είναι ήδη καταχωρημένη, επιλέξτε «Αντιγραφή με νέο αναγνωριστικό».</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>«{file}»: εικονική μηχανή «{name}», γενιά {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Υπάρχει ήδη εικονική μηχανή «{name}». Πληκτρολογήστε άλλο όνομα.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>Το «{original}» χρησιμοποιείται ήδη – η εικονική μηχανή θα εισαχθεί ως «{name}».</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>Ο μεταγωγέας «{switch}» δεν υπάρχει εδώ – ο προσαρμογέας δικτύου θα καταργηθεί («Χωρίς δίκτυο»).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>«{adapter}»: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>Η εικονική μηχανή δεν έχει προσαρμογέα δικτύου.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Όλοι οι μεταγωγείς υπάρχουν.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>Αναφορές Hyper-V</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (μήνυμα {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Χώρος στον δίσκο</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>Ελεύθερα στον προορισμό: {free}· οι δίσκοι της εξαγωγής καταλαμβάνουν {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>Ελεύθερα: {free}, θα αντιγραφούν {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Φάκελος προορισμού</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>Το «{folder}» υπάρχει ήδη και δεν είναι κενό.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Επιλέξτε άλλο όνομα για την εικονική μηχανή.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>Η εικονική μηχανή εκτελείται απευθείας από το «{folder}» και διατηρεί το αναγνωριστικό της. Το Hyper-V συνεχίζει να γράφει εκεί (π.χ. σημεία ελέγχου).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Μην μετακινήσετε ή διαγράψετε τον φάκελο στη συνέχεια. Για ανεξάρτητο αντίγραφο, επιλέξτε «Αντιγραφή με νέο αναγνωριστικό».</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Δημιουργία ειδώλου συστήματος</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>Δημιουργεί με το Sysinternals Disk2vhd ένα αντίγραφο VHDX των Windows που εκτελούνται, το οποίο μπορεί αργότερα να χρησιμοποιηθεί ως σκληρός δίσκος μιας εικονικής μηχανής Hyper-V. Μόνο η διαδικασία δημιουργίας ειδώλου εκτελείται με δικαιώματα διαχειριστή (μήνυμα UAC).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Προορισμός</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Φάκελος προορισμού</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Όνομα αρχείου</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Επανέλεγχος</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Έλεγχοι πριν από την έναρξη</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Έλεγχοι</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Εγκατάσταση Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>Εγκατάσταση της Sysinternals Suite της Microsoft με το winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Άνοιγμα σελίδας λήψης</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Επιλογή διαδρομής Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Επιλογή στο Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Αντιγραφή διαδρομής</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Να επιλεγεί</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Να μην επιλεγεί</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Πρόοδος</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Η πρόοδος είναι μια εκτίμηση με βάση το μέγεθος του αρχείου. Το Disk2vhd εμφανίζει την ακριβή κατάσταση στο δικό του παράθυρο.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Αποτέλεσμα</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>Δημιουργία VM από αυτό το είδωλο</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Ανοίγει τη «Νέα εικονική μηχανή»: γενιά 2, αυτό το VHDX, TPM ενεργό, χωρίς δίκτυο</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>Επιλογή VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Έναρξη</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>Κλείσιμο του Disk2vhd και διαγραφή του ημιτελούς αρχείου</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Διαβάστε πριν από την έναρξη:
+
+• Το είδωλο περιέχει ΟΛΑ τα δεδομένα αυτού του υπολογιστή – έγγραφα, αποθηκευμένους κωδικούς πρόσβασης, πιστοποιητικά – μη κρυπτογραφημένα. Προστατέψτε ανάλογα το αρχείο VHDX και μην το δίνετε σε άλλους.
+
+• Σε υπολογιστή εργασίας, ένα τέτοιο αντίγραφο ίσως χρειάζεται συμφωνία με τον εργοδότη σας.
+
+• Μια εικονική μηχανή από αυτό το είδωλο έχει το ίδιο όνομα υπολογιστή και την ίδια συμμετοχή σε τομέα με αυτόν τον υπολογιστή. Γι’ αυτό δεν πρέπει να συνδεθεί στο ίδιο δίκτυο με αυτόν τον υπολογιστή – η εφαρμογή τη δημιουργεί χωρίς δίκτυο.
+
+• Μην ανοίξετε το VHDX σε αυτόν τον υπολογιστή πριν από την πρώτη εκκίνηση της εικονικής μηχανής (το διπλό κλικ το προσαρτά και μπορεί να αλλάξει τη διαμόρφωση εκκίνησης).
+
+Στη συνέχεια εμφανίζεται ένα μήνυμα UAC για τη διαδικασία δημιουργίας ειδώλου και ανοίγει το Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Κατανοητό – έναρξη</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Τουλάχιστον ένας έλεγχος απέτυχε – η «Έναρξη» είναι απενεργοποιημένη.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Όλοι οι απαραίτητοι έλεγχοι ολοκληρώθηκαν με επιτυχία.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>Στο Disk2vhd: επιλέξτε «Use Vhdx» και «Use Volume Shadow Copy», πληκτρολογήστε «{path}» ως «VHD File name» (κουμπί «Αντιγραφή διαδρομής»), επιλέξτε μόνο τους τόμους στα αριστερά και, στη συνέχεια, επιλέξτε «Create».</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκτέλεση των ελέγχων: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Επιλογή φακέλου προορισμού για το είδωλο συστήματος</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Εγκατάσταση Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>Το Disk2vhd είναι μέρος της «Sysinternals Suite» της Microsoft. Θα εγκατασταθεί τώρα με το winget:
+
+{command}
+
+Ανοίγει ένα παράθυρο κονσόλας. Αν σας ζητηθεί, αποδεχτείτε εκεί τις συμφωνίες προέλευσης. Οι όροι άδειας χρήσης του Disk2vhd εμφανίζονται κατά την πρώτη εκκίνηση του Disk2vhd.
+
+Στη συνέχεια επιλέξτε εδώ «Επανέλεγχος».</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Επιλογή Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Προγράμματα (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Το μήνυμα UAC δεν επιβεβαιώθηκε – δεν ξεκίνησε τίποτα.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Αναμονή για το μήνυμα UAC και το Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Ακύρωση …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Αναμονή για το μήνυμα UAC …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>Έλεγχος της υπογραφής του Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>Το Disk2vhd είναι ανοιχτό – κάντε εκεί τις ρυθμίσεις και επιλέξτε «Create».</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>Το Disk2vhd γράφει το είδωλο …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>Γράφτηκαν {written} από περίπου {expected} (περίπου {percent}%)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>Η διαδικασία δημιουργίας ειδώλου απέτυχε.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Δεν δημιουργήθηκε είδωλο.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Ακυρώθηκε.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>Το Disk2vhd ολοκληρώθηκε. Το είδωλο βρίσκεται στο «{path}» ({size}). Είναι πλήρες, αν το Disk2vhd ανέφερε τελευταίο το «Completed».</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>Το Disk2vhd έκλεισε, αλλά δεν υπάρχει αρχείο στο «{path}». Μήπως πληκτρολογήθηκε άλλη διαδρομή στο Disk2vhd ή έγινε ακύρωση εκεί; Μπορείτε να καθορίσετε άλλο VHDX με την «Επιλογή VHDX …».</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Ακύρωση ειδώλου</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>Το Disk2vhd θα κλείσει και το ημιτελές αρχείο ειδώλου θα διαγραφεί.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Επιλογή ειδώλου (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Εικονικοί σκληροί δίσκοι (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η προσθήκη του ειδώλου στη λίστα: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>Το είδωλο δημιουργείται ακόμα. Περιμένετε μέχρι να ολοκληρωθεί το Disk2vhd ή επιλέξτε πρώτα «Άκυρο».</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η εκκίνηση του winget.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Προσθήκη ειδώλου</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>Το είδωλο «{name}» υπάρχει ήδη στη λίστα. Η καταχώρηση είναι τώρα επιλεγμένη.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Εύρεση ειδώλου</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Εύρεση ειδώλου «{name}»</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>Το αρχείο «{path}» υπάρχει ήδη στη λίστα ως άλλη καταχώρηση. Δεν άλλαξε τίποτα.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αλλαγή της καταχώρησης: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Κατάργηση καταχώρησης</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η κατάργηση της καταχώρησης: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Διαγραφή ειδώλου</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Δεν ήταν δυνατό να ελεγχθεί αν κάποια εικονική μηχανή χρησιμοποιεί το είδωλο. Γι’ αυτό δεν διαγράφηκε τίποτα.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>Δεν είναι δυνατή η διαγραφή του ειδώλου «{name}», επειδή η εικονική μηχανή «{vm}» το χρησιμοποιεί ως σκληρό δίσκο. Λύση: διαγράψτε πρώτα την εικονική μηχανή ή δώστε της άλλον σκληρό δίσκο.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Αυτό το αρχείο θα διαγραφεί οριστικά (δεν θα μετακινηθεί στον Κάδο Ανακύκλωσης):
+
+{path}
+Μέγεθος: {size}
+
+Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>άγνωστο</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η διαγραφή του αρχείου «{path}»: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Νέα εικονική μηχανή</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

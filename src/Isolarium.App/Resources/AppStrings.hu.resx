@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>Rendszer szerint ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>A felhasználói felület nyelve</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>A némettől és az angoltól eltérő nyelvek gépi fordítással készültek. Hibát talált? Fordítási hiba bejelentése …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>Vissza</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>Súgó</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>Az Isolarium névjegye, fordítási hiba bejelentése, az Isolarium támogatása</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>Az Isolarium névjegye</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>Fordítási hiba bejelentése</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>Az Isolarium támogatása ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>A böngésző nem nyitható meg.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Az Isolarium névjegye</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>A Hyper-V és a Windows-homokozó egyszerű beállítása és használata.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>Fejlesztő:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>Funkciók:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>Hyper-V virtuális gépek, Windows-homokozó, rendszerképek, importálás/átvétel</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>Architektúra:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Azért készült, hogy a Hyper-V PowerShell-ismeretek nélkül is használható legyen – virtuális gépekkel, ellenőrzőpontokkal, virtuális kapcsolókkal, Windows-homokozó-profilokkal, a Disk2vhd programmal készített rendszerképekkel, valamint virtuális gépek átvételével a VirtualBox és a VMware programból.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>Licenc:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>A következő licenc alapján:</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Forráskód:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>Kapcsolat / visszajelzés:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ Az Isolarium támogatása</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>Az Isolarium ingyenes, nyílt forráskódú projekt az Apache License 2.0 alatt. A szoftver ingyenes marad – nincs benne reklám, nincs előfizetés, és nincsenek csak adomány után feloldható funkciók.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>Ha az Isolarium segít a Hyper-V és a Windows-homokozó használatában, örülnék egy önkéntes hozzájárulásnak. Ez segíti a program fejlesztését és karbantartását.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>Válassza ki, hogyan szeretné támogatni. Fizetési szolgáltatás (például PayPal) esetén annak oldala a böngészőben nyílik meg; maga az Isolarium nem kezel fizetési adatokat.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>Fizetési mód</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>Kártyával is, PayPal-fiók nélkül</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>Egyszeri vagy havi</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>Banki átutalás</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>Banki adatok megjelenítése (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>Kártya / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>Megnyitja a fizetési szolgáltató oldalát</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>Tovább</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>A böngésző nem nyitható meg. A címet kimásolhatja:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>Adja meg ezeket az adatokat a bankja átutalási űrlapján. A SEPA-övezeten belül nincs szükség BIC-kódra.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>Számlatulajdonos</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>Közlemény</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>Az Isolarium nem bejegyzett jótékonysági szervezet, ezért adományigazolást nem tudok kiállítani.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>Másolás a vágólapra: {label}</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>Másolva ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>A másolás nem sikerült. Jelölje ki a szöveget, és másolja ki saját maga.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>Általános gomb, mint az „Új”: menüt nyit meg a következő elemekkel: Az Isolarium névjegye, Fordítási hiba bejelentése és Az Isolarium támogatása</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>Másolás</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · Rendszergazda</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · Hyper-V-rendszergazda</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · nincs Hyper-V-jogosultság</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>Ablak megnyitása</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>A homokozó leállítása – minden, ami benne van, elvész</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – hiányzó jogosultság</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>Nincs jogosultság a Hyper-V használatához</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>A virtuális gépek megjelenítéséhez és vezérléséhez az Isolarium alkalmazásnak &lt;b&gt;rendszergazdai jogosultság&lt;/b&gt; kell, vagy a felhasználói fiókjának a &lt;b&gt;„Hyper-V-rendszergazdák”&lt;/b&gt; csoport tagjának kell lennie.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>Most újraindíthatja az alkalmazást rendszergazdaként. A Windows ekkor a jóváhagyását kéri.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>Tipp: Ha most vették fel a „Hyper-V-rendszergazdák” csoportba, jelentkezzen ki a Windows rendszerből, majd jelentkezzen be újra – a tagság csak ezután lép érvénybe.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>Újraindítás rendszergazdaként</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>Folytatás mégis</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>Kilépés</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>Elvetés</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>Részletek megjelenítése</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>Részletek elrejtése</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>Az üzenet és a részletek másolása a vágólapra</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>Vágólapra másolva.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>A vágólapot egy másik program használja – próbálja újra.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>Információ</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>Figyelmeztetés</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>Hiba</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} Teendő: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Váratlan hiba történt:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>Ismeretlen hiba</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>A hibát nem sikerült naplózni.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>A technikai részletek a naplófájlban találhatók:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>Ezért az alkalmazásnak be kell zárulnia. Indítsa el újra.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>A mappa nem létezik: „{path}”. Válassza ki újra.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>A kiválasztott mappát („{name}”) épp most nevezték át, ezért nem azonosítható egyértelműen. Kattintson újra a mappára, és válassza a „Mappa kiválasztása” gombot.</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>A mappa nem olvasható („{path}”): {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>Tallózás …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>Áttekintés</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>Frissítve: {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>Generáció</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>Processzorok</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>Hozzárendelve</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>Működési idő</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>Konfiguráció</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>Hely</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>Megosztott mappák</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>Internet</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>Eszközök</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>Bejelentkezési parancs</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>Fájl</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>Profilfájl</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>A listában ettől:</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>Használja</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>Elérési út</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>Lemezkép elérési útja</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>A lista csak az elérési utat jegyzi meg. A „Bejegyzés eltávolítása” a fájlt érintetlenül hagyja; az eszköztár „Törlés” gombja törli a fájlt (előtte rákérdez).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} ({usage} kihasználtság)</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>Verzió: {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>Dinamikus: {min} – {max} (indításkor {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>Statikus: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent}%</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>{generation}. generáció</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}, {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>VM</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>Homokozó</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>Lemezkép</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}, {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>A profil nem olvasható: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>A profil nem olvasható</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>Kész</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>Fut</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>Fut (ablak bezárva)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>Nincs – a homokozó nem lát fájlokat ezen a számítógépen.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {olvasás és írás} other {csak olvasható}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>be</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>ki</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>Vágólap</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>Nyomtató</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>Mikrofon</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>Kamera</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>Grafikus kártya (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>nincs</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>Ellenőrzés …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>Virtuális gép merevlemeze: „{vm}”</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>egyik virtuális gép sem használja</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>A lemezkép ellenőrzése még folyamatban van.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>A fájl nem található. Rendelje hozzá újra a sor „Megkeresés …” gombjával, vagy távolítsa el a bejegyzést.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – először csatlakoztassa a meghajtót.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>Lemezkép megkeresése: {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>Bejegyzés eltávolítása: {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>Megkeresés … – az áthelyezett fájl újbóli hozzárendelése</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>Bejegyzés eltávolítása – csak a listából, fájl nem törlődik</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>Normál</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>Éles</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>Ellenőrzőpont: {name}, létrehozva: {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>Ellenőrzőpont: {name}, létrehozva: {time}, a virtuális gép jelenlegi állapota erre épül</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>Új</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>Új virtuális gép, homokozó vagy rendszerkép létrehozása</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>Általános gomb: menüt nyit meg a Virtuális gép, a Homokozó és a Rendszerkép almenüvel</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_Virtuális gép</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>Virtuális gép</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>Új _létrehozása …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>Új virtuális gép létrehozása</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>Hyper-V-export _importálása …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>Hyper-V-export importálása</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>Átvétel innen: _VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>Virtuális gép átvétele VirtualBox vagy VMware programból</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_Homokozó</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>Homokozó</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>Új _profil …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>Új homokozóprofil</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>_Meglévő profil hozzáadása (.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>Meglévő homokozóprofil hozzáadása</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>_Rendszerkép</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>Rendszerkép</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>Új rendszerkép létrehozása</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>_Meglévő lemezkép hozzáadása …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>Meglévő lemezkép hozzáadása</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>Leállítás</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>A vendég operációs rendszer szabályos leállítása (csak virtuális gépeknél; a vendégrendszerben integrációs szolgáltatások szükségesek)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>Kikapcsolás</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>Szüneteltetés</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>A virtuális gép szüneteltetése (csak virtuális gépeknél)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>Folytatás</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>A szüneteltetett virtuális gép folytatása (csak virtuális gépeknél)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>Csatlakozás</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>Homokozóprofil szerkesztése</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>VM lemezképből</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>További műveletek</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>A lista újratöltése (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>Szűrő</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>Megjelenítés:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>Mind</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>VM-ek</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>Homokozók</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>Lemezképek</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>Gen.</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>CPU-k</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>Memória</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>CPU-terhelés</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>Működési idő</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>Csatlakozás a Hyper-V szolgáltatáshoz …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>Még nincsenek bejegyzések</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>Az „+ Új” gombbal virtuális gépet, homokozót vagy rendszerképet hozhat létre.</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>A részletek megtekintéséhez válasszon ki egy bejegyzést a bal oldalon.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>Ellenőrzőpontok</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>Létrehozás</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>Ellenőrzőpont létrehozása a jelenlegi állapotról</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>Alkalmazás</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>A virtuális gép visszaállítása a kiválasztott ellenőrzőpontra</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>A kiválasztott ellenőrzőpont törlése</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ A virtuális gép jelenlegi állapota erre épül</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>Ennek a virtuális gépnek még nincsenek ellenőrzőpontjai.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>A virtuális gép indítása</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>A profil nem olvasható – mentse újra a „Szerkesztés” gombbal, vagy törölje.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>A Windows-homokozó nincs telepítve ezen a számítógépen.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>Homokozó indítása ezzel a profillal (előtte ellenőrzés)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>Lemezkép nem indítható el – virtuális gép létrehozásához használja a „VM lemezképből” gombot.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>Először válasszon ki egy bejegyzést</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>A homokozó leállítása – minden, ami benne van, elvész</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>A virtuális gép azonnali kikapcsolása (mintha kihúzná a tápkábelt)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>Ezzel a profillal jelenleg nem fut homokozó.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>Lemezképeknél nem lehetséges</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>A homokozó ablaka már meg van nyitva.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>A homokozó ablakának újbóli megnyitása</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>A virtuális gép konzoljának megnyitása (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>A profil használatban van – először állítsa le a homokozót.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>Homokozóprofil törlése</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>Lemezképfájl törlése (előtte rákérdez)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>Virtuális gép törlése</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>Új virtuális gép létrehozása, amelynek merevlemeze ez a lemezkép</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>Indítás …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>Leállítás …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>Leállítás …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>Kikapcsolás …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>Szüneteltetés …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>Folytatás …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>Ablak megnyitása …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>Ellenőrzés és indítás …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>Törlés …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>Virtuális gép kikapcsolása</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>Biztosan kikapcsolja a virtuális gépet („{name}”)?
+
+Ez olyan, mintha kihúzná a tápkábelt: a vendég operációs rendszerben lévő nem mentett adatok elvesznek.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>A merevlemezek nem törlődtek teljesen</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>A virtuális gép („{name}”) törölve lett, de ezeket a fájlokat nem sikerült eltávolítani:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>Ellenőrzőpont létrehozása</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>Az új ellenőrzőpont neve („{name}” virtuális géphez):</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>Ellenőrzőpont alkalmazása</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>Visszaállítja a virtuális gépet („{vm}”) erre az ellenőrzőpontra: „{checkpoint}”?
+
+Az utolsó ellenőrzőpont óta végzett összes módosítás elvész. Ha meg szeretné tartani a jelenlegi állapotot, előbb hozzon létre egy új ellenőrzőpontot.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>Ellenőrzőpont törlése</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>Törli ezt az ellenőrzőpontot: „{checkpoint}”?
+
+A virtuális gép jelenlegi állapota megmarad, de erre az ellenőrzőpontra többé nem térhet vissza. A gyermek ellenőrzőpontok megmaradnak.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>Virtuális gép törlése</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>Törli a virtuális gépet („{name}”)?</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>A Hyper-V törli a virtuális gép konfigurációját és ellenőrzőpontjait. Ez nem vonható vissza.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>A virtuális gép még fut. Törlés előtt azonnal ki lesz kapcsolva – a vendég operációs rendszerben lévő nem mentett adatok elvesznek.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>A virtuális merevlemezek végleges törlése is</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>A virtuális gépnek nincsenek virtuális merevlemezei.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>Ezek a fájlok véglegesen törlődnek (nem kerülnek a Lomtárba):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>Ezek a fájlok megmaradnak, és később újra felhasználhatók:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>VM törlése</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>VM és merevlemezek törlése</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>Új virtuális gép</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>Windows 11 alapértékek</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>2. generáció, biztonságos rendszerindítás, virtuális TPM, 4 GB memória, 2 processzor, 64 GB-os merevlemez</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>Általános</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>Név</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>Hely</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>Alapértelmezett</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>A Hyper-V alapértelmezett helyének használata</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>Generáció</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>1. generáció (BIOS, régebbi rendszerek)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>2. generáció (UEFI, ajánlott)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>Memória és processzor</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>Indítási memória (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>Ennek a számítógépnek ennyi memóriája van: {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>Processzorok</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>Legfeljebb {max} (logikai processzorok).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>Dinamikus memória használata</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>Minimum (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>Maximum (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>Merevlemez</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>Új virtuális merevlemez létrehozása (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>Méret (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>A fájl dinamikusan növekszik, és kezdetben kevés helyet foglal.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>Meglévő virtuális merevlemez használata</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>További merevlemezek (szintén csatolva)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>További merevlemezek</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>Nincs merevlemez (később hozzáadható)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>Ellenőrzőpontok</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>Automatikus ellenőrzőpontok</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>A Hyper-V ekkor a virtuális gép minden indításakor ellenőrzőpontot hoz létre. Alapértelmezés szerint ki van kapcsolva – saját ellenőrzőpontokat bármikor létrehozhat.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>Hálózat és telepítés</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>Hálózat</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>Telepítési adathordozó</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>Telepítés ISO-fájlból</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>Nincs telepítési adathordozó (később beállítható)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>Biztonság</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>Biztonságos rendszerindítás</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>„Microsoft Windows” sablon</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>„Microsoft UEFI Certificate Authority” sablon (sok Linux rendszerhez)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>Virtuális TPM engedélyezése (Windows 11 esetén szükséges)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>Alapértelmezés szerint ki van kapcsolva – csak szükség esetén kapcsolja be.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>VM létrehozása</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>VM létrehozása …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>Nincs hálózat (nincs hálózati adapter)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>Nincs csatlakoztatva (hálózati adapter kapcsoló nélkül)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>Hyper-V alapértelmezett hely: a konfigurációt a Hyper-V maga tárolja; a merevlemez ide kerül: „{folder}”.</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>A Hyper-V ebben létrehoz egy, a virtuális gépről elnevezett almappát.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>Létrejön: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>Javítsa ki a megjelölt bejegyzéseket.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>Az értékek innen származnak: „{source}”. A hálózat szándékosan ki van kapcsolva („Nincs hálózat”), hogy a virtuális gép ne kerüljön véletlenül a hálózatra.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>Az értékek innen származnak: „{source}”. A hálózat szándékosan ki van kapcsolva („Nincs hálózat”), hogy a virtuális gép ne kerüljön véletlenül a hálózatra. A vendég operációs rendszer ismeretlen: ha a virtuális gép nem indul, kapcsolja ki a biztonságos rendszerindítást, vagy Linux esetén válassza a „Microsoft UEFI CA” sablont.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>A virtuális gép helyének kiválasztása</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>Meglévő virtuális merevlemez kiválasztása</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>Virtuális merevlemezek (*.vhdx;*.vhd)|*.vhdx;*.vhd|Minden fájl (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>ISO-fájl kiválasztása telepítési adathordozóként</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>ISO-fájlok (*.iso)|*.iso|Minden fájl (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>Adjon meg egy egész számot MB-ban.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>Adjon meg egy egész számot.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>Adjon meg egy egész számot GB-ban.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>Mentés</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>Hozzáadás</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>Törlés</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>Szerkesztés</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>Új homokozó</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>Homokozóprofil szerkesztése: „{name}”</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>Friss, elkülönített Windows-környezet. Leállításkor minden, ami benne van, elvész.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_Profilnév</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>Profilnév</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>A profil .wsb fájlként lesz mentve, és megjelenik az áttekintésben. Dupla kattintással is elindíthatja.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>Ezzel a profillal jelenleg fut egy homokozó. A módosítások a következő indításkor lépnek érvénybe; átnevezni csak a homokozó leállítása után lehet.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>Mappa hozzáadása …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>Meghajtó hozzáadása …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>Megosztott mappák</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>Meghajtók beolvasása …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>Nincsenek megosztott mappák – a homokozó így nem lát fájlokat ezen a számítógépen.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>Írási hozzáférés</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>Írási hozzáférés: {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>Megosztott mappa eltávolítása</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>Megosztott mappa eltávolítása: {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · a homokozó asztalán: „{name}”</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>Az új megosztott mappák mindig csak olvashatók. A teljes meghajtók mappaként jelennek meg az asztalon; a hálózati meghajtók a kiszolgálói elérési útjukon keresztül csatlakoznak.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>Internet-hozzáférés</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>A homokozó hozzáférhet az internethez és a hálózathoz. A megosztott mappákhoz (a hálózati meghajtókat is beleértve) erre nincs szükség.</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>Memória (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>Speciális</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>Másolás és beillesztés a számítógép és a homokozó között. Alapértelmezés: be (mint a Windows rendszerben).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>A számítógép nyomtatói elérhetők a homokozóban. Alapértelmezés: ki.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>A homokozóban futó programok használhatják a mikrofont. Alapértelmezés: ki.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>A homokozóban futó programok használhatják a kamerát. Alapértelmezés: ki.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>A homokozó megosztja a grafikus kártyát – gyorsabb, de kevésbé elkülönített. Alapértelmezés: ki (szoftveres megjelenítés).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>Parancs bejelentkezés után (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>Parancs bejelentkezés után</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>A fájloknak megosztott mappában kell lenniük, és a homokozóbeli elérési útjukkal kell megadni őket, pl. C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>Ha üresen hagyja: bejelentkezés után a Fájlkezelőben megnyílik ez: „{name}”.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>Ha üresen hagyja: bejelentkezés után semmi különös nem történik.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>Újraellenőrzés</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>Ellenőrzés eredménye</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>A profilt mentheti, de elindítani csak a hibák kijavítása után lehet.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>Mentés és indítás</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>Homokozó indítása …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>Beállítások ellenőrzése …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>Minden ellenőrizve – indításra kész.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, one {# figyelmeztetés – az indítás lehetséges.} other {# figyelmeztetés – az indítás lehetséges.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, one {# hiba – javítsa ki; addig az indítás le van tiltva.} other {# hiba – javítsa ki őket; addig az indítás le van tiltva.}}</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, one {# hiba} other {# hiba}}, {warnings, plural, one {# figyelmeztetés} other {# figyelmeztetés}} – javítsa ki a hibákat; addig az indítás le van tiltva.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>Már létezik ilyen nevű profil: „{name}”. Válasszon másik nevet.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>A profil nem nevezhető át, amíg fut vele egy homokozó. Először állítsa le a homokozót.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>Először adjon meg egy érvényes profilnevet.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>A beállítások ellenőrzése még folyamatban van.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>Először javítsa ki az ellenőrzési lista hibáit. Menteni így is lehet.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>A profil nem tölthető be: „{name}”.</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>Profil mentése</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>A profil („{name}”) nem menthető: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>A memória („{value}”) nem lehetséges, mert nem egész szám. Megoldás: adjon meg egy számot MB-ban, pl. {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>Mappa megosztása a homokozóval</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>Már fut egy homokozó („{profile}”) – először állítsa le.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>Már fut egy homokozó (ezen az alkalmazáson kívül indították) – először állítsa le.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>Hiba: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>Figyelmeztetés: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>Mappa a hálózaton</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>Mappa hálózati meghajtón</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>Mappa USB-/cserélhető meghajtón</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>írási hozzáféréssel</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>csak olvasható</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}, {kind}, {access}, a homokozóban: „{name}”</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}, {kind}, {access}, a homokozóban: „{name}”, hibával</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}, {kind}, {access}, a homokozóban: „{name}”, figyelmeztetéssel</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>Meghajtó hozzáadása</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>A meghajtó mappaként jelenik meg a homokozó asztalán, és kezdetben csak olvasható.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>Meghajtók</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>Meghajtó</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>Típus</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>Címke</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>Méret</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>Megjegyzés</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>nincs csatlakoztatva, vagy a kiszolgáló nem válaszol</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>nincs behelyezve lemez vagy adathordozó</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>virtuális meghajtó – valószínűleg nem osztható meg</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>csak olvasható</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>írásvédett</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}, {label}, {size}, {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>Meglévő homokozóprofil hozzáadása</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>Meglévő profil hozzáadása</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>A fájl változatlanul az alkalmazás profilmappájába lesz másolva. Az eredeti változatlan marad.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>Fájl</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>Kiválasztott fájl</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>Ellenőrzés</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>Ellenőrzések</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>Ellenőrzés …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>A fájl nem használható profilként.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>A hozzáadás lehetséges – vegye figyelembe a figyelmeztetéseket.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>Minden rendben van.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>Már létezik ilyen nevű profil: „{name}”. Adjon meg másik nevet.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>A fájl mérete ({size}) túl nagy egy .wsb fájlhoz.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>A fájl nem olvasható: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>A profil nem hozható létre: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>Windows-homokozó-konfiguráció (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>A Windows-homokozó fut</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>A Windows-homokozó a háttérben tovább fut – az ablak bezárva</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>Az ablak bezárása nem állítja le a homokozót – a háttérben tovább fut, és memóriát foglal. Leállításához válassza a „Leállítás” gombot.</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>Homokozó leállítása</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>A Windows-homokozó le lesz állítva. A homokozóban lévő összes program és módosítás elvész.
+
+A megosztott mappa ezen a számítógépen megmarad.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>A Windows-homokozó („{name}”) le lesz állítva. A homokozóban lévő összes program és módosítás elvész.
+
+A megosztott mappák ezen a számítógépen megmaradnak.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+Részletek:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>Homokozó indítása</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>A profil („{name}”) nem olvasható: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>A homokozó („{name}”) így nem indítható el:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>Megjegyzések a homokozóhoz („{name}”):
+
+• {list}
+
+Indítja mégis?</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>Indítás mégis</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>Homokozóprofil törlése</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>A profil („{name}”) törlődik:
+
+{path}
+
+Ez nem vonható vissza.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>A profil („{name}”) nem törölhető: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>Ellenőrzések</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>Virtuális gép átvétele VirtualBox vagy VMware programból</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>A lemezek dinamikusan bővülő VHDX-fájlokká lesznek konvertálva. A forrásfájlokat az alkalmazás csak olvassa, soha nem módosítja. Ezután az „Új virtuális gép” ablak nyílik meg az átvett értékekkel.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>Forrás beolvasása: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>Forrás</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>Kiválasztott fájl</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>Forrás részletei</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>Új virtuális gép</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>Név (ez határozza meg a VHDX-fájlok nevét is)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>Az új virtuális gép neve</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>Célmappa a VHDX-fájlok számára</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>Célmappa</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>1. generáció (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>2. generáció (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>Újraellenőrzés</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>Ellenőrzések indítás előtt</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>A QEMU (benne a qemu-img) telepítése a winget segítségével</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>QEMU telepítése (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>Letöltési oldal megnyitása</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>qemu-img elérési útja …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>Konvertálás</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>A konvertálás állapota</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>Konvertálás és VM létrehozása …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>Javasolt: {generation}. generáció (a forrásban: {firmware}).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>A forrás belső vezérlőprogramja ismeretlen – kérjük, válasszon. A hibás generáció a leggyakoribb oka annak, hogy a virtuális gép nem indul.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>Ellenőrzés …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>Az átvétel így nem lehetséges – javítsa ki a hibákat.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>Az átvétel lehetséges – vegye figyelembe a figyelmeztetéseket.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>Minden készen áll.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>A fájl nem olvasható („{file}”): {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>Forrás: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>Forrás: {kind} („{file}”)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>OVA-archívum</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>OVF-export</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>különálló lemez</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>Memória: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>Processzorok: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>Belső vezérlőprogram: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>Vendég operációs rendszer: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>Vendég operációs rendszer: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>ismeretlen</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>egyéb</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>{number}. lemez: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>{number}. lemez (rendszerindító): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}, méret: {capacity}, foglalt: {used}</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}, méret: {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}, foglalt: {used}</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>Adjon meg egy nevet.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>A név túl hosszú (legfeljebb {max} karakter).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>A név határozza meg a fájlneveket, ezért nem tartalmazhatja a következő karaktereket: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>Az ellenőrzések nem futtathatók: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>QEMU telepítése</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>A qemu-img a QEMU része (szabad szoftver, GPL-2 licenc). A QEMU most a winget segítségével lesz telepítve:
+
+{command}
+
+Megnyílik egy konzolablak. Ha a rendszer kéri, fogadja el ott a feltételeket; a telepítő rendszergazdai jogosultságot kér.
+
+Ezután válassza itt az „Újraellenőrzés” gombot.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>Telepítés</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>qemu-img kiválasztása</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|Programok (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>Célmappa kiválasztása a VHDX-fájlok számára</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>Konvertálás indítása …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>{index}. lemez ({count} közül): {name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>A konvertálás megszakítva. A befejezetlen célfájlok törölve; a forrás változatlan.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} A létrehozott célfájlok törölve; a forrás változatlan.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>A konvertálás nem sikerült: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>Megszakítás …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>Konvertálás megszakítása</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>A konvertálás még folyamatban van. Megszakítja? A befejezetlen célfájlok törlődnek, a forrás változatlan marad.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>Hyper-V-export importálása</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>Olyan virtuális gépet importál, amelyet a Hyper-V kezelőjében az „Exportálás” paranccsal vagy az Export-VM parancsmaggal mentettek. A Hyper-V először ellenőrzi (Compare-VM), hogy a virtuális gép futtatható-e ezen a számítógépen.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>Export</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>Kiválasztott mappa</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>A mappa több exportált virtuális gépet tartalmaz – válasszon ki egyet:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>Exportált virtuális gép</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>Importálás típusa</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>Másolás új azonosítóval (ajánlott)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>A fájlok a Hyper-V alapértelmezett mappáiba lesznek másolva, és a virtuális gép új azonosítót kap. Az export változatlan marad, és újra importálható.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>Regisztrálás helyben</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>Semmi sem lesz másolva: a virtuális gép közvetlenül az exportmappában lévő fájlokat használja, és megtartja az azonosítóját. Gyors és nem igényel további helyet, de a mappát utána nem szabad áthelyezni vagy törölni.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>Név és hálózat</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>Virtuális gép neve</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>Az exportban szereplő név itt már létezik – válasszon másik nevet (egy szabad nevet felajánlunk).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>Hálózati adapterek</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>Ellenőrzés (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>Virtuális gép importálása – ez néhány percig tarthat, ne zárja be.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>Importálás folyamatban</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>Importálás</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>Válassza ki a Hyper-V-export mappáját (tartalmazza a „Virtual Machines” mappát)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>Virtuális gép kiválasztása VirtualBox vagy VMware programból</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>Nincs hálózat (hálózati adapter eltávolítása)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>Változatlan: „{switch}”</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>Változatlan: nincs csatlakoztatva</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>Csatlakoztatás ehhez: „{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – az exportban ehhez csatlakozik: „{switch}”, de az itt nem létezik</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – csatlakozik ehhez: „{switch}”</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – nincs csatlakoztatva</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>Konfiguráció: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>Lemezek: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>A virtuális gép közvetlenül az itt lévő fájlokat használja: „{folder}”.</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>Nem található exportált virtuális gép („Virtual Machines” mappa .vmcx fájllal) ebben a mappában: „{folder}”.</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>Válassza ki azt a mappát, amelyet a Hyper-V kezelőjének „Exportálás” parancsa vagy az Export-VM hozott létre.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>Ezen a gazdagépen már regisztrálva van egy azonos azonosítójú virtuális gép. Válassza a „Másolás új azonosítóval” lehetőséget.</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>Ha már regisztrálva van egy azonos azonosítójú virtuális gép, válassza a „Másolás új azonosítóval” lehetőséget.</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>„{file}”: virtuális gép: „{name}”, {generation}. generáció.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>Már létezik ilyen nevű virtuális gép: „{name}”. Adjon meg másik nevet.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>„{original}” már foglalt – a virtuális gép ezen a néven lesz importálva: „{name}”.</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>A kapcsoló („{switch}”) itt nem létezik – a hálózati adapter el lesz távolítva („Nincs hálózat”).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>„{adapter}”: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>A virtuális gépnek nincs hálózati adaptere.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>Minden kapcsoló létezik.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>A Hyper-V jelentése</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} ({id}. üzenet)</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>Lemezterület</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>Szabad a célhelyen: {free}, az export lemezei ennyit foglalnak: {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>Szabad: {free}, másolandó: {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>Célmappa</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>A mappa már létezik, és nem üres: „{folder}”.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>Válasszon másik nevet a virtuális gépnek.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>A virtuális gép közvetlenül innen fut, és megtartja az azonosítóját: „{folder}”. A Hyper-V továbbra is ide ír (például ellenőrzőpontokat).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>Utána ne helyezze át és ne törölje a mappát. Független másolathoz válassza a „Másolás új azonosítóval” lehetőséget.</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>Rendszerkép létrehozása</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>A Sysinternals Disk2vhd segítségével VHDX-másolatot készít a futó Windows rendszerről, amely később egy Hyper-V virtuális gép merevlemezeként szolgálhat. Csak a lemezképkészítő folyamat fut rendszergazdai jogosultsággal (UAC-megerősítés).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>Cél</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>Célmappa</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>Fájlnév</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>Újraellenőrzés</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>Ellenőrzések indítás előtt</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>Ellenőrzések</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd telepítése (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>A Microsoft Sysinternals Suite csomagjának telepítése a winget segítségével</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>Letöltési oldal megnyitása</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd elérési útja …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>Bejelölés a Disk2vhd programban</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>Elérési út másolása</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>Bejelölendő</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>Nem bejelölendő</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>Állapot</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>Az állapot a fájlméreten alapuló becslés. A pontos állapotot a Disk2vhd a saját ablakában mutatja.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>Eredmény</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>VM létrehozása ebből a lemezképből</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>Megnyitja az „Új virtuális gép” ablakot: 2. generáció, ez a VHDX, TPM bekapcsolva, nincs hálózat</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>VHDX kiválasztása …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>Indítás</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>A Disk2vhd bezárása és a befejezetlen fájl törlése</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>Indítás előtt olvassa el:
+
+• A lemezkép a számítógép ÖSSZES adatát tartalmazza – dokumentumokat, mentett jelszavakat, tanúsítványokat – titkosítatlanul. Ennek megfelelően védje a VHDX-fájlt, és ne adja tovább.
+
+• Munkahelyi számítógépen egy ilyen másolatot esetleg egyeztetni kell a munkáltatóval.
+
+• Az ebből a lemezképből létrehozott virtuális gépnek ugyanaz a számítógépneve és tartományi tagsága, mint ennek a számítógépnek. Ezért nem szabad ugyanarra a hálózatra csatlakoztatni, mint ezt a számítógépet – az alkalmazás hálózat nélkül hozza létre.
+
+• A virtuális gép első indítása előtt ne nyissa meg a VHDX-fájlt ezen a számítógépen (a dupla kattintás csatlakoztatja, és módosíthatja a rendszerindítási konfigurációt).
+
+Ezután megjelenik egy UAC-megerősítés a lemezképkészítő folyamathoz, és megnyílik a Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>Értem – indítás</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>Legalább egy ellenőrzés sikertelen – az „Indítás” le van tiltva.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>Minden szükséges ellenőrzés sikeres.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>A Disk2vhd programban: jelölje be a „Use Vhdx” és a „Use Volume Shadow Copy” lehetőséget, a „VHD File name” mezőbe írja be ezt: „{path}” („Elérési út másolása” gomb), bal oldalon csak a köteteket jelölje be, majd válassza a „Create” gombot.</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>Az ellenőrzések nem futtathatók: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>Célmappa kiválasztása a rendszerkép számára</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>Disk2vhd telepítése</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>A Disk2vhd a Microsoft „Sysinternals Suite” csomagjának része. Most a winget segítségével lesz telepítve:
+
+{command}
+
+Megnyílik egy konzolablak. Ha a rendszer kéri, fogadja el ott a forrásokra vonatkozó szerződéseket. A Disk2vhd licencfeltételei a Disk2vhd első indításakor jelennek meg.
+
+Ezután válassza itt az „Újraellenőrzés” gombot.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>Telepítés</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>Disk2vhd kiválasztása</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|Programok (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>Az UAC-megerősítést nem hagyták jóvá – semmi sem indult el.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>Várakozás az UAC-megerősítésre és a Disk2vhd programra …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>Megszakítás …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>Várakozás az UAC-megerősítésre …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>A Disk2vhd aláírásának ellenőrzése …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>A Disk2vhd meg van nyitva – végezze el ott a beállításokat, és válassza a „Create” gombot.</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>A Disk2vhd írja a lemezképet …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>Kiírva: {written}, várhatóan kb. {expected} (kb. {percent}%)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>A lemezképkészítő folyamat sikertelen.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>Nem jött létre lemezkép.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>Megszakítva.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>A Disk2vhd befejeződött. A lemezkép helye: „{path}” ({size}). A lemezkép akkor teljes, ha a Disk2vhd utoljára a „Completed” üzenetet jelezte.</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>A Disk2vhd bezárult, de ezen a helyen nincs fájl: „{path}”. Más elérési utat adtak meg a Disk2vhd programban, vagy ott megszakították? A „VHDX kiválasztása …” gombbal másik VHDX-fájlt adhat meg.</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>Lemezkép megszakítása</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>A Disk2vhd bezárul, és a befejezetlen lemezképfájl törlődik.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>Lemezkép kiválasztása (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>Virtuális merevlemezek (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>A lemezkép nem vehető fel a listába: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>A lemezkép készítése még folyamatban van. Várjon, amíg a Disk2vhd befejeződik, vagy előbb válassza a „Mégse” gombot.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>A winget nem indítható el.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>Lemezkép hozzáadása</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>A lemezkép („{name}”) már szerepel a listában. A bejegyzés most ki van jelölve.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>Lemezkép megkeresése</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>Lemezkép megkeresése: „{name}”</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>A fájl („{path}”) már egy másik bejegyzésként szerepel a listában. Semmi sem módosult.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>A bejegyzés nem módosítható: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>Bejegyzés eltávolítása</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>A bejegyzés nem távolítható el: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>Lemezkép törlése</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>Nem sikerült ellenőrizni, hogy használja-e virtuális gép a lemezképet. Ezért semmi sem lett törölve.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>A lemezkép („{name}”) nem törölhető, mert a virtuális gép („{vm}”) merevlemezként használja. Megoldás: előbb törölje a virtuális gépet, vagy adjon neki másik merevlemezt.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>Ez a fájl véglegesen törlődik (nem kerül a Lomtárba):
+
+{path}
+Méret: {size}
+
+Ez nem vonható vissza.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>ismeretlen</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>A fájl („{path}”) nem törölhető: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>Új virtuális gép</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>

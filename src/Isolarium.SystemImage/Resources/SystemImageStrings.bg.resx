@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(без етикет)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>Виртуално устройство без дял (напр. облачно хранилище) – не избирайте.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Устройство с Windows – изберете.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>На друг диск – не избирайте.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI системен дял – изберете, иначе виртуалната машина няма да стартира.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Среда за възстановяване на Windows (WinRE) – изберете.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>Друг дял (напр. възстановяване от производителя) – не е нужен за виртуалната машина, не избирайте.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd е наличен</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) не е намерен.</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>Инсталирайте Sysinternals Suite с „Инсталирай Disk2vhd (winget)“ или изтеглете Disk2vhd чрез „Отвори страницата за изтегляне“ и го посочете с „Избери пътя до Disk2vhd …“.</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Подпис на Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>Използвайте Disk2vhd само от надежден източник (winget или learn.microsoft.com) и изтеглете файла отново.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>Права на администратор</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>Приложението вече работи с права на администратор.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>С права на администратор се стартира само процесът за създаване на образа – за целта се показва подкана на UAC.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>Вашият акаунт не е администратор. Подканата на UAC ще поиска името и паролата на администратор.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>Томове за образа</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Устройството с Windows не е намерено.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>Не е намерен EFI системен дял. Виртуална машина от поколение 2 вероятно няма да може да стартира от образа.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>Изберете {include, plural, one {# том} other {# тома}}{exclude, plural, =0 {} one {, но не и другия} other {, но не и другите #}} – вижте списъка. Disk2vhd сам пита за избора.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>BitLocker на {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>Изключете BitLocker и изчакайте, докато устройството бъде напълно дешифрирано. Disk2vhd не поддържа BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>Изключено.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker е включен.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker е временно прекратен – но данните все още са шифровани.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>Устройството се шифрова.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>Устройството се дешифрира.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>Изчакайте, докато дешифрирането завърши.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>Състоянието на BitLocker не можа да бъде определено.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>Проверете сами (Контролен панел › Шифроване на устройство с BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>Целева папка</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>Изберете целева папка.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>Въведете пълен път (напр. E:\Образи).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>Целта е съпоставено мрежово устройство. Процесът за създаване на образа работи с права на администратор и не вижда тази буква на устройство.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>Вместо това въведете UNC пътя (\\Сървър\Споделяне\…).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>Тази папка не съществува.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>Име на файла</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>Въведете име на файла.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>Името на файла съдържа невалидни знаци.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>Името на файла трябва да завършва с „.vhdx“.</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>Този файл вече съществува.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>Изберете друго име.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>Целта е на отделно устройство</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>Образът ще бъде записан на {drive} – устройството, което се копира.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>По-добре използвайте друго устройство, напр. външен твърд диск.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>Целта не е на {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>Файлова система на целта</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT може да съхранява големи файлове, но няма журнал – файлът се поврежда по-лесно, ако процесът бъде прекъснат.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>Ако е възможно, използвайте NTFS устройство.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} позволява само файлове до 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>Използвайте NTFS устройство.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>Мрежово споделяне – файловата система не може да бъде проверена.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>Неизвестна файлова система „{fileSystem}“.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>Свободно място в целта</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>Свободно в целта: {free}; нужно: {used} заети, около {required} с резерв.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>Изберете цел с повече свободно място.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>Свободно: {free}; нужно: {used} заети, около {required} с резерв.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>Файлът не съществува.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>Файлът е празен или е само връзка (псевдоним на приложение) и не може да бъде проверен. Посочете пътя до самия програмен файл.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>Файлът няма валиден подпис ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>Сертификатът за подписване не можа да бъде прочетен: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>Файлът е подписан, но не от Microsoft (подписал: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>Валидно подписан от {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>няма подпис</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>файлът е променен след подписването</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>основният сертификат не е надежден</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>сертификатът е изтекъл</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>сертификатът е отменен</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>на подписалия изрично няма доверие</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>код {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd не можа да бъде отворен: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>Disk2vhd не е стартиран, защото програмният файл не е валидно подписан от Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd не можа да бъде стартиран: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>Отменено. Непълният файл е изтрит.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>Отменено.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>Помощният процес завърши неочаквано (код на изход {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>Отказът не можа да бъде заявен.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>Процесът за създаване на образа не можа да бъде стартиран с права на администратор.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>Файлът не е намерен</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>Мрежовият път {location} не е достъпен</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>Устройство {location} не е свързано</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>Процесът не е стартиран.</value>
+  </data>
+</root>
