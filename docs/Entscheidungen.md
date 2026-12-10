@@ -606,3 +606,27 @@ Weitere Stellen:
   Vorschlag, „Aktualisiert um …“), prüft der Test nur den Rahmen und setzt `FormatText.Date/Time` der Kultur ein – so
   bleiben die Tests auf anderen Rechnern und in der CI stabil. Texte aus Ressourcen holen Tests über den typisierten
   Schlüssel (`MigrationStrings.Analyze_VirtualBoxSnapshotDisks`), nie über eine Suche nach dem Wortlaut.
+
+## Welle 1: Französisch, Spanisch, Italienisch, Portugiesisch, Niederländisch, Polnisch
+
+- Übersetzt mit KI, je Sprache ein Glossar unter `docs/i18n-glossar/<sprache>.md` (Sprachregeln wie in StudyScope,
+  dazu die Begriffe aus `docs/i18n-glossar.md`). Unsichere Stellen stehen in `docs/i18n-review-welle-1-<sprache>.csv`
+  (per `.gitignore` nur lokal) – Grundlage für eine spätere Durchsicht.
+- Abweichend von StudyScope steht die Auslassung in allen Sprachen mit Leerzeichen davor („Parcourir …“), wie im
+  deutschen und englischen Original von Isolarium.
+- Portugiesisch ist europäisches Portugiesisch (`pt`, Mehrzahl nach pt-PT über `Loc.PluralCulture`).
+- `ResourceTests.CompleteLanguages` verlangt für en und alle Sprachen der Welle 1 jeden Schlüssel; spätere Wellen
+  dürfen Lücken haben (Englisch als Rückfall). `EveryMachineTranslatedLanguage_HasAGlossary` verlangt das Glossar.
+- Maschinell übersetzt ist jede Sprache außer de/en (`UiLanguage.IsMachineTranslated`, Pseudosprache ausgenommen).
+  Hinweis darauf unten im Sprachmenü (`Language_MachineTranslated`, Klick öffnet „Übersetzungsfehler melden“) und in der
+  README. Das Sprachmenü baut `MainWindow.FillLanguageMenu` bei jedem Öffnen im Code auf (Sprachen + Trennlinie +
+  Hinweis); per `ItemsSource` ließen sich die zwei Arten von Einträgen nicht mischen. Der Hinweis steht in einem
+  `TextBlock` als Header, damit er umbricht und ein „_“ nicht als Tastenkürzel gilt.
+- Die Erkennung des Standard-Startbefehls der Sandbox und die Ordnernamen gelten automatisch für die neuen Sprachen
+  (Satellitenordner); der Test nimmt jetzt Schwedisch („Enhet D“) als Beispiel einer unbekannten Sprache.
+- Fluent-RadioButtons haben eine Mindestbreite aus der Vorlage; lange Beschriftungen (polnisch „Maszyny wirtualne“)
+  ragten darüber hinaus und berührten den nächsten Knopf. Waagrechte Reihen von RadioButtons setzen `MinWidth="0"` und
+  einen festen Abstand (Filter der Übersicht).
+- Oberflächenprüfung in fr und pl (UI Automation, alle Dialoge wie in Punkt 7): keine abgeschnittenen Texte, keine
+  deutschen oder unübersetzten englischen Reste; einziger Befund war die Filterzeile (behoben). Das Prüfskript meldet
+  für weitere Sprachen deutsche Reste und Texte, die wörtlich einem mehrwörtigen englischen Text entsprechen.

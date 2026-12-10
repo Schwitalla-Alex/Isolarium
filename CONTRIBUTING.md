@@ -41,6 +41,10 @@ tests).
   ```powershell
   dotnet build Isolarium.slnx -p:IsolariumPseudo=true
   ```
+- Translations: German is the original, English is reviewed by hand, all other languages are
+  machine-translated with a glossary per language (`docs/i18n-glossar/`). Corrections are welcome as
+  an issue ("Report a translation error") or a pull request that edits `<Set>.<language>.resx`; keep
+  placeholders, plural categories and the `_` access key, and use the terms from the glossary.
 
 ## Pull requests
 

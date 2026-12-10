@@ -306,15 +306,16 @@
                               Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}" />
 
         <!-- Filter -->
+        <!-- MinWidth="0": Die Fluent-Vorlage gibt RadioButtons eine Mindestbreite, über die lange Texte (z. B. polnisch „Maszyny wirtualne“) hinausragen und den nächsten Knopf berühren. -->
         <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,8" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Filter}">
             <TextBlock Text="{x:Static res:AppStrings.Overview_Filter_Show}" Style="{StaticResource SecondaryText}" VerticalAlignment="Center" Margin="0,0,10,0" />
-            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_All}" GroupName="EntryFilter" Margin="0,0,14,0"
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_All}" GroupName="EntryFilter" MinWidth="0" Margin="0,0,24,0"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=All}" />
-            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Vms}" GroupName="EntryFilter" Margin="0,0,14,0"
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Vms}" GroupName="EntryFilter" MinWidth="0" Margin="0,0,24,0"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=Vms}" />
-            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Sandboxes}" GroupName="EntryFilter" Margin="0,0,14,0"
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Sandboxes}" GroupName="EntryFilter" MinWidth="0" Margin="0,0,24,0"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=Sandboxes}" />
-            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Images}" GroupName="EntryFilter"
+            <RadioButton Content="{x:Static res:AppStrings.Overview_Filter_Images}" GroupName="EntryFilter" MinWidth="0"
                          IsChecked="{Binding Filter, Converter={StaticResource EnumEquals}, ConverterParameter=SystemImages}" />
         </StackPanel>
 
