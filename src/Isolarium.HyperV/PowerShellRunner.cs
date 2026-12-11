@@ -70,11 +70,7 @@ public sealed class PowerShellRunner : IDisposable
         }
         catch (Exception ex)
         {
-            throw new HyperVException(
-                Loc.Format(HyperVStrings.Error_PowerShellStart, ("context", errorContext)), ex)
-            {
-                TechnicalDetails = ex.Message,
-            };
+            throw StartFailure(errorContext, ex);
         }
 
         using var ps = PowerShell.Create();
@@ -108,6 +104,29 @@ public sealed class PowerShellRunner : IDisposable
         {
             throw ToException(errorContext, ex.ErrorRecord, ex);
         }
+    }
+
+    /// <summary>
+    /// Fehler beim Öffnen des Runspace-Pools. Fehlt das Hyper-V-Modul (Hyper-V nicht aktiviert, z. B. in der
+    /// Windows Sandbox), scheitert schon das Laden des Moduls – dann die verständliche Meldung dazu statt
+    /// „PowerShell konnte nicht gestartet werden“.
+    /// </summary>
+    public static HyperVException StartFailure(string errorContext, Exception ex)
+    {
+        // Wegen ErrorActionPreference = Stop bricht der Modulfehler das Öffnen ab (ActionPreferenceStopException);
+        // erkannt wird er sprachunabhängig an der Fehlerkennung „Modules_ModuleNotFound“.
+        var moduleMissing = false;
+        for (var e = ex; e is not null; e = e.InnerException)
+        {
+            moduleMissing |= e is RunspaceOpenModuleLoadException
+                || (e is IContainsErrorRecord { ErrorRecord: { } record }
+                    && record.FullyQualifiedErrorId?.StartsWith("Modules_ModuleNotFound", StringComparison.Ordinal) == true);
+        }
+
+        var message = moduleMissing
+            ? Loc.Format(HyperVStrings.Error_ContextAndReason, ("context", errorContext), ("reason", HyperVErrorTranslator.ModuleMissing))
+            : Loc.Format(HyperVStrings.Error_PowerShellStart, ("context", errorContext));
+        return new HyperVException(message, ex) { TechnicalDetails = ex.Message };
     }
 
     private static HyperVException ToException(string context, ErrorRecord record, Exception? inner)
