@@ -55,7 +55,7 @@ public sealed partial class SystemImageItemViewModel : EntryItemViewModel
 
     public string SizeText => Status?.SizeBytes is { } size ? DisplayFormat.Bytes(size) : "–";
 
-    public string AddedAtText => Entry.AddedAt.ToString("g", CultureInfo.CurrentCulture);
+    public string AddedAtText => Entry.AddedAt.ToString("g", UiLanguage.FormatCulture);
 
     public string UsedByText => UsedByVm is { } vm ? Loc.Format(AppStrings.ImageItem_UsedBy, ("vm", vm)) : AppStrings.ImageItem_NotUsed;
 

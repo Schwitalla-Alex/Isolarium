@@ -68,7 +68,7 @@ public sealed partial class NewVmViewModel : ObservableObject
 
         Name = UniqueName(AppStrings.NewVm_DefaultName);
         Path = host.VirtualMachinePath;
-        ProcessorCount = Math.Min(2, Math.Max(1, host.LogicalProcessorCount)).ToString(CultureInfo.CurrentCulture);
+        ProcessorCount = Math.Min(2, Math.Max(1, host.LogicalProcessorCount)).ToString(UiLanguage.FormatCulture);
 
         // Vorgaben gelten nicht als "bearbeitet" – Fehler erscheinen erst nach Eingaben.
         _touched.Clear();
@@ -240,7 +240,7 @@ public sealed partial class NewVmViewModel : ObservableObject
         AutomaticCheckpoints = false;
         DynamicMemory = false;
         MemoryStartupMB = "4096";
-        ProcessorCount = Math.Min(2, MaxProcessorCount).ToString(CultureInfo.CurrentCulture);
+        ProcessorCount = Math.Min(2, MaxProcessorCount).ToString(UiLanguage.FormatCulture);
         if (DiskMode == DiskMode.New && ParseInt(NewDiskSizeGB) is null or < 64)
             NewDiskSizeGB = "64";
     }
@@ -272,8 +272,8 @@ public sealed partial class NewVmViewModel : ObservableObject
         Generation = preset.Generation;
         DynamicMemory = false;
         AutomaticCheckpoints = false;
-        MemoryStartupMB = (preset.MemoryMB ?? 2048).ToString(CultureInfo.CurrentCulture);
-        ProcessorCount = Math.Clamp(preset.ProcessorCount ?? 2, 1, MaxProcessorCount).ToString(CultureInfo.CurrentCulture);
+        MemoryStartupMB = (preset.MemoryMB ?? 2048).ToString(UiLanguage.FormatCulture);
+        ProcessorCount = Math.Clamp(preset.ProcessorCount ?? 2, 1, MaxProcessorCount).ToString(UiLanguage.FormatCulture);
         DiskMode = DiskMode.Existing;
         ExistingDiskPath = preset.DiskPaths.FirstOrDefault() ?? "";
         AdditionalDiskPaths = preset.DiskPaths.Skip(1).ToList();
@@ -454,10 +454,10 @@ public sealed partial class NewVmViewModel : ObservableObject
     }
 
     private static long? ParseLong(string? text) =>
-        long.TryParse(text?.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out var v) ? v : null;
+        long.TryParse(text?.Trim(), NumberStyles.Integer, UiLanguage.FormatCulture, out var v) ? v : null;
 
     private static int? ParseInt(string? text) =>
-        int.TryParse(text?.Trim(), NumberStyles.Integer, CultureInfo.CurrentCulture, out var v) ? v : null;
+        int.TryParse(text?.Trim(), NumberStyles.Integer, UiLanguage.FormatCulture, out var v) ? v : null;
 
     private static string? NullIfEmpty(string? text) => string.IsNullOrWhiteSpace(text) ? null : text.Trim();
 }

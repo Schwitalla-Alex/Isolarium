@@ -233,7 +233,7 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         yield return Loc.Format(AppStrings.Adopt_Line_Memory,
             ("value", info.MemoryMB is { } mb ? DisplayFormat.Bytes(mb * 1024 * 1024) : AppStrings.Adopt_Unknown));
         yield return Loc.Format(AppStrings.Adopt_Line_Processors,
-            ("value", info.ProcessorCount?.ToString(CultureInfo.CurrentCulture) ?? AppStrings.Adopt_Unknown));
+            ("value", info.ProcessorCount?.ToString(UiLanguage.FormatCulture) ?? AppStrings.Adopt_Unknown));
         yield return Loc.Format(AppStrings.Adopt_Line_Firmware,
             ("value", info.Firmware switch { FirmwareType.Efi => "UEFI", FirmwareType.Bios => "BIOS", _ => AppStrings.Adopt_Unknown }));
         var guest = info.GuestOs switch
@@ -416,7 +416,7 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         var progress = new Progress<ConversionProgress>(p =>
         {
             ProgressPercent = p.Percent;
-            var percent = p.Percent.ToString("0", CultureInfo.CurrentCulture);
+            var percent = p.Percent.ToString("0", UiLanguage.FormatCulture);
             ProgressText = p.DiskCount > 1
                 ? Loc.Format(AppStrings.Adopt_Progress_DiskOf, ("index", p.DiskIndex), ("count", p.DiskCount), ("name", p.DiskName), ("percent", percent))
                 : Loc.Format(AppStrings.Adopt_Progress_Disk, ("name", p.DiskName), ("percent", percent));

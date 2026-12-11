@@ -121,7 +121,7 @@ public sealed record SystemImageStatus(SystemImageState State, string Location, 
 
     public string Text => State switch
     {
-        SystemImageState.Present => $"{DisplayFormat.Bytes(SizeBytes ?? 0)} · {ModifiedAt?.ToString("d", System.Globalization.CultureInfo.CurrentCulture)}",
+        SystemImageState.Present => DisplayFormat.Join(DisplayFormat.Bytes(SizeBytes ?? 0), ModifiedAt is { } modified ? DisplayFormat.Date(modified) : null),
         SystemImageState.FileMissing => SystemImageStrings.Status_FileMissing,
         _ when IsUnc => Loc.Format(SystemImageStrings.Status_NetworkUnreachable, ("location", Location)),
         _ => Loc.Format(SystemImageStrings.Status_DriveMissing, ("location", Location)),

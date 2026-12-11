@@ -140,7 +140,7 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
     {
         if (valueMB < MinMemoryMB || valueMB > MaxMemoryMB)
             result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_MemoryRange, ("field", field), ("min", MinMemoryMB),
-                ("max", MaxMemoryMB.ToString("N0", CultureInfo.CurrentCulture))));
+                ("max", MaxMemoryMB.ToString("N0", UiLanguage.FormatCulture))));
         else if (valueMB % 2 != 0)
             result.Add(prop, Loc.Format(CoreStrings.NewVm_Error_MemoryMultiple, ("field", field)));
     }
@@ -152,7 +152,7 @@ public sealed class NewVmRequestValidator(IFileSystem fileSystem)
             case DiskMode.New:
                 if (request.NewDiskSizeGB < 1 || request.NewDiskSizeGB > MaxDiskSizeGB)
                     result.Add(nameof(NewVmRequest.NewDiskSizeGB),
-                        Loc.Format(CoreStrings.NewVm_Error_DiskSize, ("max", MaxDiskSizeGB.ToString("N0", CultureInfo.CurrentCulture))));
+                        Loc.Format(CoreStrings.NewVm_Error_DiskSize, ("max", MaxDiskSizeGB.ToString("N0", UiLanguage.FormatCulture))));
 
                 if (request.UseHostDefaultLocation && !string.IsNullOrWhiteSpace(request.HostDiskFolder)
                     && !fileSystem.CanWriteTo(request.HostDiskFolder))

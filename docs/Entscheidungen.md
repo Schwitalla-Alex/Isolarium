@@ -478,6 +478,9 @@ Aufbau wie in StudyScope, damit beide Programme gleich gepflegt werden:
   gültigen Werten (https über `ExternalUrl`, IBAN mit Modulo 97). Verwendungszweck „Spende Isolarium“.
   `FUNDING.yml` und README nennen dieselben Adressen (Test).
 - Symbole aus Segoe Fluent Icons statt Emoji (WPF zeigt Emoji nur einfarbig).
+- Markennamen aus mehreren Wörtern („Google Pay“, „Apple Pay“) stehen in allen Sprachen mit geschütztem Leerzeichen
+  (U+00A0) – die Kachel „Karte / Google Pay / Apple Pay“ brach sonst auch auf Deutsch zwischen „Apple“ und „Pay“ um
+  (`BrandNameTests` prüft alle Ressourcen).
 - „Über Isolarium“ zeigt `AppInfo.FullVersion` (mit Commit-Kennung). Name, Ort und E-Mail stehen nur
   in `AboutWindow.xaml` (Ausnahme für persönliche Daten, siehe CLAUDE.md).
 - „Übersetzungsfehler melden“ öffnet `AppInfo.TranslationIssueUrl` – in der Adresse nur Sprachcode
@@ -785,6 +788,15 @@ Weitere Stellen:
   ist). Beim Lesen von Bildern arabischer Zeilen gibt die Bilderkennung den Text in logischer Reihenfolge wieder – die
   Lage lateinischer Teile lässt sich so nicht sicher beurteilen; objektiv prüft ein Pixelvergleich mit einer
   LTR-Referenz oder der Text per UI Automation (Marken sichtbar). Keine Bildschirmaufnahmen (erfassen fremde Fenster).
+- **Format nach der Oberflächensprache (Release-Prüfung 0.1.0):** Nach dem Wechsel auf Arabisch stand im Detailbereich
+  „4,0 GB“ (deutsches Komma statt „4٫0“), obwohl die Texte schon arabisch waren. `CurrentUICulture` und
+  `CurrentCulture` setzt `UiLanguage.Apply` gleich, sie wandern aber getrennt mit dem Ausführungskontext. Alle Anzeigen
+  formatieren und lesen Zahlen deshalb über `UiLanguage.FormatCulture` (= Oberflächensprache samt Region, Pseudosprache
+  wie Englisch), nie über `CultureInfo.CurrentCulture` – ein Test im Quelltext wacht darüber.
+- **Zusammengesetzte Angaben:** „Größe · Datum“ der Abbilder erschien als „2026/12/MB · 11 4“ – Ziffern, Einheit und die
+  Schrägstriche des arabischen Datums (mit RLM) wurden über den Trenner hinweg neu geordnet. Solche Angaben entstehen
+  nur über `DisplayFormat.Join` (jede Angabe einzeln mit `BidiText.Isolate`, Trenner außerhalb) oder `Loc.Format`
+  (isoliert jeden Textwert), nie per Interpolation mit „ · “ (Test).
 
 ## Welle 4: Chinesisch (vereinfacht) und Japanisch
 

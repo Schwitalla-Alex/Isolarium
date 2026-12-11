@@ -58,7 +58,7 @@ public sealed class SandboxProfileItemViewModel(string name, string filePath) : 
 
     public string NetworkingText => Settings is null ? "–" : Settings.Networking ? AppStrings.SandboxItem_On : AppStrings.SandboxItem_Off;
 
-    public string MemoryText => Settings is null ? "–" : Loc.Format(AppStrings.SandboxItem_MemoryMb, ("mb", Settings.MemoryMB.ToString(CultureInfo.CurrentCulture)));
+    public string MemoryText => Settings is null ? "–" : Loc.Format(AppStrings.SandboxItem_MemoryMb, ("mb", Settings.MemoryMB.ToString(UiLanguage.FormatCulture)));
 
     public string DevicesText
     {

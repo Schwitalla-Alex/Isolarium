@@ -83,6 +83,18 @@ public static class UiLanguage
             available.Contains(FallbackLanguage, StringComparer.OrdinalIgnoreCase) ? FallbackLanguage : NeutralLanguage);
     }
 
+    /// <summary>
+    /// Kultur für Zahlen, Größen und Datumsangaben in der Anzeige: die Oberflächensprache (<see cref="CultureInfo.CurrentUICulture"/>,
+    /// samt Region, z. B. de-AT), nicht <see cref="CultureInfo.CurrentCulture"/>. Beide setzt <see cref="Apply"/> gleich, sie
+    /// wandern aber getrennt mit dem Ausführungskontext: Nach einem Sprachwechsel auf Arabisch kamen die Texte schon arabisch,
+    /// Größen im Detailbereich aber noch im deutschen Format („4,0 GB“ statt „4٫0 GB“). Texte und Zahlen folgen so derselben
+    /// Quelle. Die Pseudosprache formatiert wie Englisch (ihre Texte stammen daraus).
+    /// </summary>
+    public static CultureInfo FormatCulture =>
+        CultureInfo.CurrentUICulture is var ui && ui.Name.Equals(PseudoLanguage, StringComparison.OrdinalIgnoreCase)
+            ? CultureInfo.GetCultureInfo(FallbackLanguage)
+            : ui;
+
     /// <summary>Setzt Oberflächen- und Formatkultur für den aktuellen und alle künftigen Threads.</summary>
     public static void Apply(CultureInfo culture)
     {

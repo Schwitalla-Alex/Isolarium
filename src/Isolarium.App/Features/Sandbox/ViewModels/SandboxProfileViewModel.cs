@@ -53,7 +53,7 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
         _dialogs = dialogs;
         _runs = runs;
         OriginalName = _currentName = profileName;
-        MemoryMB = SandboxSettings.DefaultMemoryMB.ToString(CultureInfo.CurrentCulture);
+        MemoryMB = SandboxSettings.DefaultMemoryMB.ToString(UiLanguage.FormatCulture);
         Shares.CollectionChanged += (_, _) => OnSharesChanged();
     }
 
@@ -410,7 +410,7 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
     };
 
     private int? ParseMemory() =>
-        int.TryParse(MemoryMB, NumberStyles.Integer, CultureInfo.CurrentCulture, out var mb) ? mb : null;
+        int.TryParse(MemoryMB, NumberStyles.Integer, UiLanguage.FormatCulture, out var mb) ? mb : null;
 
     /// <summary>Übernimmt Einstellungen (z. B. aus einem Profil) in den Dialog.</summary>
     public void ApplySettings(SandboxSettings settings)
@@ -422,7 +422,7 @@ public sealed partial class SandboxProfileViewModel : ObservableObject
             foreach (var share in settings.Shares)
                 AddShare(share);
             Networking = settings.Networking;
-            MemoryMB = settings.MemoryMB.ToString(CultureInfo.CurrentCulture);
+            MemoryMB = settings.MemoryMB.ToString(UiLanguage.FormatCulture);
             Clipboard = settings.Clipboard;
             Printer = settings.Printer;
             Microphone = settings.Microphone;

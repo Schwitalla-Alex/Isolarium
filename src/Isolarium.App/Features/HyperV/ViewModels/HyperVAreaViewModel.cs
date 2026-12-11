@@ -181,7 +181,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     private void SetLastRefresh(DateTime time)
     {
         _lastRefreshTime = time;
-        LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", time.ToString("T", CultureInfo.CurrentCulture)));
+        LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", time.ToString("T", UiLanguage.FormatCulture)));
     }
 
     /// <summary>Nach einem Sprachwechsel: Uhrzeit der letzten Aktualisierung im Format der neuen Sprache. Auswahl und Filter bleiben.</summary>
@@ -974,7 +974,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     /// <summary>Vorschlag für einen neuen Checkpoint wie in Hyper-V: „Name - (Datum - Uhrzeit)“ im Format der Oberflächensprache.</summary>
     public static string SuggestCheckpointName(string vmName, DateTime now) =>
         Loc.FormatName(AppStrings.Checkpoint_DefaultName, ("vm", vmName),
-            ("date", now.ToString("d", CultureInfo.CurrentCulture)), ("time", now.ToString("T", CultureInfo.CurrentCulture)));
+            ("date", now.ToString("d", UiLanguage.FormatCulture)), ("time", now.ToString("T", UiLanguage.FormatCulture)));
     [RelayCommand(CanExecute = nameof(CanCreateCheckpoint))]
     private async Task CreateCheckpointAsync()
     {

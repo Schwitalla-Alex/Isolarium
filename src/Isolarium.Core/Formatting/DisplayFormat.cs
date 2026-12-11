@@ -4,10 +4,16 @@ using Isolarium.Core.Resources;
 
 namespace Isolarium.Core.Formatting;
 
-/// <summary>Formatierungen für die Anzeige im Format der aktuellen Kultur (<see cref="CultureInfo.CurrentCulture"/>, folgt der Oberflächensprache).</summary>
+/// <summary>
+/// Formatierungen für die Anzeige im Format der Oberflächensprache (<see cref="UiLanguage.FormatCulture"/>) – unabhängig
+/// von <see cref="CultureInfo.CurrentCulture"/> und von der Sprachkennung des Fensters.
+/// </summary>
 public static class DisplayFormat
 {
-    /// <summary>Speichergröße, z. B. "512 MB" oder "4,0 GB".</summary>
+    /// <summary>Trenner zusammengesetzter Angaben, z. B. „4 MB · 11.12.2026“.</summary>
+    public const string Separator = " · ";
+
+    /// <summary>Speichergröße, z. B. "512 MB", "4,0 GB" (deutsch), "4.0 GB" (englisch) oder "4٫0 GB" (arabisch).</summary>
     public static string Bytes(long bytes)
     {
         if (bytes <= 0)
@@ -17,7 +23,7 @@ public static class DisplayFormat
         const double gb = mb * 1024;
         const double tb = gb * 1024;
 
-        var culture = CultureInfo.CurrentCulture;
+        var culture = UiLanguage.FormatCulture;
         return bytes switch
         {
             >= (long)tb => (bytes / tb).ToString("0.0", culture) + " TB",
@@ -37,5 +43,17 @@ public static class DisplayFormat
     }
 
     /// <summary>Datum und Uhrzeit mit Sekunden, z. B. "09.12.2026 10:35:00" (deutsch) oder "12/9/2026 10:35:00 AM" (englisch).</summary>
-    public static string DateTime(DateTime value) => value.ToString("G", CultureInfo.CurrentCulture);
+    public static string DateTime(DateTime value) => value.ToString("G", UiLanguage.FormatCulture);
+
+    /// <summary>Kurzes Datum, z. B. "11.12.2026" (deutsch) oder "11/12/2026" mit Richtungsmarken (arabisch).</summary>
+    public static string Date(DateTime value) => value.ToString("d", UiLanguage.FormatCulture);
+
+    /// <summary>
+    /// Verbindet Angaben mit <see cref="Separator"/>, z. B. Größe und Datum. In einer rechts-nach-links-Oberfläche wird
+    /// jede Angabe für sich isoliert (<see cref="BidiText.Isolate(string?)"/>): Ohne das ordnete der Bidi-Algorithmus Ziffern,
+    /// Einheit und die Schrägstriche des arabischen Datums über die Grenzen hinweg neu – aus „4 MB · 11/12/2026“ wurde
+    /// „2026/12/MB · 11 4“. Leere Angaben entfallen. Nur für Anzeigen.
+    /// </summary>
+    public static string Join(params string?[] parts) =>
+        string.Join(Separator, parts.Where(p => !string.IsNullOrEmpty(p)).Select(p => BidiText.Isolate(p)));
 }

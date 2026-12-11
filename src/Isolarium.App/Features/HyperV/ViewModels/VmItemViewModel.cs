@@ -54,7 +54,7 @@ public sealed partial class VmItemViewModel : EntryItemViewModel
     /// </summary>
     public string ProcessorText => Info.State == VmState.Running
         ? Loc.Format(AppStrings.Vm_ProcessorText, ("count", ProcessorCount), ("usage", CpuUsageText))
-        : ProcessorCount.ToString(CultureInfo.CurrentCulture);
+        : ProcessorCount.ToString(UiLanguage.FormatCulture);
 
     /// <summary>Konfigurationsversion für die Details, z. B. „Version 12.0“; unbekannt nur „–“ (nicht „Version –“).</summary>
     public string ConfigurationText => string.IsNullOrWhiteSpace(Info.ConfigurationVersion)
