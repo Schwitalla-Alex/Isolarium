@@ -7,6 +7,8 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.10" GeneratePathProperty="true" />
+    <!-- Vom PowerShell SDK nachgezogen; 10.0.15 hat eine bekannte Sicherheitslücke (NU1902, GHSA-8965-ccpx-x224). -->
+    <PackageReference Include="System.Net.Http.WinHttpHandler" Version="10.0.16" />
   </ItemGroup>
 
   <!--
