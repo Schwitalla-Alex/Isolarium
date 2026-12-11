@@ -1,5 +1,6 @@
 using System.Collections.Concurrent;
 using System.Globalization;
+using System.Text.RegularExpressions;
 using Isolarium.Core.Resources;
 using Jeffijoe.MessageFormat;
 
@@ -19,17 +20,54 @@ public static class Loc
     // Die Bibliothek sagt nichts über Thread-Sicherheit, daher wird je Instanz gesperrt.
     private static readonly ConcurrentDictionary<string, MessageFormatter> Formatters = new(StringComparer.OrdinalIgnoreCase);
 
-    /// <summary>Setzt die Werte in das Muster ein. Namen ohne Wert bleiben als Fehler sichtbar (Ausnahme der Bibliothek).</summary>
-    public static string Format(string pattern, params (string Name, object? Value)[] args)
+    // Argumente, die als Auswahl dienen ({x, select, …}, {n, plural, …}) – ihre Werte dürfen keine Marken bekommen
+    private static readonly Regex ChoiceArgument = new(@"\{\s*(\w+)\s*,\s*(?:select|plural|selectordinal)\b", RegexOptions.Compiled);
+
+    /// <summary>
+    /// Setzt die Werte in das Muster ein. Namen ohne Wert bleiben als Fehler sichtbar (Ausnahme der Bibliothek).
+    /// Nur für Anzeigen: Texte als Werte (Namen, Pfade, Befehle) werden in rechts-nach-links-Oberflächen – und bei Werten
+    /// mit rechts-nach-links-Zeichen – mit <see cref="BidiText.Isolate(string?)"/> isoliert, damit ein Pfad mit „\“ am
+    /// Ende oder ein Name mit „(2)“ im arabischen Satz zusammenbleibt. Für Namen, die Isolarium außerhalb der App
+    /// speichert (Checkpoint-Name, Ordner auf dem Desktop der Sandbox), <see cref="FormatName"/> verwenden.
+    /// </summary>
+    public static string Format(string pattern, params (string Name, object? Value)[] args) =>
+        Format(pattern, ToDictionary(args));
+
+    /// <summary>Wie <see cref="Format(string, ValueTuple{string, object}[])"/>, mit Werten als Wörterbuch.</summary>
+    public static string Format(string pattern, IReadOnlyDictionary<string, object?> values) =>
+        FormatCore(pattern, IsolateTexts(pattern, values));
+
+    /// <summary>
+    /// Wie <see cref="Format(string, ValueTuple{string, object}[])"/>, aber ohne Richtungsmarken: für Namen, die in Hyper-V,
+    /// in Dateien oder in .wsb-Profilen landen und dort keine unsichtbaren Zeichen tragen dürfen. Entfernt auch Marken, die
+    /// schon in den Werten stehen (arabische Datumsformate von .NET enthalten U+200F).
+    /// </summary>
+    public static string FormatName(string pattern, params (string Name, object? Value)[] args) =>
+        BidiText.RemoveMarks(FormatCore(pattern, ToDictionary(args)));
+
+    private static Dictionary<string, object?> ToDictionary((string Name, object? Value)[] args)
     {
         var values = new Dictionary<string, object?>(args.Length, StringComparer.Ordinal);
         foreach (var (name, value) in args)
             values[name] = value;
-        return Format(pattern, values);
+        return values;
     }
 
-    /// <summary>Wie <see cref="Format(string, ValueTuple{string, object}[])"/>, mit Werten als Wörterbuch.</summary>
-    public static string Format(string pattern, IReadOnlyDictionary<string, object?> values)
+    private static IReadOnlyDictionary<string, object?> IsolateTexts(string pattern, IReadOnlyDictionary<string, object?> values)
+    {
+        if (string.IsNullOrEmpty(pattern) || values.Count == 0)
+            return values;
+        var rtl = BidiText.IsRightToLeftUi;
+        if (!rtl && !values.Values.Any(v => v is string s && BidiText.ContainsRightToLeft(s)))
+            return values;
+        var choices = ChoiceArgument.Matches(pattern).Select(m => m.Groups[1].Value).ToHashSet(StringComparer.Ordinal);
+        var result = new Dictionary<string, object?>(values.Count, StringComparer.Ordinal);
+        foreach (var (name, value) in values)
+            result[name] = value is string text && !choices.Contains(name) ? BidiText.Isolate(text, rtl) : value;
+        return result;
+    }
+
+    private static string FormatCore(string pattern, IReadOnlyDictionary<string, object?> values)
     {
         if (string.IsNullOrEmpty(pattern))
             return string.Empty;
@@ -43,22 +81,16 @@ public static class Loc
     /// <summary>
     /// Aufzählung für die Anzeige (VM-Namen, Laufwerke, Sprachen) mit dem Trenner der Oberflächensprache
     /// (<c>CoreStrings.Common_ListSeparator</c>: „, “, Arabisch „، “). In rechts-nach-links-Oberflächen und bei Einträgen
-    /// mit rechts-nach-links-Zeichen wird jeder Eintrag isoliert (U+2068 … U+2069), sonst würfelt die Bidi-Darstellung
-    /// die Namen durcheinander. Links-nach-rechts-Texte ohne solche Zeichen bleiben unverändert. Nur für Anzeigen.
+    /// mit rechts-nach-links-Zeichen wird jeder Eintrag isoliert (<see cref="BidiText.Isolate(string?, bool)"/>), sonst
+    /// würfelt die Bidi-Darstellung die Namen durcheinander. Links-nach-rechts-Texte ohne solche Zeichen bleiben
+    /// unverändert. Nur für Anzeigen.
     /// </summary>
     public static string List(IEnumerable<string?> items)
     {
         var list = items.Where(i => !string.IsNullOrEmpty(i)).Select(i => i!).ToList();
-        var isolate = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft || list.Any(ContainsRightToLeft);
-        return string.Join(CoreStrings.Common_ListSeparator, isolate ? list.Select(i => "⁨" + i + "⁩") : list);
-    }
-
-    private static bool ContainsRightToLeft(string text)
-    {
-        foreach (var c in text)
-            if (c is >= '֐' and <= 'ࣿ' or >= 'יִ' and <= '﷿' or >= 'ﹰ' and <= '﻿')
-                return true;
-        return false;
+        var rtl = BidiText.IsRightToLeftUi;
+        var isolate = rtl || list.Any(BidiText.ContainsRightToLeft);
+        return string.Join(CoreStrings.Common_ListSeparator, isolate ? list.Select(i => BidiText.Isolate(i, rtl)) : list);
     }
 
     /// <summary>

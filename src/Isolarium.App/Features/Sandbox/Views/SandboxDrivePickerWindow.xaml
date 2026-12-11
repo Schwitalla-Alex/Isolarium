@@ -33,7 +33,7 @@
             <DataGrid.Columns>
                 <DataGridTextColumn Header="{x:Static res:AppStrings.DrivePicker_Column_Drive}" Width="80" Binding="{Binding Letter}" />
                 <DataGridTextColumn Header="{x:Static res:AppStrings.DrivePicker_Column_Type}" Width="170" Binding="{Binding KindText}" />
-                <DataGridTextColumn Header="{x:Static res:AppStrings.DrivePicker_Column_Label}" Width="2*" Binding="{Binding Label}" />
+                <DataGridTextColumn Header="{x:Static res:AppStrings.DrivePicker_Column_Label}" Width="2*" Binding="{Binding Label, Converter={StaticResource Isolate}}" />
                 <DataGridTextColumn Header="{x:Static res:AppStrings.DrivePicker_Column_Size}" Width="90" Binding="{Binding SizeText}" />
                 <DataGridTemplateColumn Header="{x:Static res:AppStrings.DrivePicker_Column_Hint}" Width="3*">
                     <DataGridTemplateColumn.CellTemplate>

@@ -27,7 +27,7 @@
                 <Border Style="{StaticResource Card}" Margin="0,0,0,12">
                     <StackPanel>
                         <TextBlock Text="{x:Static res:AppStrings.Import_Export}" Style="{StaticResource SectionHeader}" />
-                        <TextBox Text="{Binding Folder, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="{x:Static res:AppStrings.Import_SelectedFolder}" />
+                        <TextBox FlowDirection="LeftToRight" Text="{Binding Folder, Mode=OneWay}" IsReadOnly="True" AutomationProperties.Name="{x:Static res:AppStrings.Import_SelectedFolder}" />
                         <StackPanel Margin="0,8,0,0" Visibility="{Binding HasSeveralEntries, Converter={StaticResource BoolToVisibility}}">
                             <TextBlock Text="{x:Static res:AppStrings.Import_SeveralVms}" Margin="0,0,0,4" />
                             <ComboBox ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}" DisplayMemberPath="DisplayName"

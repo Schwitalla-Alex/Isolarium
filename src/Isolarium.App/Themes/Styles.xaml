@@ -10,6 +10,7 @@
     -->
     <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
     <themes:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisibility" />
+    <themes:BidiIsolateConverter x:Key="Isolate" />
     <themes:ZeroToVisibleConverter x:Key="ZeroToVisible" />
     <themes:InverseBoolConverter x:Key="InverseBool" />
     <themes:NullToCollapsedConverter x:Key="NullToCollapsed" />
@@ -20,6 +21,21 @@
     <Style x:Key="IconText" TargetType="TextBlock">
         <Setter Property="FontFamily" Value="{StaticResource IconFont}" />
         <Setter Property="FontSize" Value="16" />
+    </Style>
+
+    <!-- Symbole mit Richtung (Rückgängig/Zurücksetzen): bei Rechts-nach-links gespiegelt wie in Windows. WPF spiegelt
+         Zeichen der Symbolschrift nicht von selbst. Wiedergabe-, Pfeil-nach-unten- und neutrale Symbole bleiben. -->
+    <Style x:Key="IconTextDirectional" TargetType="TextBlock" BasedOn="{StaticResource IconText}">
+        <Setter Property="RenderTransformOrigin" Value="0.5,0.5" />
+        <Style.Triggers>
+            <Trigger Property="FlowDirection" Value="RightToLeft">
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="-1" />
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </Style.Triggers>
     </Style>
 
     <Style x:Key="TitleText" TargetType="TextBlock">

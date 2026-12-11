@@ -19,14 +19,15 @@ namespace Isolarium.Tests.Localization;
 public class ResourceTests
 {
     private static readonly Regex ResourceRef = new(@"\b(\w+Strings)\.(\w+)\b", RegexOptions.Compiled);
-    private static readonly Regex FormatCall = new(@"\bLoc\.Format\(", RegexOptions.Compiled);
+    private static readonly Regex FormatCall = new(@"\bLoc\.Format(?:Name)?\(", RegexOptions.Compiled);
     private static readonly Regex TupleName = new(@"^\(\s*""(\w+)""\s*,", RegexOptions.Compiled);
     private static readonly double[] SampleNumbers = [0, 1, 2, 3, 4, 5, 6, 11, 12, 21, 22, 100, 101, 1000000, 1.5];
-    // Vollständig übersetzt (fehlende Schlüssel = Fehler): Englisch, Welle 1 und 2. Spätere Sprachen dürfen Lücken haben (Englisch als Rückfall).
+    // Vollständig übersetzt (fehlende Schlüssel = Fehler): Englisch, Welle 1, 2 und 3. Spätere Sprachen dürfen Lücken haben (Englisch als Rückfall).
     private static readonly string[] CompleteLanguages =
     [
         "en", "fr", "es", "it", "pt", "nl", "pl",
         "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "el", "bg", "hr", "sl", "uk", "ru",
+        "ar",
     ];
     private static readonly string[] PluralKeywords = ["zero", "one", "two", "few", "many", "other"];
     private const string NeutralLanguage = "de";
@@ -118,6 +119,7 @@ public class ResourceTests
     [InlineData("fr", true)]
     [InlineData("pt", true)]
     [InlineData("pl-PL", true)]
+    [InlineData("ar", true)]
     public void MachineTranslated_IsEveryLanguageExceptGermanAndEnglish(string culture, bool expected) =>
         Assert.Equal(expected, UiLanguage.IsMachineTranslated(culture));
 
@@ -303,6 +305,51 @@ public class ResourceTests
                     problems.Add($"{rel}: {r.Value} hat Platzhalter {Names(expected)}, wird aber ohne Loc.Format ausgegeben");
             }
         }
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
+    // Namen, die außerhalb der App landen (Hyper-V, Dateinamen, .wsb): ohne Steuerzeichen, siehe Loc.FormatName.
+    private static readonly string[] NameKeys = ["NewVm_DefaultName", "Checkpoint_DefaultName"];
+
+    private static bool IsNameKey(string key) => NameKeys.Contains(key) || key.StartsWith("Desktop_", StringComparison.Ordinal);
+
+    /// <summary>
+    /// Rechts-nach-links-Sprachen: Lateinische Ausdrücke, die mit einem neutralen Zeichen beginnen oder enden („.wsb“,
+    /// „C:\“), tragen eine LRM-Marke (<see cref="RtlLatinRuns"/>). Ausgenommen sind Dateifilter („|“) und Namen, die
+    /// außerhalb der App landen – diese dürfen gar keine Steuerzeichen enthalten.
+    /// </summary>
+    [Fact]
+    public void RightToLeftTexts_MarkLatinRunsThatStartOrEndWithNeutrals()
+    {
+        var problems = new List<string>();
+        foreach (var set in Sets())
+            foreach (var (culture, path) in set.CulturePaths)
+            {
+                if (!CultureInfo.GetCultureInfo(culture).TextInfo.IsRightToLeft) continue;
+                foreach (var (key, value) in Read(path))
+                {
+                    if (IsNameKey(key))
+                    {
+                        if (value.Any(c => c is '\u200E' or '\u200F' || c is >= '\u2066' and <= '\u2069'))
+                            problems.Add($"{set.Name}.{culture}: „{key}“ enthält Steuerzeichen (Name außerhalb der App)");
+                        continue;
+                    }
+                    if (value.Contains('|')) continue;
+                    var marked = RtlLatinRuns.Mark(value);
+                    if (marked != value)
+                        problems.Add($"{set.Name}.{culture}: „{key}“ braucht LRM-Marken: {marked.Replace("\u200E", "‹LRM›")}");
+                }
+            }
+        Assert.True(problems.Count == 0, string.Join("\n", problems));
+    }
+
+    /// <summary>Keine Sprache verwendet die Isolates U+2066…U+2069 in ihren Texten: WPF wertet sie nicht aus.</summary>
+    [Fact]
+    public void NoTranslation_UsesUnicodeIsolates()
+    {
+        var problems = Sets().SelectMany(s => s.CulturePaths.SelectMany(c => Read(c.Value)
+                .Where(e => e.Value.Any(ch => ch is >= '\u2066' and <= '\u2069'))
+                .Select(e => $"{s.Name}.{c.Key}: „{e.Key}“"))).ToList();
         Assert.True(problems.Count == 0, string.Join("\n", problems));
     }
 

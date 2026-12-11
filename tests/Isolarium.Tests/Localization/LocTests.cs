@@ -34,8 +34,57 @@ public class LocTests
         using (new CultureScope("de-DE"))
             Assert.Equal("A, B", Loc.List(["A", null, "", "B"]));
 
+        // LTR-Oberfläche: der arabische Name steht in RLM … RLM, außen LRM (WPF kennt keine Isolates).
         using (new CultureScope("de-DE"))
-            Assert.Equal("⁨A⁩, ⁨م⁩", Loc.List(["A", "م"]));
+            Assert.Equal("A, \u200E\u200Fم\u200F\u200E", Loc.List(["A", "م"]));
+    }
+
+    [Fact]
+    public void List_RightToLeftUi_IsolatesLatinNames()
+    {
+        using var _ = new CultureScope("ar");
+        var list = Loc.List(["Test VM (2)", "ب"]);
+        Assert.StartsWith("\u200F\u200ETest VM (2)\u200E\u200F", list);
+        Assert.EndsWith("\u200Fب\u200F", list);
+    }
+
+    [Fact]
+    public void Format_RightToLeftUi_IsolatesSimpleValues_ButNotChoiceArguments()
+    {
+        using var _ = new CultureScope("ar");
+        var text = Loc.Format("{name}: {n, plural, other {# x}} {kind, select, a {A} other {B}}",
+            ("name", @"C:\VMs\"), ("n", 2), ("kind", "a"));
+        Assert.Equal("\u200F\u200EC:\\VMs\\\u200E\u200F: 2 x A", text);
+    }
+
+    [Fact]
+    public void Format_LeftToRightUi_LeavesLatinValuesUnchanged()
+    {
+        using var _ = new CultureScope("de-DE");
+        Assert.Equal(@"Pfad C:\VMs\", Loc.Format("Pfad {path}", ("path", @"C:\VMs\")));
+    }
+
+    [Fact]
+    public void FormatName_NeverAddsMarks()
+    {
+        using var _ = new CultureScope("ar");
+        Assert.Equal("Web - 1", Loc.FormatName("{name} - {n}", ("name", "Web"), ("n", "1")));
+    }
+
+    [Theory]
+    [InlineData("abc", false)]
+    [InlineData("١ abc", false)]
+    [InlineData("(م)", true)]
+    [InlineData("123", null)]
+    public void FirstStrong_FindsTheFirstLetter(string text, bool? expected)
+    {
+        Assert.Equal(expected, BidiText.FirstStrongIsRightToLeft(text));
+    }
+
+    [Fact]
+    public void RemoveMarks_UndoesIsolate()
+    {
+        Assert.Equal("x (1)", BidiText.RemoveMarks(BidiText.Isolate("x (1)", rightToLeftParagraph: true)));
     }
 
     /// <summary>

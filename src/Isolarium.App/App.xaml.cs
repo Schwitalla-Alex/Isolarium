@@ -159,7 +159,7 @@ public partial class App : Application
             return;
         try
         {
-            MessageBox.Show(ScreenshotMasking.MaskText(message), "Isolarium", MessageBoxButton.OK, MessageBoxImage.Error);
+            RtlMessageBox.ShowError(ScreenshotMasking.MaskText(message));
         }
         catch (Exception)
         {

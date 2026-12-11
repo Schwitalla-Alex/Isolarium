@@ -120,7 +120,7 @@
                                                 </StackPanel>
                                                 <StackPanel>
                                                     <StackPanel Orientation="Horizontal">
-                                                        <TextBlock Text="{Binding Path}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
+                                                        <TextBlock Text="{Binding Path, Converter={StaticResource Isolate}}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
                                                         <Border Margin="10,0,0,0" Padding="6,0" CornerRadius="4" VerticalAlignment="Center"
                                                                 Background="{DynamicResource SystemFillColorCautionBrush}"
                                                                 Visibility="{Binding AllowWrite, Converter={StaticResource BoolToVisibility}}">
@@ -189,7 +189,7 @@
                         <ItemsControl ItemsSource="{Binding VGpuCheck.Messages}" Style="{StaticResource Messages}" />
 
                         <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_LogonCommand}" Margin="0,14,0,4" />
-                        <TextBox Text="{Binding LogonCommand, UpdateSourceTrigger=PropertyChanged, Delay=400}"
+                        <TextBox FlowDirection="LeftToRight" Text="{Binding LogonCommand, UpdateSourceTrigger=PropertyChanged, Delay=400}"
                                  AutomationProperties.Name="{x:Static res:AppStrings.SandboxProfile_LogonCommandName}" />
                         <TextBlock Text="{Binding LogonCommandHint}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" Margin="0,3,0,0" />
                         <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap"

@@ -230,13 +230,17 @@ public class ScreenshotMaskingTests
         Assert.Contains("ScreenshotMasking.Enable(identity)", code);
     }
 
-    /// <summary>Win32-Meldungsfenster sind kein WPF – jeder Aufruf muss den Text selbst maskieren.</summary>
+    /// <summary>
+    /// Win32-Meldungsfenster sind kein WPF – jeder Aufruf muss den Text selbst maskieren. <c>RtlMessageBox</c> reicht den Text
+    /// nur durch; geprüft werden deshalb seine Aufrufer.
+    /// </summary>
     [Fact]
     public void JedesWin32Meldungsfenster_MaskiertSeinenText()
     {
         var calls = Directory.EnumerateFiles(App, "*.cs", SearchOption.AllDirectories)
             .Where(f => !f.Contains(Path.DirectorySeparatorChar + "obj" + Path.DirectorySeparatorChar))
-            .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"MessageBox\.Show\((?<arg>[^,]+),").Select(m => (File: Path.GetFileName(f), Arg: m.Groups["arg"].Value)))
+            .Where(f => Path.GetFileName(f) != "RtlMessageBox.cs")
+            .SelectMany(f => Regex.Matches(File.ReadAllText(f), @"(?:\bMessageBox\.Show|RtlMessageBox\.ShowError)\((?<arg>[^,]+?)\)?[,;]").Select(m => (File: Path.GetFileName(f), Arg: m.Groups["arg"].Value)))
             .ToList();
         Assert.NotEmpty(calls);
         Assert.All(calls, c => Assert.Contains("ScreenshotMasking.MaskText(", c.Arg));

@@ -67,7 +67,7 @@ public partial class PrivilegeWindow : Window
             }
             catch (HyperVException ex)
             {
-                MessageBox.Show(Services.ScreenshotMasking.MaskText(ex.Message), "Isolarium", MessageBoxButton.OK, MessageBoxImage.Error);
+                Services.RtlMessageBox.ShowError(Services.ScreenshotMasking.MaskText(ex.Message));
             }
             // UAC abgebrochen oder Fehler: Hinweis erneut anzeigen.
         }

@@ -71,6 +71,22 @@ public class LocalizedNamesTests
         Assert.Equal("Laufwerk E", SandboxConfigBuilder.GetFolderName(@"E:\"));
     }
 
+    /// <summary>
+    /// Arabische Oberfläche: Namen, die in Hyper-V bzw. als Ordner in der Sandbox landen, enthalten keine Richtungsmarken
+    /// (Loc.FormatName) – sonst trüge der Checkpoint oder der Ordner unsichtbare Zeichen im Namen.
+    /// </summary>
+    [Fact]
+    public void Arabisch_NamenAusserhalbDerApp_OhneRichtungsmarken()
+    {
+        using var _ = new CultureScope("ar");
+        static bool HasMarks(string s) => s.Any(c => c is '\u200E' or '\u200F' || c is >= '\u2066' and <= '\u2069');
+        Assert.False(HasMarks(HyperVAreaViewModel.SuggestCheckpointName("Web", new DateTime(2026, 12, 9, 14, 5, 9))));
+        Assert.StartsWith("Web", HyperVAreaViewModel.SuggestCheckpointName("Web", new DateTime(2026, 12, 9, 14, 5, 9)));
+        Assert.False(HasMarks(SandboxConfigBuilder.GetFolderName(@"E:\")));
+        Assert.False(HasMarks(SandboxConfigBuilder.GetDesktopName(Drive('D', DriveKind.Fixed, "Daten"), CultureInfo.GetCultureInfo("ar"))));
+        Assert.False(HasMarks(AppStrings.NewVm_DefaultName));
+    }
+
     [Fact]
     public void Freigabename_JeSprache()
     {

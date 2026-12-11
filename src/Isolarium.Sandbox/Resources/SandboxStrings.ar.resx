@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>لا يمكن بدء تشغيل البيئة المعزولة لأن ميزة Windows Sandbox غير مثبتة على هذا الكمبيوتر. الحل: تشغيل «Windows Sandbox» ضمن «تشغيل ميزات Windows أو إيقاف تشغيلها».</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>لا يمكن بدء تشغيل بيئة معزولة جديدة لأن ميزة Windows Sandbox قيد التشغيل بالفعل، ولا يمكن تشغيل سوى بيئة واحدة في كل مرة. الحل: إيقاف البيئة المعزولة الجارية، على سبيل المثال عبر «إيقاف» في شريط الحالة.</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>محرك أقراص USB {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>محرك أقراص الشبكة {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>محرك أقراص CD/DVD {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>محرك الأقراص {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>المجلد المشترك «{path}»</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>المجلد المشترك «{path}»</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>لا يمكن استخدام المجلدات المشتركة لأن مشاركة المجلدات مع البيئة المعزولة محظورة من قبل قسم تكنولوجيا المعلومات (نهج المجموعة). الحل: إزالة جميع المجلدات المشتركة أو مراجعة قسم تكنولوجيا المعلومات.</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن المسار غير مكتمل. الحل: تحديد مسار كامل، مثل D:\Data.</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن هذا المسار موجود بالفعل في القائمة. الحل: إزالة أحد الإدخالين.</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>على الأرجح لا يمكن مشاركة {what} لأنه محرك أقراص ظاهري تابع لبرنامج (مثل Google Drive) – وعادةً ما ترفض ميزة Windows Sandbox الوصول إليه. الحل: مشاركة مجلد على قرص ثابت حقيقي أو محرك أقراص USB.</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, zero {لا توجد مجلدات مشتركة بإذن الكتابة} one {مجلد مشترك واحد بإذن الكتابة} two {مجلدان مشتركان بإذن الكتابة} few {# مجلدات مشتركة بإذن الكتابة} many {# مجلدًا مشتركًا بإذن الكتابة} other {# مجلد مشترك بإذن الكتابة}}: يمكن للبرامج في البيئة المعزولة تغيير الملفات هناك أو حذفها. الحل: إبقاء التحديد على «إذن الكتابة» فقط حيث تحتاج البيئة المعزولة فعلًا إلى الكتابة.</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن محرك أقراص USB غير موصول. الحل: توصيل محرك الأقراص – عندها يتم الفحص من جديد تلقائيًا – أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن محرك أقراص الشبكة {letter}: غير متصل. الحل: توصيل محرك أقراص الشبكة في مستكشف الملفات أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن محرك الأقراص {letter}: غير موجود حاليًا. الحل: توصيل محرك أقراص CD/DVD أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن محرك الأقراص {letter}: غير موجود على هذا الكمبيوتر. الحل: توصيل محرك الأقراص أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن محرك أقراص الشبكة {letter}: غير متصل. الحل: توصيل محرك أقراص الشبكة في مستكشف الملفات (مثلًا عبر VPN) ثم اختيار «إعادة الفحص» – أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأنه يتعذّر تحديد مسار الخادم لمحرك أقراص الشبكة {letter}:. الحل: إضافة مسار الخادم (‎\\server\share) كمجلد بدلًا من حرف محرك الأقراص.</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأنه لا يوجد قرص أو وسائط في محرك الأقراص {letter}:. الحل: إدخال قرص أو وسائط أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن المسار لا يستجيب خلال {seconds, plural, zero {# ثانية} one {ثانية واحدة} two {ثانيتين} few {# ثوان} many {# ثانية} other {# ثانية}}. الحل: التحقق من الشبكة أو VPN ثم اختيار «إعادة الفحص» – أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن الخادم «{server}» لا يستجيب خلال {seconds, plural, zero {# ثانية} one {ثانية واحدة} two {ثانيتين} few {# ثوان} many {# ثانية} other {# ثانية}}. الحل: التحقق من الشبكة أو VPN ثم اختيار «إعادة الفحص» – أو إزالة الإدخال.</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>لا يمكن مشاركة {what} لأن المسار «{path}» لم يعد موجودًا. الحل: إزالة الإدخال وتحديد المجلد من جديد.</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>إذن الكتابة على {what} غير ممكن لأن الكتابة في المجلدات المشتركة محظورة من قبل قسم تكنولوجيا المعلومات (نهج المجموعة). الحل: إلغاء تحديد «إذن الكتابة».</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>إذن الكتابة على {what} غير ممكن لأن الوسائط للقراءة فقط (CD/DVD أو حماية من الكتابة). الحل: إلغاء تحديد «إذن الكتابة» أو إزالة الحماية من الكتابة عن الوسائط.</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>تنبيه، إذن الكتابة على {what}: يمكن للبرامج في البيئة المعزولة عندئذ تغيير الملفات على الخادم أو حذفها بأذونات الحساب الحالي. الحل: إلغاء تحديد «إذن الكتابة» إذا كانت القراءة كافية.</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>تنبيه، إذن الكتابة على {what}: يمكن للبرامج في البيئة المعزولة عندئذ تغيير الملفات على محرك أقراص USB أو حذفها. الحل: إلغاء تحديد «إذن الكتابة» إذا كانت القراءة كافية.</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>الوصول إلى الإنترنت غير ممكن لأنه محظور من قبل قسم تكنولوجيا المعلومات (نهج المجموعة). الحل: إلغاء تحديد «الوصول إلى الإنترنت».</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>لا يمكن تعيين ذاكرة بحجم {memory} MB لأن البيئة المعزولة تحتاج إلى {minimum} MB على الأقل. الحل: إدخال {minimum} MB على الأقل.</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>لا يمكن تعيين ذاكرة بحجم {memory} MB لأن إجمالي ذاكرة هذا الكمبيوتر {total} فقط. الحل: إدخال {maximum} MB بحد أقصى، ويفضل أقل من ذلك بكثير.</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>الذاكرة بحجم {memory} MB محدودة لأن المتاح حاليًا {free} فقط – قد يصبح الكمبيوتر والبيئة المعزولة بطيئين. الحل: إدخال ذاكرة أقل أو إغلاق بعض البرامج.</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>«{device}» غير متاح لأن ذلك محظور من قبل قسم تكنولوجيا المعلومات (نهج المجموعة). الحل: إلغاء تحديد «{device}».</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>الحافظة</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>الطابعة</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>الميكروفون</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>الكاميرا</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>بطاقة الرسومات (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>الميكروفون غير متاح لأنه لم يتم العثور على ميكروفون في هذا الكمبيوتر. الحل: توصيل ميكروفون أو تشغيله، أو إلغاء تحديد «الميكروفون».</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>الكاميرا غير متاحة لأنه لم يتم العثور على كاميرا في هذا الكمبيوتر. الحل: توصيل كاميرا أو تشغيلها، أو إلغاء تحديد «الكاميرا».</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>الطابعة غير متاحة لأنه لم يتم إعداد أي طابعة على هذا الكمبيوتر. الحل: إضافة طابعة في «إعدادات» Windows أو إلغاء تحديد «الطابعة».</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>بطاقة الرسومات (vGPU) غير متاحة لأنه لا يمكن مشاركة بطاقة الرسومات في هذا الكمبيوتر مع الأجهزة الظاهرية. الحل: إلغاء تحديد «بطاقة الرسومات (vGPU)» – عندها تستخدم البيئة المعزولة العرض البرمجي.</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>لا يمكن تنفيذ أمر تسجيل الدخول لأن المسار «{path}» لا يقع في أي مجلد مشترك (هذا المجلد غير موجود على سطح مكتب البيئة المعزولة). الحل: مشاركة المجلد الذي يحتوي على الملف أو تصحيح المسار.</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>لا يمكن تنفيذ أمر تسجيل الدخول لأن الملف «{path}» غير موجود في المجلد المشترك. الحل: تصحيح المسار في أمر تسجيل الدخول.</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>لا يمكن تنفيذ أمر تسجيل الدخول لأن «{path}» مسار على هذا الكمبيوتر – ويختلف في البيئة المعزولة. الحل: استخدام «{sandboxPath}».</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>لا يمكن تنفيذ أمر تسجيل الدخول لأن المسار «{path}» لا يقع في أي مجلد مشترك – لا ترى البيئة المعزولة إلا ملفاتها الخاصة والمجلدات المشتركة. الحل: مشاركة المجلد الذي يحتوي على الملف واستخدام المسار داخل البيئة المعزولة ({desktop}\&lt;اسم المجلد المشترك&gt;\…).</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>التنسيق</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>أمر تسجيل الدخول</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>إدخالات غير معروفة</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>إعدادات لم يتم نقلها</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>الإدخالات</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>المجلدات المشتركة</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>إذن الكتابة</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>مسار مفقود</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>مسار غير متاح</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>الملف ليس XML صالحًا (السطر {line}، العمود {column})، ولذلك لا يمكن استخدامه.</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>يرجى اختيار ملف آخر أو إصلاح الملف في محرر نصوص.</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>الملف ليس تكوينًا لميزة Windows Sandbox (العنصر الأعلى «{element}» بدلًا من «Configuration»).</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>يرجى اختيار ملف آخر.</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>تكوين صالح لميزة Windows Sandbox.</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>تعذّرت قراءة الإعدادات: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>لا يوجد أمر تسجيل دخول – لا يتم تنفيذ أي شيء تلقائيًا بعد بدء التشغيل.</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>بعد بدء التشغيل، تنفذ البيئة المعزولة تلقائيًا: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>يرجى التحقق مما إذا كان هذا الأمر موثوقًا. يمكن تغييره لاحقًا ضمن «تحرير».</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>«{name}»</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>«{name}» بقيمة غير معروفة «{value}»</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>«MemoryInMB» بقيمة غير صالحة «{value}»</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>«{name}» في «{parent}»</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>لا يعرف التطبيق هذه الإدخالات: {entries}. تتجاهلها ميزة Windows Sandbox أو ترفض بدء التشغيل.</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>تتم إزالتها عند تحرير ملف التعريف وحفظه في هذا التطبيق.</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>تعرف ميزة Windows Sandbox الإعداد {entries}، لكن هذا التطبيق لا يدعمه. يتم نسخ الملف دون تغيير، لذا يسري الإعداد مبدئيًا.</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>تتم إزالة الإعداد عند تحرير ملف التعريف وحفظه في هذا التطبيق.</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>جميع الإدخالات معروفة.</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>لا توجد مجلدات مشتركة من هذا الكمبيوتر.</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, zero {لا توجد مجلدات مشتركة بلا مسار (HostFolder).} one {مجلد مشترك واحد بلا مسار (HostFolder) وسيتم تخطيه.} two {مجلدان مشتركان بلا مسار (HostFolder) وسيتم تخطيهما.} few {# مجلدات مشتركة بلا مسار (HostFolder) وسيتم تخطيها.} many {# مجلدًا مشتركًا بلا مسار (HostFolder) وسيتم تخطيها.} other {# مجلد مشترك بلا مسار (HostFolder) وسيتم تخطيها.}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>يسمح للبيئة المعزولة بالكتابة في «{path}»: يمكن للبرامج في البيئة المعزولة تغيير الملفات هناك وحذفها.</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>إذا لم يكن ذلك ضروريًا، فيمكن ضبطه لاحقًا على «للقراءة فقط» ضمن «تحرير».</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, zero {لا توجد مجلدات مشتركة.} one {مجلد مشترك واحد، للقراءة فقط.} two {مجلدان مشتركان، كلاهما للقراءة فقط.} few {# مجلدات مشتركة، كلها للقراءة فقط.} many {# مجلدًا مشتركًا، كلها للقراءة فقط.} other {# مجلد مشترك، كلها للقراءة فقط.}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>المسار «{path}» غير موجود على هذا الكمبيوتر. بدون هذا المسار لا يبدأ تشغيل البيئة المعزولة.</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>المسار «{path}» لا يستجيب (مثلًا الخادم أو محرك أقراص الشبكة غير متاح).</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>يمكن تعديله لاحقًا ضمن «تحرير».</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>ميزة Windows Sandbox قيد التشغيل بالفعل. لا يمكن تشغيل سوى بيئة واحدة في كل مرة – يرجى إيقاف البيئة المعزولة الجارية أولًا.</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>تعذّر الاستعلام عن حالة Windows Sandbox.</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>ميزة Windows Sandbox غير مثبتة على هذا الكمبيوتر. يمكن تشغيلها ضمن «تشغيل ميزات Windows أو إيقاف تشغيلها».</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>تم بدء تشغيل Windows Sandbox، لكن معرّفها غير معروف.</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>بدون wsb.exe لا يمكن إعادة فتح نافذة البيئة المعزولة.</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>تعذّر فتح نافذة Windows Sandbox.</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>بدون wsb.exe لا يمكن إيقاف البيئة المعزولة إلا من نافذتها الخاصة.</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>تعذّر إيقاف Windows Sandbox.</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>تعذّر بدء تشغيل Windows Sandbox لأنه لا يسمح لها بالوصول إلى مجلد مشترك (مثل محرك أقراص ظاهري كـ Google Drive). الحل: إزالة هذا المجلد المشترك.</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>تعذّر بدء تشغيل Windows Sandbox لأنه لم يتم العثور على مجلد مشترك. الحل: اختيار «إعادة الفحص» وتصحيح المجلد المشترك المذكور.</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>تعذّر بدء تشغيل Windows Sandbox.</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>يرجى إدخال اسم لملف التعريف.</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>الاسم طويل جدًا ({max} حرفًا بحد أقصى).</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>يجب ألا يحتوي الاسم على أي من هذه الأحرف: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>ملف التعريف تالف ولا يمكن قراءته.</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>قرص ثابت</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>محرك أقراص USB/قابل للإزالة</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>محرك أقراص شبكة</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>محرك أقراص ظاهري</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>محرك أقراص</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – رمز الخروج {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>التكوين:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>تعذّر بدء تشغيل «{file}».</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {محرك شبكة} other {محرك أقراص}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {محرك شبكة} other {محرك أقراص}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>مشاركة</value>
+  </data>
+</root>

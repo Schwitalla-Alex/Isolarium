@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(بلا تسمية)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>محرك أقراص ظاهري بدون قسم (مثل التخزين السحابي) – يجب عدم تحديده.</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>محرك أقراص Windows – يجب تحديده.</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>على قرص آخر – يجب عدم تحديده.</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>قسم نظام EFI – يجب تحديده، وإلا فلن يبدأ تشغيل الجهاز الظاهري.</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>استرداد Windows (WinRE) – يجب تحديده.</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>قسم آخر (مثل قسم الاسترداد الخاص بالشركة المصنعة) – غير مطلوب للجهاز الظاهري، يجب عدم تحديده.</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>توفر أداة Disk2vhd</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>تعذّر العثور على أداة Disk2vhd (Sysinternals).</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>يرجى تثبيت Sysinternals Suite عبر «تثبيت Disk2vhd (winget)»، أو تنزيل Disk2vhd عبر «فتح صفحة التنزيل» ثم تحديده عبر «اختيار مسار Disk2vhd …».</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>توقيع Disk2vhd</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>يرجى استخدام Disk2vhd من مصدر موثوق فقط (winget أو learn.microsoft.com) وتنزيل الملف مرة أخرى.</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>صلاحيات المسؤول</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>يعمل التطبيق بالفعل بصلاحيات المسؤول.</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>يتم بدء عملية إنشاء الصورة وحدها بصلاحيات المسؤول – وتظهر لذلك مطالبة UAC للتأكيد.</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>الحساب الحالي ليس حساب مسؤول. تطلب مطالبة UAC اسم مستخدم مسؤول وكلمة مروره.</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>وحدات التخزين للصورة</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>تعذّر العثور على محرك أقراص Windows.</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>لم يتم العثور على قسم نظام EFI. على الأرجح لن يتمكن جهاز ظاهري من الجيل 2 من بدء التشغيل من هذه الصورة.</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>يرجى تحديد {include, plural, zero {لا شيء من وحدات التخزين} one {وحدة تخزين واحدة} two {وحدتي تخزين} few {# وحدات تخزين} many {# وحدة تخزين} other {# وحدة تخزين}}{exclude, plural, =0 {} zero {} one {، مع استبعاد الوحدة الأخرى} two {، مع استبعاد الوحدتين الأخريين} few {، مع استبعاد # وحدات أخرى} many {، مع استبعاد # وحدة أخرى} other {، مع استبعاد # وحدة أخرى}} – انظر القائمة. يطلب برنامج Disk2vhd التحديد بنفسه.</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>حالة BitLocker على {drive}</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>يرجى إيقاف تشغيل BitLocker والانتظار حتى يتم فك تشفير محرك الأقراص بالكامل. لا تدعم أداة Disk2vhd تشفير BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>غير مفعّل.</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>تشفير BitLocker مفعّل.</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>تشفير BitLocker معلّق – لكن البيانات لا تزال مشفرة.</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>جارٍ تشفير محرك الأقراص.</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>جارٍ فك تشفير محرك الأقراص.</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>يرجى الانتظار حتى يكتمل فك التشفير.</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>تعذّر تحديد حالة تشفير BitLocker.</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>يرجى التحقق يدويًا (لوحة التحكم › تشفير محرك الأقراص باستخدام BitLocker).</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>المجلد الهدف</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>يرجى اختيار مجلد هدف.</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>يرجى إدخال مسار كامل (مثل E:\Images).</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>الهدف محرك أقراص شبكة معيّن. تعمل عملية إنشاء الصورة بصلاحيات المسؤول ولا ترى حرف محرك الأقراص هذا.</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>يرجى إدخال مسار UNC بدلًا من ذلك (‎\\Server\Share\…‎).</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>هذا المجلد غير موجود.</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>اسم الملف</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>يرجى إدخال اسم ملف.</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>يحتوي اسم الملف على أحرف غير صالحة.</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>يجب أن ينتهي اسم الملف بالامتداد «‎.vhdx».</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>هذا الملف موجود بالفعل.</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>يرجى اختيار اسم آخر.</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>الهدف على محرك أقراص منفصل</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>سيتم حفظ الصورة على {drive}، أي على محرك الأقراص الذي يتم نسخه.</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>يفضّل استخدام محرك أقراص آخر، مثل قرص ثابت خارجي.</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>الهدف ليس على {drive}.</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>نظام ملفات الهدف</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>يمكن لنظام exFAT تخزين ملفات كبيرة، لكنه لا يدعم تسجيل اليوميات – لذلك يتلف الملف بسهولة أكبر عند مقاطعة العملية.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>يرجى استخدام محرك أقراص بنظام NTFS إن أمكن.</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>لا يسمح نظام {fileSystem} إلا بملفات لا يتجاوز حجمها 4 GB.</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>يرجى استخدام محرك أقراص بنظام NTFS.</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>مشاركة شبكة – يتعذّر فحص نظام الملفات.</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>نظام الملفات «{fileSystem}» غير معروف.</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>المساحة الحرة في الهدف</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>المساحة الحرة في الهدف: {free}؛ المطلوب: {used} مستخدمة، وحوالي {required} مع الاحتياطي.</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>يرجى اختيار هدف به مساحة حرة أكبر.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>المساحة الحرة: {free}؛ المطلوب: {used} مستخدمة، وحوالي {required} مع الاحتياطي.</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>الملف غير موجود.</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>الملف فارغ أو مجرد ارتباط (اسم مستعار لتطبيق) ولا يمكن فحصه. يرجى تحديد مسار ملف البرنامج الفعلي.</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>توقيع الملف غير صالح ({reason}).</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>تعذّرت قراءة شهادة التوقيع: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>الملف موقّع، لكن ليس من Microsoft (الموقّع: {signer}).</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>توقيع صالح من {signer} ({name}).</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>لا يوجد توقيع</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>تم تغيير الملف بعد التوقيع</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>الشهادة الجذر غير موثوق بها</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>انتهت صلاحية الشهادة</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>تم إبطال الشهادة</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>الموقّع غير موثوق به بشكل صريح</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>الرمز {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>تعذّر فتح Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>لم يتم بدء تشغيل Disk2vhd لأن ملف البرنامج يفتقر إلى توقيع صالح من Microsoft. {details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>تعذّر بدء تشغيل Disk2vhd: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>تم الإلغاء. تم حذف الملف غير المكتمل.</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>تم الإلغاء.</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>انتهت العملية المساعدة بشكل غير متوقع (رمز الخروج {code}).</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>تعذّر طلب الإلغاء.</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>تعذّر بدء عملية إنشاء الصورة بصلاحيات المسؤول.</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>الملف غير موجود</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>تعذّر الوصول إلى مسار الشبكة {location}</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>محرك الأقراص {location} غير متصل</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>لم يتم بدء العملية.</value>
+  </data>
+</root>

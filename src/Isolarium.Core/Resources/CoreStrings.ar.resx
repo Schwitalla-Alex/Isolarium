@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>، </value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>متوقف</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>متوقف مؤقتًا</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>محفوظ</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>جارٍ بدء التشغيل</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>جارٍ الإيقاف</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>جارٍ الحفظ</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>جارٍ الإيقاف المؤقت</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>جارٍ الاستئناف</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>حالة أخرى</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>خارجي</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>داخلي</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>خاص</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days, plural, zero {# يوم} one {يوم واحد} two {يومان} few {# أيام} many {# يومًا} other {# يوم}} {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>مستخدم</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>يجب أن يكون الجيل 1 أو 2.</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>يجب أن يكون عدد المعالجات بين 1 و{max} (عدد المعالجات المنطقية في هذا الكمبيوتر).</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>لا يمكن استخدام TPM ظاهري إلا مع الجيل 2.</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>يرجى إدخال اسم للجهاز الظاهري.</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>يجب ألا يبدأ الاسم أو ينتهي بمسافة.</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>يمكن أن يبلغ طول الاسم {max} من الأحرف كحد أقصى.</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>يجب ألا يحتوي الاسم على أي من هذه الأحرف: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>يجب ألا ينتهي الاسم بنقطة.</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>يوجد بالفعل جهاز ظاهري باسم «{name}».</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>يرجى تحديد موقع التخزين.</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>يرجى تحديد مسار كامل، مثل «D:\Hyper-V».</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>محرك الأقراص «{drive}» غير موجود.</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>لا يملك حساب المستخدم الحالي إذن إنشاء أي شيء في «{folder}». يرجى اختيار مجلد آخر (مثل «D:\Hyper-V») أو موقع التخزين الافتراضي، أو تشغيل التطبيق كمسؤول.</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>يجب أن تكون قيمة {field, select, startup {الذاكرة} minimum {الحد الأدنى} other {الحد الأقصى}} بين {min} MB و{max} MB.</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>يجب أن تكون قيمة {field, select, startup {الذاكرة} minimum {الحد الأدنى} other {الحد الأقصى}} من مضاعفات 2 MB.</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>يجب ألا يكون الحد الأدنى أكبر من ذاكرة بدء التشغيل.</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>يجب ألا يكون الحد الأقصى أقل من ذاكرة بدء التشغيل.</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>لا يحتوي هذا الكمبيوتر على هذا القدر من الذاكرة (الإجمالي: {total}). لن يتمكن الجهاز الظاهري من بدء التشغيل أبدًا.</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>يجب أن يكون حجم القرص الثابت بين 1 GB و{max} GB.</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>الملف «{path}» موجود بالفعل. يرجى اختيار اسم أو موقع آخر، أو استخدام القرص الثابت الموجود.</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>يرجى تحديد ملف قرص ثابت موجود.</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>يجب أن يكون القرص الثابت بصيغة ‎.vhdx أو ‎.vhd.</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>تعذّر العثور على الملف «{path}».</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>لا تدعم الأجهزة الظاهرية من الجيل 2 سوى ملفات ‎.vhdx.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>الملف «{path}» ليس بصيغة ‎.vhdx أو ‎.vhd.</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>تعذّر العثور على القرص الثابت الإضافي «{path}».</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>يرجى تحديد ملف ISO – أو اختيار «بدون وسائط تثبيت».</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>يجب أن تكون وسائط التثبيت بصيغة ‎.iso.</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>تعذّر العثور على ملف ISO «{path}».</value>
+  </data>
+</root>

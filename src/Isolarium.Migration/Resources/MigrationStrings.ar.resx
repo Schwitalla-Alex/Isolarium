@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>لا يحتوي الملف «{file}» على جهاز VirtualBox.</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>قرص متصل ({uuid}) غير مدرج في هذا التكوين (على الأرجح في سجل الوسائط العام لبرنامج VirtualBox)، ولن يتم ترحيله.</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, zero {لا توجد لقطات للجهاز الظاهري.} one {للجهاز الظاهري لقطة واحدة.} two {للجهاز الظاهري لقطتان.} few {للجهاز الظاهري # لقطات.} many {للجهاز الظاهري # لقطة.} other {للجهاز الظاهري # لقطة.}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>الملف «{file}» تالف ولا يمكن قراءته.</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>لا يحتوي الملف «{file}» على جهاز ظاهري (VirtualSystem).</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>القرص «{disk}» غير موصوف في ملف OVF، ولن يتم ترحيله.</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>لا يوجد ملف للقرص «{disk}» (قرص فارغ)، ولن يتم ترحيله.</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>الأجهزة الظاهرية والأقراص (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>الملفات من النوع «{extension}» غير مدعومة. الأنواع المدعومة هي: .vbox، .vmx، .ovf، .ova، .vdi، .vmdk، ‎.vhd.</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>الملف «{file}» كبير جدًا بالنسبة لملف تكوين.</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>تعذّرت قراءة الملف «{file}»: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>الملف «{file}» ليس أرشيف OVA صالحًا.</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>يحتوي الأرشيف على مسار غير صالح («{entry}»)، ولن يتم استخراجه.</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>لا يحتوي الملف «{file}» على ملف ‎.ovf.</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>تعذّر استخراج الملف «{file}».</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>تعذّرت قراءة بيانات رأس الملف «{file}»: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, zero {لا يحتوي المجلد «Snapshots» على أي قرص تفريق.} one {يحتوي المجلد «Snapshots» على قرص تفريق واحد.} two {يحتوي المجلد «Snapshots» على قرصي تفريق.} few {يحتوي المجلد «Snapshots» على # أقراص تفريق.} many {يحتوي المجلد «Snapshots» على # قرص تفريق.} other {يحتوي المجلد «Snapshots» على # قرص تفريق.}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, zero {وفقًا للملف «{file}»، لا توجد لقطات للجهاز الظاهري.} one {وفقًا للملف «{file}»، للجهاز الظاهري لقطة واحدة.} two {وفقًا للملف «{file}»، للجهاز الظاهري لقطتان.} few {وفقًا للملف «{file}»، للجهاز الظاهري # لقطات.} many {وفقًا للملف «{file}»، للجهاز الظاهري # لقطة.} other {وفقًا للملف «{file}»، للجهاز الظاهري # لقطة.}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, zero {لا يحتوي المجلد على أقراص لقطات («‎…-000001.vmdk»).} one {يحتوي المجلد على قرص لقطة واحد («‎…-000001.vmdk»).} two {يحتوي المجلد على قرصي لقطة («‎…-000001.vmdk»).} few {يحتوي المجلد على # أقراص لقطات («‎…-000001.vmdk»).} many {يحتوي المجلد على # قرص لقطة («‎…-000001.vmdk»).} other {يحتوي المجلد على # قرص لقطة («‎…-000001.vmdk»).}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>المسار «{path}» موجود بالفعل، ولن تتم الكتابة فوقه.</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>تنسيق قرص غير معروف.</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>لم يتم العثور على أداة qemu-img.</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>تعذّر تحويل الملف «{file}» (أبلغت أداة qemu-img عن الخطأ {code}).</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>تعذّر تحويل الملف «{file}»: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>تعذّر بدء تشغيل «{file}».</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>ملاحظة حول المصدر</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>الأقراص</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>قرص مفقود</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>التنسيق</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>أداة التحويل</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>اللقطات</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>الجهاز الظاهري المصدر</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>المجلد الهدف</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>الملف الهدف</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>مساحة التخزين</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>الجيل</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>نظام التشغيل الضيف</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>القرص «{file}» فقط – لا يوجد تكوين مطابق (‎.vbox أو ‎.vmx أو ‎.ovf) في المجلد نفسه.</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>يرجى تحديد الذاكرة والمعالجات والجيل يدويًا.</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>تمت قراءة {kind, select, virtualbox {تكوين VirtualBox} vmware {تكوين VMware} other {واصف OVF}} «{file}»: {details}.</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>ذاكرة بحجم {size}</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, zero {بلا معالجات} one {معالج واحد} two {معالجان} few {# معالجات} many {# معالجًا} other {# معالج}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, zero {بلا أقراص} one {قرص واحد} two {قرصان} few {# أقراص} many {# قرصًا} other {# قرص}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>لا يحتوي المصدر على قرص يمكن ترحيله.</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>المسار «{path}» (أو أحد أجزائه) غير موجود.</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>يرجى نسخ جميع ملفات الجهاز الظاهري إلى هذا الموقع أو تحديد القرص يدويًا.</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>تنسيق الملف «{file}» غير معروف ولا يمكن تحويله.</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>«{file}» – المساحة المستخدمة إجمالًا {size}.</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>عدد الأقراص: {count}، ويصبح الأول («{file}») قرص التمهيد – المساحة المستخدمة إجمالًا {size}.</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>يتم تحويل VHD باستخدام Convert-VHD، وهي أداة مضمنة في Windows.</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>تم العثور على qemu-img: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>تتطلب أقراص VDI وVMDK أداة qemu-img (جزء من QEMU، برنامج حر بموجب GPL-2). الأداة غير مثبتة.</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>يمكن تثبيتها عبر «تثبيت QEMU (winget)»، أو فتح صفحة التنزيل، أو تحديد مسار qemu-img.exe.</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>لم يتم العثور على لقطات أو أقراص تفريق.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>الملف «{file}» قرص تفريق.</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>الملف «{file}» قرص تفريق (القرص الأصل «{parent}»).</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>للمصدر لقطات: {hints} إذا تم تحويل القرص الأساسي فقط، فستكون الحالة الحالية مفقودة.</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>يرجى أولًا دمج اللقطات في {kind, select, vmware {VMware (Snapshot Manager › حذف اللقطات؛ تبقى الحالة الحالية محفوظة)} virtualbox {VirtualBox (حذف اللقطات؛ تبقى الحالة الحالية محفوظة)} other {البرنامج القديم}}، ثم إعادة الفحص.</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>على الأرجح لا يزال الجهاز الظاهري المصدر قيد التشغيل: {reasons}.</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>الملف «{file}» مفتوح في برنامج آخر</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>مجلد القفل «{folder}» موجود</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>يرجى إيقاف تشغيل الجهاز الظاهري في VirtualBox أو VMware (وليس إيقافه مؤقتًا فقط) وإغلاق البرنامج. إذا بقي مجلد قفل (‎*.lck) بعد الإغلاق، فيمكن حذفه.</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>الجهاز الظاهري المصدر في «حالة محفوظة» بدلًا من إيقاف تشغيله. لا ينقل Hyper-V هذه الحالة – يبدأ النظام الضيف كما لو كان بعد انقطاع التيار الكهربائي.</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>الأفضل: تشغيل الجهاز الظاهري في البرنامج القديم، وإيقاف تشغيله بشكل عادي، ثم إعادة الفحص.</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>ملفات المصدر غير مستخدمة.</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>يرجى تحديد مجلد هدف لملفات VHDX.</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>محرك الأقراص الخاص بالمجلد «{folder}» غير متاح.</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>لا يسمح لهذا الحساب بالكتابة في المجلد «{folder}».</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>يرجى تحديد مجلد آخر، على سبيل المثال المجلد الافتراضي للأقراص الثابتة الظاهرية في Hyper-V.</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (سيتم إنشاؤه)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>يرجى تحديد اسم آخر للجهاز الظاهري أو مجلد هدف آخر.</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>المساحة الحرة في الهدف {free}، والمطلوب حوالي {required} (المصدر مع احتياطي).</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>يرجى تحرير مساحة أو تحديد مجلد هدف آخر.</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>المساحة الحرة في الهدف {free}. الأقراص في OVF/OVA مضغوطة؛ وبعد فك ضغطها قد تشغل حتى {max}.</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>المساحة الحرة {free}، والمطلوب حوالي {required}.</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>الجيل الخاطئ هو السبب الأكثر شيوعًا لعدم بدء تشغيل جهاز ظاهري تم ترحيله: الجيل 1 يشغّل فقط الأنظمة ذات BIOS (قرص MBR)، والجيل 2 فقط الأنظمة ذات UEFI (قرص GPT).</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>البرنامج الثابت للمصدر (BIOS أو UEFI) غير معروف. {why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>يرجى تحديد الجيل أدناه. عند الشك: الأجهزة الظاهرية القديمة أو أجهزة Linux غالبًا من الجيل 1، وWindows 11 دائمًا من الجيل 2.</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>البرنامج الثابت غير معروف – المحدّد: الجيل {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>إذا لم يبدأ تشغيل الجهاز الظاهري، فيرجى حذفه (مع الاحتفاظ بالقرص) وإنشاؤه من جديد بالجيل الآخر.</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>يستخدم المصدر {firmware}، وهو ما يناسب الجيل {suggested}؛ والمحدّد هو الجيل {chosen}. {why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} › الجيل {suggested}.</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>تم اكتشاف نظام Windows ضيف. يجب أولًا إلغاء تثبيت {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions أو VMware Tools}} في البرنامج القديم – فهي عديمة الفائدة في Hyper-V وقد تتداخل مع الماوس والرسومات. بسبب الأجهزة الظاهرية الجديدة، قد يلزم تنشيط Windows من جديد.</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>تم اكتشاف نظام Windows ضيف («{os}»). يجب أولًا إلغاء تثبيت {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions أو VMware Tools}} في البرنامج القديم – فهي عديمة الفائدة في Hyper-V وقد تتداخل مع الماوس والرسومات. بسبب الأجهزة الظاهرية الجديدة، قد يلزم تنشيط Windows من جديد.</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>إذا كان ذلك لا يزال ممكنًا: تشغيل الجهاز الظاهري في البرنامج القديم، وإلغاء تثبيت الأدوات، وإيقاف تشغيله.</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {تم اكتشاف نظام Linux ضيف. تم ضبط التمهيد الآمن مسبقًا بالقالب «Microsoft UEFI Certificate Authority».} other {تم اكتشاف نظام Linux ضيف.}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {تم اكتشاف نظام Linux ضيف («{os}»). تم ضبط التمهيد الآمن مسبقًا بالقالب «Microsoft UEFI Certificate Authority».} other {تم اكتشاف نظام Linux ضيف («{os}»).}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>نظام التشغيل الضيف غير معروف. بالنسبة للجيل 2، يرجى التحقق من قالب التمهيد الآمن في الخطوة التالية.</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>نظام التشغيل الضيف غير معروف («{os}»). بالنسبة للجيل 2، يرجى التحقق من قالب التمهيد الآمن في الخطوة التالية.</value>
+  </data>
+</root>

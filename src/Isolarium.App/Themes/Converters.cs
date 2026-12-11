@@ -54,3 +54,17 @@ public sealed class NullToCollapsedConverter : IValueConverter
     public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
         throw new NotSupportedException();
 }
+/// <summary>
+/// Namen, Pfade und Befehle als eigene Einheit anzeigen (<see cref="Isolarium.Core.Localization.BidiText.Isolate(string?)"/>):
+/// In der arabischen Oberfläche läuft jeder Text von rechts nach links – ein Name wie „Test VM (2)“ erschiene sonst als
+/// „(Test VM (2“, ein Pfad mit „\“ am Ende mit dem Strich vorne. In links-nach-rechts-Oberflächen bleibt der Text gleich.
+/// Nur für Anzeigen (TextBlock, Spalten), nicht für Eingabefelder.
+/// </summary>
+public sealed class BidiIsolateConverter : IValueConverter
+{
+    public object Convert(object value, Type targetType, object parameter, CultureInfo culture) =>
+        value is string text ? Isolarium.Core.Localization.BidiText.Isolate(text) : value;
+
+    public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture) =>
+        value is string text ? Isolarium.Core.Localization.BidiText.RemoveMarks(text) : value;
+}

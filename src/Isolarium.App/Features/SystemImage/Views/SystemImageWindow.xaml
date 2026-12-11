@@ -32,10 +32,10 @@
                         <TextBlock Text="{x:Static res:AppStrings.SystemImage_TargetFolder}" Margin="0,0,0,4" />
                         <DockPanel>
                             <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowseTargetFolderCommand}" Margin="8,0,0,0" />
-                            <TextBox Text="{Binding TargetFolder, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:AppStrings.SystemImage_TargetFolder}" />
+                            <TextBox FlowDirection="LeftToRight" Text="{Binding TargetFolder, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:AppStrings.SystemImage_TargetFolder}" />
                         </DockPanel>
                         <TextBlock Text="{x:Static res:AppStrings.SystemImage_FileName}" Margin="0,12,0,4" />
-                        <TextBox Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:AppStrings.SystemImage_FileName}" />
+                        <TextBox FlowDirection="LeftToRight" Text="{Binding FileName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:AppStrings.SystemImage_FileName}" />
                     </StackPanel>
                 </Border>
 
@@ -102,7 +102,7 @@
                                                 <TextBlock DockPanel.Dock="Left" Text="&#xE73E;" Style="{StaticResource IconText}" Margin="0,2,8,0" VerticalAlignment="Top"
                                                            Foreground="{DynamicResource SystemFillColorSuccessBrush}" />
                                                 <StackPanel>
-                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding DisplayName, Converter={StaticResource Isolate}}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                                     <TextBlock Text="{Binding Reason}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
                                                 </StackPanel>
                                             </DockPanel>
@@ -120,7 +120,7 @@
                                                 <TextBlock DockPanel.Dock="Left" Text="&#xE711;" Style="{StaticResource IconText}" Margin="0,2,8,0" VerticalAlignment="Top"
                                                            Foreground="{DynamicResource SystemFillColorCriticalBrush}" />
                                                 <StackPanel>
-                                                    <TextBlock Text="{Binding DisplayName}" FontWeight="SemiBold" TextWrapping="Wrap" />
+                                                    <TextBlock Text="{Binding DisplayName, Converter={StaticResource Isolate}}" FontWeight="SemiBold" TextWrapping="Wrap" />
                                                     <TextBlock Text="{Binding Reason}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
                                                 </StackPanel>
                                             </DockPanel>

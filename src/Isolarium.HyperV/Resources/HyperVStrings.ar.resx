@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>تم رفض الوصول. يلزم امتلاك صلاحيات المسؤول أو العضوية في مجموعة «Hyper-V Administrators».</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>وحدة PowerShell الخاصة بميزة Hyper-V غير متوفرة. يرجى التحقق من تثبيت «أدوات إدارة Hyper-V».</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>لا يمكن إيقاف تشغيل نظام التشغيل الضيف لأن خدمة التكامل الخاصة بإيقاف التشغيل لا تعمل فيه (مثلًا أثناء الإعداد). يرجى استخدام «إطفاء» بدلًا من ذلك.</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>لا تتوفر ذاكرة حرة كافية على هذا الكمبيوتر. يرجى إغلاق برامج أو أجهزة ظاهرية أخرى، أو تقليل ذاكرة الجهاز الظاهري.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>تعذّر العثور على الكائن. ربما تم حذفه أو إعادة تسميته في هذه الأثناء.</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>يوجد بالفعل ملف أو كائن بهذا الاسم.</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>لا يمكن تنفيذ هذا الإجراء في الحالة الحالية للجهاز الظاهري.</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>تم رفض وصول Hyper-V إلى ملف أو مجلد. يرجى اختيار موقع يملك فيه حساب المستخدم إذن الكتابة (أو موقع التخزين الافتراضي)، أو تشغيل التطبيق كمسؤول. يمكن معرفة الملف المتأثر من التفاصيل.</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>رسالة Hyper-V: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>لم يذكر Hyper-V أي سبب.</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>سجل أحداث Hyper-V (التحذيرات والأخطاء منذ بدء الإجراء):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>الرسالة: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>معرّف الخطأ: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>الفئة: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>الأمر: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>التوصية: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>الاستثناءات:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} تعذّر بدء تشغيل PowerShell المضمّن.</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>تعذّر تحديد مسار التطبيق.</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>تعذّرت إعادة تشغيل التطبيق كمسؤول.</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>تعذّر العثور على «vmconnect.exe». يرجى التحقق من تثبيت «أدوات إدارة Hyper-V».</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>تعذّر فتح الاتصال بالجهاز الظاهري «{name}».</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>تعذّرت قراءة معلومات مضيف Hyper-V.</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>تعذّرت قراءة معلومات مضيف Hyper-V. لم يرجع Hyper-V أي بيانات.</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>تعذّرت قراءة قائمة الأجهزة الظاهرية.</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>تعذّرت قراءة المحولات الظاهرية.</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>تعذّر بدء تشغيل الجهاز الظاهري.</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>تعذّر إيقاف تشغيل الجهاز الظاهري.</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>تعذّر إطفاء الجهاز الظاهري.</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>تعذّر الإيقاف المؤقت للجهاز الظاهري.</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>تعذّر استئناف الجهاز الظاهري.</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>تعذّر إنشاء الجهاز الظاهري «{name}».</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>تعذّر تحديد الأقراص الثابتة للجهاز الظاهري.</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>تعذّر حذف الجهاز الظاهري.</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>تعذّرت قراءة نقاط التحقق.</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>تعذّر إنشاء نقطة التحقق «{name}».</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>تعذّر تطبيق نقطة التحقق.</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>تعذّر حذف نقطة التحقق.</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>تعذّر تحويل الملف «{file}» إلى صيغة VHDX.</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>تعذّر فحص تصدير Hyper-V.</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>لم يرجع الأمر Compare-VM أي نتيجة.</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>تعذّر استيراد الجهاز الظاهري.</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>تعذّر العثور على الجهاز الظاهري. ربما تم حذفه في هذه الأثناء.</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>تعذّر العثور على نقطة التحقق. ربما تم حذفها في هذه الأثناء.</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>الملف «{path}» موجود بالفعل.</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>يتعذّر على Hyper-V استيراد الجهاز الظاهري بهذا الشكل. المشكلات التي تم الإبلاغ عنها:{issues}</value>
+  </data>
+</root>

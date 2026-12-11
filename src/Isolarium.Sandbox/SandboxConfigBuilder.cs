@@ -46,7 +46,7 @@ public static class SandboxConfigBuilder
         {
             // Ganzes Laufwerk („D:\“) oder Freigabe ohne Unterordner.
             var root = Path.GetPathRoot(hostFolder.Trim()) ?? "";
-            name = root.Length >= 2 && root[1] == ':' ? Loc.Format(Text(nameof(SandboxStrings.Desktop_Drive), culture), ("kind", "drive"), ("letter", char.ToUpperInvariant(root[0]).ToString()))
+            name = root.Length >= 2 && root[1] == ':' ? Loc.FormatName(Text(nameof(SandboxStrings.Desktop_Drive), culture), ("kind", "drive"), ("letter", char.ToUpperInvariant(root[0]).ToString()))
                 : Text(nameof(SandboxStrings.Desktop_Share), culture);
         }
 
@@ -71,8 +71,8 @@ public static class SandboxConfigBuilder
         };
         var label = share.Label?.Trim();
         return CleanName(string.IsNullOrEmpty(label)
-            ? Loc.Format(Text(nameof(SandboxStrings.Desktop_Drive), culture), ("kind", kind), ("letter", letter.ToString()))
-            : Loc.Format(Text(nameof(SandboxStrings.Desktop_DriveWithLabel), culture), ("kind", kind), ("letter", letter.ToString()), ("label", label)));
+            ? Loc.FormatName(Text(nameof(SandboxStrings.Desktop_Drive), culture), ("kind", kind), ("letter", letter.ToString()))
+            : Loc.FormatName(Text(nameof(SandboxStrings.Desktop_DriveWithLabel), culture), ("kind", kind), ("letter", letter.ToString()), ("label", label)));
     }
 
     /// <summary>Desktop-Namen aller Freigaben; doppelte Namen bekommen „ (2)“, „ (3)“ … angehängt.</summary>

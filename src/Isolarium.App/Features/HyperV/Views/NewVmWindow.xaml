@@ -53,7 +53,7 @@
                             <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.NewVm_DefaultLocation}" Command="{Binding UseDefaultPathCommand}" Margin="8,0,0,0"
                                     ToolTip="{x:Static res:AppStrings.NewVm_DefaultLocationToolTip}" />
                             <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowsePathCommand}" Margin="8,0,0,0" />
-                            <TextBox Text="{Binding Path, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox FlowDirection="LeftToRight" Text="{Binding Path, UpdateSourceTrigger=PropertyChanged}" />
                         </DockPanel>
                         <TextBlock Text="{Binding LocationHint}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,3,0,0" TextWrapping="Wrap" />
                         <TextBlock Text="{Binding Errors[Path]}" Style="{StaticResource FieldErrorText}" />
@@ -131,12 +131,12 @@
                         <StackPanel Margin="28,6,0,8" Visibility="{Binding IsExistingDisk, Converter={StaticResource BoolToVisibility}}">
                             <DockPanel>
                                 <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowseExistingDiskCommand}" Margin="8,0,0,0" />
-                                <TextBox Text="{Binding ExistingDiskPath, UpdateSourceTrigger=PropertyChanged}" />
+                                <TextBox FlowDirection="LeftToRight" Text="{Binding ExistingDiskPath, UpdateSourceTrigger=PropertyChanged}" />
                             </DockPanel>
                             <TextBlock Text="{Binding Errors[ExistingDiskPath]}" Style="{StaticResource FieldErrorText}" />
                             <StackPanel Margin="0,8,0,0" Visibility="{Binding HasAdditionalDisks, Converter={StaticResource BoolToVisibility}}">
                                 <TextBlock Text="{x:Static res:AppStrings.NewVm_AdditionalDisks}" Style="{StaticResource LabelText}" />
-                                <TextBox Text="{Binding AdditionalDisksText, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
+                                <TextBox FlowDirection="LeftToRight" Text="{Binding AdditionalDisksText, Mode=OneWay}" IsReadOnly="True" TextWrapping="Wrap"
                                          AutomationProperties.Name="{x:Static res:AppStrings.NewVm_AdditionalDisksName}" />
                             </StackPanel>
                             <TextBlock Text="{Binding Errors[AdditionalDiskPaths]}" Style="{StaticResource FieldErrorText}" />
@@ -168,7 +168,7 @@
                         <RadioButton Content="{x:Static res:AppStrings.NewVm_FromIso}" IsChecked="{Binding InstallFromIso}" GroupName="Media" />
                         <DockPanel Margin="28,6,0,0" IsEnabled="{Binding InstallFromIso}">
                             <Button DockPanel.Dock="Right" Content="{x:Static res:AppStrings.Common_Browse}" Command="{Binding BrowseIsoCommand}" Margin="8,0,0,0" />
-                            <TextBox Text="{Binding IsoPath, UpdateSourceTrigger=PropertyChanged}" />
+                            <TextBox FlowDirection="LeftToRight" Text="{Binding IsoPath, UpdateSourceTrigger=PropertyChanged}" />
                         </DockPanel>
                         <TextBlock Text="{Binding Errors[IsoPath]}" Style="{StaticResource FieldErrorText}" Margin="28,3,0,0" />
                         <RadioButton Content="{x:Static res:AppStrings.NewVm_NoInstallMedia}" IsChecked="{Binding IsNoInstallMedia}" GroupName="Media" Margin="0,8,0,0" />

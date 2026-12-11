@@ -20,7 +20,7 @@
                 <TextBlock Text="{Binding KindText}" Style="{StaticResource SecondaryText}" FontSize="12" />
                 <StackPanel Orientation="Horizontal">
                     <Ellipse Style="{StaticResource StateDot}" VerticalAlignment="Center" />
-                    <TextBlock Text="{Binding Name}" Style="{StaticResource SubtitleText}" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="{Binding Name, Converter={StaticResource Isolate}}" Style="{StaticResource SubtitleText}" TextTrimming="CharacterEllipsis" />
                 </StackPanel>
             </StackPanel>
         </DataTemplate>
@@ -53,7 +53,7 @@
                     <TextBlock Grid.Row="6" Text="{x:Static res:AppStrings.Overview_Detail_Configuration}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding ConfigurationText}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="7" Text="{x:Static res:AppStrings.Overview_Detail_Location}" Style="{StaticResource LabelText}" />
-                    <TextBox Grid.Row="7" Grid.Column="1" Text="{Binding PathText, Mode=OneWay}" IsReadOnly="True"
+                    <TextBox FlowDirection="LeftToRight" Grid.Row="7" Grid.Column="1" Text="{Binding PathText, Mode=OneWay}" IsReadOnly="True"
                              BorderThickness="0" Background="Transparent" Padding="0" Margin="0,3" TextWrapping="Wrap"
                              AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_Location}" />
                 </Grid>
@@ -94,9 +94,9 @@
                     <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Devices}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DevicesText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
                     <TextBlock Grid.Row="5" Text="{x:Static res:AppStrings.Overview_Detail_LogonCommand}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding LogonCommandText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding LogonCommandText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
                     <TextBlock Grid.Row="6" Text="{x:Static res:AppStrings.Overview_Detail_File}" Style="{StaticResource LabelText}" />
-                    <TextBox Grid.Row="6" Grid.Column="1" Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"
+                    <TextBox FlowDirection="LeftToRight" Grid.Row="6" Grid.Column="1" Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"
                              BorderThickness="0" Background="Transparent" Padding="0" Margin="0,3" TextWrapping="Wrap"
                              AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_ProfileFile}" />
                 </Grid>
@@ -124,7 +124,7 @@
                     <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_UsedBy}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding UsedByText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
                     <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Path}" Style="{StaticResource LabelText}" />
-                    <TextBox Grid.Row="4" Grid.Column="1" Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"
+                    <TextBox FlowDirection="LeftToRight" Grid.Row="4" Grid.Column="1" Text="{Binding FilePath, Mode=OneWay}" IsReadOnly="True"
                              BorderThickness="0" Background="Transparent" Padding="0" Margin="0,3" TextWrapping="Wrap"
                              AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_ImagePath}" />
                 </Grid>
@@ -163,7 +163,7 @@
         <!-- Kopfzeile -->
         <DockPanel Margin="0,0,0,12">
             <TextBlock DockPanel.Dock="Right" VerticalAlignment="Bottom" Style="{StaticResource SecondaryText}" FontSize="12">
-                <Run Text="{Binding HostDisplayName, Mode=OneWay}" />
+                <Run Text="{Binding HostDisplayName, Mode=OneWay, Converter={StaticResource Isolate}}" />
                 <Run Text="·" />
                 <Run Text="{Binding LastRefreshText, Mode=OneWay}" />
             </TextBlock>
@@ -383,7 +383,7 @@
                             <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Name}" Width="2*" MinWidth="160" SortMemberPath="Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:EntryItemViewModel}">
-                                        <TextBlock x:Name="NameText" Text="{Binding Name}" FontWeight="SemiBold" VerticalAlignment="Center"
+                                        <TextBlock x:Name="NameText" Text="{Binding Name, Converter={StaticResource Isolate}}" FontWeight="SemiBold" VerticalAlignment="Center"
                                                    TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" />
                                         <DataTemplate.Triggers>
                                             <!-- Abbild-Datei nicht gefunden: durchgestrichen -->
@@ -501,7 +501,7 @@
                             </Button>
                             <Button Command="{Binding ApplyCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_ApplyToolTip}">
                                 <StackPanel Orientation="Horizontal">
-                                    <TextBlock Text="&#xE7A7;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
+                                    <TextBlock Text="&#xE7A7;" Style="{StaticResource IconTextDirectional}" Margin="0,0,8,0" />
                                     <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoint_Apply}" />
                                 </StackPanel>
                             </Button>
@@ -527,7 +527,7 @@
                                         <StackPanel Margin="{Binding Indent}">
                                             <StackPanel Orientation="Horizontal">
                                                 <TextBlock Text="&#xE722;" Style="{StaticResource IconText}" FontSize="14" Margin="0,0,8,0" VerticalAlignment="Center" />
-                                                <TextBlock Text="{Binding Name}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                                                <TextBlock Text="{Binding Name, Converter={StaticResource Isolate}}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
                                             </StackPanel>
                                             <TextBlock Style="{StaticResource SecondaryText}" FontSize="12" Margin="22,2,0,0">
                                                 <Run Text="{Binding CreationTimeText, Mode=OneWay}" />

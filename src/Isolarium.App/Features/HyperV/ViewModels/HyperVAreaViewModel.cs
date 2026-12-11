@@ -973,7 +973,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
 
     /// <summary>Vorschlag für einen neuen Checkpoint wie in Hyper-V: „Name - (Datum - Uhrzeit)“ im Format der Oberflächensprache.</summary>
     public static string SuggestCheckpointName(string vmName, DateTime now) =>
-        Loc.Format(AppStrings.Checkpoint_DefaultName, ("vm", vmName),
+        Loc.FormatName(AppStrings.Checkpoint_DefaultName, ("vm", vmName),
             ("date", now.ToString("d", CultureInfo.CurrentCulture)), ("time", now.ToString("T", CultureInfo.CurrentCulture)));
     [RelayCommand(CanExecute = nameof(CanCreateCheckpoint))]
     private async Task CreateCheckpointAsync()

@@ -1,0 +1,1944 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_OK" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="Common_Cancel" xml:space="preserve">
+    <value>إلغاء</value>
+  </data>
+  <data name="Common_Close" xml:space="preserve">
+    <value>إغلاق</value>
+  </data>
+  <data name="Language_System" xml:space="preserve">
+    <value>مثل النظام ({language})</value>
+  </data>
+  <data name="Language_ToolTip" xml:space="preserve">
+    <value>لغة واجهة المستخدم</value>
+  </data>
+  <data name="Language_MachineTranslated" xml:space="preserve">
+    <value>اللغات غير الألمانية والإنجليزية مترجمة آليًا. هل وجدت خطأ؟ الإبلاغ عن خطأ في الترجمة …</value>
+  </data>
+  <data name="Common_Back" xml:space="preserve">
+    <value>رجوع</value>
+  </data>
+  <data name="Help_Menu" xml:space="preserve">
+    <value>التعليمات</value>
+  </data>
+  <data name="Help_ToolTip" xml:space="preserve">
+    <value>حول Isolarium، الإبلاغ عن خطأ في الترجمة، دعم Isolarium</value>
+  </data>
+  <data name="Help_About" xml:space="preserve">
+    <value>حول Isolarium</value>
+  </data>
+  <data name="Help_ReportTranslation" xml:space="preserve">
+    <value>الإبلاغ عن خطأ في الترجمة</value>
+  </data>
+  <data name="Help_Support" xml:space="preserve">
+    <value>دعم Isolarium ❤</value>
+  </data>
+  <data name="Help_OpenFailed" xml:space="preserve">
+    <value>تعذّر فتح المستعرض.</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>حول Isolarium</value>
+  </data>
+  <data name="About_Tagline" xml:space="preserve">
+    <value>إعداد Hyper-V وWindows Sandbox واستخدامهما بسهولة.</value>
+  </data>
+  <data name="About_Developer" xml:space="preserve">
+    <value>المطور:</value>
+  </data>
+  <data name="About_Features" xml:space="preserve">
+    <value>الميزات:</value>
+  </data>
+  <data name="About_FeaturesValue" xml:space="preserve">
+    <value>أجهزة Hyper-V الظاهرية، Windows Sandbox، صور النظام، الاستيراد/الترحيل</value>
+  </data>
+  <data name="About_Architecture" xml:space="preserve">
+    <value>البنية:</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>تم تطويره ليتيح استخدام Hyper-V دون معرفة بـ PowerShell – مع الأجهزة الظاهرية ونقاط التحقق والمحولات الظاهرية وملفات تعريف Windows Sandbox وصور النظام باستخدام Disk2vhd وترحيل الأجهزة الظاهرية من VirtualBox وVMware.</value>
+  </data>
+  <data name="About_License" xml:space="preserve">
+    <value>الترخيص:</value>
+  </data>
+  <data name="About_LicensedUnder" xml:space="preserve">
+    <value>مرخص بموجب</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>التعليمات البرمجية المصدر:</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>الاتصال / الملاحظات:</value>
+  </data>
+  <data name="Support_Title" xml:space="preserve">
+    <value>❤ دعم Isolarium</value>
+  </data>
+  <data name="Support_Text1" xml:space="preserve">
+    <value>تطبيق Isolarium مشروع مجاني مفتوح المصدر بموجب Apache License 2.0. يبقى البرنامج مجانيًا – بلا إعلانات وبلا اشتراك وبلا ميزات لا يتم فتحها إلا بعد التبرع.</value>
+  </data>
+  <data name="Support_Text2" xml:space="preserve">
+    <value>إذا كان Isolarium يساعد في العمل مع Hyper-V وWindows Sandbox، فإن أي مساهمة طوعية محل تقدير. فهي تساعد على تطوير البرنامج وصيانته.</value>
+  </data>
+  <data name="Support_Text3" xml:space="preserve">
+    <value>يرجى تحديد طريقة الدعم. عند اختيار خدمة دفع مثل PayPal يتم فتح صفحتها في المستعرض؛ ولا يعالج Isolarium نفسه أي بيانات دفع.</value>
+  </data>
+  <data name="Support_MethodsLabel" xml:space="preserve">
+    <value>طريقة الدفع</value>
+  </data>
+  <data name="Support_Method_PayPal" xml:space="preserve">
+    <value>PayPal</value>
+  </data>
+  <data name="Support_Method_PayPalHint" xml:space="preserve">
+    <value>بالبطاقة أيضًا، دون حساب PayPal</value>
+  </data>
+  <data name="Support_Method_KoFi" xml:space="preserve">
+    <value>Ko-fi</value>
+  </data>
+  <data name="Support_Method_KoFiHint" xml:space="preserve">
+    <value>مرة واحدة أو شهريًا</value>
+  </data>
+  <data name="Support_Method_Bank" xml:space="preserve">
+    <value>تحويل مصرفي</value>
+  </data>
+  <data name="Support_Method_BankHint" xml:space="preserve">
+    <value>عرض البيانات المصرفية (SEPA)</value>
+  </data>
+  <data name="Support_Method_Card" xml:space="preserve">
+    <value>بطاقة / Google Pay / Apple Pay</value>
+  </data>
+  <data name="Support_Method_ProviderHint" xml:space="preserve">
+    <value>فتح صفحة مزود خدمة الدفع</value>
+  </data>
+  <data name="Support_Continue" xml:space="preserve">
+    <value>متابعة</value>
+  </data>
+  <data name="Support_OpenFailed" xml:space="preserve">
+    <value>تعذّر فتح المستعرض. يمكن نسخ العنوان:</value>
+  </data>
+  <data name="Support_Bank_Intro" xml:space="preserve">
+    <value>يرجى إدخال هذه البيانات في نموذج التحويل لدى المصرف. لا حاجة إلى رمز BIC داخل منطقة SEPA.</value>
+  </data>
+  <data name="Support_Bank_Holder" xml:space="preserve">
+    <value>صاحب الحساب</value>
+  </data>
+  <data name="Support_Bank_Iban" xml:space="preserve">
+    <value>IBAN</value>
+  </data>
+  <data name="Support_Bank_Reference" xml:space="preserve">
+    <value>الغرض من الدفع</value>
+  </data>
+  <data name="Support_Bank_NoReceipt" xml:space="preserve">
+    <value>تطبيق Isolarium ليس جمعية خيرية مسجلة، لذلك لا يمكنني إصدار إيصال تبرع.</value>
+  </data>
+  <data name="Support_Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Support_CopyTitle" xml:space="preserve">
+    <value>نسخ {label} إلى الحافظة</value>
+  </data>
+  <data name="Support_Copied" xml:space="preserve">
+    <value>تم النسخ ✓</value>
+  </data>
+  <data name="Support_CopyFailed" xml:space="preserve">
+    <value>تعذّر النسخ. يرجى تحديد النص ونسخه يدويًا.</value>
+  </data>
+  <data name="Help_AutomationHelp" xml:space="preserve">
+    <value>زر عام مثل «جديد»: يفتح قائمة تضم «حول Isolarium» و«الإبلاغ عن خطأ في الترجمة» و«دعم Isolarium»</value>
+  </data>
+  <data name="Common_Copy" xml:space="preserve">
+    <value>نسخ</value>
+  </data>
+  <data name="Shell_UserText_Administrator" xml:space="preserve">
+    <value>{user} · مسؤول</value>
+  </data>
+  <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
+    <value>{user} · مسؤول Hyper-V</value>
+  </data>
+  <data name="Shell_UserText_NoRights" xml:space="preserve">
+    <value>{user} · بلا صلاحيات Hyper-V</value>
+  </data>
+  <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
+    <value>فتح النافذة</value>
+  </data>
+  <data name="Shell_Sandbox_Stop" xml:space="preserve">
+    <value>إيقاف</value>
+  </data>
+  <data name="Shell_Sandbox_StopToolTip" xml:space="preserve">
+    <value>إيقاف البيئة المعزولة – يتم تجاهل كل ما فيها</value>
+  </data>
+  <data name="Privilege_Title" xml:space="preserve">
+    <value>Isolarium – إذن مفقود</value>
+  </data>
+  <data name="Privilege_Heading" xml:space="preserve">
+    <value>لا يوجد إذن لاستخدام Hyper-V</value>
+  </data>
+  <data name="Privilege_Text" xml:space="preserve">
+    <value>لعرض الأجهزة الظاهرية والتحكم فيها، يحتاج Isolarium إلى &lt;b&gt;صلاحيات المسؤول&lt;/b&gt;، أو يجب أن يكون حساب المستخدم عضوًا في مجموعة &lt;b&gt;«Hyper-V Administrators»&lt;/b&gt;.</value>
+  </data>
+  <data name="Privilege_RestartHint" xml:space="preserve">
+    <value>يمكن إعادة تشغيل التطبيق الآن كمسؤول. سيطلب Windows عندئذٍ الموافقة.</value>
+  </data>
+  <data name="Privilege_Tip" xml:space="preserve">
+    <value>تلميح: عند الإضافة حديثًا إلى مجموعة «Hyper-V Administrators»، يرجى تسجيل الخروج من Windows ثم تسجيل الدخول مجددًا – لا تسري العضوية إلا بعد ذلك.</value>
+  </data>
+  <data name="Privilege_Restart" xml:space="preserve">
+    <value>إعادة التشغيل كمسؤول</value>
+  </data>
+  <data name="Privilege_Continue" xml:space="preserve">
+    <value>المتابعة على أي حال</value>
+  </data>
+  <data name="Privilege_Exit" xml:space="preserve">
+    <value>إنهاء</value>
+  </data>
+  <data name="ErrorBanner_Dismiss" xml:space="preserve">
+    <value>إغلاق التنبيه</value>
+  </data>
+  <data name="ErrorBanner_ShowDetails" xml:space="preserve">
+    <value>عرض التفاصيل</value>
+  </data>
+  <data name="ErrorBanner_HideDetails" xml:space="preserve">
+    <value>إخفاء التفاصيل</value>
+  </data>
+  <data name="ErrorBanner_CopyToolTip" xml:space="preserve">
+    <value>نسخ الرسالة والتفاصيل إلى الحافظة</value>
+  </data>
+  <data name="ErrorBanner_Copied" xml:space="preserve">
+    <value>تم النسخ إلى الحافظة.</value>
+  </data>
+  <data name="ErrorBanner_ClipboardBusy" xml:space="preserve">
+    <value>الحافظة قيد الاستخدام – يرجى إعادة المحاولة.</value>
+  </data>
+  <data name="Check_Status_Ok" xml:space="preserve">
+    <value>موافق</value>
+  </data>
+  <data name="Check_Status_Info" xml:space="preserve">
+    <value>معلومات</value>
+  </data>
+  <data name="Check_Status_Warning" xml:space="preserve">
+    <value>تحذير</value>
+  </data>
+  <data name="Check_Status_Error" xml:space="preserve">
+    <value>خطأ</value>
+  </data>
+  <data name="Check_AccessibleName" xml:space="preserve">
+    <value>{status}: {title} – {details}</value>
+  </data>
+  <data name="Check_AccessibleNameWithAction" xml:space="preserve">
+    <value>{status}: {title} – {details} الإجراء: {action}</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>حدث خطأ غير متوقع:</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>خطأ غير معروف</value>
+  </data>
+  <data name="Error_NotLogged" xml:space="preserve">
+    <value>تعذّر تسجيل الخطأ.</value>
+  </data>
+  <data name="Error_LogFile" xml:space="preserve">
+    <value>التفاصيل التقنية موجودة في ملف السجل:</value>
+  </data>
+  <data name="Error_MustExit" xml:space="preserve">
+    <value>لذلك يجب إغلاق التطبيق. يرجى إعادة تشغيله.</value>
+  </data>
+  <data name="Folder_NotFound" xml:space="preserve">
+    <value>المجلد «{path}» غير موجود. يرجى تحديده مرة أخرى.</value>
+  </data>
+  <data name="Folder_RenamedAmbiguous" xml:space="preserve">
+    <value>تمت إعادة تسمية المجلد المحدد «{name}» للتو ولا يمكن تحديده بشكل قاطع. يرجى النقر على المجلد مرة أخرى واختيار «تحديد مجلد».</value>
+  </data>
+  <data name="Folder_Unreadable" xml:space="preserve">
+    <value>تعذّرت قراءة المجلد «{path}»: {error}</value>
+  </data>
+  <data name="Common_Browse" xml:space="preserve">
+    <value>استعراض …</value>
+  </data>
+  <data name="Overview_Title" xml:space="preserve">
+    <value>نظرة عامة</value>
+  </data>
+  <data name="Overview_LastRefresh" xml:space="preserve">
+    <value>آخر تحديث في {time}</value>
+  </data>
+  <data name="Overview_Detail_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Overview_Detail_Generation" xml:space="preserve">
+    <value>الجيل</value>
+  </data>
+  <data name="Overview_Detail_Processors" xml:space="preserve">
+    <value>المعالجات</value>
+  </data>
+  <data name="Overview_Detail_Memory" xml:space="preserve">
+    <value>الذاكرة</value>
+  </data>
+  <data name="Overview_Detail_Assigned" xml:space="preserve">
+    <value>المخصصة</value>
+  </data>
+  <data name="Overview_Detail_Uptime" xml:space="preserve">
+    <value>مدة التشغيل</value>
+  </data>
+  <data name="Overview_Detail_Configuration" xml:space="preserve">
+    <value>التكوين</value>
+  </data>
+  <data name="Overview_Detail_Location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="Overview_Detail_Shares" xml:space="preserve">
+    <value>المجلدات المشتركة</value>
+  </data>
+  <data name="Overview_Detail_Internet" xml:space="preserve">
+    <value>الإنترنت</value>
+  </data>
+  <data name="Overview_Detail_Devices" xml:space="preserve">
+    <value>الأجهزة</value>
+  </data>
+  <data name="Overview_Detail_LogonCommand" xml:space="preserve">
+    <value>أمر تسجيل الدخول</value>
+  </data>
+  <data name="Overview_Detail_File" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+  <data name="Overview_Detail_ProfileFile" xml:space="preserve">
+    <value>ملف التعريف</value>
+  </data>
+  <data name="Overview_Detail_Size" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="Overview_Detail_AddedAt" xml:space="preserve">
+    <value>في القائمة منذ</value>
+  </data>
+  <data name="Overview_Detail_UsedBy" xml:space="preserve">
+    <value>مستخدم بواسطة</value>
+  </data>
+  <data name="Overview_Detail_Path" xml:space="preserve">
+    <value>المسار</value>
+  </data>
+  <data name="Overview_Detail_ImagePath" xml:space="preserve">
+    <value>مسار الصورة</value>
+  </data>
+  <data name="Overview_ImageNote" xml:space="preserve">
+    <value>تحفظ القائمة المسار فقط. «إزالة الإدخال» لا يمس الملف؛ أما «حذف» في شريط الأدوات فيحذف الملف (بعد التأكيد).</value>
+  </data>
+  <data name="Vm_ProcessorText" xml:space="preserve">
+    <value>{count} (الاستخدام {usage})</value>
+  </data>
+  <data name="Vm_ConfigurationVersion" xml:space="preserve">
+    <value>الإصدار {version}</value>
+  </data>
+  <data name="Vm_MemoryDynamic" xml:space="preserve">
+    <value>ديناميكية: {min} – {max} (عند البدء {startup})</value>
+  </data>
+  <data name="Vm_MemoryStatic" xml:space="preserve">
+    <value>ثابتة: {startup}</value>
+  </data>
+  <data name="Vm_CpuUsage" xml:space="preserve">
+    <value>{percent}%</value>
+  </data>
+  <data name="Vm_GenerationText" xml:space="preserve">
+    <value>الجيل {generation}</value>
+  </data>
+  <data name="Vm_AccessibleName" xml:space="preserve">
+    <value>{name}، {state}</value>
+  </data>
+  <data name="Entry_Kind_Vm" xml:space="preserve">
+    <value>جهاز ظاهري</value>
+  </data>
+  <data name="Entry_Kind_Sandbox" xml:space="preserve">
+    <value>بيئة معزولة</value>
+  </data>
+  <data name="Entry_Kind_Image" xml:space="preserve">
+    <value>صورة</value>
+  </data>
+  <data name="Entry_AccessibleName" xml:space="preserve">
+    <value>{kind} {name}، {status}</value>
+  </data>
+  <data name="SandboxItem_LoadError" xml:space="preserve">
+    <value>تعذّرت قراءة ملف التعريف: {error}</value>
+  </data>
+  <data name="SandboxItem_Status_Unreadable" xml:space="preserve">
+    <value>ملف التعريف غير قابل للقراءة</value>
+  </data>
+  <data name="SandboxItem_Status_Ready" xml:space="preserve">
+    <value>جاهزة</value>
+  </data>
+  <data name="SandboxItem_Status_Running" xml:space="preserve">
+    <value>قيد التشغيل</value>
+  </data>
+  <data name="SandboxItem_Status_RunningWindowClosed" xml:space="preserve">
+    <value>قيد التشغيل (النافذة مغلقة)</value>
+  </data>
+  <data name="SandboxItem_NoShares" xml:space="preserve">
+    <value>لا شيء – لا ترى البيئة المعزولة أي ملفات على هذا الكمبيوتر.</value>
+  </data>
+  <data name="SandboxItem_Share" xml:space="preserve">
+    <value>{path} ({access, select, write {قراءة وكتابة} other {للقراءة فقط}})</value>
+  </data>
+  <data name="SandboxItem_On" xml:space="preserve">
+    <value>مفعّل</value>
+  </data>
+  <data name="SandboxItem_Off" xml:space="preserve">
+    <value>معطّل</value>
+  </data>
+  <data name="SandboxItem_MemoryMb" xml:space="preserve">
+    <value>{mb} MB</value>
+  </data>
+  <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
+    <value>الحافظة</value>
+  </data>
+  <data name="SandboxItem_Device_Printer" xml:space="preserve">
+    <value>الطابعة</value>
+  </data>
+  <data name="SandboxItem_Device_Microphone" xml:space="preserve">
+    <value>الميكروفون</value>
+  </data>
+  <data name="SandboxItem_Device_Camera" xml:space="preserve">
+    <value>الكاميرا</value>
+  </data>
+  <data name="SandboxItem_Device_VGpu" xml:space="preserve">
+    <value>بطاقة الرسومات (vGPU)</value>
+  </data>
+  <data name="SandboxItem_Device_None" xml:space="preserve">
+    <value>لا شيء</value>
+  </data>
+  <data name="ImageItem_Checking" xml:space="preserve">
+    <value>جارٍ الفحص …</value>
+  </data>
+  <data name="ImageItem_UsedBy" xml:space="preserve">
+    <value>القرص الثابت للجهاز الظاهري «{vm}»</value>
+  </data>
+  <data name="ImageItem_NotUsed" xml:space="preserve">
+    <value>غير مستخدمة من أي جهاز ظاهري</value>
+  </data>
+  <data name="ImageItem_Unavailable_Checking" xml:space="preserve">
+    <value>لا يزال فحص الصورة جاريًا.</value>
+  </data>
+  <data name="ImageItem_Unavailable_FileMissing" xml:space="preserve">
+    <value>لم يتم العثور على الملف. يرجى إعادة تعيينه عبر «تحديد الموقع …» في الصف أو إزالة الإدخال.</value>
+  </data>
+  <data name="ImageItem_Unavailable_DriveMissing" xml:space="preserve">
+    <value>{status} – يرجى توصيل محرك الأقراص أولًا.</value>
+  </data>
+  <data name="ImageItem_LocateName" xml:space="preserve">
+    <value>تحديد موقع الصورة {name}</value>
+  </data>
+  <data name="ImageItem_RemoveName" xml:space="preserve">
+    <value>إزالة الإدخال {name}</value>
+  </data>
+  <data name="ImageItem_LocateToolTip" xml:space="preserve">
+    <value>تحديد الموقع … – إعادة تعيين الملف المنقول</value>
+  </data>
+  <data name="ImageItem_RemoveToolTip" xml:space="preserve">
+    <value>إزالة الإدخال – من القائمة فقط، دون حذف أي ملف</value>
+  </data>
+  <data name="Checkpoint_Type_Standard" xml:space="preserve">
+    <value>قياسية</value>
+  </data>
+  <data name="Checkpoint_Type_Production" xml:space="preserve">
+    <value>إنتاجية</value>
+  </data>
+  <data name="Checkpoint_AccessibleName" xml:space="preserve">
+    <value>نقطة التحقق {name}، تاريخ الإنشاء {time}</value>
+  </data>
+  <data name="Checkpoint_AccessibleNameCurrent" xml:space="preserve">
+    <value>نقطة التحقق {name}، تاريخ الإنشاء {time}، والحالة الحالية للجهاز الظاهري مبنية عليها</value>
+  </data>
+  <data name="Overview_New" xml:space="preserve">
+    <value>جديد</value>
+  </data>
+  <data name="Overview_New_ToolTip" xml:space="preserve">
+    <value>إنشاء جهاز ظاهري أو بيئة معزولة أو صورة نظام جديدة</value>
+  </data>
+  <data name="Overview_New_Help" xml:space="preserve">
+    <value>زر عام: يفتح قائمة تضم القوائم الفرعية «جهاز ظاهري» و«بيئة معزولة» و«صورة النظام»</value>
+  </data>
+  <data name="Overview_New_Vm" xml:space="preserve">
+    <value>_جهاز ظاهري</value>
+  </data>
+  <data name="Overview_New_Vm_Name" xml:space="preserve">
+    <value>جهاز ظاهري</value>
+  </data>
+  <data name="Overview_New_CreateNew" xml:space="preserve">
+    <value>_إنشاء …</value>
+  </data>
+  <data name="Overview_New_Vm_CreateName" xml:space="preserve">
+    <value>إنشاء جهاز ظاهري جديد</value>
+  </data>
+  <data name="Overview_New_Vm_Import" xml:space="preserve">
+    <value>ا_ستيراد تصدير Hyper-V …</value>
+  </data>
+  <data name="Overview_New_Vm_ImportName" xml:space="preserve">
+    <value>استيراد تصدير Hyper-V</value>
+  </data>
+  <data name="Overview_New_Vm_Adopt" xml:space="preserve">
+    <value>_ترحيل من VirtualBox/VMware …</value>
+  </data>
+  <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
+    <value>ترحيل جهاز ظاهري من VirtualBox أو VMware</value>
+  </data>
+  <data name="Overview_New_Sandbox" xml:space="preserve">
+    <value>_بيئة معزولة</value>
+  </data>
+  <data name="Overview_New_Sandbox_Name" xml:space="preserve">
+    <value>بيئة معزولة</value>
+  </data>
+  <data name="Overview_New_Sandbox_Profile" xml:space="preserve">
+    <value>ملف تعريف _جديد …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ProfileName" xml:space="preserve">
+    <value>ملف تعريف جديد للبيئة المعزولة</value>
+  </data>
+  <data name="Overview_New_Sandbox_Existing" xml:space="preserve">
+    <value>إضافة ملف تعريف _موجود (‎.wsb) …</value>
+  </data>
+  <data name="Overview_New_Sandbox_ExistingName" xml:space="preserve">
+    <value>إضافة ملف تعريف موجود للبيئة المعزولة</value>
+  </data>
+  <data name="Overview_New_Image" xml:space="preserve">
+    <value>_صورة النظام</value>
+  </data>
+  <data name="Overview_New_Image_Name" xml:space="preserve">
+    <value>صورة النظام</value>
+  </data>
+  <data name="Overview_New_Image_CreateName" xml:space="preserve">
+    <value>إنشاء صورة نظام جديدة</value>
+  </data>
+  <data name="Overview_New_Image_Existing" xml:space="preserve">
+    <value>إضافة صورة _موجودة …</value>
+  </data>
+  <data name="Overview_New_Image_ExistingName" xml:space="preserve">
+    <value>إضافة صورة موجودة</value>
+  </data>
+  <data name="Overview_Toolbar_Start" xml:space="preserve">
+    <value>تشغيل</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDown" xml:space="preserve">
+    <value>إيقاف التشغيل</value>
+  </data>
+  <data name="Overview_Toolbar_ShutDownToolTip" xml:space="preserve">
+    <value>إيقاف تشغيل نظام التشغيل الضيف بشكل سليم (للأجهزة الظاهرية فقط؛ يتطلب خدمات التكامل في النظام الضيف)</value>
+  </data>
+  <data name="Overview_Toolbar_TurnOff" xml:space="preserve">
+    <value>إطفاء</value>
+  </data>
+  <data name="Overview_Toolbar_Pause" xml:space="preserve">
+    <value>إيقاف مؤقت</value>
+  </data>
+  <data name="Overview_Toolbar_PauseToolTip" xml:space="preserve">
+    <value>إيقاف الجهاز الظاهري مؤقتًا (للأجهزة الظاهرية فقط)</value>
+  </data>
+  <data name="Overview_Toolbar_Resume" xml:space="preserve">
+    <value>استئناف</value>
+  </data>
+  <data name="Overview_Toolbar_ResumeToolTip" xml:space="preserve">
+    <value>استئناف الجهاز الظاهري المتوقف مؤقتًا (للأجهزة الظاهرية فقط)</value>
+  </data>
+  <data name="Overview_Toolbar_Connect" xml:space="preserve">
+    <value>اتصال</value>
+  </data>
+  <data name="Overview_Toolbar_Edit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="Overview_Toolbar_EditToolTip" xml:space="preserve">
+    <value>تحرير ملف تعريف البيئة المعزولة</value>
+  </data>
+  <data name="Overview_Toolbar_CreateVmFromImage" xml:space="preserve">
+    <value>إنشاء جهاز ظاهري من الصورة</value>
+  </data>
+  <data name="Overview_Toolbar_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Overview_Toolbar_Refresh" xml:space="preserve">
+    <value>تحديث</value>
+  </data>
+  <data name="Overview_Toolbar_More" xml:space="preserve">
+    <value>مزيد من الإجراءات</value>
+  </data>
+  <data name="Overview_Toolbar_RefreshToolTip" xml:space="preserve">
+    <value>إعادة تحميل القائمة (F5)</value>
+  </data>
+  <data name="Overview_Filter" xml:space="preserve">
+    <value>تصفية</value>
+  </data>
+  <data name="Overview_Filter_Show" xml:space="preserve">
+    <value>عرض:</value>
+  </data>
+  <data name="Overview_Filter_All" xml:space="preserve">
+    <value>الكل</value>
+  </data>
+  <data name="Overview_Filter_Vms" xml:space="preserve">
+    <value>الأجهزة الظاهرية</value>
+  </data>
+  <data name="Overview_Filter_Sandboxes" xml:space="preserve">
+    <value>البيئات المعزولة</value>
+  </data>
+  <data name="Overview_Filter_Images" xml:space="preserve">
+    <value>الصور</value>
+  </data>
+  <data name="Overview_Column_Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="Overview_Column_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="Overview_Column_Status" xml:space="preserve">
+    <value>الحالة</value>
+  </data>
+  <data name="Overview_Column_Generation" xml:space="preserve">
+    <value>الجيل</value>
+  </data>
+  <data name="Overview_Column_Cpus" xml:space="preserve">
+    <value>المعالجات</value>
+  </data>
+  <data name="Overview_Column_Memory" xml:space="preserve">
+    <value>الذاكرة</value>
+  </data>
+  <data name="Overview_Column_CpuLoad" xml:space="preserve">
+    <value>الحمل</value>
+  </data>
+  <data name="Overview_Column_Uptime" xml:space="preserve">
+    <value>مدة التشغيل</value>
+  </data>
+  <data name="Overview_Loading" xml:space="preserve">
+    <value>جارٍ الاتصال بـ Hyper-V …</value>
+  </data>
+  <data name="Overview_Empty" xml:space="preserve">
+    <value>لا توجد إدخالات بعد</value>
+  </data>
+  <data name="Overview_EmptyHint" xml:space="preserve">
+    <value>يمكن إنشاء جهاز ظاهري أو بيئة معزولة أو صورة نظام عبر «+ جديد».</value>
+  </data>
+  <data name="Overview_NoSelection" xml:space="preserve">
+    <value>يرجى تحديد إدخال في القائمة لعرض تفاصيله.</value>
+  </data>
+  <data name="Overview_Checkpoints" xml:space="preserve">
+    <value>نقاط التحقق</value>
+  </data>
+  <data name="Overview_Checkpoint_Create" xml:space="preserve">
+    <value>إنشاء</value>
+  </data>
+  <data name="Overview_Checkpoint_CreateToolTip" xml:space="preserve">
+    <value>إنشاء نقطة تحقق من الحالة الحالية</value>
+  </data>
+  <data name="Overview_Checkpoint_Apply" xml:space="preserve">
+    <value>تطبيق</value>
+  </data>
+  <data name="Overview_Checkpoint_ApplyToolTip" xml:space="preserve">
+    <value>إرجاع الجهاز الظاهري إلى نقطة التحقق المحددة</value>
+  </data>
+  <data name="Overview_Checkpoint_DeleteToolTip" xml:space="preserve">
+    <value>حذف نقطة التحقق المحددة</value>
+  </data>
+  <data name="Overview_Checkpoint_Current" xml:space="preserve">
+    <value>▸ الحالة الحالية للجهاز الظاهري مبنية على هذه النقطة</value>
+  </data>
+  <data name="Overview_Checkpoint_None" xml:space="preserve">
+    <value>لا توجد نقاط تحقق لهذا الجهاز الظاهري بعد.</value>
+  </data>
+  <data name="Overview_Start_Vm" xml:space="preserve">
+    <value>تشغيل الجهاز الظاهري</value>
+  </data>
+  <data name="Overview_Start_ProfileUnreadable" xml:space="preserve">
+    <value>تتعذّر قراءة ملف التعريف – يرجى حفظه مجددًا من خلال «تحرير» أو حذفه.</value>
+  </data>
+  <data name="Overview_Start_NoSandbox" xml:space="preserve">
+    <value>ميزة Windows Sandbox غير مثبتة على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Overview_Start_Sandbox" xml:space="preserve">
+    <value>تشغيل بيئة معزولة بملف التعريف هذا (بعد الفحص)</value>
+  </data>
+  <data name="Overview_Start_Image" xml:space="preserve">
+    <value>لا يمكن تشغيل صورة – يرجى استخدام «إنشاء جهاز ظاهري من الصورة» لإنشاء جهاز ظاهري.</value>
+  </data>
+  <data name="Overview_SelectFirst" xml:space="preserve">
+    <value>يرجى تحديد إدخال أولًا</value>
+  </data>
+  <data name="Overview_TurnOff_Sandbox" xml:space="preserve">
+    <value>إيقاف البيئة المعزولة – يتم تجاهل كل ما فيها</value>
+  </data>
+  <data name="Overview_TurnOff_Vm" xml:space="preserve">
+    <value>إطفاء الجهاز الظاهري فورًا (مثل فصل التيار)</value>
+  </data>
+  <data name="Overview_SandboxNotRunning" xml:space="preserve">
+    <value>لا توجد حاليًا بيئة معزولة قيد التشغيل بملف التعريف هذا.</value>
+  </data>
+  <data name="Overview_NotForImages" xml:space="preserve">
+    <value>غير ممكن للصور</value>
+  </data>
+  <data name="Overview_Connect_WindowOpen" xml:space="preserve">
+    <value>نافذة البيئة المعزولة مفتوحة بالفعل.</value>
+  </data>
+  <data name="Overview_Connect_ReopenWindow" xml:space="preserve">
+    <value>إعادة فتح نافذة البيئة المعزولة</value>
+  </data>
+  <data name="Overview_Connect_Vm" xml:space="preserve">
+    <value>فتح وحدة تحكم الجهاز الظاهري (vmconnect)</value>
+  </data>
+  <data name="Overview_Delete_ProfileInUse" xml:space="preserve">
+    <value>ملف التعريف قيد الاستخدام – يرجى إيقاف البيئة المعزولة أولًا.</value>
+  </data>
+  <data name="Overview_Delete_Profile" xml:space="preserve">
+    <value>حذف ملف تعريف البيئة المعزولة</value>
+  </data>
+  <data name="Overview_Delete_Image" xml:space="preserve">
+    <value>حذف ملف الصورة (مع طلب التأكيد)</value>
+  </data>
+  <data name="Overview_Delete_Vm" xml:space="preserve">
+    <value>حذف الجهاز الظاهري</value>
+  </data>
+  <data name="Overview_CreateVmFromImageToolTip" xml:space="preserve">
+    <value>إنشاء جهاز ظاهري جديد بهذه الصورة كقرص ثابت له</value>
+  </data>
+  <data name="Overview_Busy_Starting" xml:space="preserve">
+    <value>جارٍ بدء التشغيل …</value>
+  </data>
+  <data name="Overview_Busy_ShuttingDown" xml:space="preserve">
+    <value>جارٍ إيقاف التشغيل …</value>
+  </data>
+  <data name="Overview_Busy_Stopping" xml:space="preserve">
+    <value>جارٍ الإيقاف …</value>
+  </data>
+  <data name="Overview_Busy_TurningOff" xml:space="preserve">
+    <value>جارٍ الإطفاء …</value>
+  </data>
+  <data name="Overview_Busy_Pausing" xml:space="preserve">
+    <value>جارٍ الإيقاف المؤقت …</value>
+  </data>
+  <data name="Overview_Busy_Resuming" xml:space="preserve">
+    <value>جارٍ الاستئناف …</value>
+  </data>
+  <data name="Overview_Busy_OpeningWindow" xml:space="preserve">
+    <value>جارٍ فتح النافذة …</value>
+  </data>
+  <data name="Overview_Busy_CheckingStarting" xml:space="preserve">
+    <value>جارٍ الفحص وبدء التشغيل …</value>
+  </data>
+  <data name="Overview_Busy_Deleting" xml:space="preserve">
+    <value>جارٍ الحذف …</value>
+  </data>
+  <data name="Overview_TurnOff_Title" xml:space="preserve">
+    <value>إطفاء الجهاز الظاهري</value>
+  </data>
+  <data name="Overview_TurnOff_Question" xml:space="preserve">
+    <value>إطفاء الجهاز الظاهري «{name}» فعلًا؟
+
+هذا مثل فصل التيار: ستفقد البيانات غير المحفوظة في نظام التشغيل الضيف.</value>
+  </data>
+  <data name="Overview_DeleteFailed_Title" xml:space="preserve">
+    <value>لم يتم حذف الأقراص الثابتة بالكامل</value>
+  </data>
+  <data name="Overview_DeleteFailed_Text" xml:space="preserve">
+    <value>تم حذف الجهاز الظاهري «{name}»، لكن تعذّرت إزالة هذه الملفات:
+
+{files}</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Title" xml:space="preserve">
+    <value>إنشاء نقطة تحقق</value>
+  </data>
+  <data name="Overview_CreateCheckpoint_Prompt" xml:space="preserve">
+    <value>اسم نقطة التحقق الجديدة للجهاز «{name}»:</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Title" xml:space="preserve">
+    <value>تطبيق نقطة التحقق</value>
+  </data>
+  <data name="Overview_ApplyCheckpoint_Question" xml:space="preserve">
+    <value>إرجاع الجهاز الظاهري «{vm}» إلى نقطة التحقق «{checkpoint}»؟
+
+ستفقد جميع التغييرات منذ آخر نقطة تحقق. يرجى إنشاء نقطة تحقق جديدة أولًا للاحتفاظ بالحالة الحالية.</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Title" xml:space="preserve">
+    <value>حذف نقطة التحقق</value>
+  </data>
+  <data name="Overview_DeleteCheckpoint_Question" xml:space="preserve">
+    <value>حذف نقطة التحقق «{checkpoint}»؟
+
+يتم الاحتفاظ بالحالة الحالية للجهاز الظاهري، لكن لن يعود من الممكن الرجوع إلى نقطة التحقق هذه. يتم الاحتفاظ بنقاط التحقق التابعة.</value>
+  </data>
+  <data name="DeleteVm_Title" xml:space="preserve">
+    <value>حذف الجهاز الظاهري</value>
+  </data>
+  <data name="DeleteVm_Heading" xml:space="preserve">
+    <value>حذف الجهاز الظاهري «{name}»؟</value>
+  </data>
+  <data name="DeleteVm_Info" xml:space="preserve">
+    <value>ستتم إزالة تكوين الجهاز الظاهري ونقاط التحقق الخاصة به من Hyper-V. لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="DeleteVm_RunningWarning" xml:space="preserve">
+    <value>الجهاز الظاهري لا يزال قيد التشغيل. سيتم إطفاؤه فورًا قبل حذفه – ستفقد البيانات غير المحفوظة في نظام التشغيل الضيف.</value>
+  </data>
+  <data name="DeleteVm_DeleteDisks" xml:space="preserve">
+    <value>حذف الأقراص الثابتة الظاهرية نهائيًا أيضًا</value>
+  </data>
+  <data name="DeleteVm_NoDisks" xml:space="preserve">
+    <value>لا يحتوي الجهاز الظاهري على أقراص ثابتة ظاهرية.</value>
+  </data>
+  <data name="DeleteVm_HintDelete" xml:space="preserve">
+    <value>سيتم حذف هذه الملفات نهائيًا (دون نقلها إلى سلة المحذوفات):</value>
+  </data>
+  <data name="DeleteVm_HintKeep" xml:space="preserve">
+    <value>يتم الاحتفاظ بهذه الملفات ويمكن استخدامها مجددًا لاحقًا:</value>
+  </data>
+  <data name="DeleteVm_DeleteVm" xml:space="preserve">
+    <value>حذف الجهاز الظاهري</value>
+  </data>
+  <data name="DeleteVm_DeleteVmAndDisks" xml:space="preserve">
+    <value>حذف الجهاز الظاهري والأقراص الثابتة</value>
+  </data>
+  <data name="NewVm_Title" xml:space="preserve">
+    <value>جهاز ظاهري جديد</value>
+  </data>
+  <data name="NewVm_Windows11Preset" xml:space="preserve">
+    <value>إعدادات Windows 11 الافتراضية</value>
+  </data>
+  <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
+    <value>الجيل 2، التمهيد الآمن، TPM ظاهري، ذاكرة 4 GB، معالجان، قرص ثابت 64 GB</value>
+  </data>
+  <data name="NewVm_General" xml:space="preserve">
+    <value>عام</value>
+  </data>
+  <data name="NewVm_Name" xml:space="preserve">
+    <value>الاسم</value>
+  </data>
+  <data name="NewVm_Location" xml:space="preserve">
+    <value>الموقع</value>
+  </data>
+  <data name="NewVm_DefaultLocation" xml:space="preserve">
+    <value>الافتراضي</value>
+  </data>
+  <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
+    <value>استخدام الموقع الافتراضي في Hyper-V</value>
+  </data>
+  <data name="NewVm_Generation" xml:space="preserve">
+    <value>الجيل</value>
+  </data>
+  <data name="NewVm_Generation1" xml:space="preserve">
+    <value>الجيل 1 (BIOS، أنظمة أقدم)</value>
+  </data>
+  <data name="NewVm_Generation2" xml:space="preserve">
+    <value>الجيل 2 (UEFI، موصى به)</value>
+  </data>
+  <data name="NewVm_MemoryAndProcessor" xml:space="preserve">
+    <value>الذاكرة والمعالج</value>
+  </data>
+  <data name="NewVm_StartupMemory" xml:space="preserve">
+    <value>ذاكرة بدء التشغيل (MB)</value>
+  </data>
+  <data name="NewVm_HostMemory" xml:space="preserve">
+    <value>ذاكرة هذا الكمبيوتر: {memory}.</value>
+  </data>
+  <data name="NewVm_Processors" xml:space="preserve">
+    <value>المعالجات</value>
+  </data>
+  <data name="NewVm_MaxProcessors" xml:space="preserve">
+    <value>بحد أقصى {max} (معالجات منطقية).</value>
+  </data>
+  <data name="NewVm_DynamicMemory" xml:space="preserve">
+    <value>استخدام الذاكرة الديناميكية</value>
+  </data>
+  <data name="NewVm_MinimumMemory" xml:space="preserve">
+    <value>الحد الأدنى (MB)</value>
+  </data>
+  <data name="NewVm_MaximumMemory" xml:space="preserve">
+    <value>الحد الأقصى (MB)</value>
+  </data>
+  <data name="NewVm_Disk" xml:space="preserve">
+    <value>القرص الثابت</value>
+  </data>
+  <data name="NewVm_NewDisk" xml:space="preserve">
+    <value>إنشاء قرص ثابت ظاهري جديد (VHDX)</value>
+  </data>
+  <data name="NewVm_DiskSize" xml:space="preserve">
+    <value>الحجم (GB)</value>
+  </data>
+  <data name="NewVm_DiskGrows" xml:space="preserve">
+    <value>ينمو الملف ديناميكيًا ولا يشغل في البداية سوى مساحة صغيرة.</value>
+  </data>
+  <data name="NewVm_ExistingDisk" xml:space="preserve">
+    <value>استخدام قرص ثابت ظاهري موجود</value>
+  </data>
+  <data name="NewVm_AdditionalDisks" xml:space="preserve">
+    <value>أقراص ثابتة إضافية (تُرفق أيضًا)</value>
+  </data>
+  <data name="NewVm_AdditionalDisksName" xml:space="preserve">
+    <value>أقراص ثابتة إضافية</value>
+  </data>
+  <data name="NewVm_NoDisk" xml:space="preserve">
+    <value>بدون قرص ثابت (إضافة لاحقًا)</value>
+  </data>
+  <data name="NewVm_Checkpoints" xml:space="preserve">
+    <value>نقاط التحقق</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpoints" xml:space="preserve">
+    <value>نقاط التحقق التلقائية</value>
+  </data>
+  <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
+    <value>ينشئ Hyper-V عندئذ نقطة تحقق عند كل بدء تشغيل للجهاز الظاهري. معطّل افتراضيًا – يمكن إنشاء نقاط تحقق خاصة في أي وقت.</value>
+  </data>
+  <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
+    <value>الشبكة والتثبيت</value>
+  </data>
+  <data name="NewVm_Network" xml:space="preserve">
+    <value>الشبكة</value>
+  </data>
+  <data name="NewVm_InstallMedia" xml:space="preserve">
+    <value>وسائط التثبيت</value>
+  </data>
+  <data name="NewVm_FromIso" xml:space="preserve">
+    <value>التثبيت من ملف ISO</value>
+  </data>
+  <data name="NewVm_NoInstallMedia" xml:space="preserve">
+    <value>بدون وسائط تثبيت (إعداد لاحقًا)</value>
+  </data>
+  <data name="NewVm_Security" xml:space="preserve">
+    <value>الأمان</value>
+  </data>
+  <data name="NewVm_SecureBoot" xml:space="preserve">
+    <value>التمهيد الآمن (Secure Boot)</value>
+  </data>
+  <data name="NewVm_TemplateWindows" xml:space="preserve">
+    <value>القالب «Microsoft Windows»</value>
+  </data>
+  <data name="NewVm_TemplateUefi" xml:space="preserve">
+    <value>القالب «Microsoft UEFI Certificate Authority» (لكثير من أنظمة Linux)</value>
+  </data>
+  <data name="NewVm_Tpm" xml:space="preserve">
+    <value>تمكين TPM ظاهري (مطلوب لنظام Windows 11)</value>
+  </data>
+  <data name="NewVm_TpmHint" xml:space="preserve">
+    <value>معطّل افتراضيًا – يرجى تشغيله عند الحاجة فقط.</value>
+  </data>
+  <data name="NewVm_Create" xml:space="preserve">
+    <value>إنشاء جهاز ظاهري</value>
+  </data>
+  <data name="NewVm_Creating" xml:space="preserve">
+    <value>جارٍ إنشاء الجهاز الظاهري …</value>
+  </data>
+  <data name="NewVm_NoNetwork" xml:space="preserve">
+    <value>بلا شبكة (بدون محول شبكة)</value>
+  </data>
+  <data name="NewVm_NotConnected" xml:space="preserve">
+    <value>غير متصل (محول شبكة بدون محول ظاهري)</value>
+  </data>
+  <data name="NewVm_LocationHintDefault" xml:space="preserve">
+    <value>الموقع الافتراضي في Hyper-V: يحفظ Hyper-V التكوين بنفسه، ويوضع القرص الثابت في «{folder}».</value>
+  </data>
+  <data name="NewVm_LocationHintCustom" xml:space="preserve">
+    <value>ينشئ Hyper-V بداخله مجلدًا فرعيًا باسم الجهاز الظاهري.</value>
+  </data>
+  <data name="NewVm_DiskPreview" xml:space="preserve">
+    <value>سيتم الإنشاء باسم: {path}</value>
+  </data>
+  <data name="NewVm_CorrectInputs" xml:space="preserve">
+    <value>يرجى تصحيح الإدخالات المحددة.</value>
+  </data>
+  <data name="NewVm_PresetHint" xml:space="preserve">
+    <value>تم أخذ القيم من «{source}». الشبكة معطّلة عمدًا («بلا شبكة») حتى لا يتصل الجهاز الظاهري بالشبكة دون قصد.</value>
+  </data>
+  <data name="NewVm_PresetHint_UnknownGuest" xml:space="preserve">
+    <value>تم أخذ القيم من «{source}». الشبكة معطّلة عمدًا («بلا شبكة») حتى لا يتصل الجهاز الظاهري بالشبكة دون قصد. نظام التشغيل الضيف غير معروف: إذا لم يبدأ تشغيل الجهاز الظاهري، يرجى إيقاف التمهيد الآمن أو اختيار القالب «Microsoft UEFI CA» لأنظمة Linux.</value>
+  </data>
+  <data name="NewVm_PickFolder" xml:space="preserve">
+    <value>اختيار موقع الجهاز الظاهري</value>
+  </data>
+  <data name="NewVm_PickDisk" xml:space="preserve">
+    <value>اختيار قرص ثابت ظاهري موجود</value>
+  </data>
+  <data name="NewVm_PickDiskFilter" xml:space="preserve">
+    <value>الأقراص الثابتة الظاهرية (*.vhdx;*.vhd)|*.vhdx;*.vhd|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_PickIso" xml:space="preserve">
+    <value>اختيار ملف ISO كوسائط تثبيت</value>
+  </data>
+  <data name="NewVm_PickIsoFilter" xml:space="preserve">
+    <value>ملفات ISO (*.iso)|*.iso|كل الملفات (*.*)|*.*</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
+    <value>يرجى إدخال عدد صحيح بوحدة MB.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumber" xml:space="preserve">
+    <value>يرجى إدخال عدد صحيح.</value>
+  </data>
+  <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
+    <value>يرجى إدخال عدد صحيح بوحدة GB.</value>
+  </data>
+  <data name="Common_Save" xml:space="preserve">
+    <value>حفظ</value>
+  </data>
+  <data name="Common_Add" xml:space="preserve">
+    <value>إضافة</value>
+  </data>
+  <data name="Common_Delete" xml:space="preserve">
+    <value>حذف</value>
+  </data>
+  <data name="Common_Edit" xml:space="preserve">
+    <value>تحرير</value>
+  </data>
+  <data name="SandboxProfile_TitleNew" xml:space="preserve">
+    <value>بيئة معزولة جديدة</value>
+  </data>
+  <data name="SandboxProfile_TitleEdit" xml:space="preserve">
+    <value>تحرير ملف تعريف البيئة المعزولة «{name}»</value>
+  </data>
+  <data name="SandboxProfile_Intro" xml:space="preserve">
+    <value>بيئة Windows جديدة ومعزولة. يتم تجاهل كل ما فيها عند إيقافها.</value>
+  </data>
+  <data name="SandboxProfile_NameLabel" xml:space="preserve">
+    <value>_اسم ملف التعريف</value>
+  </data>
+  <data name="SandboxProfile_Name" xml:space="preserve">
+    <value>اسم ملف التعريف</value>
+  </data>
+  <data name="SandboxProfile_NameHint" xml:space="preserve">
+    <value>يتم حفظ ملف التعريف كملف ‎.wsb ويظهر في النظرة العامة. يمكن أيضًا تشغيله بالنقر المزدوج عليه.</value>
+  </data>
+  <data name="SandboxProfile_RunningHint" xml:space="preserve">
+    <value>توجد حاليًا بيئة معزولة قيد التشغيل بملف التعريف هذا. تسري التغييرات عند بدء التشغيل التالي، ولا يمكن إعادة التسمية إلا بعد إيقاف البيئة المعزولة.</value>
+  </data>
+  <data name="SandboxProfile_AddFolder" xml:space="preserve">
+    <value>إضافة مجلد …</value>
+  </data>
+  <data name="SandboxProfile_AddDrive" xml:space="preserve">
+    <value>إضافة محرك أقراص …</value>
+  </data>
+  <data name="SandboxProfile_Shares" xml:space="preserve">
+    <value>المجلدات المشتركة</value>
+  </data>
+  <data name="SandboxProfile_LoadingDrives" xml:space="preserve">
+    <value>جارٍ قراءة محركات الأقراص …</value>
+  </data>
+  <data name="SandboxProfile_NoShares" xml:space="preserve">
+    <value>لا توجد مجلدات مشتركة – لن ترى البيئة المعزولة عندئذ أي ملفات من هذا الكمبيوتر.</value>
+  </data>
+  <data name="SandboxProfile_WriteAccess" xml:space="preserve">
+    <value>إذن الكتابة</value>
+  </data>
+  <data name="SandboxProfile_WriteAccessFor" xml:space="preserve">
+    <value>إذن الكتابة للمسار {path}</value>
+  </data>
+  <data name="SandboxProfile_RemoveShare" xml:space="preserve">
+    <value>إزالة المجلد المشترك</value>
+  </data>
+  <data name="SandboxProfile_RemoveShareName" xml:space="preserve">
+    <value>إزالة المجلد المشترك {path}</value>
+  </data>
+  <data name="SandboxProfile_ShareDetail" xml:space="preserve">
+    <value>{kind} · على سطح المكتب في البيئة المعزولة: «{name}»</value>
+  </data>
+  <data name="SandboxProfile_SharesNote" xml:space="preserve">
+    <value>المجلدات المشتركة الجديدة دائمًا للقراءة فقط. تظهر محركات الأقراص الكاملة كمجلدات على سطح المكتب، وتُربط محركات أقراص الشبكة عبر مسار الخادم الخاص بها.</value>
+  </data>
+  <data name="SandboxProfile_Settings" xml:space="preserve">
+    <value>الإعدادات</value>
+  </data>
+  <data name="SandboxProfile_Internet" xml:space="preserve">
+    <value>الوصول إلى الإنترنت</value>
+  </data>
+  <data name="SandboxProfile_InternetHint" xml:space="preserve">
+    <value>يُسمح للبيئة المعزولة بالوصول إلى الإنترنت والشبكة. هذا غير مطلوب للمجلدات المشتركة (بما في ذلك محركات أقراص الشبكة).</value>
+  </data>
+  <data name="SandboxProfile_Memory" xml:space="preserve">
+    <value>الذاكرة (MB)</value>
+  </data>
+  <data name="SandboxProfile_Advanced" xml:space="preserve">
+    <value>متقدم</value>
+  </data>
+  <data name="SandboxProfile_ClipboardHint" xml:space="preserve">
+    <value>النسخ واللصق بين هذا الكمبيوتر والبيئة المعزولة. الافتراضي: مفعّل (كما في Windows).</value>
+  </data>
+  <data name="SandboxProfile_PrinterHint" xml:space="preserve">
+    <value>تتوفر طابعات هذا الكمبيوتر في البيئة المعزولة. الافتراضي: معطّل.</value>
+  </data>
+  <data name="SandboxProfile_MicrophoneHint" xml:space="preserve">
+    <value>يمكن للبرامج في البيئة المعزولة استخدام الميكروفون. الافتراضي: معطّل.</value>
+  </data>
+  <data name="SandboxProfile_CameraHint" xml:space="preserve">
+    <value>يمكن للبرامج في البيئة المعزولة استخدام الكاميرا. الافتراضي: معطّل.</value>
+  </data>
+  <data name="SandboxProfile_VGpuHint" xml:space="preserve">
+    <value>تشارك البيئة المعزولة بطاقة الرسومات – أسرع، لكن أقل عزلًا. الافتراضي: معطّل (عرض برمجي).</value>
+  </data>
+  <data name="SandboxProfile_LogonCommand" xml:space="preserve">
+    <value>أمر بعد تسجيل الدخول (LogonCommand)</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandName" xml:space="preserve">
+    <value>أمر بعد تسجيل الدخول</value>
+  </data>
+  <data name="SandboxProfile_LogonCommandNote" xml:space="preserve">
+    <value>يجب أن تكون الملفات في مجلد مشترك وأن تُحدد بمسارها في البيئة المعزولة، مثل C:\Users\WDAGUtilityAccount\Desktop\Tools\setup.exe.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_Share" xml:space="preserve">
+    <value>عند تركه فارغًا: يُفتح «{name}» في مستكشف الملفات بعد تسجيل الدخول.</value>
+  </data>
+  <data name="SandboxProfile_LogonHint_None" xml:space="preserve">
+    <value>عند تركه فارغًا: لا يحدث شيء خاص بعد تسجيل الدخول.</value>
+  </data>
+  <data name="SandboxProfile_Recheck" xml:space="preserve">
+    <value>إعادة الفحص</value>
+  </data>
+  <data name="SandboxProfile_CheckResult" xml:space="preserve">
+    <value>نتيجة الفحص</value>
+  </data>
+  <data name="SandboxProfile_SaveAllowedHint" xml:space="preserve">
+    <value>يمكن حفظ ملف التعريف، لكن لا يمكن تشغيله إلا بعد إصلاح الأخطاء.</value>
+  </data>
+  <data name="SandboxProfile_SaveAndStart" xml:space="preserve">
+    <value>حفظ وتشغيل</value>
+  </data>
+  <data name="SandboxProfile_Starting" xml:space="preserve">
+    <value>جارٍ بدء تشغيل البيئة المعزولة …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Checking" xml:space="preserve">
+    <value>جارٍ فحص الإعدادات …</value>
+  </data>
+  <data name="SandboxProfile_Summary_Ok" xml:space="preserve">
+    <value>تم فحص كل شيء – جاهز للتشغيل.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Warnings" xml:space="preserve">
+    <value>{warnings, plural, zero {لا توجد تحذيرات} one {تحذير واحد} two {تحذيران} few {# تحذيرات} many {# تحذيرًا} other {# تحذير}} – التشغيل ممكن.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Errors" xml:space="preserve">
+    <value>{errors, plural, zero {لا توجد أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}} – يرجى إصلاحها، فالتشغيل محظور حتى ذلك الحين.</value>
+  </data>
+  <data name="SandboxProfile_Summary_Both" xml:space="preserve">
+    <value>{errors, plural, zero {لا توجد أخطاء} one {خطأ واحد} two {خطآن} few {# أخطاء} many {# خطأً} other {# خطأ}}، {warnings, plural, zero {لا توجد تحذيرات} one {تحذير واحد} two {تحذيران} few {# تحذيرات} many {# تحذيرًا} other {# تحذير}} – يرجى إصلاح الأخطاء، فالتشغيل محظور حتى ذلك الحين.</value>
+  </data>
+  <data name="SandboxProfile_NameExists" xml:space="preserve">
+    <value>يوجد ملف تعريف باسم «{name}» بالفعل. يرجى اختيار اسم آخر.</value>
+  </data>
+  <data name="SandboxProfile_RenameWhileRunning" xml:space="preserve">
+    <value>لا يمكن إعادة تسمية ملف التعريف أثناء تشغيل بيئة معزولة به. يرجى إيقاف البيئة المعزولة أولًا.</value>
+  </data>
+  <data name="SandboxProfile_Hint_NameFirst" xml:space="preserve">
+    <value>يرجى إدخال اسم صالح لملف التعريف أولًا.</value>
+  </data>
+  <data name="SandboxProfile_Hint_Checking" xml:space="preserve">
+    <value>لا يزال فحص الإعدادات جاريًا.</value>
+  </data>
+  <data name="SandboxProfile_Hint_FixErrors" xml:space="preserve">
+    <value>يرجى إصلاح الأخطاء في قائمة الفحص أولًا. لا يزال الحفظ ممكنًا.</value>
+  </data>
+  <data name="SandboxProfile_LoadFailed" xml:space="preserve">
+    <value>تعذّر تحميل ملف التعريف «{name}».</value>
+  </data>
+  <data name="SandboxProfile_SaveTitle" xml:space="preserve">
+    <value>حفظ ملف التعريف</value>
+  </data>
+  <data name="SandboxProfile_SaveFailed" xml:space="preserve">
+    <value>تعذّر حفظ ملف التعريف «{name}»: {error}</value>
+  </data>
+  <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
+    <value>قيمة الذاكرة «{value}» غير ممكنة لأنها ليست عددًا صحيحًا. الحل: إدخال عدد بوحدة MB، مثل {example}.</value>
+  </data>
+  <data name="SandboxProfile_PickFolder" xml:space="preserve">
+    <value>مشاركة مجلد مع البيئة المعزولة</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_Profile" xml:space="preserve">
+    <value>توجد بيئة معزولة قيد التشغيل بالفعل («{profile}») – يرجى إيقافها أولًا.</value>
+  </data>
+  <data name="Sandbox_AlreadyRunning_External" xml:space="preserve">
+    <value>توجد بيئة معزولة قيد التشغيل بالفعل (بدأ تشغيلها خارج هذا التطبيق) – يرجى إيقافها أولًا.</value>
+  </data>
+  <data name="SandboxCheck_ErrorName" xml:space="preserve">
+    <value>خطأ: {text}</value>
+  </data>
+  <data name="SandboxCheck_WarningName" xml:space="preserve">
+    <value>تحذير: {text}</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkFolder" xml:space="preserve">
+    <value>مجلد على الشبكة</value>
+  </data>
+  <data name="SandboxShare_Kind_NetworkDriveFolder" xml:space="preserve">
+    <value>مجلد على محرك أقراص شبكة</value>
+  </data>
+  <data name="SandboxShare_Kind_UsbFolder" xml:space="preserve">
+    <value>مجلد على محرك أقراص USB أو قابل للإزالة</value>
+  </data>
+  <data name="SandboxShare_Kind_Folder" xml:space="preserve">
+    <value>مجلد</value>
+  </data>
+  <data name="SandboxShare_KindWithLabel" xml:space="preserve">
+    <value>{kind} · {label}</value>
+  </data>
+  <data name="SandboxShare_WriteAccess" xml:space="preserve">
+    <value>مع إذن الكتابة</value>
+  </data>
+  <data name="SandboxShare_ReadOnly" xml:space="preserve">
+    <value>للقراءة فقط</value>
+  </data>
+  <data name="SandboxShare_AccessibleName" xml:space="preserve">
+    <value>{path}، {kind}، {access}، في البيئة المعزولة «{name}»</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameError" xml:space="preserve">
+    <value>{path}، {kind}، {access}، في البيئة المعزولة «{name}»، مع خطأ</value>
+  </data>
+  <data name="SandboxShare_AccessibleNameWarning" xml:space="preserve">
+    <value>{path}، {kind}، {access}، في البيئة المعزولة «{name}»، مع تحذير</value>
+  </data>
+  <data name="DrivePicker_Title" xml:space="preserve">
+    <value>إضافة محرك أقراص</value>
+  </data>
+  <data name="DrivePicker_Intro" xml:space="preserve">
+    <value>يظهر محرك الأقراص في البيئة المعزولة كمجلد على سطح المكتب ويكون للقراءة فقط في البداية.</value>
+  </data>
+  <data name="DrivePicker_Drives" xml:space="preserve">
+    <value>محركات الأقراص</value>
+  </data>
+  <data name="DrivePicker_Column_Drive" xml:space="preserve">
+    <value>محرك الأقراص</value>
+  </data>
+  <data name="DrivePicker_Column_Type" xml:space="preserve">
+    <value>النوع</value>
+  </data>
+  <data name="DrivePicker_Column_Label" xml:space="preserve">
+    <value>التسمية</value>
+  </data>
+  <data name="DrivePicker_Column_Size" xml:space="preserve">
+    <value>الحجم</value>
+  </data>
+  <data name="DrivePicker_Column_Hint" xml:space="preserve">
+    <value>ملاحظة</value>
+  </data>
+  <data name="DrivePicker_Hint_NotConnected" xml:space="preserve">
+    <value>غير متصل أو الخادم لا يستجيب</value>
+  </data>
+  <data name="DrivePicker_Hint_NoMedia" xml:space="preserve">
+    <value>لا يوجد قرص أو وسائط مدرجة</value>
+  </data>
+  <data name="DrivePicker_Hint_Virtual" xml:space="preserve">
+    <value>محرك أقراص ظاهري – على الأرجح لا يمكن مشاركته</value>
+  </data>
+  <data name="DrivePicker_Hint_ReadOnly" xml:space="preserve">
+    <value>للقراءة فقط</value>
+  </data>
+  <data name="DrivePicker_Hint_WriteProtected" xml:space="preserve">
+    <value>محمي ضد الكتابة</value>
+  </data>
+  <data name="DrivePicker_AccessibleName" xml:space="preserve">
+    <value>{letter} {kind}، {label}، {size}</value>
+  </data>
+  <data name="DrivePicker_AccessibleNameWithHint" xml:space="preserve">
+    <value>{letter} {kind}، {label}، {size}، {hint}</value>
+  </data>
+  <data name="AddSandboxProfile_WindowTitle" xml:space="preserve">
+    <value>إضافة ملف تعريف موجود للبيئة المعزولة</value>
+  </data>
+  <data name="AddSandboxProfile_Heading" xml:space="preserve">
+    <value>إضافة ملف تعريف موجود</value>
+  </data>
+  <data name="AddSandboxProfile_Intro" xml:space="preserve">
+    <value>يتم نسخ الملف دون تغيير إلى مجلد ملفات التعريف الخاص بالتطبيق. يبقى الأصل كما هو.</value>
+  </data>
+  <data name="AddSandboxProfile_File" xml:space="preserve">
+    <value>الملف</value>
+  </data>
+  <data name="AddSandboxProfile_SelectedFile" xml:space="preserve">
+    <value>الملف المحدد</value>
+  </data>
+  <data name="AddSandboxProfile_Check" xml:space="preserve">
+    <value>الفحص</value>
+  </data>
+  <data name="AddSandboxProfile_Checks" xml:space="preserve">
+    <value>الفحوصات</value>
+  </data>
+  <data name="AddSandboxProfile_Checking" xml:space="preserve">
+    <value>جارٍ الفحص …</value>
+  </data>
+  <data name="AddSandboxProfile_Unusable" xml:space="preserve">
+    <value>لا يمكن استخدام الملف كملف تعريف.</value>
+  </data>
+  <data name="AddSandboxProfile_Warnings" xml:space="preserve">
+    <value>الإضافة ممكنة – يرجى مراعاة التحذيرات.</value>
+  </data>
+  <data name="AddSandboxProfile_AllOk" xml:space="preserve">
+    <value>كل شيء على ما يرام.</value>
+  </data>
+  <data name="AddSandboxProfile_NameExists" xml:space="preserve">
+    <value>يوجد ملف تعريف باسم «{name}» بالفعل. يرجى إدخال اسم آخر.</value>
+  </data>
+  <data name="AddSandboxProfile_TooLarge" xml:space="preserve">
+    <value>حجم الملف {size}، وهو كبير جدًا بالنسبة لملف ‎.wsb.</value>
+  </data>
+  <data name="AddSandboxProfile_Unreadable" xml:space="preserve">
+    <value>تتعذّر قراءة الملف: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_CreateFailed" xml:space="preserve">
+    <value>تعذّر إنشاء ملف التعريف: {error}</value>
+  </data>
+  <data name="AddSandboxProfile_FileFilter" xml:space="preserve">
+    <value>تكوين Windows Sandbox (*.wsb)|*.wsb</value>
+  </data>
+  <data name="Sandbox_Status_Running" xml:space="preserve">
+    <value>بيئة Windows Sandbox قيد التشغيل</value>
+  </data>
+  <data name="Sandbox_Status_RunningHidden" xml:space="preserve">
+    <value>تستمر بيئة Windows Sandbox في العمل في الخلفية – تم إغلاق النافذة</value>
+  </data>
+  <data name="Sandbox_Status_Hint" xml:space="preserve">
+    <value>إغلاق النافذة لا يوقف البيئة المعزولة – إذ تستمر في العمل في الخلفية وتشغل الذاكرة. لإيقافها، يرجى اختيار «إيقاف».</value>
+  </data>
+  <data name="Sandbox_Stop_Title" xml:space="preserve">
+    <value>إيقاف البيئة المعزولة</value>
+  </data>
+  <data name="Sandbox_Stop_Question" xml:space="preserve">
+    <value>سيتم إيقاف بيئة Windows Sandbox. ستفقد جميع البرامج والتغييرات داخل البيئة المعزولة.
+
+يتم الاحتفاظ بالمجلد المشترك على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Sandbox_StopProfile_Question" xml:space="preserve">
+    <value>سيتم إيقاف بيئة Windows Sandbox «{name}». ستفقد جميع البرامج والتغييرات داخل البيئة المعزولة.
+
+يتم الاحتفاظ بالمجلدات المشتركة على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Sandbox_ErrorWithDetails" xml:space="preserve">
+    <value>{message}
+
+التفاصيل:
+{details}</value>
+  </data>
+  <data name="Sandbox_Start_Title" xml:space="preserve">
+    <value>تشغيل البيئة المعزولة</value>
+  </data>
+  <data name="Sandbox_Start_Unreadable" xml:space="preserve">
+    <value>تتعذّر قراءة ملف التعريف «{name}»: {error}</value>
+  </data>
+  <data name="Sandbox_Start_Errors" xml:space="preserve">
+    <value>يتعذّر تشغيل البيئة المعزولة «{name}» بهذه الإعدادات:
+
+• {list}</value>
+  </data>
+  <data name="Sandbox_Start_Warnings" xml:space="preserve">
+    <value>ملاحظات حول البيئة المعزولة «{name}»:
+
+• {list}
+
+التشغيل على أي حال؟</value>
+  </data>
+  <data name="Sandbox_Start_Anyway" xml:space="preserve">
+    <value>تشغيل على أي حال</value>
+  </data>
+  <data name="Sandbox_Delete_Title" xml:space="preserve">
+    <value>حذف ملف تعريف البيئة المعزولة</value>
+  </data>
+  <data name="Sandbox_Delete_Question" xml:space="preserve">
+    <value>سيتم حذف ملف التعريف «{name}»:
+
+{path}
+
+لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="Sandbox_Delete_Failed" xml:space="preserve">
+    <value>تعذّر حذف ملف التعريف «{name}»: {error}</value>
+  </data>
+  <data name="Migration_Checks" xml:space="preserve">
+    <value>الفحوصات</value>
+  </data>
+  <data name="Adopt_Title" xml:space="preserve">
+    <value>ترحيل جهاز ظاهري من VirtualBox أو VMware</value>
+  </data>
+  <data name="Adopt_Intro" xml:space="preserve">
+    <value>يتم تحويل الأقراص إلى ملفات VHDX ذات توسيع ديناميكي. تتم قراءة الملفات المصدر فقط ولا يتم تغييرها أبدًا. بعد ذلك تفتح نافذة «جهاز ظاهري جديد» بالقيم المرحّلة.</value>
+  </data>
+  <data name="Adopt_Reading" xml:space="preserve">
+    <value>جارٍ قراءة المصدر: {path}</value>
+  </data>
+  <data name="Adopt_Source" xml:space="preserve">
+    <value>المصدر</value>
+  </data>
+  <data name="Adopt_SelectedFile" xml:space="preserve">
+    <value>الملف المحدد</value>
+  </data>
+  <data name="Adopt_SourceDetails" xml:space="preserve">
+    <value>تفاصيل المصدر</value>
+  </data>
+  <data name="Adopt_NewVm" xml:space="preserve">
+    <value>جهاز ظاهري جديد</value>
+  </data>
+  <data name="Adopt_NameLabel" xml:space="preserve">
+    <value>الاسم (يحدد أيضًا أسماء ملفات VHDX)</value>
+  </data>
+  <data name="Adopt_NameAutomation" xml:space="preserve">
+    <value>اسم الجهاز الظاهري الجديد</value>
+  </data>
+  <data name="Adopt_TargetFolderLabel" xml:space="preserve">
+    <value>مجلد الوجهة لملفات VHDX</value>
+  </data>
+  <data name="Adopt_TargetFolder" xml:space="preserve">
+    <value>مجلد الوجهة</value>
+  </data>
+  <data name="Adopt_Generation1" xml:space="preserve">
+    <value>الجيل 1 (BIOS)</value>
+  </data>
+  <data name="Adopt_Generation2" xml:space="preserve">
+    <value>الجيل 2 (UEFI)</value>
+  </data>
+  <data name="Adopt_Recheck" xml:space="preserve">
+    <value>إعادة الفحص</value>
+  </data>
+  <data name="Adopt_ChecksHeader" xml:space="preserve">
+    <value>الفحوصات قبل البدء</value>
+  </data>
+  <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
+    <value>تثبيت QEMU (يتضمن qemu-img) باستخدام أداة winget</value>
+  </data>
+  <data name="Adopt_InstallQemu" xml:space="preserve">
+    <value>تثبيت QEMU (winget)</value>
+  </data>
+  <data name="Adopt_OpenDownloadPage" xml:space="preserve">
+    <value>فتح صفحة التنزيل</value>
+  </data>
+  <data name="Adopt_ChooseQemu" xml:space="preserve">
+    <value>تحديد مسار qemu-img …</value>
+  </data>
+  <data name="Adopt_Conversion" xml:space="preserve">
+    <value>التحويل</value>
+  </data>
+  <data name="Adopt_ConversionProgress" xml:space="preserve">
+    <value>تقدم التحويل</value>
+  </data>
+  <data name="Adopt_Start" xml:space="preserve">
+    <value>تحويل وإنشاء جهاز ظاهري …</value>
+  </data>
+  <data name="Adopt_GenerationHint_Suggested" xml:space="preserve">
+    <value>المقترح: الجيل {generation} ({firmware} في المصدر).</value>
+  </data>
+  <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
+    <value>البرنامج الثابت للمصدر غير معروف – يرجى الاختيار. الجيل الخاطئ هو السبب الأكثر شيوعًا لعدم بدء تشغيل الجهاز الظاهري.</value>
+  </data>
+  <data name="Adopt_Checking" xml:space="preserve">
+    <value>جارٍ الفحص …</value>
+  </data>
+  <data name="Adopt_Summary_Errors" xml:space="preserve">
+    <value>الترحيل غير ممكن بهذه الإعدادات – يرجى إصلاح الأخطاء.</value>
+  </data>
+  <data name="Adopt_Summary_Warnings" xml:space="preserve">
+    <value>الترحيل ممكن – يرجى مراعاة التحذيرات.</value>
+  </data>
+  <data name="Adopt_Summary_Ready" xml:space="preserve">
+    <value>كل شيء جاهز.</value>
+  </data>
+  <data name="Adopt_ReadFailed" xml:space="preserve">
+    <value>تعذّرت قراءة «{file}»: {reason}</value>
+  </data>
+  <data name="Adopt_Line_Source" xml:space="preserve">
+    <value>المصدر: {kind}</value>
+  </data>
+  <data name="Adopt_Line_SourceWithFile" xml:space="preserve">
+    <value>المصدر: {kind} («{file}»)</value>
+  </data>
+  <data name="Adopt_Kind_Ova" xml:space="preserve">
+    <value>أرشيف OVA</value>
+  </data>
+  <data name="Adopt_Kind_Ovf" xml:space="preserve">
+    <value>تصدير OVF</value>
+  </data>
+  <data name="Adopt_Kind_Disk" xml:space="preserve">
+    <value>قرص منفرد</value>
+  </data>
+  <data name="Adopt_Line_Memory" xml:space="preserve">
+    <value>الذاكرة: {value}</value>
+  </data>
+  <data name="Adopt_Line_Processors" xml:space="preserve">
+    <value>المعالجات: {value}</value>
+  </data>
+  <data name="Adopt_Line_Firmware" xml:space="preserve">
+    <value>البرنامج الثابت: {value}</value>
+  </data>
+  <data name="Adopt_Line_Guest" xml:space="preserve">
+    <value>نظام التشغيل الضيف: {value}</value>
+  </data>
+  <data name="Adopt_Line_GuestWithText" xml:space="preserve">
+    <value>نظام التشغيل الضيف: {value} ({os})</value>
+  </data>
+  <data name="Adopt_Unknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="Adopt_Guest_Other" xml:space="preserve">
+    <value>آخر</value>
+  </data>
+  <data name="Adopt_Line_Disk" xml:space="preserve">
+    <value>القرص {number}: {details}</value>
+  </data>
+  <data name="Adopt_Line_BootDisk" xml:space="preserve">
+    <value>القرص {number} (التمهيد): {details}</value>
+  </data>
+  <data name="Adopt_Disk_Both" xml:space="preserve">
+    <value>{file}، الحجم {capacity}، المستخدم {used}</value>
+  </data>
+  <data name="Adopt_Disk_Capacity" xml:space="preserve">
+    <value>{file}، الحجم {capacity}</value>
+  </data>
+  <data name="Adopt_Disk_Used" xml:space="preserve">
+    <value>{file}، المستخدم {used}</value>
+  </data>
+  <data name="Adopt_Name_Empty" xml:space="preserve">
+    <value>يرجى إدخال اسم.</value>
+  </data>
+  <data name="Adopt_Name_TooLong" xml:space="preserve">
+    <value>الاسم طويل جدًا (الحد الأقصى لعدد الأحرف: {max}).</value>
+  </data>
+  <data name="Adopt_Name_InvalidChars" xml:space="preserve">
+    <value>يحدد الاسم أسماء الملفات ويجب ألا يحتوي على أي من هذه الأحرف: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Adopt_ChecksFailed" xml:space="preserve">
+    <value>تعذّر تنفيذ الفحوصات: {reason}</value>
+  </data>
+  <data name="Adopt_InstallQemu_Title" xml:space="preserve">
+    <value>تثبيت QEMU</value>
+  </data>
+  <data name="Adopt_InstallQemu_Message" xml:space="preserve">
+    <value>أداة qemu-img جزء من QEMU (برنامج حر، ترخيص GPL-2). سيتم الآن تثبيت QEMU باستخدام أداة winget:
+
+{command}
+
+ستفتح نافذة وحدة التحكم. يرجى قبول الشروط فيها عند الطلب؛ سيطلب برنامج التثبيت حقوق المسؤول.
+
+بعد ذلك يرجى اختيار «إعادة الفحص» هنا.</value>
+  </data>
+  <data name="Adopt_InstallQemu_Confirm" xml:space="preserve">
+    <value>تثبيت</value>
+  </data>
+  <data name="Adopt_PickQemu" xml:space="preserve">
+    <value>تحديد qemu-img</value>
+  </data>
+  <data name="Adopt_PickQemuFilter" xml:space="preserve">
+    <value>qemu-img (qemu-img.exe)|qemu-img.exe|البرامج (*.exe)|*.exe</value>
+  </data>
+  <data name="Adopt_PickTargetFolder" xml:space="preserve">
+    <value>تحديد مجلد الوجهة لملفات VHDX</value>
+  </data>
+  <data name="Adopt_Progress_Starting" xml:space="preserve">
+    <value>جارٍ بدء التحويل …</value>
+  </data>
+  <data name="Adopt_Progress_Disk" xml:space="preserve">
+    <value>{name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Progress_DiskOf" xml:space="preserve">
+    <value>القرص {index} من {count}: {name} – {percent}%</value>
+  </data>
+  <data name="Adopt_Cancelled" xml:space="preserve">
+    <value>تم إلغاء التحويل. تم حذف ملفات الوجهة غير المكتملة؛ المصدر لم يتغير.</value>
+  </data>
+  <data name="Adopt_FailedCleaned" xml:space="preserve">
+    <value>{message} تم حذف ملفات الوجهة التي أنشئت؛ المصدر لم يتغير.</value>
+  </data>
+  <data name="Adopt_Failed" xml:space="preserve">
+    <value>فشل التحويل: {reason}</value>
+  </data>
+  <data name="Adopt_Cancelling" xml:space="preserve">
+    <value>جارٍ الإلغاء …</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Title" xml:space="preserve">
+    <value>إلغاء التحويل</value>
+  </data>
+  <data name="Adopt_CancelConfirm_Message" xml:space="preserve">
+    <value>لا يزال التحويل قيد التنفيذ. إلغاء التحويل؟ سيتم حذف ملفات الوجهة غير المكتملة، ويبقى المصدر دون تغيير.</value>
+  </data>
+  <data name="Import_Title" xml:space="preserve">
+    <value>استيراد تصدير Hyper-V</value>
+  </data>
+  <data name="Import_Intro" xml:space="preserve">
+    <value>استيراد جهاز ظاهري تم حفظه باستخدام «تصدير» في إدارة Hyper-V أو باستخدام Export-VM. يتحقق Hyper-V أولًا (Compare-VM) مما إذا كان يمكن تشغيل الجهاز الظاهري على هذا الكمبيوتر.</value>
+  </data>
+  <data name="Import_Export" xml:space="preserve">
+    <value>التصدير</value>
+  </data>
+  <data name="Import_SelectedFolder" xml:space="preserve">
+    <value>المجلد المحدد</value>
+  </data>
+  <data name="Import_SeveralVms" xml:space="preserve">
+    <value>يحتوي المجلد على عدة أجهزة ظاهرية مصدّرة – يرجى اختيار أحدها:</value>
+  </data>
+  <data name="Import_ExportedVm" xml:space="preserve">
+    <value>الجهاز الظاهري المصدّر</value>
+  </data>
+  <data name="Import_Mode" xml:space="preserve">
+    <value>نوع الاستيراد</value>
+  </data>
+  <data name="Import_Copy" xml:space="preserve">
+    <value>نسخ بمعرّف جديد (موصى به)</value>
+  </data>
+  <data name="Import_CopyHint" xml:space="preserve">
+    <value>يتم نسخ الملفات إلى مجلدات Hyper-V الافتراضية ويحصل الجهاز الظاهري على معرّف جديد. يبقى التصدير دون تغيير ويمكن استيراده مرة أخرى.</value>
+  </data>
+  <data name="Import_Register" xml:space="preserve">
+    <value>تسجيل في المكان نفسه</value>
+  </data>
+  <data name="Import_RegisterHint" xml:space="preserve">
+    <value>لا يتم نسخ أي شيء: يستخدم الجهاز الظاهري الملفات مباشرة في مجلد التصدير ويحتفظ بمعرّفه. سريع ودون مساحة إضافية، لكن يجب عدم نقل المجلد أو حذفه بعد ذلك.</value>
+  </data>
+  <data name="Import_NameAndNetwork" xml:space="preserve">
+    <value>الاسم والشبكة</value>
+  </data>
+  <data name="Import_VmName" xml:space="preserve">
+    <value>اسم الجهاز الظاهري</value>
+  </data>
+  <data name="Import_NameConflict" xml:space="preserve">
+    <value>الاسم الوارد في التصدير موجود هنا بالفعل – يرجى اختيار اسم آخر (تم اقتراح اسم متاح).</value>
+  </data>
+  <data name="Import_Adapters" xml:space="preserve">
+    <value>محولات الشبكة</value>
+  </data>
+  <data name="Import_CompareHeader" xml:space="preserve">
+    <value>الفحص (Compare-VM)</value>
+  </data>
+  <data name="Import_Running" xml:space="preserve">
+    <value>جارٍ استيراد الجهاز الظاهري – قد يستغرق ذلك بضع دقائق، يرجى عدم الإغلاق.</value>
+  </data>
+  <data name="Import_RunningName" xml:space="preserve">
+    <value>الاستيراد قيد التنفيذ</value>
+  </data>
+  <data name="Import_Import" xml:space="preserve">
+    <value>استيراد</value>
+  </data>
+  <data name="Import_PickFolder" xml:space="preserve">
+    <value>تحديد مجلد تصدير Hyper-V (يحتوي على «Virtual Machines»)</value>
+  </data>
+  <data name="Adopt_PickFile" xml:space="preserve">
+    <value>تحديد جهاز ظاهري من VirtualBox أو VMware</value>
+  </data>
+  <data name="Import_Adapter_None" xml:space="preserve">
+    <value>بلا شبكة (إزالة محول الشبكة)</value>
+  </data>
+  <data name="Import_Adapter_Keep" xml:space="preserve">
+    <value>دون تغيير: «{switch}»</value>
+  </data>
+  <data name="Import_Adapter_KeepNotConnected" xml:space="preserve">
+    <value>دون تغيير: غير متصل</value>
+  </data>
+  <data name="Import_Adapter_Connect" xml:space="preserve">
+    <value>الاتصال بالمحول الظاهري «{switch}»</value>
+  </data>
+  <data name="Import_AdapterLabel_Missing" xml:space="preserve">
+    <value>{adapter} – متصل في التصدير بالمحول الظاهري «{switch}» غير الموجود هنا</value>
+  </data>
+  <data name="Import_AdapterLabel_Connected" xml:space="preserve">
+    <value>{adapter} – متصل بالمحول الظاهري «{switch}»</value>
+  </data>
+  <data name="Import_AdapterLabel_NotConnected" xml:space="preserve">
+    <value>{adapter} – غير متصل</value>
+  </data>
+  <data name="Import_Target_Config" xml:space="preserve">
+    <value>التكوين: {folder}</value>
+  </data>
+  <data name="Import_Target_Disks" xml:space="preserve">
+    <value>الأقراص: {folder}</value>
+  </data>
+  <data name="Import_Target_Register" xml:space="preserve">
+    <value>يستخدم الجهاز الظاهري الملفات مباشرة في «{folder}».</value>
+  </data>
+  <data name="Import_NoExport" xml:space="preserve">
+    <value>لم يتم العثور على جهاز ظاهري مصدّر في «{folder}» (مجلد «Virtual Machines» يحتوي على ملف ‎.vmcx).</value>
+  </data>
+  <data name="Import_NoExport_Action" xml:space="preserve">
+    <value>يرجى تحديد المجلد الذي أنشأه «تصدير» في إدارة Hyper-V أو Export-VM.</value>
+  </data>
+  <data name="Import_DuplicateId" xml:space="preserve">
+    <value>يوجد جهاز ظاهري بالمعرّف نفسه مسجل بالفعل على هذا المضيف. يرجى اختيار «نسخ بمعرّف جديد».</value>
+  </data>
+  <data name="Import_DuplicateIdMaybe" xml:space="preserve">
+    <value>إذا كان هناك جهاز ظاهري بالمعرّف نفسه مسجلًا بالفعل، يرجى اختيار «نسخ بمعرّف جديد».</value>
+  </data>
+  <data name="Import_ExportOk" xml:space="preserve">
+    <value>«{file}»: الجهاز الظاهري «{name}»، الجيل {generation}.</value>
+  </data>
+  <data name="Import_Name_Exists" xml:space="preserve">
+    <value>يوجد جهاز ظاهري باسم «{name}» بالفعل. يرجى إدخال اسم آخر.</value>
+  </data>
+  <data name="Import_Name_Renamed" xml:space="preserve">
+    <value>الاسم «{original}» مستخدم بالفعل – سيتم استيراد الجهاز الظاهري باسم «{name}».</value>
+  </data>
+  <data name="Import_Network_Removed" xml:space="preserve">
+    <value>المحول الظاهري «{switch}» غير موجود هنا – ستتم إزالة محول الشبكة («بلا شبكة»).</value>
+  </data>
+  <data name="Import_Network_Choice" xml:space="preserve">
+    <value>«{adapter}»: {choice}.</value>
+  </data>
+  <data name="Import_Network_NoAdapter" xml:space="preserve">
+    <value>لا يحتوي الجهاز الظاهري على محول شبكة.</value>
+  </data>
+  <data name="Import_Network_AllPresent" xml:space="preserve">
+    <value>جميع المحولات الظاهرية موجودة.</value>
+  </data>
+  <data name="Import_Check_HyperV" xml:space="preserve">
+    <value>رسائل Hyper-V</value>
+  </data>
+  <data name="Import_Issue" xml:space="preserve">
+    <value>{message} (الرسالة {id})</value>
+  </data>
+  <data name="Import_Check_Space" xml:space="preserve">
+    <value>مساحة القرص</value>
+  </data>
+  <data name="Import_Space_TooLittle" xml:space="preserve">
+    <value>المساحة الحرة في الوجهة {free}، وتشغل أقراص التصدير {needed}.</value>
+  </data>
+  <data name="Import_Space_Ok" xml:space="preserve">
+    <value>المساحة الحرة {free}، وسيتم نسخ {needed}.</value>
+  </data>
+  <data name="Import_Check_TargetFolder" xml:space="preserve">
+    <value>مجلد الوجهة</value>
+  </data>
+  <data name="Import_TargetNotEmpty" xml:space="preserve">
+    <value>المجلد «{folder}» موجود بالفعل وليس فارغًا.</value>
+  </data>
+  <data name="Import_TargetNotEmpty_Action" xml:space="preserve">
+    <value>يرجى اختيار اسم آخر للجهاز الظاهري.</value>
+  </data>
+  <data name="Import_Register_Warning" xml:space="preserve">
+    <value>يعمل الجهاز الظاهري مباشرة من «{folder}» ويحتفظ بمعرّفه. يواصل Hyper-V الكتابة هناك (مثل نقاط التحقق).</value>
+  </data>
+  <data name="Import_Register_Warning_Action" xml:space="preserve">
+    <value>يجب عدم نقل المجلد أو حذفه بعد ذلك. للحصول على نسخة مستقلة، يرجى اختيار «نسخ بمعرّف جديد».</value>
+  </data>
+  <data name="SystemImage_Title" xml:space="preserve">
+    <value>إنشاء صورة النظام</value>
+  </data>
+  <data name="SystemImage_Intro" xml:space="preserve">
+    <value>إنشاء نسخة VHDX من Windows قيد التشغيل باستخدام Sysinternals Disk2vhd، يمكن استخدامها لاحقًا كقرص ثابت لجهاز ظاهري في Hyper-V. عملية إنشاء الصورة وحدها هي التي تعمل بحقوق المسؤول (مطالبة UAC).</value>
+  </data>
+  <data name="SystemImage_TargetHeader" xml:space="preserve">
+    <value>الوجهة</value>
+  </data>
+  <data name="SystemImage_TargetFolder" xml:space="preserve">
+    <value>مجلد الوجهة</value>
+  </data>
+  <data name="SystemImage_FileName" xml:space="preserve">
+    <value>اسم الملف</value>
+  </data>
+  <data name="SystemImage_Recheck" xml:space="preserve">
+    <value>إعادة الفحص</value>
+  </data>
+  <data name="SystemImage_ChecksHeader" xml:space="preserve">
+    <value>الفحوصات قبل البدء</value>
+  </data>
+  <data name="SystemImage_Checks" xml:space="preserve">
+    <value>الفحوصات</value>
+  </data>
+  <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
+    <value>تثبيت Disk2vhd (winget)</value>
+  </data>
+  <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
+    <value>تثبيت Sysinternals Suite من Microsoft باستخدام أداة winget</value>
+  </data>
+  <data name="SystemImage_OpenDownloadPage" xml:space="preserve">
+    <value>فتح صفحة التنزيل</value>
+  </data>
+  <data name="SystemImage_ChooseDisk2Vhd" xml:space="preserve">
+    <value>تحديد مسار Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_SelectHeader" xml:space="preserve">
+    <value>التحديد في Disk2vhd</value>
+  </data>
+  <data name="SystemImage_CopyPath" xml:space="preserve">
+    <value>نسخ المسار</value>
+  </data>
+  <data name="SystemImage_Include" xml:space="preserve">
+    <value>تحديد</value>
+  </data>
+  <data name="SystemImage_Exclude" xml:space="preserve">
+    <value>عدم التحديد</value>
+  </data>
+  <data name="SystemImage_ProgressHeader" xml:space="preserve">
+    <value>التقدم</value>
+  </data>
+  <data name="SystemImage_ProgressNote" xml:space="preserve">
+    <value>التقدم تقدير مبني على حجم الملف. يعرض Disk2vhd الحالة الدقيقة في نافذته الخاصة.</value>
+  </data>
+  <data name="SystemImage_ResultHeader" xml:space="preserve">
+    <value>النتيجة</value>
+  </data>
+  <data name="SystemImage_CreateVm" xml:space="preserve">
+    <value>إنشاء جهاز ظاهري من هذه الصورة</value>
+  </data>
+  <data name="SystemImage_CreateVmToolTip" xml:space="preserve">
+    <value>يفتح «جهاز ظاهري جديد»: الجيل 2، ملف VHDX هذا، TPM مفعّل، بلا شبكة</value>
+  </data>
+  <data name="SystemImage_ChooseVhdx" xml:space="preserve">
+    <value>تحديد VHDX …</value>
+  </data>
+  <data name="SystemImage_Start" xml:space="preserve">
+    <value>بدء</value>
+  </data>
+  <data name="SystemImage_CancelRunToolTip" xml:space="preserve">
+    <value>إغلاق Disk2vhd وحذف الملف غير المكتمل</value>
+  </data>
+  <data name="SystemImage_ConfirmMessage" xml:space="preserve">
+    <value>يرجى القراءة قبل البدء:
+
+• تحتوي الصورة على كل بيانات هذا الكمبيوتر – المستندات وكلمات المرور المحفوظة والشهادات – دون تشفير. يرجى حماية ملف VHDX وفقًا لذلك وعدم مشاركته مع الآخرين.
+
+• على كمبيوتر العمل، قد يلزم الاتفاق مع جهة العمل بشأن إنشاء نسخة كهذه.
+
+• الجهاز الظاهري المنشأ من هذه الصورة له اسم الكمبيوتر نفسه وعضوية المجال نفسها مثل هذا الكمبيوتر. لذلك يجب عدم توصيله بالشبكة نفسها التي يتصل بها هذا الكمبيوتر – ينشئه التطبيق بلا شبكة.
+
+• يجب عدم فتح ملف VHDX على هذا الكمبيوتر قبل التشغيل الأول للجهاز الظاهري (النقر المزدوج يحمّله وقد يغير تكوين التمهيد).
+
+بعد ذلك تظهر مطالبة UAC لعملية إنشاء الصورة، ويفتح Disk2vhd.</value>
+  </data>
+  <data name="SystemImage_ConfirmStart" xml:space="preserve">
+    <value>مفهوم – بدء</value>
+  </data>
+  <data name="SystemImage_Summary_Errors" xml:space="preserve">
+    <value>فشل فحص واحد على الأقل – زر «بدء» معطّل.</value>
+  </data>
+  <data name="SystemImage_Summary_Ok" xml:space="preserve">
+    <value>تم اجتياز جميع الفحوصات المطلوبة.</value>
+  </data>
+  <data name="SystemImage_Disk2VhdHint" xml:space="preserve">
+    <value>في Disk2vhd: يرجى تحديد «Use Vhdx» و«Use Volume Shadow Copy»، وإدخال «{path}» في «VHD File name» (زر «نسخ المسار»)، وتحديد وحدات التخزين في القائمة فقط، ثم اختيار «Create».</value>
+  </data>
+  <data name="SystemImage_ChecksFailed" xml:space="preserve">
+    <value>تعذّر تنفيذ الفحوصات: {error}</value>
+  </data>
+  <data name="SystemImage_PickTargetFolder" xml:space="preserve">
+    <value>تحديد مجلد الوجهة لصورة النظام</value>
+  </data>
+  <data name="SystemImage_InstallTitle" xml:space="preserve">
+    <value>تثبيت Disk2vhd</value>
+  </data>
+  <data name="SystemImage_InstallMessage" xml:space="preserve">
+    <value>أداة Disk2vhd جزء من «Sysinternals Suite» من Microsoft. سيتم تثبيتها الآن باستخدام أداة winget:
+
+{command}
+
+ستفتح نافذة وحدة التحكم. يرجى قبول اتفاقيات المصدر فيها عند الطلب. تظهر شروط ترخيص Disk2vhd عند تشغيل Disk2vhd لأول مرة.
+
+بعد ذلك يرجى اختيار «إعادة الفحص» هنا.</value>
+  </data>
+  <data name="SystemImage_Install" xml:space="preserve">
+    <value>تثبيت</value>
+  </data>
+  <data name="SystemImage_PickDisk2Vhd" xml:space="preserve">
+    <value>تحديد Disk2vhd</value>
+  </data>
+  <data name="SystemImage_PickDisk2VhdFilter" xml:space="preserve">
+    <value>Disk2vhd (disk2vhd*.exe)|disk2vhd*.exe|البرامج (*.exe)|*.exe</value>
+  </data>
+  <data name="SystemImage_UacDeclined" xml:space="preserve">
+    <value>لم يتم تأكيد مطالبة UAC – لم يتم تشغيل أي شيء.</value>
+  </data>
+  <data name="SystemImage_State_WaitingUacAndDisk2Vhd" xml:space="preserve">
+    <value>في انتظار مطالبة UAC وDisk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Cancelling" xml:space="preserve">
+    <value>جارٍ الإلغاء …</value>
+  </data>
+  <data name="SystemImage_State_WaitingUac" xml:space="preserve">
+    <value>في انتظار مطالبة UAC …</value>
+  </data>
+  <data name="SystemImage_State_Checking" xml:space="preserve">
+    <value>جارٍ التحقق من توقيع Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_State_Open" xml:space="preserve">
+    <value>تطبيق Disk2vhd مفتوح – يرجى ضبط الإعدادات فيه واختيار «Create».</value>
+  </data>
+  <data name="SystemImage_State_Writing" xml:space="preserve">
+    <value>جارٍ كتابة الصورة بواسطة Disk2vhd …</value>
+  </data>
+  <data name="SystemImage_ProgressText" xml:space="preserve">
+    <value>تمت كتابة {written} من حوالي {expected} (حوالي {percent}%)</value>
+  </data>
+  <data name="SystemImage_Failed" xml:space="preserve">
+    <value>فشلت عملية إنشاء الصورة.</value>
+  </data>
+  <data name="SystemImage_NoImage" xml:space="preserve">
+    <value>لم يتم إنشاء أي صورة.</value>
+  </data>
+  <data name="SystemImage_Cancelled" xml:space="preserve">
+    <value>تم الإلغاء.</value>
+  </data>
+  <data name="SystemImage_Done" xml:space="preserve">
+    <value>انتهى Disk2vhd. توجد الصورة في «{path}» ({size}). تكون مكتملة إذا كانت آخر رسالة من Disk2vhd هي «Completed».</value>
+  </data>
+  <data name="SystemImage_NoFile" xml:space="preserve">
+    <value>تم إغلاق Disk2vhd، لكن لا يوجد ملف في «{path}». هل تم إدخال مسار مختلف في Disk2vhd أو تم الإلغاء هناك؟ يمكن تحديد ملف VHDX آخر باستخدام «تحديد VHDX …».</value>
+  </data>
+  <data name="SystemImage_CancelTitle" xml:space="preserve">
+    <value>إلغاء إنشاء الصورة</value>
+  </data>
+  <data name="SystemImage_CancelMessage" xml:space="preserve">
+    <value>سيتم إغلاق Disk2vhd وحذف ملف الصورة غير المكتمل.</value>
+  </data>
+  <data name="SystemImage_PickVhdx" xml:space="preserve">
+    <value>تحديد صورة (VHDX)</value>
+  </data>
+  <data name="SystemImage_VhdxFilter" xml:space="preserve">
+    <value>الأقراص الثابتة الظاهرية (*.vhdx)|*.vhdx</value>
+  </data>
+  <data name="SystemImage_RegisterFailed" xml:space="preserve">
+    <value>تعذّرت إضافة الصورة إلى القائمة: {error}</value>
+  </data>
+  <data name="SystemImage_StillRunning" xml:space="preserve">
+    <value>لا يزال إنشاء الصورة جاريًا. يرجى الانتظار حتى ينتهي Disk2vhd، أو اختيار «إلغاء» أولًا.</value>
+  </data>
+  <data name="SystemImage_WingetFailed" xml:space="preserve">
+    <value>تعذّر تشغيل أداة winget.</value>
+  </data>
+  <data name="ImageActions_AddTitle" xml:space="preserve">
+    <value>إضافة صورة</value>
+  </data>
+  <data name="ImageActions_AlreadyListed" xml:space="preserve">
+    <value>الصورة «{name}» موجودة بالفعل في القائمة. تم تحديد الإدخال الآن.</value>
+  </data>
+  <data name="ImageActions_LocateTitle" xml:space="preserve">
+    <value>تحديد موقع الصورة</value>
+  </data>
+  <data name="ImageActions_LocatePick" xml:space="preserve">
+    <value>تحديد موقع الصورة «{name}»</value>
+  </data>
+  <data name="ImageActions_OtherEntry" xml:space="preserve">
+    <value>الملف «{path}» موجود بالفعل في القائمة كإدخال آخر. لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="ImageActions_ChangeFailed" xml:space="preserve">
+    <value>تعذّر تغيير الإدخال: {error}</value>
+  </data>
+  <data name="ImageActions_RemoveTitle" xml:space="preserve">
+    <value>إزالة الإدخال</value>
+  </data>
+  <data name="ImageActions_RemoveFailed" xml:space="preserve">
+    <value>تعذّرت إزالة الإدخال: {error}</value>
+  </data>
+  <data name="ImageActions_DeleteTitle" xml:space="preserve">
+    <value>حذف الصورة</value>
+  </data>
+  <data name="ImageActions_UsageUnknown" xml:space="preserve">
+    <value>تعذّر التحقق مما إذا كان جهاز ظاهري يستخدم الصورة. لذلك لم يتم حذف أي شيء.
+
+{error}</value>
+  </data>
+  <data name="ImageActions_InUse" xml:space="preserve">
+    <value>يتعذّر حذف الصورة «{name}» لأن الجهاز الظاهري «{vm}» يستخدمها كقرص ثابت. الحل: حذف الجهاز الظاهري أولًا أو تعيين قرص ثابت آخر له.</value>
+  </data>
+  <data name="ImageActions_DeleteConfirm" xml:space="preserve">
+    <value>سيتم حذف هذا الملف نهائيًا (دون نقله إلى سلة المحذوفات):
+
+{path}
+الحجم: {size}
+
+لا يمكن التراجع عن ذلك.</value>
+  </data>
+  <data name="ImageActions_SizeUnknown" xml:space="preserve">
+    <value>غير معروف</value>
+  </data>
+  <data name="ImageActions_DeleteFailed" xml:space="preserve">
+    <value>تعذّر حذف الملف «{path}»: {error}</value>
+  </data>
+  <data name="NewVm_DefaultName" xml:space="preserve">
+    <value>جهاز ظاهري جديد</value>
+  </data>
+  <data name="Checkpoint_DefaultName" xml:space="preserve">
+    <value>{vm} - ({date} - {time})</value>
+  </data>
+</root>
