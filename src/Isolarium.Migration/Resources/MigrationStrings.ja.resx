@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>「{file}」には VirtualBox のマシンが含まれていません。</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>接続されているディスク ({uuid}) はこの構成に記載されていないため (VirtualBox のグローバル メディア レジストリにあると考えられます)、移行されません。</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, other {この仮想マシンには # 個のスナップショットがあります。}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>「{file}」は破損しているため、読み取れません。</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>「{file}」には仮想マシン (VirtualSystem) が含まれていません。</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>ディスク「{disk}」は OVF ファイルに記述されていないため、移行されません。</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>ディスク「{disk}」にはファイルがない (空のディスク) ため、移行されません。</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>仮想マシンとディスク (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|すべてのファイル (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>種類「{extension}」のファイルはサポートされていません。サポートされている種類は .vbox、.vmx、.ovf、.ova、.vdi、.vmdk、.vhd です。</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>「{file}」は構成ファイルとしては大きすぎます。</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>「{file}」を読み取れません: {reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>「{file}」は有効な OVA アーカイブではありません。</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>アーカイブに無効なパス (「{entry}」) が含まれているため、展開しません。</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>「{file}」に .ovf ファイルが含まれていません。</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>「{file}」を展開できませんでした。</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>「{file}」のヘッダーを読み取れませんでした: {reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, other {「Snapshots」フォルダーに # 個の差分ディスクがあります。}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, other {「{file}」によると、この仮想マシンには # 個のスナップショットがあります。}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, other {フォルダーに # 個のスナップショット ディスク (「…-000001.vmdk」) があります。}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>「{path}」は既に存在するため、上書きしません。</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>不明なディスク形式です。</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>qemu-img が見つかりませんでした。</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>「{file}」を変換できませんでした (qemu-img がエラー {code} を報告しました)。</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>「{file}」を変換できませんでした: {reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>「{file}」を起動できませんでした。</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>移行元</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>移行元に関する注意</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>ディスク</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>ディスクが見つかりません</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>形式</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>変換ツール</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>スナップショット</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>移行元の仮想マシン</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>保存先フォルダー</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>保存先ファイル</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>ディスク領域</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>世代</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>ゲスト オペレーティング システム</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>ディスク「{file}」のみです。同じフォルダーに対応する構成 (.vbox、.vmx、.ovf) がありません。</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>メモリ、プロセッサ、世代を手動で選択してください。</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>{kind, select, virtualbox {VirtualBox 構成} vmware {VMware 構成} other {OVF 記述子}}「{file}」を読み取りました: {details}。</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>メモリ {size}</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, other {プロセッサ # 個}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, other {ディスク # 個}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>移行元には、移行できるディスクが含まれていません。</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>「{path}」(またはその分割ファイルのいずれか) が存在しません。</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>仮想マシンのすべてのファイルをこの場所にコピーするか、ディスクを手動で選択してください。</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>「{file}」の形式が不明なため、変換できません。</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>「{file}」、合計 {size} 使用。</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>{count} 個のディスク。最初のディスク (「{file}」) が起動ディスクになります。合計 {size} 使用。</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD は Windows の標準ツール Convert-VHD で変換されます。</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>qemu-img が見つかりました: {path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>VDI および VMDK ディスクには qemu-img (QEMU の一部、GPL-2 のフリー ソフトウェア) が必要です。インストールされていません。</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>「QEMU のインストール (winget)」でインストールするか、ダウンロード ページを開くか、qemu-img.exe のパスを選択してください。</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>スナップショットや差分ディスクは見つかりませんでした。</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>「{file}」は差分ディスクです。</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>「{file}」は差分ディスクです (親ディスク「{parent}」)。</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>移行元にはスナップショットがあります: {hints} ベース ディスクのみを変換すると、現在の状態が失われます。</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>{kind, select, vmware {VMware (スナップショット マネージャー › スナップショットの削除。現在の状態は保持されます) で} virtualbox {VirtualBox (スナップショットの削除。現在の状態は保持されます) で} other {以前のソフトウェアで}}先にスナップショットを統合してから、再チェックしてください。</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>移行元の仮想マシンはまだ実行中の可能性があります: {reasons}。</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>「{file}」が別のプログラムで開かれています</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>ロック フォルダー「{folder}」が存在します</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>VirtualBox または VMware で仮想マシンをシャットダウンし (一時停止だけでは不十分です)、プログラムを閉じてください。終了後もロック フォルダー (*.lck) が残っている場合は、削除してかまいません。</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>移行元の仮想マシンはシャットダウンされておらず、「保存された状態」です。Hyper-V はこの状態を引き継がないため、ゲストは停電後のように起動します。</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>推奨: 以前のソフトウェアで仮想マシンを起動し、通常どおりシャットダウンしてから、再チェックしてください。</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>移行元のファイルは使用されていません。</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>VHDX ファイルの保存先フォルダーを選択してください。</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>「{folder}」のドライブにアクセスできません。</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>このアカウントには「{folder}」への書き込みが許可されていません。</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>別のフォルダーを選択してください。たとえば、Hyper-V の仮想ハード ディスクの既定のフォルダーです。</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder} (作成されます)</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>別の仮想マシン名または保存先フォルダーを選択してください。</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>保存先の空き領域は {free} ですが、約 {required} が必要です (移行元のサイズと予備)。</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>空き領域を増やすか、別の保存先フォルダーを選択してください。</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>保存先の空き領域は {free} です。OVF/OVA 内のディスクは圧縮されているため、展開すると最大 {max} になる場合があります。</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>空き領域 {free}、必要な領域 約 {required}。</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>移行した仮想マシンが起動しない最も多い原因は、世代の誤りです。第 1 世代は BIOS (MBR ディスク) のシステムのみ、第 2 世代は UEFI (GPT ディスク) のシステムのみを起動します。</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>移行元のファームウェア (BIOS または UEFI) が不明です。{why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>下で世代を選択してください。迷った場合: 古い仮想マシンや Linux の仮想マシンはほとんどが第 1 世代、Windows 11 は常に第 2 世代です。</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>ファームウェアが不明です。選択: 第 {chosen} 世代。{why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>仮想マシンが起動しない場合は、仮想マシンを削除し (ディスクは残します)、もう一方の世代で作成し直してください。</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>移行元は {firmware} を使用しているため第 {suggested} 世代が適していますが、第 {chosen} 世代が選択されています。{why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → 第 {suggested} 世代。</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>Windows ゲストが検出されました。{kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions または VMware Tools}} は、事前に以前のソフトウェアでアンインストールしてください。Hyper-V では役に立たず、マウスやグラフィックスに支障をきたす場合があります。仮想ハードウェアが新しくなるため、Windows のライセンス認証が再度必要になる場合があります。</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>Windows ゲストが検出されました (「{os}」)。{kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions または VMware Tools}} は、事前に以前のソフトウェアでアンインストールしてください。Hyper-V では役に立たず、マウスやグラフィックスに支障をきたす場合があります。仮想ハードウェアが新しくなるため、Windows のライセンス認証が再度必要になる場合があります。</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>まだ可能な場合: 以前のソフトウェアで仮想マシンを起動し、ツールをアンインストールしてから、シャットダウンしてください。</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux ゲストが検出されました。セキュア ブートには「Microsoft UEFI Certificate Authority」テンプレートがあらかじめ設定されます。} other {Linux ゲストが検出されました。}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {Linux ゲストが検出されました (「{os}」)。セキュア ブートには「Microsoft UEFI Certificate Authority」テンプレートがあらかじめ設定されます。} other {Linux ゲストが検出されました (「{os}」)。}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>ゲスト オペレーティング システムが不明です。第 2 世代の場合は、次の手順でセキュア ブートのテンプレートを確認してください。</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>ゲスト オペレーティング システムが不明です (「{os}」)。第 2 世代の場合は、次の手順でセキュア ブートのテンプレートを確認してください。</value>
+  </data>
+</root>

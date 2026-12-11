@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>（无标签）</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>没有分区的虚拟驱动器（例如云存储）——不要勾选。</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows 驱动器——勾选。</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>位于其他磁盘上——不要勾选。</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI 系统分区——勾选，否则虚拟机将无法启动。</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows 恢复环境（WinRE）——勾选。</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>其他分区（例如制造商恢复分区）——虚拟机不需要，不要勾选。</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd 可用</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>找不到 Disk2vhd（Sysinternals）。</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>使用“安装 Disk2vhd（winget）”安装 Sysinternals Suite，或者通过“打开下载页面”下载 Disk2vhd，然后使用“选择 Disk2vhd 路径…”指定它。</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Disk2vhd 签名</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>只使用来自可信来源（winget 或 learn.microsoft.com）的 Disk2vhd，并重新下载该文件。</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>管理员权限</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>应用已在以管理员权限运行。</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>只有创建映像的进程会以管理员权限启动——为此会出现 UAC 提示。</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>你的帐户不是管理员。UAC 提示会要求输入管理员的用户名和密码。</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>映像的卷</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>找不到 Windows 驱动器。</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>找不到 EFI 系统分区。第 2 代虚拟机可能无法从该映像启动。</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>勾选 {include, plural, other {# 个卷}}{exclude, plural, =0 {} other {，其余 # 个不勾选}}——请参见列表。Disk2vhd 会自行询问要选择的卷。</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>{drive} 上的 BitLocker</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>请关闭 BitLocker，并等待驱动器完全解密。Disk2vhd 不支持 BitLocker。</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>关闭。</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker 已启用。</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker 已暂停，但数据仍处于加密状态。</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>正在加密该驱动器。</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>正在解密该驱动器。</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>请等待解密完成。</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>无法确定 BitLocker 状态。</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>请自行检查（控制面板 › BitLocker 驱动器加密）。</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>目标文件夹</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>请选择目标文件夹。</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>请输入完整路径（例如 E:\Images）。</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>目标是映射的网络驱动器。创建映像的进程以管理员权限运行，无法看到此驱动器号。</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>请改为输入 UNC 路径（\\Server\Share\…）。</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>此文件夹不存在。</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>文件名</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>请输入文件名。</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>文件名包含无效字符。</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>文件名必须以“.vhdx”结尾。</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>此文件已存在。</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>请选择其他名称。</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>目标位于单独的驱动器上</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>映像将保存在 {drive} 上，也就是正在复制的驱动器。</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>最好使用其他驱动器，例如外部硬盘。</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>目标不在 {drive} 上。</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>目标文件系统</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT 可以存储大文件，但没有日志——如果过程中断，文件更容易损坏。</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>如果可能，请使用 NTFS 驱动器。</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} 只允许不超过 4 GB 的文件。</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>请使用 NTFS 驱动器。</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>网络共享——无法检查文件系统。</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>未知文件系统“{fileSystem}”。</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>目标可用空间</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>目标可用空间为 {free}；需要：已用 {used}，加上预留空间约 {required}。</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>请选择可用空间更多的目标。</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>可用 {free}；需要：已用 {used}，加上预留空间约 {required}。</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>该文件不存在。</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>该文件为空或只是一个链接（应用别名），无法检查。请指定实际程序文件的路径。</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>该文件没有有效的签名（{reason}）。</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>无法读取签名证书：{error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>该文件已签名，但签名者不是 Microsoft（签名者：{signer}）。</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>已由 {signer} 有效签名（{name}）。</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>没有签名</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>文件在签名后被修改</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>根证书不受信任</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>证书已过期</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>证书已被吊销</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>签名者被明确设为不受信任</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>代码 {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>无法打开 Disk2vhd：{error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>未启动 Disk2vhd，因为该程序文件没有 Microsoft 的有效签名。{details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>无法启动 Disk2vhd：{error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>已取消。已删除不完整的文件。</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>已取消。</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>辅助进程意外结束（退出代码 {code}）。</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>无法请求取消。</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>无法以管理员权限启动创建映像的进程。</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>找不到文件</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>无法访问网络路径 {location}</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>驱动器 {location} 未连接</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>进程未启动。</value>
+  </data>
+</root>

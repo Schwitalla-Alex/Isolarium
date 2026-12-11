@@ -22,12 +22,12 @@ public class ResourceTests
     private static readonly Regex FormatCall = new(@"\bLoc\.Format(?:Name)?\(", RegexOptions.Compiled);
     private static readonly Regex TupleName = new(@"^\(\s*""(\w+)""\s*,", RegexOptions.Compiled);
     private static readonly double[] SampleNumbers = [0, 1, 2, 3, 4, 5, 6, 11, 12, 21, 22, 100, 101, 1000000, 1.5];
-    // Vollständig übersetzt (fehlende Schlüssel = Fehler): Englisch, Welle 1, 2 und 3. Spätere Sprachen dürfen Lücken haben (Englisch als Rückfall).
+    // Vollständig übersetzt (fehlende Schlüssel = Fehler): Englisch, Welle 1, 2, 3 und 4. Spätere Sprachen dürfen Lücken haben (Englisch als Rückfall).
     private static readonly string[] CompleteLanguages =
     [
         "en", "fr", "es", "it", "pt", "nl", "pl",
         "sv", "da", "nb", "fi", "cs", "sk", "hu", "ro", "el", "bg", "hr", "sl", "uk", "ru",
-        "ar",
+        "ar", "zh", "ja",
     ];
     private static readonly string[] PluralKeywords = ["zero", "one", "two", "few", "many", "other"];
     private const string NeutralLanguage = "de";
@@ -120,6 +120,8 @@ public class ResourceTests
     [InlineData("pt", true)]
     [InlineData("pl-PL", true)]
     [InlineData("ar", true)]
+    [InlineData("zh", true)]
+    [InlineData("ja", true)]
     public void MachineTranslated_IsEveryLanguageExceptGermanAndEnglish(string culture, bool expected) =>
         Assert.Equal(expected, UiLanguage.IsMachineTranslated(culture));
 
@@ -202,6 +204,7 @@ public class ResourceTests
     [InlineData("fr", "one,many,other")]
     [InlineData("pl", "one,few,many,other")]
     [InlineData("ar", "zero,one,two,few,many,other")]
+    [InlineData("zh", "other")]
     [InlineData("ja", "other")]
     public void PluralCategories_FollowCldr(string culture, string expected)
     {

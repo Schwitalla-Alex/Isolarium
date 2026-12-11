@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Volume_NoLabel" xml:space="preserve">
+    <value>(ラベルなし)</value>
+  </data>
+  <data name="Volume_Reason_Virtual" xml:space="preserve">
+    <value>パーティションのない仮想ドライブ (例: クラウド ストレージ) です。選択しないでください。</value>
+  </data>
+  <data name="Volume_Reason_Windows" xml:space="preserve">
+    <value>Windows ドライブです。選択してください。</value>
+  </data>
+  <data name="Volume_Reason_OtherDisk" xml:space="preserve">
+    <value>別のディスク上にあります。選択しないでください。</value>
+  </data>
+  <data name="Volume_Reason_System" xml:space="preserve">
+    <value>EFI システム パーティションです。選択してください。選択しないと仮想マシンが起動しません。</value>
+  </data>
+  <data name="Volume_Reason_Recovery" xml:space="preserve">
+    <value>Windows 回復環境 (WinRE) です。選択してください。</value>
+  </data>
+  <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
+    <value>その他のパーティション (例: メーカーの回復パーティション) です。仮想マシンには不要なため、選択しないでください。</value>
+  </data>
+  <data name="Check_Disk2Vhd_Title" xml:space="preserve">
+    <value>Disk2vhd の有無</value>
+  </data>
+  <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
+    <value>Disk2vhd (Sysinternals) が見つかりませんでした。</value>
+  </data>
+  <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
+    <value>「Disk2vhd のインストール (winget)」で Sysinternals Suite をインストールするか、「ダウンロード ページを開く」から Disk2vhd をダウンロードし、「Disk2vhd のパスを選択…」で指定してください。</value>
+  </data>
+  <data name="Check_Signature_Title" xml:space="preserve">
+    <value>Disk2vhd の署名</value>
+  </data>
+  <data name="Check_Signature_Action" xml:space="preserve">
+    <value>信頼できる提供元 (winget または learn.microsoft.com) の Disk2vhd のみを使用し、ファイルをもう一度ダウンロードしてください。</value>
+  </data>
+  <data name="Check_Admin_Title" xml:space="preserve">
+    <value>管理者権限</value>
+  </data>
+  <data name="Check_Admin_AlreadyElevated" xml:space="preserve">
+    <value>アプリは既に管理者権限で実行されています。</value>
+  </data>
+  <data name="Check_Admin_Consent" xml:space="preserve">
+    <value>管理者権限で起動されるのはイメージの作成処理のみです。そのため UAC のプロンプトが表示されます。</value>
+  </data>
+  <data name="Check_Admin_Credentials" xml:space="preserve">
+    <value>お使いのアカウントは管理者ではありません。UAC のプロンプトで管理者の名前とパスワードの入力を求められます。</value>
+  </data>
+  <data name="Check_Volumes_Title" xml:space="preserve">
+    <value>イメージに含めるボリューム</value>
+  </data>
+  <data name="Check_Volumes_NoWindows" xml:space="preserve">
+    <value>Windows ドライブが見つかりませんでした。</value>
+  </data>
+  <data name="Check_Volumes_NoEfi" xml:space="preserve">
+    <value>EFI システム パーティションが見つかりません。第 2 世代の仮想マシンは、このイメージから起動できない可能性があります。</value>
+  </data>
+  <data name="Check_Volumes_Ok" xml:space="preserve">
+    <value>{include, plural, other {# 個のボリューム}}を選択してください{exclude, plural, =0 {} other {。残りの # 個は選択しないでください}}。一覧を参照してください。選択は Disk2vhd 自体が確認します。</value>
+  </data>
+  <data name="Check_BitLocker_Title" xml:space="preserve">
+    <value>{drive} の BitLocker</value>
+  </data>
+  <data name="Check_BitLocker_Action" xml:space="preserve">
+    <value>BitLocker をオフにし、ドライブの暗号化が完全に解除されるまで待ってください。Disk2vhd は BitLocker をサポートしていません。</value>
+  </data>
+  <data name="Check_BitLocker_Off" xml:space="preserve">
+    <value>オフです。</value>
+  </data>
+  <data name="Check_BitLocker_On" xml:space="preserve">
+    <value>BitLocker がオンになっています。</value>
+  </data>
+  <data name="Check_BitLocker_Suspended" xml:space="preserve">
+    <value>BitLocker は中断されていますが、データは引き続き暗号化されています。</value>
+  </data>
+  <data name="Check_BitLocker_Encrypting" xml:space="preserve">
+    <value>ドライブを暗号化しています。</value>
+  </data>
+  <data name="Check_BitLocker_Decrypting" xml:space="preserve">
+    <value>ドライブの暗号化を解除しています。</value>
+  </data>
+  <data name="Check_BitLocker_DecryptingAction" xml:space="preserve">
+    <value>暗号化の解除が完了するまで待ってください。</value>
+  </data>
+  <data name="Check_BitLocker_Unknown" xml:space="preserve">
+    <value>BitLocker の状態を特定できませんでした。</value>
+  </data>
+  <data name="Check_BitLocker_UnknownAction" xml:space="preserve">
+    <value>ご自身で確認してください (コントロール パネル › BitLocker ドライブ暗号化)。</value>
+  </data>
+  <data name="Check_TargetFolder_Title" xml:space="preserve">
+    <value>保存先フォルダー</value>
+  </data>
+  <data name="Check_TargetFolder_Empty" xml:space="preserve">
+    <value>保存先フォルダーを選択してください。</value>
+  </data>
+  <data name="Check_TargetFolder_NotFull" xml:space="preserve">
+    <value>完全なパスを入力してください (例: E:\Images)。</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDrive" xml:space="preserve">
+    <value>保存先は割り当てられたネットワーク ドライブです。イメージの作成処理は管理者権限で実行されるため、このドライブ文字を参照できません。</value>
+  </data>
+  <data name="Check_TargetFolder_MappedDriveAction" xml:space="preserve">
+    <value>代わりに UNC パス (\\Server\Share\…) を入力してください。</value>
+  </data>
+  <data name="Check_TargetFolder_Missing" xml:space="preserve">
+    <value>このフォルダーは存在しません。</value>
+  </data>
+  <data name="Check_FileName_Title" xml:space="preserve">
+    <value>ファイル名</value>
+  </data>
+  <data name="Check_FileName_Empty" xml:space="preserve">
+    <value>ファイル名を入力してください。</value>
+  </data>
+  <data name="Check_FileName_InvalidChars" xml:space="preserve">
+    <value>ファイル名に使用できない文字が含まれています。</value>
+  </data>
+  <data name="Check_FileName_NotVhdx" xml:space="preserve">
+    <value>ファイル名の末尾は「.vhdx」である必要があります。</value>
+  </data>
+  <data name="Check_FileName_Exists" xml:space="preserve">
+    <value>このファイルは既に存在します。</value>
+  </data>
+  <data name="Check_FileName_ExistsAction" xml:space="preserve">
+    <value>別の名前を選択してください。</value>
+  </data>
+  <data name="Check_OwnDrive_Title" xml:space="preserve">
+    <value>別のドライブへの保存</value>
+  </data>
+  <data name="Check_OwnDrive_Same" xml:space="preserve">
+    <value>イメージはコピー元のドライブである {drive} に保存されます。</value>
+  </data>
+  <data name="Check_OwnDrive_SameAction" xml:space="preserve">
+    <value>別のドライブ (例: 外付けハード ディスク) を使用することをお勧めします。</value>
+  </data>
+  <data name="Check_OwnDrive_Ok" xml:space="preserve">
+    <value>保存先は {drive} 上にありません。</value>
+  </data>
+  <data name="Check_FileSystem_Title" xml:space="preserve">
+    <value>保存先のファイル システム</value>
+  </data>
+  <data name="Check_FileSystem_ExFat" xml:space="preserve">
+    <value>exFAT は大きなファイルを保存できますが、ジャーナルがありません。処理が中断されるとファイルが破損しやすくなります。</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfsIfPossible" xml:space="preserve">
+    <value>可能であれば NTFS ドライブを使用してください。</value>
+  </data>
+  <data name="Check_FileSystem_Fat" xml:space="preserve">
+    <value>{fileSystem} では 4 GB までのファイルしか保存できません。</value>
+  </data>
+  <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
+    <value>NTFS ドライブを使用してください。</value>
+  </data>
+  <data name="Check_FileSystem_Network" xml:space="preserve">
+    <value>ネットワーク共有のため、ファイル システムをチェックできません。</value>
+  </data>
+  <data name="Check_FileSystem_Unknown" xml:space="preserve">
+    <value>不明なファイル システム「{fileSystem}」です。</value>
+  </data>
+  <data name="Check_Space_Title" xml:space="preserve">
+    <value>保存先の空き領域</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>保存先の空き領域は {free} です。必要な領域: 使用中 {used}、予備を含めて約 {required}。</value>
+  </data>
+  <data name="Check_Space_TooLittleAction" xml:space="preserve">
+    <value>空き領域がより多い保存先を選択してください。</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>空き領域 {free}。必要な領域: 使用中 {used}、予備を含めて約 {required}。</value>
+  </data>
+  <data name="Signature_FileMissing" xml:space="preserve">
+    <value>ファイルが存在しません。</value>
+  </data>
+  <data name="Signature_EmptyFile" xml:space="preserve">
+    <value>ファイルが空であるか、リンク (アプリ エイリアス) のみのため、チェックできません。実際のプログラム ファイルのパスを指定してください。</value>
+  </data>
+  <data name="Signature_Invalid" xml:space="preserve">
+    <value>ファイルに有効な署名がありません ({reason})。</value>
+  </data>
+  <data name="Signature_CertificateUnreadable" xml:space="preserve">
+    <value>署名証明書を読み取れませんでした: {error}</value>
+  </data>
+  <data name="Signature_NotMicrosoft" xml:space="preserve">
+    <value>ファイルは署名されていますが、Microsoft による署名ではありません (署名者: {signer})。</value>
+  </data>
+  <data name="Signature_Valid" xml:space="preserve">
+    <value>{signer} により有効に署名されています ({name})。</value>
+  </data>
+  <data name="Signature_Reason_NoSignature" xml:space="preserve">
+    <value>署名がありません</value>
+  </data>
+  <data name="Signature_Reason_Modified" xml:space="preserve">
+    <value>署名後にファイルが変更されました</value>
+  </data>
+  <data name="Signature_Reason_UntrustedRoot" xml:space="preserve">
+    <value>ルート証明書が信頼されていません</value>
+  </data>
+  <data name="Signature_Reason_Expired" xml:space="preserve">
+    <value>証明書の有効期限が切れています</value>
+  </data>
+  <data name="Signature_Reason_Revoked" xml:space="preserve">
+    <value>証明書が失効しています</value>
+  </data>
+  <data name="Signature_Reason_Distrusted" xml:space="preserve">
+    <value>署名者が明示的に信頼されていません</value>
+  </data>
+  <data name="Signature_Reason_Code" xml:space="preserve">
+    <value>コード {code}</value>
+  </data>
+  <data name="Helper_OpenFailed" xml:space="preserve">
+    <value>Disk2vhd を開けませんでした: {error}</value>
+  </data>
+  <data name="Helper_SignatureInvalid" xml:space="preserve">
+    <value>プログラム ファイルが Microsoft により有効に署名されていないため、Disk2vhd を起動しませんでした。{details}</value>
+  </data>
+  <data name="Helper_StartFailed" xml:space="preserve">
+    <value>Disk2vhd を起動できませんでした: {error}</value>
+  </data>
+  <data name="Helper_CancelledDeleted" xml:space="preserve">
+    <value>キャンセルされました。不完全なファイルは削除されました。</value>
+  </data>
+  <data name="Helper_Cancelled" xml:space="preserve">
+    <value>キャンセルされました。</value>
+  </data>
+  <data name="Runner_HelperExited" xml:space="preserve">
+    <value>ヘルパー プロセスが予期せず終了しました (終了コード {code})。</value>
+  </data>
+  <data name="Runner_CancelFailed" xml:space="preserve">
+    <value>キャンセルを要求できませんでした。</value>
+  </data>
+  <data name="Runner_ElevationFailed" xml:space="preserve">
+    <value>イメージの作成処理を管理者権限で起動できませんでした。</value>
+  </data>
+  <data name="Status_FileMissing" xml:space="preserve">
+    <value>ファイルが見つかりません</value>
+  </data>
+  <data name="Status_NetworkUnreachable" xml:space="preserve">
+    <value>ネットワーク パス {location} に到達できません</value>
+  </data>
+  <data name="Status_DriveMissing" xml:space="preserve">
+    <value>ドライブ {location} が接続されていません</value>
+  </data>
+  <data name="Helper_ProcessNotStarted" xml:space="preserve">
+    <value>プロセスは起動されませんでした。</value>
+  </data>
+</root>

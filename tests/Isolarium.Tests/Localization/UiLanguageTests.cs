@@ -80,4 +80,20 @@ public class UiLanguageTests
         Assert.Equal(CultureInfo.DefaultThreadCurrentCulture, CultureInfo.CurrentCulture);
         Assert.Equal("de-DE", CultureInfo.CurrentUICulture.Name);
     }
+
+    /// <summary>Neutrales „zh“ ist vereinfachtes Chinesisch – WPF wählt danach Microsoft YaHei UI als Ersatzschrift.</summary>
+    [Theory]
+    [InlineData("zh", "zh-Hans")]
+    [InlineData("zh-CN", "zh-CN")]
+    [InlineData("ja", "ja")]
+    [InlineData("de-AT", "de-AT")]
+    public void LanguageTag_UsesSimplifiedChineseForNeutralZh(string culture, string expected) =>
+        Assert.Equal(expected, UiLanguage.LanguageTag(C(culture)));
+
+    [Theory]
+    [InlineData("zh-CN", "zh-CN")]
+    [InlineData("zh-Hans", "zh-Hans")]
+    [InlineData("ja-JP", "ja-JP")]
+    public void Resolve_SimplifiedChineseAndJapanese_KeepTheSystemRegion(string installed, string expected) =>
+        Assert.Equal(expected, UiLanguage.Resolve("system", C(installed), ["de", "en", "zh", "ja"]).Name);
 }

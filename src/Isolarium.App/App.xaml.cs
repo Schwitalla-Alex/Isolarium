@@ -4,6 +4,7 @@ using Isolarium.App.Services;
 using Isolarium.App.Shell;
 using Isolarium.App.Startup;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Core.Services;
 using Isolarium.SystemImage;
 using Microsoft.Extensions.DependencyInjection;
@@ -43,7 +44,7 @@ public partial class App : Application
         var language = UiLanguageService.CreateForApp();
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
         foreach (var type in new[] { typeof(System.Windows.Controls.ContextMenu), typeof(System.Windows.Controls.ToolTip), typeof(System.Windows.Controls.Primitives.Popup) })
-            EventManager.RegisterClassHandler(type, FrameworkElement.LoadedEvent, new RoutedEventHandler(UseEuropeanDigits));
+            EventManager.RegisterClassHandler(type, FrameworkElement.LoadedEvent, new RoutedEventHandler(OnPopupLoaded));
 
         // --screenshot: Platzhalter statt Rechner- und Benutzername. Der Schalter geht nicht an den
         // .NET-Host weiter, der ihn sonst als Konfigurationsschlüssel auslegen würde.
@@ -82,11 +83,30 @@ public partial class App : Application
         // Bei rechts-nach-links ohne Sprachkennung: Unter Language="ar" behandelt WPF lateinische Ziffern immer wie arabische
         // Zahlen – „TEST VM (2)“ erschien trotz Richtungsmarken als „(2) TEST VM“, „512 MB“ als „MB 512“. Ohne Kennung gilt
         // der Bidi-Algorithmus nach Unicode, auf den BidiText und die LRM-Marken der Übersetzungen ausgelegt sind.
-        window.Language = culture.TextInfo.IsRightToLeft
-            ? System.Windows.Markup.XmlLanguage.Empty
-            : System.Windows.Markup.XmlLanguage.GetLanguage(culture.IetfLanguageTag);
+        window.Language = UiXmlLanguage(culture);
         UseEuropeanDigits(window, e);
     }
+
+    /// <summary>
+    /// Menüs, Tooltips und Popups haben eigene Bäume und erben die Sprache des Fensters nicht zuverlässig: Ohne Kennung
+    /// wählte WPF für chinesische Zeichen, die Segoe UI fehlen, Yu Gothic UI und Microsoft JhengHei UI (japanische bzw.
+    /// traditionelle Formen) statt Microsoft YaHei UI. Deshalb dieselbe Sprache wie am Fenster.
+    /// </summary>
+    private static void OnPopupLoaded(object sender, RoutedEventArgs e)
+    {
+        if (sender is FrameworkElement element)
+            element.Language = UiXmlLanguage(System.Globalization.CultureInfo.CurrentUICulture);
+        UseEuropeanDigits(sender, e);
+    }
+
+    /// <summary>
+    /// Sprachkennung für WPF: Sie wählt die Ersatzschrift für Zeichen, die Segoe UI fehlen (zh → Microsoft YaHei UI,
+    /// ja → Yu Gothic UI). Bei rechts-nach-links ohne Kennung (siehe <see cref="OnWindowLoaded"/>).
+    /// </summary>
+    private static System.Windows.Markup.XmlLanguage UiXmlLanguage(System.Globalization.CultureInfo culture) =>
+        culture.TextInfo.IsRightToLeft
+            ? System.Windows.Markup.XmlLanguage.Empty
+            : System.Windows.Markup.XmlLanguage.GetLanguage(UiLanguage.LanguageTag(culture));
 
     /// <summary>
     /// Ziffern immer lateinisch, wie .NET sie formatiert (auch „ar“: 1٬234٫5, 9:40). WPF ersetzt sie in rechts-nach-links-

@@ -133,6 +133,13 @@ public static class UiLanguage
     }
 
     /// <summary>
+    /// Sprachkennung für Oberfläche und Schriftwahl: neutrales „zh“ wird „zh-Hans“ (vereinfachte Zeichen, wie das HTML von
+    /// StudyScope), sonst die IETF-Kennung der Kultur („ja“, „de-AT“).
+    /// </summary>
+    public static string LanguageTag(CultureInfo culture) =>
+        culture.Name == "zh" ? "zh-Hans" : culture.IetfLanguageTag;
+
+    /// <summary>
     /// Passt die Kultur an die vorhandenen Sprachen an: genau vorhanden (de-AT, wenn es de-AT gibt),
     /// sonst die Sprache (de-AT → de). Bei der Sprache bleibt die regionale Formatkultur erhalten.
     /// </summary>

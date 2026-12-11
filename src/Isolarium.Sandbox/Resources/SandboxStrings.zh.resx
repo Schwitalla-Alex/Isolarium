@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>无法启动沙盒，因为此计算机上未安装 Windows 沙盒。解决方法：在“启用或关闭 Windows 功能”中启用“Windows 沙盒”。</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>无法启动新的沙盒，因为已有一个 Windows 沙盒正在运行，且同一时间只能运行一个。解决方法：停止正在运行的沙盒，例如使用状态栏中的“停止”。</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB 驱动器 {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>网络驱动器 {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD 驱动器 {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>驱动器 {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive}（{label}）</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>共享文件夹“{path}”</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>共享文件夹“{path}”</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>无法使用共享文件夹，因为你的 IT 部门已阻止与沙盒共享文件夹（组策略）。解决方法：移除所有共享文件夹，或咨询你的 IT 部门。</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>无法共享 {what}，因为路径不完整。解决方法：选择完整路径，例如 D:\Data。</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>无法共享 {what}，因为此路径已在列表中。解决方法：移除两个条目中的一个。</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what} 可能无法共享，因为它是某个程序的虚拟驱动器（例如 Google Drive）——Windows 沙盒通常会拒绝访问它。解决方法：共享真实硬盘或 USB 驱动器上的文件夹。</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, other {# 个共享文件夹具有写入权限}}：沙盒中的程序可以更改或删除其中的文件。解决方法：仅在沙盒确实需要写入的位置勾选“写入权限”。</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>无法共享 {what}，因为 USB 驱动器未插入。解决方法：插入驱动器（随后会自动重新检查），或移除该条目。</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>无法共享 {what}，因为网络驱动器 {letter}: 未连接。解决方法：在文件资源管理器中连接该网络驱动器，或移除该条目。</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>无法共享 {what}，因为驱动器 {letter}: 当前不存在。解决方法：连接 CD/DVD 驱动器，或移除该条目。</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>无法共享 {what}，因为此计算机上不存在驱动器 {letter}:。解决方法：连接该驱动器，或移除该条目。</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>无法共享 {what}，因为网络驱动器 {letter}: 未连接。解决方法：在文件资源管理器中连接该网络驱动器（例如通过 VPN），然后选择“重新检查”，或移除该条目。</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>无法共享 {what}，因为无法确定网络驱动器 {letter}: 的服务器路径。解决方法：将服务器路径（\\server\share）作为文件夹添加，而不是使用驱动器号。</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>无法共享 {what}，因为驱动器 {letter}: 中没有光盘或介质。解决方法：插入光盘或介质，或移除该条目。</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>无法共享 {what}，因为路径在 {seconds, plural, other {# 秒}}内没有响应。解决方法：检查网络或 VPN，然后选择“重新检查”，或移除该条目。</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>无法共享 {what}，因为服务器“{server}”在 {seconds, plural, other {# 秒}}内没有响应。解决方法：检查网络或 VPN，然后选择“重新检查”，或移除该条目。</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>无法共享 {what}，因为“{path}”已不存在。解决方法：移除该条目，然后重新选择文件夹。</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>无法对 {what} 进行写入，因为你的 IT 部门已阻止写入共享文件夹（组策略）。解决方法：取消勾选“写入权限”。</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>无法对 {what} 进行写入，因为该介质只能读取（CD/DVD 或写保护）。解决方法：取消勾选“写入权限”，或解除介质的写保护。</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>注意，对 {what} 具有写入权限：沙盒中的程序随后可以使用你的权限更改或删除服务器上的文件。解决方法：如果只需读取，请取消勾选“写入权限”。</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>注意，对 {what} 具有写入权限：沙盒中的程序随后可以更改或删除 USB 驱动器上的文件。解决方法：如果只需读取，请取消勾选“写入权限”。</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>无法访问 Internet，因为你的 IT 部门已阻止（组策略）。解决方法：取消勾选“Internet 访问”。</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>无法使用 {memory} MB 内存，因为沙盒至少需要 {minimum} MB。解决方法：输入至少 {minimum} MB。</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>无法使用 {memory} MB 内存，因为此计算机总共只有 {total}。解决方法：最多输入 {maximum} MB，最好远低于此值。</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>{memory} MB 内存比较紧张，因为当前只有 {free} 可用——计算机和沙盒可能会变慢。解决方法：减少内存或关闭程序。</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>{device} 不可用，因为你的 IT 部门已阻止（组策略）。解决方法：取消勾选“{device}”。</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>剪贴板</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>打印机</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>麦克风</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>摄像头</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>显卡（vGPU）</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>麦克风不可用，因为此计算机上未找到麦克风。解决方法：连接或打开麦克风，或取消勾选“麦克风”。</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>摄像头不可用，因为此计算机上未找到摄像头。解决方法：连接或打开摄像头，或取消勾选“摄像头”。</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>打印机不可用，因为此计算机上未设置打印机。解决方法：在 Windows 设置中添加打印机，或取消勾选“打印机”。</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>显卡（vGPU）不可用，因为此计算机的显卡无法与虚拟机共享。解决方法：取消勾选“显卡（vGPU）”——沙盒随后将使用软件渲染。</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>登录命令无法运行，因为“{path}”不在任何共享文件夹中（沙盒桌面上不存在此文件夹）。解决方法：共享包含该文件的文件夹，或更正路径。</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>登录命令无法运行，因为共享文件夹中不存在文件“{path}”。解决方法：更正登录命令中的路径。</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>登录命令无法运行，因为“{path}”是此计算机上的路径——在沙盒中路径不同。解决方法：使用“{sandboxPath}”。</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>登录命令无法运行，因为“{path}”不在任何共享文件夹中——沙盒只能看到自己的文件和共享文件夹。解决方法：共享包含该文件的文件夹，并使用沙盒中的路径（{desktop}\&lt;共享文件夹名称&gt;\…）。</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>登录命令</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>未知条目</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>未采用的设置</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>条目</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>共享文件夹</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>写入权限</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>缺少路径</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>路径无法访问</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>该文件不是有效的 XML（第 {line} 行，第 {column} 列），因此无法使用。</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>请选择其他文件，或在文本编辑器中修复该文件。</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>该文件不是 Windows 沙盒配置（顶级元素为“{element}”，而不是“Configuration”）。</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>请选择其他文件。</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>有效的 Windows 沙盒配置。</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>无法读取设置：{message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>无登录命令——启动后不会自动运行任何内容。</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>启动后，沙盒将自动运行：{command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>请检查你是否信任此命令。之后可以在“编辑”中更改。</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>“{name}”</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>“{name}”（未知值“{value}”）</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>“MemoryInMB”（无效值“{value}”）</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>“{parent}”中的“{name}”</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>应用无法识别以下条目：{entries}。Windows 沙盒会忽略它们或拒绝启动。</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>在此应用中编辑并保存配置文件时，这些条目将被移除。</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows 沙盒支持 {entries}，但此应用不支持。文件按原样复制，因此该设置暂时有效。</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>在此应用中编辑并保存配置文件时，该设置将被移除。</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>所有条目均可识别。</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>未共享此计算机上的任何文件夹。</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, other {# 个共享文件夹没有路径（HostFolder），将被跳过。}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>沙盒可以写入“{path}”：沙盒中的程序可以更改和删除其中的文件。</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>如果不需要，之后可在“编辑”中将其设置为只读。</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, =1 {1 个共享文件夹，只读。} other {# 个共享文件夹，全部只读。}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>此计算机上不存在“{path}”。缺少该路径时，沙盒无法启动。</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>“{path}”没有响应（例如服务器或网络驱动器无法访问）。</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>之后可在“编辑”中调整。</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>已有一个 Windows 沙盒正在运行。同一时间只能运行一个——请先停止正在运行的沙盒。</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>无法查询 Windows 沙盒的状态。</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>此计算机上未安装 Windows 沙盒。可以在“启用或关闭 Windows 功能”中启用它。</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows 沙盒已启动，但其 ID 未知。</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>没有 wsb.exe，无法重新打开沙盒窗口。</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>无法打开 Windows 沙盒窗口。</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>没有 wsb.exe，只能通过沙盒自身的窗口停止沙盒。</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>无法停止 Windows 沙盒。</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>无法启动 Windows 沙盒，因为它无权访问某个共享文件夹（例如 Google Drive 等虚拟驱动器）。解决方法：移除此共享文件夹。</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>无法启动 Windows 沙盒，因为找不到某个共享文件夹。解决方法：选择“重新检查”，然后更正报告的共享文件夹。</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>无法启动 Windows 沙盒。</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>请输入配置文件的名称。</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>名称太长（最多 {max} 个字符）。</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>名称不能包含以下任何字符：\ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>配置文件已损坏，无法读取。</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>硬盘</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/可移动驱动器</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>网络驱动器</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>虚拟驱动器</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>驱动器</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command}——退出代码 {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>配置：</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>无法启动“{file}”。</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {网络驱动器} other {驱动器}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {网络驱动器} other {驱动器}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>共享文件夹</value>
+  </data>
+</root>

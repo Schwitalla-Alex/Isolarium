@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Common_ListSeparator" xml:space="preserve">
+    <value>、</value>
+  </data>
+  <data name="VmState_Off" xml:space="preserve">
+    <value>オフ</value>
+  </data>
+  <data name="VmState_Running" xml:space="preserve">
+    <value>実行中</value>
+  </data>
+  <data name="VmState_Paused" xml:space="preserve">
+    <value>一時停止</value>
+  </data>
+  <data name="VmState_Saved" xml:space="preserve">
+    <value>保存済み</value>
+  </data>
+  <data name="VmState_Starting" xml:space="preserve">
+    <value>起動中</value>
+  </data>
+  <data name="VmState_Stopping" xml:space="preserve">
+    <value>停止中</value>
+  </data>
+  <data name="VmState_Saving" xml:space="preserve">
+    <value>保存中</value>
+  </data>
+  <data name="VmState_Pausing" xml:space="preserve">
+    <value>一時停止中</value>
+  </data>
+  <data name="VmState_Resuming" xml:space="preserve">
+    <value>再開中</value>
+  </data>
+  <data name="VmState_Other" xml:space="preserve">
+    <value>その他の状態</value>
+  </data>
+  <data name="VmState_Unknown" xml:space="preserve">
+    <value>不明</value>
+  </data>
+  <data name="SwitchType_External" xml:space="preserve">
+    <value>外部</value>
+  </data>
+  <data name="SwitchType_Internal" xml:space="preserve">
+    <value>内部</value>
+  </data>
+  <data name="SwitchType_Private" xml:space="preserve">
+    <value>プライベート</value>
+  </data>
+  <data name="Switch_DisplayName" xml:space="preserve">
+    <value>{name} ({type})</value>
+  </data>
+  <data name="Format_UptimeWithDays" xml:space="preserve">
+    <value>{days} 日 {time}</value>
+  </data>
+  <data name="Identity_PlaceholderUser" xml:space="preserve">
+    <value>ユーザー</value>
+  </data>
+  <data name="NewVm_Error_Generation" xml:space="preserve">
+    <value>世代は 1 または 2 である必要があります。</value>
+  </data>
+  <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
+    <value>プロセッサ数は 1 ～ {max} (このコンピューターの論理プロセッサ数) の範囲で指定してください。</value>
+  </data>
+  <data name="NewVm_Error_TpmGeneration" xml:space="preserve">
+    <value>仮想 TPM は第 2 世代でのみ使用できます。</value>
+  </data>
+  <data name="NewVm_Error_NameEmpty" xml:space="preserve">
+    <value>仮想マシンの名前を入力してください。</value>
+  </data>
+  <data name="NewVm_Error_NameWhitespace" xml:space="preserve">
+    <value>名前の先頭と末尾にスペースは使用できません。</value>
+  </data>
+  <data name="NewVm_Error_NameTooLong" xml:space="preserve">
+    <value>名前は最大 {max} 文字です。</value>
+  </data>
+  <data name="NewVm_Error_NameInvalidChars" xml:space="preserve">
+    <value>名前に次の文字は使用できません: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="NewVm_Error_NameEndsWithDot" xml:space="preserve">
+    <value>名前の末尾にピリオドは使用できません。</value>
+  </data>
+  <data name="NewVm_Error_NameExists" xml:space="preserve">
+    <value>「{name}」という名前の仮想マシンは既に存在します。</value>
+  </data>
+  <data name="NewVm_Error_PathEmpty" xml:space="preserve">
+    <value>保存場所を指定してください。</value>
+  </data>
+  <data name="NewVm_Error_PathNotFull" xml:space="preserve">
+    <value>完全なパスを指定してください (例:「D:\Hyper-V」)。</value>
+  </data>
+  <data name="NewVm_Error_DriveMissing" xml:space="preserve">
+    <value>ドライブ「{drive}」は存在しません。</value>
+  </data>
+  <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
+    <value>お使いのユーザー アカウントでは「{folder}」に何も作成できません。別のフォルダー (例:「D:\Hyper-V」) または既定の保存場所を選択するか、アプリを管理者として起動してください。</value>
+  </data>
+  <data name="NewVm_Error_MemoryRange" xml:space="preserve">
+    <value>{field, select, startup {メモリ} minimum {最小値} other {最大値}}は {min} MB ～ {max} MB の範囲で指定してください。</value>
+  </data>
+  <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
+    <value>{field, select, startup {メモリ} minimum {最小値} other {最大値}}は 2 MB の倍数で指定してください。</value>
+  </data>
+  <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
+    <value>最小値を起動メモリより大きくすることはできません。</value>
+  </data>
+  <data name="NewVm_Error_MaximumBelowStartup" xml:space="preserve">
+    <value>最大値を起動メモリより小さくすることはできません。</value>
+  </data>
+  <data name="NewVm_Error_MoreThanHost" xml:space="preserve">
+    <value>このコンピューターにはそれほどのメモリがありません (合計 {total})。この仮想マシンは起動できません。</value>
+  </data>
+  <data name="NewVm_Error_DiskSize" xml:space="preserve">
+    <value>ハード ディスクのサイズは 1 GB ～ {max} GB の範囲で指定してください。</value>
+  </data>
+  <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
+    <value>ファイル「{path}」は既に存在します。別の名前または保存場所を選択するか、既存のハード ディスクを使用してください。</value>
+  </data>
+  <data name="NewVm_Error_ExistingDiskEmpty" xml:space="preserve">
+    <value>既存のハード ディスク ファイルを選択してください。</value>
+  </data>
+  <data name="NewVm_Error_DiskExtension" xml:space="preserve">
+    <value>ハード ディスクは .vhdx または .vhd ファイルである必要があります。</value>
+  </data>
+  <data name="NewVm_Error_FileNotFound" xml:space="preserve">
+    <value>ファイル「{path}」が見つかりませんでした。</value>
+  </data>
+  <data name="NewVm_Error_Gen2NeedsVhdx" xml:space="preserve">
+    <value>第 2 世代の仮想マシンでは .vhdx ファイルのみがサポートされます。</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskExtension" xml:space="preserve">
+    <value>「{path}」は .vhdx または .vhd ファイルではありません。</value>
+  </data>
+  <data name="NewVm_Error_ExtraDiskNotFound" xml:space="preserve">
+    <value>追加のハード ディスク「{path}」が見つかりませんでした。</value>
+  </data>
+  <data name="NewVm_Error_IsoEmpty" xml:space="preserve">
+    <value>ISO ファイルを選択するか、「インストール メディアなし」を選択してください。</value>
+  </data>
+  <data name="NewVm_Error_IsoExtension" xml:space="preserve">
+    <value>インストール メディアは .iso ファイルである必要があります。</value>
+  </data>
+  <data name="NewVm_Error_IsoNotFound" xml:space="preserve">
+    <value>ISO ファイル「{path}」が見つかりませんでした。</value>
+  </data>
+</root>

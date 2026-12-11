@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>访问被拒绝。你需要管理员权限，或者必须是“Hyper-V Administrators”组的成员。</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Hyper-V PowerShell 模块不可用。请检查是否已安装“Hyper-V 管理工具”。</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>无法关闭来宾操作系统，因为其关机集成服务未运行（例如在安装期间）。请改用“关闭”。</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>此计算机上的可用内存不足。请关闭其他程序或虚拟机，或者减少该虚拟机的内存。</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>找不到该对象。它可能已在此期间被删除或重命名。</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>已存在同名的文件或对象。</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>在虚拟机的当前状态下无法执行此操作。</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V 被拒绝访问某个文件或文件夹。请选择你的用户帐户具有写入权限的位置（或默认位置），或者以管理员身份启动应用。详细信息中显示了受影响的文件。</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V 报告：{message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V 未提供原因。</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context}{reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Hyper-V 事件日志（自操作开始以来的警告和错误）：</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>消息：{message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>错误 ID：{id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>类别：{category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>命令：{command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>建议：{recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>异常：</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context}无法启动嵌入式 PowerShell。</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>无法确定应用程序的路径。</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>无法以管理员身份重新启动应用程序。</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>找不到“vmconnect.exe”。请检查是否已安装 Hyper-V 管理工具。</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>无法打开与虚拟机“{name}”的连接。</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>无法读取 Hyper-V 主机信息。</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>无法读取 Hyper-V 主机信息。Hyper-V 未返回任何数据。</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>无法读取虚拟机列表。</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>无法读取虚拟交换机。</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>无法启动虚拟机。</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>无法关闭虚拟机。</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>无法关闭虚拟机电源。</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>无法暂停虚拟机。</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>无法恢复虚拟机。</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>无法创建虚拟机“{name}”。</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>无法确定虚拟机的硬盘。</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>无法删除虚拟机。</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>无法读取检查点。</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>无法创建检查点“{name}”。</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>无法应用检查点。</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>无法删除检查点。</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>无法将“{file}”转换为 VHDX。</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>无法检查 Hyper-V 导出。</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM 未返回结果。</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>无法导入虚拟机。</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>找不到该虚拟机。它可能已在此期间被删除。</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>找不到该检查点。它可能已在此期间被删除。</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>文件“{path}”已存在。</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V 无法按此方式导入该虚拟机。报告的问题：{issues}</value>
+  </data>
+</root>

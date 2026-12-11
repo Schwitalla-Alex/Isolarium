@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Error_AccessDenied" xml:space="preserve">
+    <value>アクセスが拒否されました。管理者権限が必要か、「Hyper-V Administrators」グループのメンバーである必要があります。</value>
+  </data>
+  <data name="Error_ModuleMissing" xml:space="preserve">
+    <value>Hyper-V PowerShell モジュールを使用できません。「Hyper-V 管理ツール」がインストールされているか確認してください。</value>
+  </data>
+  <data name="Error_NoShutdownService" xml:space="preserve">
+    <value>シャットダウン用の統合サービスが実行されていないため (例: セットアップ中)、ゲスト オペレーティング システムをシャットダウンできません。代わりに「停止」を使用してください。</value>
+  </data>
+  <data name="Error_NotEnoughMemory" xml:space="preserve">
+    <value>このコンピューターの空きメモリが不足しています。他のプログラムや仮想マシンを閉じるか、仮想マシンのメモリを減らしてください。</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>オブジェクトが見つかりませんでした。その間に削除されたか、名前が変更された可能性があります。</value>
+  </data>
+  <data name="Error_AlreadyExists" xml:space="preserve">
+    <value>この名前のファイルまたはオブジェクトは既に存在します。</value>
+  </data>
+  <data name="Error_InvalidState" xml:space="preserve">
+    <value>仮想マシンの現在の状態では、この操作は実行できません。</value>
+  </data>
+  <data name="Error_FileAccessDenied" xml:space="preserve">
+    <value>Hyper-V がファイルまたはフォルダーへのアクセスを拒否されました。お使いのユーザー アカウントに書き込みアクセス権がある保存場所 (または既定の保存場所) を選択するか、アプリを管理者として起動してください。対象のファイルは詳細に表示されます。</value>
+  </data>
+  <data name="Error_HyperVReports" xml:space="preserve">
+    <value>Hyper-V からの報告: {message}</value>
+  </data>
+  <data name="Error_NoReason" xml:space="preserve">
+    <value>Hyper-V から理由が示されませんでした。</value>
+  </data>
+  <data name="Error_ContextAndReason" xml:space="preserve">
+    <value>{context} {reason}</value>
+  </data>
+  <data name="Details_EventLogHeading" xml:space="preserve">
+    <value>Hyper-V イベント ログ (操作の開始以降の警告とエラー):</value>
+  </data>
+  <data name="Details_Message" xml:space="preserve">
+    <value>メッセージ: {message}</value>
+  </data>
+  <data name="Details_ErrorId" xml:space="preserve">
+    <value>エラー ID: {id}</value>
+  </data>
+  <data name="Details_Category" xml:space="preserve">
+    <value>カテゴリ: {category}</value>
+  </data>
+  <data name="Details_Command" xml:space="preserve">
+    <value>コマンド: {command}</value>
+  </data>
+  <data name="Details_Recommendation" xml:space="preserve">
+    <value>推奨事項: {recommendation}</value>
+  </data>
+  <data name="Details_Exceptions" xml:space="preserve">
+    <value>例外:</value>
+  </data>
+  <data name="Error_PowerShellStart" xml:space="preserve">
+    <value>{context} 埋め込みの PowerShell を起動できませんでした。</value>
+  </data>
+  <data name="Error_AppPathUnknown" xml:space="preserve">
+    <value>アプリケーションのパスを特定できませんでした。</value>
+  </data>
+  <data name="Error_RestartElevatedFailed" xml:space="preserve">
+    <value>アプリケーションを管理者として再起動できませんでした。</value>
+  </data>
+  <data name="Error_VmConnectMissing" xml:space="preserve">
+    <value>「vmconnect.exe」が見つかりませんでした。Hyper-V 管理ツールがインストールされているか確認してください。</value>
+  </data>
+  <data name="Error_VmConnectFailed" xml:space="preserve">
+    <value>仮想マシン「{name}」への接続を開けませんでした。</value>
+  </data>
+  <data name="Context_ReadHost" xml:space="preserve">
+    <value>Hyper-V ホストの情報を読み取れませんでした。</value>
+  </data>
+  <data name="Context_ReadHostNoData" xml:space="preserve">
+    <value>Hyper-V ホストの情報を読み取れませんでした。Hyper-V からデータが返されませんでした。</value>
+  </data>
+  <data name="Context_ListVms" xml:space="preserve">
+    <value>仮想マシンの一覧を読み取れませんでした。</value>
+  </data>
+  <data name="Context_ListSwitches" xml:space="preserve">
+    <value>仮想スイッチを読み取れませんでした。</value>
+  </data>
+  <data name="Context_Start" xml:space="preserve">
+    <value>仮想マシンを起動できませんでした。</value>
+  </data>
+  <data name="Context_ShutDown" xml:space="preserve">
+    <value>仮想マシンをシャットダウンできませんでした。</value>
+  </data>
+  <data name="Context_TurnOff" xml:space="preserve">
+    <value>仮想マシンを停止できませんでした。</value>
+  </data>
+  <data name="Context_Pause" xml:space="preserve">
+    <value>仮想マシンを一時停止できませんでした。</value>
+  </data>
+  <data name="Context_Resume" xml:space="preserve">
+    <value>仮想マシンを再開できませんでした。</value>
+  </data>
+  <data name="Context_CreateVm" xml:space="preserve">
+    <value>仮想マシン「{name}」を作成できませんでした。</value>
+  </data>
+  <data name="Context_ListDisks" xml:space="preserve">
+    <value>仮想マシンのハード ディスクを特定できませんでした。</value>
+  </data>
+  <data name="Context_DeleteVm" xml:space="preserve">
+    <value>仮想マシンを削除できませんでした。</value>
+  </data>
+  <data name="Context_ListCheckpoints" xml:space="preserve">
+    <value>チェックポイントを読み取れませんでした。</value>
+  </data>
+  <data name="Context_CreateCheckpoint" xml:space="preserve">
+    <value>チェックポイント「{name}」を作成できませんでした。</value>
+  </data>
+  <data name="Context_ApplyCheckpoint" xml:space="preserve">
+    <value>チェックポイントを適用できませんでした。</value>
+  </data>
+  <data name="Context_DeleteCheckpoint" xml:space="preserve">
+    <value>チェックポイントを削除できませんでした。</value>
+  </data>
+  <data name="Context_ConvertVhd" xml:space="preserve">
+    <value>「{file}」を VHDX に変換できませんでした。</value>
+  </data>
+  <data name="Context_CompareImport" xml:space="preserve">
+    <value>Hyper-V エクスポートをチェックできませんでした。</value>
+  </data>
+  <data name="Context_CompareNoResult" xml:space="preserve">
+    <value>Compare-VM から結果が返されませんでした。</value>
+  </data>
+  <data name="Context_ImportVm" xml:space="preserve">
+    <value>仮想マシンをインポートできませんでした。</value>
+  </data>
+  <data name="Error_VmNotFound" xml:space="preserve">
+    <value>仮想マシンが見つかりませんでした。その間に削除された可能性があります。</value>
+  </data>
+  <data name="Error_CheckpointNotFound" xml:space="preserve">
+    <value>チェックポイントが見つかりませんでした。その間に削除された可能性があります。</value>
+  </data>
+  <data name="Error_FileExists" xml:space="preserve">
+    <value>ファイル「{path}」は既に存在します。</value>
+  </data>
+  <data name="Error_ImportIncompatible" xml:space="preserve">
+    <value>Hyper-V はこの仮想マシンをこのままではインポートできません。報告された問題:{issues}</value>
+  </data>
+</root>

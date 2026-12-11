@@ -1,0 +1,339 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Check_NotInstalled" xml:space="preserve">
+    <value>このコンピューターに Windows サンドボックスがインストールされていないため、サンドボックスを起動できません。解決方法: 「Windows の機能の有効化または無効化」で「Windows サンドボックス」をオンにしてください。</value>
+  </data>
+  <data name="Check_AlreadyRunning" xml:space="preserve">
+    <value>Windows サンドボックスが既に実行中で、同時に実行できるのは 1 つだけのため、新しいサンドボックスを起動できません。解決方法: 実行中のサンドボックスを停止してください (例: ステータス バーの「停止」)。</value>
+  </data>
+  <data name="Share_UsbDrive" xml:space="preserve">
+    <value>USB ドライブ {letter}:</value>
+  </data>
+  <data name="Share_NetworkDrive" xml:space="preserve">
+    <value>ネットワーク ドライブ {letter}:</value>
+  </data>
+  <data name="Share_OpticalDrive" xml:space="preserve">
+    <value>CD/DVD ドライブ {letter}:</value>
+  </data>
+  <data name="Share_Drive" xml:space="preserve">
+    <value>ドライブ {letter}:</value>
+  </data>
+  <data name="Share_WithLabel" xml:space="preserve">
+    <value>{drive} ({label})</value>
+  </data>
+  <data name="Share_Folder" xml:space="preserve">
+    <value>共有フォルダー「{path}」</value>
+  </data>
+  <data name="Share_FolderInline" xml:space="preserve">
+    <value>共有フォルダー「{path}」</value>
+  </data>
+  <data name="Check_SharesBlocked" xml:space="preserve">
+    <value>サンドボックスとのフォルダー共有が IT 部門によってブロックされている (グループ ポリシー) ため、共有フォルダーを使用できません。解決方法: すべての共有フォルダーを削除するか、IT 部門に問い合わせてください。</value>
+  </data>
+  <data name="Check_Share_PathNotFull" xml:space="preserve">
+    <value>パスが完全ではないため、{what}を共有できません。解決方法: 完全なパスを選択してください (例: D:\Data)。</value>
+  </data>
+  <data name="Check_Share_Duplicate" xml:space="preserve">
+    <value>このパスは既に一覧にあるため、{what}を共有できません。解決方法: 2 つのエントリのいずれかを削除してください。</value>
+  </data>
+  <data name="Check_Share_Virtual" xml:space="preserve">
+    <value>{what}はプログラムの仮想ドライブ (例: Google Drive) であるため、共有できない可能性があります。Windows サンドボックスは通常、仮想ドライブへのアクセスを拒否します。解決方法: 実際のハード ディスクまたは USB ドライブ上のフォルダーを共有してください。</value>
+  </data>
+  <data name="Check_WritableShares" xml:space="preserve">
+    <value>{count, plural, other {書き込みアクセスが有効な共有フォルダーが # 個あります}}。サンドボックス内のプログラムが、そこにあるファイルを変更または削除できます。解決方法: 「書き込みアクセス」は、サンドボックスが本当に書き込む必要がある場合にのみオンにしてください。</value>
+  </data>
+  <data name="Check_Share_UsbMissing" xml:space="preserve">
+    <value>USB ドライブが接続されていないため、{what}を共有できません。解決方法: ドライブを接続するか (接続するとチェックが自動的に再実行されます)、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_NetworkMissing" xml:space="preserve">
+    <value>ネットワーク ドライブ {letter}: が接続されていないため、{what}を共有できません。解決方法: エクスプローラーでネットワーク ドライブを接続するか、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_OpticalMissing" xml:space="preserve">
+    <value>ドライブ {letter}: が現在存在しないため、{what}を共有できません。解決方法: CD/DVD ドライブを接続するか、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_DriveMissing" xml:space="preserve">
+    <value>ドライブ {letter}: がこのコンピューターに存在しないため、{what}を共有できません。解決方法: ドライブを接続するか、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_NetworkNotReady" xml:space="preserve">
+    <value>ネットワーク ドライブ {letter}: が接続されていないため、{what}を共有できません。解決方法: エクスプローラーでネットワーク ドライブを接続し (例: VPN 経由)、「再チェック」を選択するか、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_NoServerPath" xml:space="preserve">
+    <value>ネットワーク ドライブ {letter}: のサーバー パスを特定できないため、{what}を共有できません。解決方法: ドライブ文字の代わりにサーバー パス (\\server\share) をフォルダーとして追加してください。</value>
+  </data>
+  <data name="Check_Share_NoMedia" xml:space="preserve">
+    <value>ドライブ {letter}: にディスクまたはメディアが挿入されていないため、{what}を共有できません。解決方法: ディスクまたはメディアを挿入するか、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_Timeout" xml:space="preserve">
+    <value>パスが {seconds, plural, other {# 秒}}以内に応答しないため、{what}を共有できません。解決方法: ネットワークまたは VPN を確認してから「再チェック」を選択するか、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_ServerTimeout" xml:space="preserve">
+    <value>サーバー「{server}」が {seconds, plural, other {# 秒}}以内に応答しないため、{what}を共有できません。解決方法: ネットワークまたは VPN を確認してから「再チェック」を選択するか、エントリを削除してください。</value>
+  </data>
+  <data name="Check_Share_Missing" xml:space="preserve">
+    <value>「{path}」が存在しなくなったため、{what}を共有できません。解決方法: エントリを削除して、フォルダーを選択し直してください。</value>
+  </data>
+  <data name="Check_Write_Blocked" xml:space="preserve">
+    <value>共有フォルダーへの書き込みが IT 部門によってブロックされている (グループ ポリシー) ため、{what}への書き込みアクセスは使用できません。解決方法: 「書き込みアクセス」をオフにしてください。</value>
+  </data>
+  <data name="Check_Write_ReadOnly" xml:space="preserve">
+    <value>メディアが読み取り専用 (CD/DVD または書き込み保護) のため、{what}への書き込みアクセスは使用できません。解決方法: 「書き込みアクセス」をオフにするか、メディアの書き込み保護を解除してください。</value>
+  </data>
+  <data name="Check_Write_Network" xml:space="preserve">
+    <value>注意: {what}への書き込みアクセスが有効です。サンドボックス内のプログラムが、ユーザーの権限でサーバー上のファイルを変更または削除できるようになります。解決方法: 読み取りだけで十分な場合は、「書き込みアクセス」をオフにしてください。</value>
+  </data>
+  <data name="Check_Write_Usb" xml:space="preserve">
+    <value>注意: {what}への書き込みアクセスが有効です。サンドボックス内のプログラムが、USB ドライブ上のファイルを変更または削除できるようになります。解決方法: 読み取りだけで十分な場合は、「書き込みアクセス」をオフにしてください。</value>
+  </data>
+  <data name="Check_NetworkingBlocked" xml:space="preserve">
+    <value>インターネット アクセスは IT 部門によってブロックされている (グループ ポリシー) ため、使用できません。解決方法: 「インターネット アクセス」をオフにしてください。</value>
+  </data>
+  <data name="Check_Memory_BelowMinimum" xml:space="preserve">
+    <value>サンドボックスには最小 {minimum} MB が必要なため、メモリ {memory} MB は設定できません。解決方法: {minimum} MB 以上を入力してください。</value>
+  </data>
+  <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
+    <value>このコンピューターのメモリは合計 {total} しかないため、メモリ {memory} MB は設定できません。解決方法: 最大 {maximum} MB までを入力してください。できればそれよりかなり少なくしてください。</value>
+  </data>
+  <data name="Check_Memory_Low" xml:space="preserve">
+    <value>現在の空きメモリは {free} しかないため、メモリ {memory} MB では余裕がありません。コンピューターとサンドボックスの動作が遅くなる可能性があります。解決方法: メモリを減らすか、プログラムを閉じてください。</value>
+  </data>
+  <data name="Check_Device_Blocked" xml:space="preserve">
+    <value>「{device}」は IT 部門によってブロックされている (グループ ポリシー) ため、使用できません。解決方法: 「{device}」をオフにしてください。</value>
+  </data>
+  <data name="Device_Clipboard" xml:space="preserve">
+    <value>クリップボード</value>
+  </data>
+  <data name="Device_Printer" xml:space="preserve">
+    <value>プリンター</value>
+  </data>
+  <data name="Device_Microphone" xml:space="preserve">
+    <value>マイク</value>
+  </data>
+  <data name="Device_Camera" xml:space="preserve">
+    <value>カメラ</value>
+  </data>
+  <data name="Device_VGpu" xml:space="preserve">
+    <value>グラフィックス カード (vGPU)</value>
+  </data>
+  <data name="Check_Microphone_Missing" xml:space="preserve">
+    <value>このコンピューターにマイクが見つからないため、マイクは使用できません。解決方法: マイクを接続するかオンにするか、「マイク」をオフにしてください。</value>
+  </data>
+  <data name="Check_Camera_Missing" xml:space="preserve">
+    <value>このコンピューターにカメラが見つからないため、カメラは使用できません。解決方法: カメラを接続するかオンにするか、「カメラ」をオフにしてください。</value>
+  </data>
+  <data name="Check_Printer_Missing" xml:space="preserve">
+    <value>このコンピューターにプリンターが設定されていないため、プリンターは使用できません。解決方法: Windows の設定でプリンターを追加するか、「プリンター」をオフにしてください。</value>
+  </data>
+  <data name="Check_VGpu_NotSupported" xml:space="preserve">
+    <value>このコンピューターのグラフィックス カードは仮想マシンと共有できないため、グラフィックス カード (vGPU) は使用できません。解決方法: 「グラフィックス カード (vGPU)」をオフにしてください。サンドボックスはソフトウェア レンダリングを使用します。</value>
+  </data>
+  <data name="Check_Logon_NotInShare" xml:space="preserve">
+    <value>「{path}」がどの共有フォルダーにも含まれていない (このフォルダーはサンドボックスのデスクトップに存在しません) ため、ログオン コマンドを実行できません。解決方法: ファイルを含むフォルダーを共有するか、パスを修正してください。</value>
+  </data>
+  <data name="Check_Logon_FileMissing" xml:space="preserve">
+    <value>ファイル「{path}」が共有フォルダーに存在しないため、ログオン コマンドを実行できません。解決方法: ログオン コマンドのパスを修正してください。</value>
+  </data>
+  <data name="Check_Logon_HostPath" xml:space="preserve">
+    <value>「{path}」はこのコンピューター上のパスであり、サンドボックス内ではパスが異なるため、ログオン コマンドを実行できません。解決方法: 「{sandboxPath}」を使用してください。</value>
+  </data>
+  <data name="Check_Logon_Outside" xml:space="preserve">
+    <value>「{path}」がどの共有フォルダーにも含まれていないため、ログオン コマンドを実行できません。サンドボックスから見えるのは、サンドボックス自身のファイルと共有フォルダーだけです。解決方法: ファイルを含むフォルダーを共有し、サンドボックス内のパス ({desktop}\&lt;共有フォルダー名&gt;\…) を使用してください。</value>
+  </data>
+  <data name="Import_Title_Format" xml:space="preserve">
+    <value>形式</value>
+  </data>
+  <data name="Import_Title_LogonCommand" xml:space="preserve">
+    <value>ログオン コマンド</value>
+  </data>
+  <data name="Import_Title_Unknown" xml:space="preserve">
+    <value>不明なエントリ</value>
+  </data>
+  <data name="Import_Title_NotSupported" xml:space="preserve">
+    <value>引き継がれない設定</value>
+  </data>
+  <data name="Import_Title_Entries" xml:space="preserve">
+    <value>エントリ</value>
+  </data>
+  <data name="Import_Title_Shares" xml:space="preserve">
+    <value>共有フォルダー</value>
+  </data>
+  <data name="Import_Title_WriteAccess" xml:space="preserve">
+    <value>書き込みアクセス</value>
+  </data>
+  <data name="Import_Title_PathMissing" xml:space="preserve">
+    <value>パスが見つかりません</value>
+  </data>
+  <data name="Import_Title_PathUnreachable" xml:space="preserve">
+    <value>パスにアクセスできません</value>
+  </data>
+  <data name="Import_InvalidXml" xml:space="preserve">
+    <value>このファイルは有効な XML ではない (行 {line}、列 {column}) ため、使用できません。</value>
+  </data>
+  <data name="Import_InvalidXml_Action" xml:space="preserve">
+    <value>別のファイルを選択するか、テキスト エディターでファイルを修復してください。</value>
+  </data>
+  <data name="Import_NotConfiguration" xml:space="preserve">
+    <value>このファイルは Windows サンドボックスの構成ではありません (最上位の要素が「Configuration」ではなく「{element}」です)。</value>
+  </data>
+  <data name="Import_ChooseOther" xml:space="preserve">
+    <value>別のファイルを選択してください。</value>
+  </data>
+  <data name="Import_Valid" xml:space="preserve">
+    <value>有効な Windows サンドボックスの構成です。</value>
+  </data>
+  <data name="Import_SettingsUnreadable" xml:space="preserve">
+    <value>設定を読み取れません: {message}</value>
+  </data>
+  <data name="Import_NoLogonCommand" xml:space="preserve">
+    <value>ログオン コマンドはありません。起動後に自動的に実行されるものはありません。</value>
+  </data>
+  <data name="Import_LogonCommand" xml:space="preserve">
+    <value>起動後、サンドボックスは次のコマンドを自動的に実行します: {command}</value>
+  </data>
+  <data name="Import_LogonCommand_Action" xml:space="preserve">
+    <value>このコマンドを信頼できるか確認してください。後で「編集」から変更できます。</value>
+  </data>
+  <data name="Import_Entry" xml:space="preserve">
+    <value>「{name}」</value>
+  </data>
+  <data name="Import_Entry_UnknownValue" xml:space="preserve">
+    <value>不明な値「{value}」が指定された「{name}」</value>
+  </data>
+  <data name="Import_Entry_InvalidMemory" xml:space="preserve">
+    <value>無効な値「{value}」が指定された「MemoryInMB」</value>
+  </data>
+  <data name="Import_Entry_Inside" xml:space="preserve">
+    <value>「{parent}」内の「{name}」</value>
+  </data>
+  <data name="Import_Unknown" xml:space="preserve">
+    <value>このアプリは次のエントリを認識できません: {entries}。Windows サンドボックスはこれらを無視するか、起動を拒否します。</value>
+  </data>
+  <data name="Import_Unknown_Action" xml:space="preserve">
+    <value>このアプリでプロファイルを編集して保存すると、これらは削除されます。</value>
+  </data>
+  <data name="Import_NotSupported" xml:space="preserve">
+    <value>Windows サンドボックスは{entries}を認識しますが、このアプリはサポートしていません。ファイルはそのままコピーされるため、当面はこの設定が有効です。</value>
+  </data>
+  <data name="Import_NotSupported_Action" xml:space="preserve">
+    <value>このアプリでプロファイルを編集して保存すると、この設定は削除されます。</value>
+  </data>
+  <data name="Import_AllKnown" xml:space="preserve">
+    <value>すべてのエントリが認識されています。</value>
+  </data>
+  <data name="Import_NoShares" xml:space="preserve">
+    <value>このコンピューターのフォルダーは共有されていません。</value>
+  </data>
+  <data name="Import_EmptyHostFolder" xml:space="preserve">
+    <value>{count, plural, other {# 個の共有フォルダーにパス (HostFolder) がないため、スキップされます。}}</value>
+  </data>
+  <data name="Import_Writable" xml:space="preserve">
+    <value>サンドボックスは「{path}」に書き込むことができます。サンドボックス内のプログラムが、そこにあるファイルを変更および削除できます。</value>
+  </data>
+  <data name="Import_Writable_Action" xml:space="preserve">
+    <value>必要ない場合は、後で「編集」から読み取り専用に設定してください。</value>
+  </data>
+  <data name="Import_ReadOnlyShares" xml:space="preserve">
+    <value>{count, plural, other {# 個の共有フォルダー (すべて読み取り専用)。}}</value>
+  </data>
+  <data name="Import_PathMissing" xml:space="preserve">
+    <value>「{path}」はこのコンピューターに存在しません。このパスがないと、サンドボックスは起動しません。</value>
+  </data>
+  <data name="Import_PathUnreachable" xml:space="preserve">
+    <value>「{path}」が応答しません (例: サーバーまたはネットワーク ドライブにアクセスできない)。</value>
+  </data>
+  <data name="Import_EditLater" xml:space="preserve">
+    <value>後で「編集」から調整できます。</value>
+  </data>
+  <data name="Service_AlreadyRunning" xml:space="preserve">
+    <value>Windows サンドボックスは既に実行中です。同時に実行できるのは 1 つだけです。先に実行中のサンドボックスを停止してください。</value>
+  </data>
+  <data name="Service_StatusFailed" xml:space="preserve">
+    <value>Windows サンドボックスの状態を取得できませんでした。</value>
+  </data>
+  <data name="Service_NotInstalled" xml:space="preserve">
+    <value>このコンピューターに Windows サンドボックスがインストールされていません。「Windows の機能の有効化または無効化」でオンにできます。</value>
+  </data>
+  <data name="Service_UnknownId" xml:space="preserve">
+    <value>Windows サンドボックスは起動しましたが、その ID が不明です。</value>
+  </data>
+  <data name="Service_ConnectNeedsWsb" xml:space="preserve">
+    <value>wsb.exe がないと、サンドボックスのウィンドウを再度開くことはできません。</value>
+  </data>
+  <data name="Service_ConnectFailed" xml:space="preserve">
+    <value>Windows サンドボックスのウィンドウを開けませんでした。</value>
+  </data>
+  <data name="Service_StopNeedsWsb" xml:space="preserve">
+    <value>wsb.exe がないと、サンドボックスはそのウィンドウからしか停止できません。</value>
+  </data>
+  <data name="Service_StopFailed" xml:space="preserve">
+    <value>Windows サンドボックスを停止できませんでした。</value>
+  </data>
+  <data name="Service_StartAccessDenied" xml:space="preserve">
+    <value>共有フォルダー (例: Google Drive などの仮想ドライブ) へのアクセスが許可されていないため、Windows サンドボックスを起動できませんでした。解決方法: この共有フォルダーを削除してください。</value>
+  </data>
+  <data name="Service_StartNotFound" xml:space="preserve">
+    <value>共有フォルダーが見つからなかったため、Windows サンドボックスを起動できませんでした。解決方法: 「再チェック」を選択し、報告された共有フォルダーを修正してください。</value>
+  </data>
+  <data name="Service_StartFailed" xml:space="preserve">
+    <value>Windows サンドボックスを起動できませんでした。</value>
+  </data>
+  <data name="Profile_NameEmpty" xml:space="preserve">
+    <value>プロファイルの名前を入力してください。</value>
+  </data>
+  <data name="Profile_NameTooLong" xml:space="preserve">
+    <value>名前が長すぎます (最大 {max} 文字)。</value>
+  </data>
+  <data name="Profile_NameInvalidChars" xml:space="preserve">
+    <value>名前に次の文字は使用できません: \ / : * ? " &lt; &gt; |</value>
+  </data>
+  <data name="Profile_Corrupt" xml:space="preserve">
+    <value>プロファイルが破損しているため、読み取れません。</value>
+  </data>
+  <data name="DriveKind_Fixed" xml:space="preserve">
+    <value>ハード ディスク</value>
+  </data>
+  <data name="DriveKind_Usb" xml:space="preserve">
+    <value>USB/リムーバブル ドライブ</value>
+  </data>
+  <data name="DriveKind_Optical" xml:space="preserve">
+    <value>CD/DVD</value>
+  </data>
+  <data name="DriveKind_Network" xml:space="preserve">
+    <value>ネットワーク ドライブ</value>
+  </data>
+  <data name="DriveKind_Virtual" xml:space="preserve">
+    <value>仮想ドライブ</value>
+  </data>
+  <data name="DriveKind_Other" xml:space="preserve">
+    <value>ドライブ</value>
+  </data>
+  <data name="Details_ExitCode" xml:space="preserve">
+    <value>{command} – 終了コード {code}</value>
+  </data>
+  <data name="Details_Configuration" xml:space="preserve">
+    <value>構成:</value>
+  </data>
+  <data name="Process_StartFailed" xml:space="preserve">
+    <value>「{file}」を起動できませんでした。</value>
+  </data>
+  <data name="Desktop_Drive" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {ネットワーク ドライブ} other {ドライブ}} {letter}</value>
+  </data>
+  <data name="Desktop_DriveWithLabel" xml:space="preserve">
+    <value>{kind, select, usb {USB} optical {CD-DVD} network {ネットワーク ドライブ} other {ドライブ}} {letter} ({label})</value>
+  </data>
+  <data name="Desktop_Share" xml:space="preserve">
+    <value>共有</value>
+  </data>
+</root>

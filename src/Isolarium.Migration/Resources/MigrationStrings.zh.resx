@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Read_VirtualBoxNoMachine" xml:space="preserve">
+    <value>“{file}”不包含 VirtualBox 虚拟机。</value>
+  </data>
+  <data name="Read_VirtualBoxDiskNotInConfig" xml:space="preserve">
+    <value>附加的磁盘（{uuid}）未列在此配置中（可能位于 VirtualBox 的全局介质注册表中），不会被迁移。</value>
+  </data>
+  <data name="Read_VirtualBoxSnapshots" xml:space="preserve">
+    <value>{count, plural, other {该虚拟机有 # 个快照。}}</value>
+  </data>
+  <data name="Read_Damaged" xml:space="preserve">
+    <value>“{file}”已损坏，无法读取。</value>
+  </data>
+  <data name="Read_OvfNoSystem" xml:space="preserve">
+    <value>“{file}”不包含虚拟机（VirtualSystem）。</value>
+  </data>
+  <data name="Read_OvfDiskNotDescribed" xml:space="preserve">
+    <value>OVF 文件中未描述磁盘“{disk}”，该磁盘不会被迁移。</value>
+  </data>
+  <data name="Read_OvfDiskWithoutFile" xml:space="preserve">
+    <value>磁盘“{disk}”没有文件（空磁盘），不会被迁移。</value>
+  </data>
+  <data name="Analyze_FileFilter" xml:space="preserve">
+    <value>虚拟机和磁盘 (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|所有文件 (*.*)|*.*</value>
+  </data>
+  <data name="Analyze_UnsupportedType" xml:space="preserve">
+    <value>不支持“{extension}”类型的文件。支持的类型有 .vbox、.vmx、.ovf、.ova、.vdi、.vmdk 和 .vhd。</value>
+  </data>
+  <data name="Analyze_ConfigTooLarge" xml:space="preserve">
+    <value>“{file}”过大，不能作为配置文件。</value>
+  </data>
+  <data name="Analyze_CannotRead" xml:space="preserve">
+    <value>无法读取“{file}”：{reason}</value>
+  </data>
+  <data name="Analyze_OvaInvalid" xml:space="preserve">
+    <value>“{file}”不是有效的 OVA 存档。</value>
+  </data>
+  <data name="Analyze_OvaUnsafePath" xml:space="preserve">
+    <value>存档包含无效路径（“{entry}”），不会被解压。</value>
+  </data>
+  <data name="Analyze_OvaNoOvf" xml:space="preserve">
+    <value>“{file}”不包含 .ovf 文件。</value>
+  </data>
+  <data name="Analyze_OvaExtractFailed" xml:space="preserve">
+    <value>无法解压“{file}”。</value>
+  </data>
+  <data name="Analyze_HeaderUnreadable" xml:space="preserve">
+    <value>无法读取“{file}”的文件头：{reason}</value>
+  </data>
+  <data name="Analyze_VirtualBoxSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, other {“Snapshots”文件夹包含 # 个差异磁盘。}}</value>
+  </data>
+  <data name="Analyze_VmsdSnapshots" xml:space="preserve">
+    <value>{count, plural, other {根据“{file}”，该虚拟机有 # 个快照。}}</value>
+  </data>
+  <data name="Analyze_VmwareSnapshotDisks" xml:space="preserve">
+    <value>{count, plural, other {该文件夹包含 # 个快照磁盘（“…-000001.vmdk”）。}}</value>
+  </data>
+  <data name="Convert_TargetExists" xml:space="preserve">
+    <value>“{path}”已存在，不会被覆盖。</value>
+  </data>
+  <data name="Convert_UnknownFormat" xml:space="preserve">
+    <value>未知的磁盘格式。</value>
+  </data>
+  <data name="Convert_QemuNotFound" xml:space="preserve">
+    <value>找不到 qemu-img。</value>
+  </data>
+  <data name="Convert_QemuFailed" xml:space="preserve">
+    <value>无法转换“{file}”（qemu-img 报告错误 {code}）。</value>
+  </data>
+  <data name="Convert_Failed" xml:space="preserve">
+    <value>无法转换“{file}”：{reason}</value>
+  </data>
+  <data name="Tool_StartFailed" xml:space="preserve">
+    <value>无法启动“{file}”。</value>
+  </data>
+  <data name="Check_Title_Source" xml:space="preserve">
+    <value>源</value>
+  </data>
+  <data name="Check_Title_SourceHint" xml:space="preserve">
+    <value>关于源的提示</value>
+  </data>
+  <data name="Check_Title_Disks" xml:space="preserve">
+    <value>磁盘</value>
+  </data>
+  <data name="Check_Title_DiskMissing" xml:space="preserve">
+    <value>缺少磁盘</value>
+  </data>
+  <data name="Check_Title_Format" xml:space="preserve">
+    <value>格式</value>
+  </data>
+  <data name="Check_Title_Tool" xml:space="preserve">
+    <value>转换工具</value>
+  </data>
+  <data name="Check_Title_Snapshots" xml:space="preserve">
+    <value>快照</value>
+  </data>
+  <data name="Check_Title_SourceVm" xml:space="preserve">
+    <value>源虚拟机</value>
+  </data>
+  <data name="Check_Title_TargetFolder" xml:space="preserve">
+    <value>目标文件夹</value>
+  </data>
+  <data name="Check_Title_TargetFile" xml:space="preserve">
+    <value>目标文件</value>
+  </data>
+  <data name="Check_Title_Space" xml:space="preserve">
+    <value>磁盘空间</value>
+  </data>
+  <data name="Check_Title_Generation" xml:space="preserve">
+    <value>代数</value>
+  </data>
+  <data name="Check_Title_Guest" xml:space="preserve">
+    <value>来宾操作系统</value>
+  </data>
+  <data name="Check_Source_DiskOnly" xml:space="preserve">
+    <value>仅有磁盘“{file}”——同一文件夹中没有匹配的配置（.vbox、.vmx、.ovf）。</value>
+  </data>
+  <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
+    <value>请自行选择内存、处理器和代数。</value>
+  </data>
+  <data name="Check_Source_Read" xml:space="preserve">
+    <value>已读取{kind, select, virtualbox { VirtualBox 配置} vmware { VMware 配置} other { OVF 描述符}}“{file}”：{details}。</value>
+  </data>
+  <data name="Check_Source_Memory" xml:space="preserve">
+    <value>内存 {size}</value>
+  </data>
+  <data name="Check_Source_Processors" xml:space="preserve">
+    <value>{count, plural, other {# 个处理器}}</value>
+  </data>
+  <data name="Check_Source_Disks" xml:space="preserve">
+    <value>{count, plural, other {# 个磁盘}}</value>
+  </data>
+  <data name="Check_Disks_None" xml:space="preserve">
+    <value>源中没有可迁移的磁盘。</value>
+  </data>
+  <data name="Check_DiskMissing" xml:space="preserve">
+    <value>“{path}”（或其中一个组成部分）不存在。</value>
+  </data>
+  <data name="Check_DiskMissing_Action" xml:space="preserve">
+    <value>将虚拟机的所有文件复制到此位置，或自行选择磁盘。</value>
+  </data>
+  <data name="Check_Format_Unknown" xml:space="preserve">
+    <value>“{file}”的格式未知，无法转换。</value>
+  </data>
+  <data name="Check_Disks_One" xml:space="preserve">
+    <value>“{file}”——共占用 {size}。</value>
+  </data>
+  <data name="Check_Disks_Several" xml:space="preserve">
+    <value>{count} 个磁盘，第一个（“{file}”）将作为启动磁盘——共占用 {size}。</value>
+  </data>
+  <data name="Check_Tool_Vhd" xml:space="preserve">
+    <value>VHD 将使用 Windows 内置工具 Convert-VHD 进行转换。</value>
+  </data>
+  <data name="Check_Tool_Found" xml:space="preserve">
+    <value>已找到 qemu-img：{path}</value>
+  </data>
+  <data name="Check_Tool_Missing" xml:space="preserve">
+    <value>VDI 和 VMDK 磁盘需要 qemu-img（QEMU 的一部分，基于 GPL-2 的自由软件）。当前未安装。</value>
+  </data>
+  <data name="Check_Tool_Missing_Action" xml:space="preserve">
+    <value>使用“安装 QEMU（winget）”进行安装、打开下载页面，或选择 qemu-img.exe 的路径。</value>
+  </data>
+  <data name="Check_Snapshots_None" xml:space="preserve">
+    <value>未找到快照或差异磁盘。</value>
+  </data>
+  <data name="Check_Snapshots_DiffDisk" xml:space="preserve">
+    <value>“{file}”是差异磁盘。</value>
+  </data>
+  <data name="Check_Snapshots_DiffDiskWithParent" xml:space="preserve">
+    <value>“{file}”是差异磁盘（父磁盘“{parent}”）。</value>
+  </data>
+  <data name="Check_Snapshots_Found" xml:space="preserve">
+    <value>源包含快照：{hints}如果只转换基础磁盘，将缺少当前状态。</value>
+  </data>
+  <data name="Check_Snapshots_Action" xml:space="preserve">
+    <value>请先在{kind, select, vmware { VMware（快照管理器 › 删除快照；当前状态会保留）} virtualbox { VirtualBox（删除快照；当前状态会保留）} other {旧软件}}中合并快照，然后重新检查。</value>
+  </data>
+  <data name="Check_SourceVm_Running" xml:space="preserve">
+    <value>源虚拟机可能仍在运行：{reasons}。</value>
+  </data>
+  <data name="Check_SourceVm_LockedFile" xml:space="preserve">
+    <value>“{file}”已被其他程序打开</value>
+  </data>
+  <data name="Check_SourceVm_LockFolder" xml:space="preserve">
+    <value>存在锁定文件夹“{folder}”</value>
+  </data>
+  <data name="Check_SourceVm_Running_Action" xml:space="preserve">
+    <value>在 VirtualBox 或 VMware 中将虚拟机关机（不要只是暂停），然后关闭该程序。如果关闭后仍残留锁定文件夹（*.lck），可以将其删除。</value>
+  </data>
+  <data name="Check_SourceVm_Saved" xml:space="preserve">
+    <value>源虚拟机处于“已保存”状态，而不是已关机。Hyper-V 不会接管此状态——来宾操作系统会像断电后一样启动。</value>
+  </data>
+  <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
+    <value>更好的做法：在旧软件中启动虚拟机，正常关机，然后重新检查。</value>
+  </data>
+  <data name="Check_SourceVm_Ok" xml:space="preserve">
+    <value>源文件未被使用。</value>
+  </data>
+  <data name="Check_Target_Empty" xml:space="preserve">
+    <value>请为 VHDX 文件选择目标文件夹。</value>
+  </data>
+  <data name="Check_Target_Unreachable" xml:space="preserve">
+    <value>无法访问“{folder}”所在的驱动器。</value>
+  </data>
+  <data name="Check_Target_NotWritable" xml:space="preserve">
+    <value>此帐户无权写入“{folder}”。</value>
+  </data>
+  <data name="Check_Target_NotWritable_Action" xml:space="preserve">
+    <value>请选择其他文件夹，例如 Hyper-V 虚拟硬盘的默认文件夹。</value>
+  </data>
+  <data name="Check_Target_WillBeCreated" xml:space="preserve">
+    <value>{folder}（将新建）</value>
+  </data>
+  <data name="Check_TargetFile_Action" xml:space="preserve">
+    <value>请选择其他虚拟机名称或目标文件夹。</value>
+  </data>
+  <data name="Check_Space_TooLittle" xml:space="preserve">
+    <value>目标位置可用空间为 {free}，约需要 {required}（源大小加预留空间）。</value>
+  </data>
+  <data name="Check_Space_TooLittle_Action" xml:space="preserve">
+    <value>请释放空间或选择其他目标文件夹。</value>
+  </data>
+  <data name="Check_Space_OvfPacked" xml:space="preserve">
+    <value>目标位置可用空间为 {free}。OVF/OVA 中的磁盘已压缩，解压后最多可能占用 {max}。</value>
+  </data>
+  <data name="Check_Space_Ok" xml:space="preserve">
+    <value>可用 {free}，约需要 {required}。</value>
+  </data>
+  <data name="Check_Generation_Why" xml:space="preserve">
+    <value>代数选择错误是迁移后的虚拟机无法启动的最常见原因：第 1 代只能启动使用 BIOS（MBR 磁盘）的系统，第 2 代只能启动使用 UEFI（GPT 磁盘）的系统。</value>
+  </data>
+  <data name="Check_Generation_Unknown" xml:space="preserve">
+    <value>源的固件（BIOS 或 UEFI）未知。{why}</value>
+  </data>
+  <data name="Check_Generation_Unknown_Action" xml:space="preserve">
+    <value>请在下方选择代数。如果不确定：较旧的虚拟机或 Linux 虚拟机大多为第 1 代，Windows 11 始终为第 2 代。</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen" xml:space="preserve">
+    <value>固件未知——已选择：第 {chosen} 代。{why}</value>
+  </data>
+  <data name="Check_Generation_UnknownChosen_Action" xml:space="preserve">
+    <value>如果虚拟机无法启动，请删除该虚拟机（保留磁盘），然后使用另一代重新创建。</value>
+  </data>
+  <data name="Check_Generation_Mismatch" xml:space="preserve">
+    <value>源使用 {firmware}，对应第 {suggested} 代；当前选择的是第 {chosen} 代。{why}</value>
+  </data>
+  <data name="Check_Generation_Ok" xml:space="preserve">
+    <value>{firmware} → 第 {suggested} 代。</value>
+  </data>
+  <data name="Check_Guest_Windows" xml:space="preserve">
+    <value>检测到 Windows 来宾。应先在旧软件中卸载{kind, select, vmware { VMware Tools} virtualbox { VirtualBox Guest Additions} other { VirtualBox Guest Additions 或 VMware Tools}}——它们在 Hyper-V 中无用，还可能干扰鼠标和图形显示。由于虚拟硬件发生了变化，可能需要重新激活 Windows。</value>
+  </data>
+  <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
+    <value>检测到 Windows 来宾（“{os}”）。应先在旧软件中卸载{kind, select, vmware { VMware Tools} virtualbox { VirtualBox Guest Additions} other { VirtualBox Guest Additions 或 VMware Tools}}——它们在 Hyper-V 中无用，还可能干扰鼠标和图形显示。由于虚拟硬件发生了变化，可能需要重新激活 Windows。</value>
+  </data>
+  <data name="Check_Guest_Windows_Action" xml:space="preserve">
+    <value>如果仍然可以：在旧软件中启动虚拟机，卸载这些工具，然后关机。</value>
+  </data>
+  <data name="Check_Guest_Linux" xml:space="preserve">
+    <value>{secureBoot, select, true {检测到 Linux 来宾。安全启动已预设为“Microsoft UEFI Certificate Authority”模板。} other {检测到 Linux 来宾。}}</value>
+  </data>
+  <data name="Check_Guest_LinuxWithOs" xml:space="preserve">
+    <value>{secureBoot, select, true {检测到 Linux 来宾（“{os}”）。安全启动已预设为“Microsoft UEFI Certificate Authority”模板。} other {检测到 Linux 来宾（“{os}”）。}}</value>
+  </data>
+  <data name="Check_Guest_Unknown" xml:space="preserve">
+    <value>来宾操作系统未知。对于第 2 代虚拟机，请在下一步中检查安全启动模板。</value>
+  </data>
+  <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
+    <value>来宾操作系统未知（“{os}”）。对于第 2 代虚拟机，请在下一步中检查安全启动模板。</value>
+  </data>
+</root>
