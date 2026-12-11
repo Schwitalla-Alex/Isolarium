@@ -55,7 +55,7 @@
     <value>حول Isolarium</value>
   </data>
   <data name="About_Tagline" xml:space="preserve">
-    <value>إعداد Hyper-V وWindows Sandbox واستخدامهما بسهولة.</value>
+    <value>إعداد Hyper‑V وWindows Sandbox واستخدامهما بسهولة.</value>
   </data>
   <data name="About_Developer" xml:space="preserve">
     <value>المطور:</value>
@@ -64,13 +64,13 @@
     <value>الميزات:</value>
   </data>
   <data name="About_FeaturesValue" xml:space="preserve">
-    <value>أجهزة Hyper-V الظاهرية، Windows Sandbox، صور النظام، الاستيراد/الترحيل</value>
+    <value>أجهزة Hyper‑V الظاهرية، Windows Sandbox، صور النظام، الاستيراد/الترحيل</value>
   </data>
   <data name="About_Architecture" xml:space="preserve">
     <value>البنية:</value>
   </data>
   <data name="About_Description" xml:space="preserve">
-    <value>تم تطويره ليتيح استخدام Hyper-V دون معرفة بـ PowerShell – مع الأجهزة الظاهرية ونقاط التحقق والمحولات الظاهرية وملفات تعريف Windows Sandbox وصور النظام باستخدام Disk2vhd وترحيل الأجهزة الظاهرية من VirtualBox وVMware.</value>
+    <value>تم تطويره ليتيح استخدام Hyper‑V دون معرفة بـ PowerShell – مع الأجهزة الظاهرية ونقاط التحقق والمحولات الظاهرية وملفات تعريف Windows Sandbox وصور النظام باستخدام Disk2vhd وترحيل الأجهزة الظاهرية من VirtualBox وVMware.</value>
   </data>
   <data name="About_License" xml:space="preserve">
     <value>الترخيص:</value>
@@ -91,7 +91,7 @@
     <value>تطبيق Isolarium مشروع مجاني مفتوح المصدر بموجب Apache License 2.0. يبقى البرنامج مجانيًا – بلا إعلانات وبلا اشتراك وبلا ميزات لا يتم فتحها إلا بعد التبرع.</value>
   </data>
   <data name="Support_Text2" xml:space="preserve">
-    <value>إذا كان Isolarium يساعد في العمل مع Hyper-V وWindows Sandbox، فإن أي مساهمة طوعية محل تقدير. فهي تساعد على تطوير البرنامج وصيانته.</value>
+    <value>إذا كان Isolarium يساعد في العمل مع Hyper‑V وWindows Sandbox، فإن أي مساهمة طوعية محل تقدير. فهي تساعد على تطوير البرنامج وصيانته.</value>
   </data>
   <data name="Support_Text3" xml:space="preserve">
     <value>يرجى تحديد طريقة الدعم. عند اختيار خدمة دفع مثل PayPal يتم فتح صفحتها في المستعرض؛ ولا يعالج Isolarium نفسه أي بيانات دفع.</value>
@@ -106,7 +106,7 @@
     <value>بالبطاقة أيضًا، دون حساب PayPal</value>
   </data>
   <data name="Support_Method_KoFi" xml:space="preserve">
-    <value>Ko-fi</value>
+    <value>Ko‑fi</value>
   </data>
   <data name="Support_Method_KoFiHint" xml:space="preserve">
     <value>مرة واحدة أو شهريًا</value>
@@ -166,10 +166,10 @@
     <value>{user} · مسؤول</value>
   </data>
   <data name="Shell_UserText_HyperVAdministrator" xml:space="preserve">
-    <value>{user} · مسؤول Hyper-V</value>
+    <value>{user} · مسؤول Hyper‑V</value>
   </data>
   <data name="Shell_UserText_NoRights" xml:space="preserve">
-    <value>{user} · بلا صلاحيات Hyper-V</value>
+    <value>{user} · بلا صلاحيات Hyper‑V</value>
   </data>
   <data name="Shell_Sandbox_OpenWindow" xml:space="preserve">
     <value>فتح النافذة</value>
@@ -184,16 +184,16 @@
     <value>Isolarium – إذن مفقود</value>
   </data>
   <data name="Privilege_Heading" xml:space="preserve">
-    <value>لا يوجد إذن لاستخدام Hyper-V</value>
+    <value>لا يوجد إذن لاستخدام Hyper‑V</value>
   </data>
   <data name="Privilege_Text" xml:space="preserve">
-    <value>لعرض الأجهزة الظاهرية والتحكم فيها، يحتاج Isolarium إلى &lt;b&gt;صلاحيات المسؤول&lt;/b&gt;، أو يجب أن يكون حساب المستخدم عضوًا في مجموعة &lt;b&gt;«Hyper-V Administrators»&lt;/b&gt;.</value>
+    <value>لعرض الأجهزة الظاهرية والتحكم فيها، يحتاج Isolarium إلى &lt;b&gt;صلاحيات المسؤول&lt;/b&gt;، أو يجب أن يكون حساب المستخدم عضوًا في مجموعة &lt;b&gt;«Hyper‑V Administrators»&lt;/b&gt;.</value>
   </data>
   <data name="Privilege_RestartHint" xml:space="preserve">
     <value>يمكن إعادة تشغيل التطبيق الآن كمسؤول. سيطلب Windows عندئذٍ الموافقة.</value>
   </data>
   <data name="Privilege_Tip" xml:space="preserve">
-    <value>تلميح: عند الإضافة حديثًا إلى مجموعة «Hyper-V Administrators»، يرجى تسجيل الخروج من Windows ثم تسجيل الدخول مجددًا – لا تسري العضوية إلا بعد ذلك.</value>
+    <value>تلميح: عند الإضافة حديثًا إلى مجموعة «Hyper‑V Administrators»، يرجى تسجيل الخروج من Windows ثم تسجيل الدخول مجددًا – لا تسري العضوية إلا بعد ذلك.</value>
   </data>
   <data name="Privilege_Restart" xml:space="preserve">
     <value>إعادة التشغيل كمسؤول</value>
@@ -478,10 +478,10 @@
     <value>إنشاء جهاز ظاهري جديد</value>
   </data>
   <data name="Overview_New_Vm_Import" xml:space="preserve">
-    <value>ا_ستيراد تصدير Hyper-V …</value>
+    <value>ا_ستيراد تصدير Hyper‑V …</value>
   </data>
   <data name="Overview_New_Vm_ImportName" xml:space="preserve">
-    <value>استيراد تصدير Hyper-V</value>
+    <value>استيراد تصدير Hyper‑V</value>
   </data>
   <data name="Overview_New_Vm_Adopt" xml:space="preserve">
     <value>_ترحيل من VirtualBox/VMware …</value>
@@ -613,7 +613,7 @@
     <value>مدة التشغيل</value>
   </data>
   <data name="Overview_Loading" xml:space="preserve">
-    <value>جارٍ الاتصال بـ Hyper-V …</value>
+    <value>جارٍ الاتصال بـ Hyper‑V …</value>
   </data>
   <data name="Overview_Empty" xml:space="preserve">
     <value>لا توجد إدخالات بعد</value>
@@ -774,7 +774,7 @@
     <value>حذف الجهاز الظاهري «{name}»؟</value>
   </data>
   <data name="DeleteVm_Info" xml:space="preserve">
-    <value>ستتم إزالة تكوين الجهاز الظاهري ونقاط التحقق الخاصة به من Hyper-V. لا يمكن التراجع عن ذلك.</value>
+    <value>ستتم إزالة تكوين الجهاز الظاهري ونقاط التحقق الخاصة به من Hyper‑V. لا يمكن التراجع عن ذلك.</value>
   </data>
   <data name="DeleteVm_RunningWarning" xml:space="preserve">
     <value>الجهاز الظاهري لا يزال قيد التشغيل. سيتم إطفاؤه فورًا قبل حذفه – ستفقد البيانات غير المحفوظة في نظام التشغيل الضيف.</value>
@@ -819,7 +819,7 @@
     <value>الافتراضي</value>
   </data>
   <data name="NewVm_DefaultLocationToolTip" xml:space="preserve">
-    <value>استخدام الموقع الافتراضي في Hyper-V</value>
+    <value>استخدام الموقع الافتراضي في Hyper‑V</value>
   </data>
   <data name="NewVm_Generation" xml:space="preserve">
     <value>الجيل</value>
@@ -885,7 +885,7 @@
     <value>نقاط التحقق التلقائية</value>
   </data>
   <data name="NewVm_AutomaticCheckpointsHint" xml:space="preserve">
-    <value>ينشئ Hyper-V عندئذ نقطة تحقق عند كل بدء تشغيل للجهاز الظاهري. معطّل افتراضيًا – يمكن إنشاء نقاط تحقق خاصة في أي وقت.</value>
+    <value>ينشئ Hyper‑V عندئذ نقطة تحقق عند كل بدء تشغيل للجهاز الظاهري. معطّل افتراضيًا – يمكن إنشاء نقاط تحقق خاصة في أي وقت.</value>
   </data>
   <data name="NewVm_NetworkAndInstallation" xml:space="preserve">
     <value>الشبكة والتثبيت</value>
@@ -933,10 +933,10 @@
     <value>غير متصل (محول شبكة بدون محول ظاهري)</value>
   </data>
   <data name="NewVm_LocationHintDefault" xml:space="preserve">
-    <value>الموقع الافتراضي في Hyper-V: يحفظ Hyper-V التكوين بنفسه، ويوضع القرص الثابت في «{folder}».</value>
+    <value>الموقع الافتراضي في Hyper‑V: يحفظ Hyper‑V التكوين بنفسه، ويوضع القرص الثابت في «{folder}».</value>
   </data>
   <data name="NewVm_LocationHintCustom" xml:space="preserve">
-    <value>ينشئ Hyper-V بداخله مجلدًا فرعيًا باسم الجهاز الظاهري.</value>
+    <value>ينشئ Hyper‑V بداخله مجلدًا فرعيًا باسم الجهاز الظاهري.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
     <value>سيتم الإنشاء باسم:</value>
@@ -1391,7 +1391,7 @@
     <value>الفحوصات قبل البدء</value>
   </data>
   <data name="Adopt_InstallQemuToolTip" xml:space="preserve">
-    <value>تثبيت QEMU (يتضمن qemu-img) باستخدام أداة winget</value>
+    <value>تثبيت QEMU (يتضمن qemu‑img) باستخدام أداة winget</value>
   </data>
   <data name="Adopt_InstallQemu" xml:space="preserve">
     <value>تثبيت QEMU (winget)‎</value>
@@ -1400,7 +1400,7 @@
     <value>فتح صفحة التنزيل</value>
   </data>
   <data name="Adopt_ChooseQemu" xml:space="preserve">
-    <value>تحديد مسار qemu-img …</value>
+    <value>تحديد مسار qemu‑img …</value>
   </data>
   <data name="Adopt_Conversion" xml:space="preserve">
     <value>التحويل</value>
@@ -1499,7 +1499,7 @@
     <value>تثبيت QEMU</value>
   </data>
   <data name="Adopt_InstallQemu_Message" xml:space="preserve">
-    <value>أداة qemu-img جزء من QEMU (برنامج حر، ترخيص GPL-2). سيتم الآن تثبيت QEMU باستخدام أداة winget:
+    <value>أداة qemu‑img جزء من QEMU (برنامج حر، ترخيص GPL‑2). سيتم الآن تثبيت QEMU باستخدام أداة winget:
 
 {command}
 
@@ -1511,7 +1511,7 @@
     <value>تثبيت</value>
   </data>
   <data name="Adopt_PickQemu" xml:space="preserve">
-    <value>تحديد qemu-img</value>
+    <value>تحديد qemu‑img</value>
   </data>
   <data name="Adopt_PickQemuFilter" xml:space="preserve">
     <value>qemu-img (qemu-img.exe)|qemu-img.exe|البرامج (*.exe)|*.exe</value>
@@ -1547,10 +1547,10 @@
     <value>لا يزال التحويل قيد التنفيذ. إلغاء التحويل؟ سيتم حذف ملفات الوجهة غير المكتملة، ويبقى المصدر دون تغيير.</value>
   </data>
   <data name="Import_Title" xml:space="preserve">
-    <value>استيراد تصدير Hyper-V</value>
+    <value>استيراد تصدير Hyper‑V</value>
   </data>
   <data name="Import_Intro" xml:space="preserve">
-    <value>استيراد جهاز ظاهري تم حفظه باستخدام «تصدير» في إدارة Hyper-V أو باستخدام Export-VM. يتحقق Hyper-V أولًا (Compare-VM) مما إذا كان يمكن تشغيل الجهاز الظاهري على هذا الكمبيوتر.</value>
+    <value>استيراد جهاز ظاهري تم حفظه باستخدام «تصدير» في إدارة Hyper‑V أو باستخدام Export‑VM. يتحقق Hyper‑V أولًا (Compare‑VM) مما إذا كان يمكن تشغيل الجهاز الظاهري على هذا الكمبيوتر.</value>
   </data>
   <data name="Import_Export" xml:space="preserve">
     <value>التصدير</value>
@@ -1571,7 +1571,7 @@
     <value>نسخ بمعرّف جديد (موصى به)</value>
   </data>
   <data name="Import_CopyHint" xml:space="preserve">
-    <value>يتم نسخ الملفات إلى مجلدات Hyper-V الافتراضية ويحصل الجهاز الظاهري على معرّف جديد. يبقى التصدير دون تغيير ويمكن استيراده مرة أخرى.</value>
+    <value>يتم نسخ الملفات إلى مجلدات Hyper‑V الافتراضية ويحصل الجهاز الظاهري على معرّف جديد. يبقى التصدير دون تغيير ويمكن استيراده مرة أخرى.</value>
   </data>
   <data name="Import_Register" xml:space="preserve">
     <value>تسجيل في المكان نفسه</value>
@@ -1592,7 +1592,7 @@
     <value>محولات الشبكة</value>
   </data>
   <data name="Import_CompareHeader" xml:space="preserve">
-    <value>الفحص (Compare-VM)</value>
+    <value>الفحص (Compare‑VM)</value>
   </data>
   <data name="Import_Running" xml:space="preserve">
     <value>جارٍ استيراد الجهاز الظاهري – قد يستغرق ذلك بضع دقائق، يرجى عدم الإغلاق.</value>
@@ -1604,7 +1604,7 @@
     <value>استيراد</value>
   </data>
   <data name="Import_PickFolder" xml:space="preserve">
-    <value>تحديد مجلد تصدير Hyper-V (يحتوي على «Virtual Machines»)</value>
+    <value>تحديد مجلد تصدير Hyper‑V (يحتوي على «Virtual Machines»)</value>
   </data>
   <data name="Adopt_PickFile" xml:space="preserve">
     <value>تحديد جهاز ظاهري من VirtualBox أو VMware</value>
@@ -1643,7 +1643,7 @@
     <value>لم يتم العثور على جهاز ظاهري مصدّر في «{folder}» (مجلد «Virtual Machines» يحتوي على ملف ‎.vmcx).</value>
   </data>
   <data name="Import_NoExport_Action" xml:space="preserve">
-    <value>يرجى تحديد المجلد الذي أنشأه «تصدير» في إدارة Hyper-V أو Export-VM.</value>
+    <value>يرجى تحديد المجلد الذي أنشأه «تصدير» في إدارة Hyper‑V أو Export‑VM.</value>
   </data>
   <data name="Import_DuplicateId" xml:space="preserve">
     <value>يوجد جهاز ظاهري بالمعرّف نفسه مسجل بالفعل على هذا المضيف. يرجى اختيار «نسخ بمعرّف جديد».</value>
@@ -1673,7 +1673,7 @@
     <value>جميع المحولات الظاهرية موجودة.</value>
   </data>
   <data name="Import_Check_HyperV" xml:space="preserve">
-    <value>رسائل Hyper-V</value>
+    <value>رسائل Hyper‑V</value>
   </data>
   <data name="Import_Issue" xml:space="preserve">
     <value>{message} (الرسالة {id})</value>
@@ -1697,7 +1697,7 @@
     <value>يرجى اختيار اسم آخر للجهاز الظاهري.</value>
   </data>
   <data name="Import_Register_Warning" xml:space="preserve">
-    <value>يعمل الجهاز الظاهري مباشرة من «{folder}» ويحتفظ بمعرّفه. يواصل Hyper-V الكتابة هناك (مثل نقاط التحقق).</value>
+    <value>يعمل الجهاز الظاهري مباشرة من «{folder}» ويحتفظ بمعرّفه. يواصل Hyper‑V الكتابة هناك (مثل نقاط التحقق).</value>
   </data>
   <data name="Import_Register_Warning_Action" xml:space="preserve">
     <value>يجب عدم نقل المجلد أو حذفه بعد ذلك. للحصول على نسخة مستقلة، يرجى اختيار «نسخ بمعرّف جديد».</value>
@@ -1706,7 +1706,7 @@
     <value>إنشاء صورة النظام</value>
   </data>
   <data name="SystemImage_Intro" xml:space="preserve">
-    <value>إنشاء نسخة VHDX من Windows قيد التشغيل باستخدام Sysinternals Disk2vhd، يمكن استخدامها لاحقًا كقرص ثابت لجهاز ظاهري في Hyper-V. عملية إنشاء الصورة وحدها هي التي تعمل بحقوق المسؤول (مطالبة UAC).</value>
+    <value>إنشاء نسخة VHDX من Windows قيد التشغيل باستخدام Sysinternals Disk2vhd، يمكن استخدامها لاحقًا كقرص ثابت لجهاز ظاهري في Hyper‑V. عملية إنشاء الصورة وحدها هي التي تعمل بحقوق المسؤول (مطالبة UAC).</value>
   </data>
   <data name="SystemImage_TargetHeader" xml:space="preserve">
     <value>الوجهة</value>

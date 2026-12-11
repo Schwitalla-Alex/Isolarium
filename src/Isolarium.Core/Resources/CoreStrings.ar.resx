@@ -97,13 +97,13 @@
     <value>يرجى تحديد موقع التخزين.</value>
   </data>
   <data name="NewVm_Error_PathNotFull" xml:space="preserve">
-    <value>يرجى تحديد مسار كامل، مثل «D:\Hyper-V».</value>
+    <value>يرجى تحديد مسار كامل، مثل «D:\Hyper‑V».</value>
   </data>
   <data name="NewVm_Error_DriveMissing" xml:space="preserve">
     <value>محرك الأقراص «{drive}» غير موجود.</value>
   </data>
   <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
-    <value>لا يملك حساب المستخدم الحالي إذن إنشاء أي شيء في «{folder}». يرجى اختيار مجلد آخر (مثل «D:\Hyper-V») أو موقع التخزين الافتراضي، أو تشغيل التطبيق كمسؤول.</value>
+    <value>لا يملك حساب المستخدم الحالي إذن إنشاء أي شيء في «{folder}». يرجى اختيار مجلد آخر (مثل «D:\Hyper‑V») أو موقع التخزين الافتراضي، أو تشغيل التطبيق كمسؤول.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
     <value>يجب أن تكون قيمة {field, select, startup {الذاكرة} minimum {الحد الأدنى} other {الحد الأقصى}} بين {min} MB و{max} MB.</value>

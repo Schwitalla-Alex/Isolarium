@@ -13,10 +13,10 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="Error_AccessDenied" xml:space="preserve">
-    <value>تم رفض الوصول. يلزم امتلاك صلاحيات المسؤول أو العضوية في مجموعة «Hyper-V Administrators».</value>
+    <value>تم رفض الوصول. يلزم امتلاك صلاحيات المسؤول أو العضوية في مجموعة «Hyper‑V Administrators».</value>
   </data>
   <data name="Error_ModuleMissing" xml:space="preserve">
-    <value>وحدة PowerShell الخاصة بميزة Hyper-V غير متوفرة. يرجى التحقق من تثبيت «أدوات إدارة Hyper-V».</value>
+    <value>وحدة PowerShell الخاصة بميزة Hyper‑V غير متوفرة. يرجى التحقق من تثبيت «أدوات إدارة Hyper‑V».</value>
   </data>
   <data name="Error_NoShutdownService" xml:space="preserve">
     <value>لا يمكن إيقاف تشغيل نظام التشغيل الضيف لأن خدمة التكامل الخاصة بإيقاف التشغيل لا تعمل فيه (مثلًا أثناء الإعداد). يرجى استخدام «إطفاء» بدلًا من ذلك.</value>
@@ -34,19 +34,19 @@
     <value>لا يمكن تنفيذ هذا الإجراء في الحالة الحالية للجهاز الظاهري.</value>
   </data>
   <data name="Error_FileAccessDenied" xml:space="preserve">
-    <value>تم رفض وصول Hyper-V إلى ملف أو مجلد. يرجى اختيار موقع يملك فيه حساب المستخدم إذن الكتابة (أو موقع التخزين الافتراضي)، أو تشغيل التطبيق كمسؤول. يمكن معرفة الملف المتأثر من التفاصيل.</value>
+    <value>تم رفض وصول Hyper‑V إلى ملف أو مجلد. يرجى اختيار موقع يملك فيه حساب المستخدم إذن الكتابة (أو موقع التخزين الافتراضي)، أو تشغيل التطبيق كمسؤول. يمكن معرفة الملف المتأثر من التفاصيل.</value>
   </data>
   <data name="Error_HyperVReports" xml:space="preserve">
-    <value>رسالة Hyper-V: {message}</value>
+    <value>رسالة Hyper‑V: {message}</value>
   </data>
   <data name="Error_NoReason" xml:space="preserve">
-    <value>لم يذكر Hyper-V أي سبب.</value>
+    <value>لم يذكر Hyper‑V أي سبب.</value>
   </data>
   <data name="Error_ContextAndReason" xml:space="preserve">
     <value>{context} {reason}</value>
   </data>
   <data name="Details_EventLogHeading" xml:space="preserve">
-    <value>سجل أحداث Hyper-V (التحذيرات والأخطاء منذ بدء الإجراء):</value>
+    <value>سجل أحداث Hyper‑V (التحذيرات والأخطاء منذ بدء الإجراء):</value>
   </data>
   <data name="Details_Message" xml:space="preserve">
     <value>الرسالة: {message}</value>
@@ -76,16 +76,16 @@
     <value>تعذّرت إعادة تشغيل التطبيق كمسؤول.</value>
   </data>
   <data name="Error_VmConnectMissing" xml:space="preserve">
-    <value>تعذّر العثور على «vmconnect.exe». يرجى التحقق من تثبيت «أدوات إدارة Hyper-V».</value>
+    <value>تعذّر العثور على «vmconnect.exe». يرجى التحقق من تثبيت «أدوات إدارة Hyper‑V».</value>
   </data>
   <data name="Error_VmConnectFailed" xml:space="preserve">
     <value>تعذّر فتح الاتصال بالجهاز الظاهري «{name}».</value>
   </data>
   <data name="Context_ReadHost" xml:space="preserve">
-    <value>تعذّرت قراءة معلومات مضيف Hyper-V.</value>
+    <value>تعذّرت قراءة معلومات مضيف Hyper‑V.</value>
   </data>
   <data name="Context_ReadHostNoData" xml:space="preserve">
-    <value>تعذّرت قراءة معلومات مضيف Hyper-V. لم يرجع Hyper-V أي بيانات.</value>
+    <value>تعذّرت قراءة معلومات مضيف Hyper‑V. لم يرجع Hyper‑V أي بيانات.</value>
   </data>
   <data name="Context_ListVms" xml:space="preserve">
     <value>تعذّرت قراءة قائمة الأجهزة الظاهرية.</value>
@@ -133,10 +133,10 @@
     <value>تعذّر تحويل الملف «{file}» إلى صيغة VHDX.</value>
   </data>
   <data name="Context_CompareImport" xml:space="preserve">
-    <value>تعذّر فحص تصدير Hyper-V.</value>
+    <value>تعذّر فحص تصدير Hyper‑V.</value>
   </data>
   <data name="Context_CompareNoResult" xml:space="preserve">
-    <value>لم يرجع الأمر Compare-VM أي نتيجة.</value>
+    <value>لم يرجع الأمر Compare‑VM أي نتيجة.</value>
   </data>
   <data name="Context_ImportVm" xml:space="preserve">
     <value>تعذّر استيراد الجهاز الظاهري.</value>
@@ -151,6 +151,6 @@
     <value>الملف «{path}» موجود بالفعل.</value>
   </data>
   <data name="Error_ImportIncompatible" xml:space="preserve">
-    <value>يتعذّر على Hyper-V استيراد الجهاز الظاهري بهذا الشكل. المشكلات التي تم الإبلاغ عنها:{issues}</value>
+    <value>يتعذّر على Hyper‑V استيراد الجهاز الظاهري بهذا الشكل. المشكلات التي تم الإبلاغ عنها:{issues}</value>
   </data>
 </root>

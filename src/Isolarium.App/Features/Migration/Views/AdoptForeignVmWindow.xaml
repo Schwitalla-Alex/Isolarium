@@ -56,7 +56,7 @@
                     <StackPanel>
                         <TextBlock Text="{x:Static res:AppStrings.Adopt_NewVm}" Style="{StaticResource SectionHeader}" />
                         <TextBlock Text="{x:Static res:AppStrings.Adopt_NameLabel}" Margin="0,0,0,4" />
-                        <TextBox Text="{Binding VmName, UpdateSourceTrigger=PropertyChanged}" AutomationProperties.Name="{x:Static res:AppStrings.Adopt_NameAutomation}"
+                        <TextBox Text="{Binding VmName, UpdateSourceTrigger=PropertyChanged}" controls:AutoTextDirection.IsEnabled="True" AutomationProperties.Name="{x:Static res:AppStrings.Adopt_NameAutomation}"
                                  AutomationProperties.HelpText="{Binding VmNameError}" />
                         <TextBlock Text="{Binding VmNameError}" Style="{StaticResource FieldErrorText}" />
 

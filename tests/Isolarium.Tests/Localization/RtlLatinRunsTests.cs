@@ -18,8 +18,11 @@ public class RtlLatinRunsTests
     [InlineData("الجيل 2 (UEFI، موصى به)", "الجيل 2 (UEFI، موصى به)")]
     // Platzhalter und Auswahl bleiben unberührt, Auszeichnung ist eine Grenze
     [InlineData("الملف {path} (.vhdx)", "الملف {path} (‹›.vhdx)")]
-    [InlineData("<b>Hyper-V</b> (winget)", "<b>Hyper-V</b> (winget)")]
+    [InlineData("<b>Hyper-V</b> (winget)", "<b>Hyper\u2011V</b> (winget)")]
     [InlineData("مثل Windows", "مثل Windows")]
+    // Bindestrich zwischen lateinischen Zeichen: geschützt, kein Umbruch mitten im Namen
+    [InlineData("يتحقق Hyper-V أولًا (Compare-VM) مما", "يتحقق Hyper\u2011V أولًا (Compare\u2011VM) مما")]
+    [InlineData("مسار qemu-img.exe فقط", "مسار qemu\u2011img.exe فقط")]
     public void Mark_SetsTheMissingMarks(string text, string expected)
     {
         Assert.Equal(expected.Replace("‹›", "\u200E"), RtlLatinRuns.Mark(text));

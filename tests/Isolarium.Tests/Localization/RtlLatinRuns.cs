@@ -174,10 +174,15 @@ public static class RtlLatinRuns
 
     private static bool IsLatinToken(string token) => token.Any(IsAsciiLetter) && !token.Any(IsRightToLeftLetter);
 
+    /// <summary>Geschützter Bindestrich: kein Umbruch in „Compare‑VM“ (sonst stehen die Hälften in RTL-Zeilen falsch).</summary>
+    private const char NonBreakingHyphen = '‑';
+
     private static string MarkToken(string token)
     {
         if (!token.Any(IsAsciiLetter) || token.Any(IsRightToLeftLetter))
             return token;
+        token = string.Concat(token.Select((c, i) =>
+            c == '-' && i > 0 && i < token.Length - 1 && char.IsLetterOrDigit(token[i - 1]) && char.IsLetterOrDigit(token[i + 1]) ? NonBreakingHyphen : c));
         var a = 0;
         var b = token.Length;
         while (a < b && (LeadingPunctuation.Contains(token[a]) || token[a] == Lrm)) a++;

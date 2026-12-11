@@ -21,6 +21,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 - **Aktionsleiste:** „Hilfe ▾“ steht als allgemeiner Knopf in Blau direkt neben „+ Neu ▾“; nach einem Trennstrich folgen die Aktionen für den ausgewählten Eintrag.
 - Hinweise zu Snapshots bei der Übernahme nennen Einzahl und Mehrzahl richtig („eine Differenzplatte“ statt „1 Differenzplatte(n)“).
 ### Behoben
+- **Arabisch:** Namen wie „TEST VM (2)“ stehen in Eingabefeldern richtig herum (die Schreibrichtung folgt dem Inhalt), und Namen wie „Compare‑VM“ brechen nicht mehr am Bindestrich um.
 - **Screenshot-Modus (`--screenshot`):** Pfade im Benutzerprofil (z. B. „Speicherort“ in den Details) zeigen jetzt `C:\Users\Benutzer\…` statt des echten Profilordners; Benutzer-, Domänen-, Rechner- und Servernamen werden an jeder Stelle der Oberfläche ersetzt – auch in Tooltips, Dialogen, Fehlermeldungen, Fenstertiteln und Pfadfeldern.
 - **Details einer VM:** Bei einer ausgeschalteten VM steht unter „Prozessoren“ nur noch die Anzahl („2“ statt „2 (Auslastung –)“), ohne bekannte Konfigurationsversion nur „–“ statt „Version –“.
 - **Aktionsleiste:** bricht nicht mehr in zwei Zeilen um. Bei wenig Platz zeigen die hinteren Aktionen nur ihr Symbol (Name im Tooltip), reicht auch das nicht, stehen sie im Menü „…“; „+ Neu“ und „Hilfe“ bleiben immer voll sichtbar.

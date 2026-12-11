@@ -22,6 +22,12 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IPrivilegeService, WindowsPrivilegeService>();
         services.AddSingleton<IFileSystem, PhysicalFileSystem>();
         services.AddSingleton<IDialogService, DialogService>();
+#if DEBUG
+        // Prüfbau: Testzugang ohne Windows-Dateidialog (ISOLARIUM_TEST_PICK_FILE / ..._FOLDER, nur Pfade unter %TEMP%)
+        if (TestFilePickerService.FromEnvironment() is { } testPicker)
+            services.AddSingleton<IFilePickerService>(testPicker);
+        else
+#endif
         services.AddSingleton<IFilePickerService, FilePickerService>();
         services.AddHelp();
 

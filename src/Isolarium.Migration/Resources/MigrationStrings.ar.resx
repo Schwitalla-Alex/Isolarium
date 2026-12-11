@@ -76,10 +76,10 @@
     <value>تنسيق قرص غير معروف.</value>
   </data>
   <data name="Convert_QemuNotFound" xml:space="preserve">
-    <value>لم يتم العثور على أداة qemu-img.</value>
+    <value>لم يتم العثور على أداة qemu‑img.</value>
   </data>
   <data name="Convert_QemuFailed" xml:space="preserve">
-    <value>تعذّر تحويل الملف «{file}» (أبلغت أداة qemu-img عن الخطأ {code}).</value>
+    <value>تعذّر تحويل الملف «{file}» (أبلغت أداة qemu‑img عن الخطأ {code}).</value>
   </data>
   <data name="Convert_Failed" xml:space="preserve">
     <value>تعذّر تحويل الملف «{file}»: {reason}</value>
@@ -163,16 +163,16 @@
     <value>عدد الأقراص: {count}، ويصبح الأول («{file}») قرص التمهيد – المساحة المستخدمة إجمالًا {size}.</value>
   </data>
   <data name="Check_Tool_Vhd" xml:space="preserve">
-    <value>يتم تحويل VHD باستخدام Convert-VHD، وهي أداة مضمنة في Windows.</value>
+    <value>يتم تحويل VHD باستخدام Convert‑VHD، وهي أداة مضمنة في Windows.</value>
   </data>
   <data name="Check_Tool_Found" xml:space="preserve">
-    <value>تم العثور على qemu-img: {path}</value>
+    <value>تم العثور على qemu‑img: {path}</value>
   </data>
   <data name="Check_Tool_Missing" xml:space="preserve">
-    <value>تتطلب أقراص VDI وVMDK أداة qemu-img (جزء من QEMU، برنامج حر بموجب GPL-2). الأداة غير مثبتة.</value>
+    <value>تتطلب أقراص VDI وVMDK أداة qemu‑img (جزء من QEMU، برنامج حر بموجب GPL‑2). الأداة غير مثبتة.</value>
   </data>
   <data name="Check_Tool_Missing_Action" xml:space="preserve">
-    <value>يمكن تثبيتها عبر «تثبيت QEMU (winget)‎»، أو فتح صفحة التنزيل، أو تحديد مسار qemu-img.exe.</value>
+    <value>يمكن تثبيتها عبر «تثبيت QEMU (winget)‎»، أو فتح صفحة التنزيل، أو تحديد مسار qemu‑img.exe.</value>
   </data>
   <data name="Check_Snapshots_None" xml:space="preserve">
     <value>لم يتم العثور على لقطات أو أقراص تفريق.</value>
@@ -202,7 +202,7 @@
     <value>يرجى إيقاف تشغيل الجهاز الظاهري في VirtualBox أو VMware (وليس إيقافه مؤقتًا فقط) وإغلاق البرنامج. إذا بقي مجلد قفل (‎*.lck) بعد الإغلاق، فيمكن حذفه.</value>
   </data>
   <data name="Check_SourceVm_Saved" xml:space="preserve">
-    <value>الجهاز الظاهري المصدر في «حالة محفوظة» بدلًا من إيقاف تشغيله. لا ينقل Hyper-V هذه الحالة – يبدأ النظام الضيف كما لو كان بعد انقطاع التيار الكهربائي.</value>
+    <value>الجهاز الظاهري المصدر في «حالة محفوظة» بدلًا من إيقاف تشغيله. لا ينقل Hyper‑V هذه الحالة – يبدأ النظام الضيف كما لو كان بعد انقطاع التيار الكهربائي.</value>
   </data>
   <data name="Check_SourceVm_Saved_Action" xml:space="preserve">
     <value>الأفضل: تشغيل الجهاز الظاهري في البرنامج القديم، وإيقاف تشغيله بشكل عادي، ثم إعادة الفحص.</value>
@@ -220,7 +220,7 @@
     <value>لا يسمح لهذا الحساب بالكتابة في المجلد «{folder}».</value>
   </data>
   <data name="Check_Target_NotWritable_Action" xml:space="preserve">
-    <value>يرجى تحديد مجلد آخر، على سبيل المثال المجلد الافتراضي للأقراص الثابتة الظاهرية في Hyper-V.</value>
+    <value>يرجى تحديد مجلد آخر، على سبيل المثال المجلد الافتراضي للأقراص الثابتة الظاهرية في Hyper‑V.</value>
   </data>
   <data name="Check_Target_WillBeCreated" xml:space="preserve">
     <value>{folder} (سيتم إنشاؤه)</value>
@@ -262,10 +262,10 @@
     <value>{firmware} › الجيل {suggested}.</value>
   </data>
   <data name="Check_Guest_Windows" xml:space="preserve">
-    <value>تم اكتشاف نظام Windows ضيف. يجب أولًا إلغاء تثبيت {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions أو VMware Tools}} في البرنامج القديم – فهي عديمة الفائدة في Hyper-V وقد تتداخل مع الماوس والرسومات. بسبب الأجهزة الظاهرية الجديدة، قد يلزم تنشيط Windows من جديد.</value>
+    <value>تم اكتشاف نظام Windows ضيف. يجب أولًا إلغاء تثبيت {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions أو VMware Tools}} في البرنامج القديم – فهي عديمة الفائدة في Hyper‑V وقد تتداخل مع الماوس والرسومات. بسبب الأجهزة الظاهرية الجديدة، قد يلزم تنشيط Windows من جديد.</value>
   </data>
   <data name="Check_Guest_WindowsWithOs" xml:space="preserve">
-    <value>تم اكتشاف نظام Windows ضيف («{os}»). يجب أولًا إلغاء تثبيت {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions أو VMware Tools}} في البرنامج القديم – فهي عديمة الفائدة في Hyper-V وقد تتداخل مع الماوس والرسومات. بسبب الأجهزة الظاهرية الجديدة، قد يلزم تنشيط Windows من جديد.</value>
+    <value>تم اكتشاف نظام Windows ضيف («{os}»). يجب أولًا إلغاء تثبيت {kind, select, vmware {VMware Tools} virtualbox {VirtualBox Guest Additions} other {VirtualBox Guest Additions أو VMware Tools}} في البرنامج القديم – فهي عديمة الفائدة في Hyper‑V وقد تتداخل مع الماوس والرسومات. بسبب الأجهزة الظاهرية الجديدة، قد يلزم تنشيط Windows من جديد.</value>
   </data>
   <data name="Check_Guest_Windows_Action" xml:space="preserve">
     <value>إذا كان ذلك لا يزال ممكنًا: تشغيل الجهاز الظاهري في البرنامج القديم، وإلغاء تثبيت الأدوات، وإيقاف تشغيله.</value>

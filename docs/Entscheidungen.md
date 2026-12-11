@@ -625,6 +625,12 @@ Weitere Stellen:
 
 ## Oberflächenprüfung per UI Automation (Punkt 7)
 
+- **Testzugang ohne Windows-Dateidialog** (nur Debug-Builds): Ist `ISOLARIUM_TEST_PICK_FILE` oder
+  `ISOLARIUM_TEST_PICK_FOLDER` gesetzt, registriert die App `TestFilePickerService` statt des echten Dialogs. Jede Datei-
+  bzw. Ordnerauswahl liefert dann den vorgegebenen Pfad – nur wenn er unter `%TEMP%` liegt und existiert, sonst gilt
+  sie als abgebrochen; ein Windows-Dateidialog erscheint in diesem Modus nie (er zeigt die privaten Ordner des
+  Benutzers). So lassen sich Import (Ordner mit einem `Export-VM` einer TEST-VM) und Übernahme (kleine `.vbox` mit einer
+  64-MB-VDI aus `qemu-img create`) direkt öffnen. Release-Builds enthalten die Registrierung nicht (`#if DEBUG`).
 - Geprüft wurden alle Dialoge in Deutsch, Englisch und der Pseudosprache (`qps-ploc`, Prüfbau mit
   `-p:IsolariumPseudo=true`) per UI Automation aus PowerShell: Texte, Sprache, abgeschnittene Texte und
   Überlappungen, dazu ein Bild je Fenster über `PrintWindow` (geht auch, wenn das Fenster verdeckt ist).
@@ -760,6 +766,17 @@ Weitere Stellen:
   mitten in einem Satz (Meldungen) bleiben isoliert; dort kann ein arabischer Abschnitt weiter umgekehrt stehen.
   Geprüft per Pixelvergleich: Ein LTR-Textblock im RTL-Fenster zeichnet den Pfad spaltengleich mit einer LTR-Referenz
   (bis auf Kantenglättung); die Bilderkennung liest die Zeile dagegen in logischer Reihenfolge und taugt dafür nicht.
+- **Namensfelder nach Inhalt:** `AutoTextDirection.IsEnabled` (wie `dir="auto"`) setzt die Schreibrichtung eines
+  Eingabefelds nach dem ersten starken Buchstaben – „TEST VM (2)“ stand im arabischen Namensfeld sonst als „(TEST VM (2“.
+  Gilt für die Namen in neuer VM, Import, Übernahme, Sandbox-Profil und im Eingabedialog (Checkpoint, Umbenennen).
+- **Geschützter Bindestrich:** In RTL-Texten steht zwischen lateinischen Zeichen U+2011 („Compare‑VM“, „Hyper‑V“) –
+  ein Umbruch am Bindestrich verteilte den Namen sonst auf zwei Zeilen mit falsch stehender Klammer. Teil der Regeln in
+  `RtlLatinRuns` (Segoe UI und Yu Gothic UI haben das Zeichen, Microsoft YaHei UI nicht – für zh nicht verwenden).
+  Folge für Prüfskripte: UI-Automation-Namen enthalten dann U+2011.
+- Import und Übernahme auf Arabisch über den Testzugang geprüft (Ordner mit arabischen Namen unter `%TEMP%`): Ziele,
+  Namen und Prüfungen in Ordnung. Dabei aufgefallen: `qemu-img.exe` liest seine Argumente in der ANSI-Codepage, Pfade mit
+  arabischen (oder chinesischen/japanischen) Zeichen kommen als „?“ an – eine Übernahme aus bzw. in solche Ordner
+  scheitert (offen, eigene Aufgabe).
 - Oberflächenprüfung (UI Automation + PrintWindow, mit `--screenshot`): Übersicht, Details, Checkpoints, Menüs, neue VM,
   Checkpoint, Sandbox-Profil mit Laufwerksauswahl, Systemabbild, „Über“. Befunde (Ziffern, Klammern, Laufwerks-
   buchstaben, Größen, abgeschnittene Spaltenüberschrift in der Laufwerksauswahl, Pfeil ▸) sind behoben. Übernahme und
