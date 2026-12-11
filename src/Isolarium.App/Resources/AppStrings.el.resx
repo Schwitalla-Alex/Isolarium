@@ -939,7 +939,7 @@
     <value>Το Hyper-V δημιουργεί σε αυτήν έναν υποφάκελο με το όνομα της εικονικής μηχανής.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Θα δημιουργηθεί ως: {path}</value>
+    <value>Θα δημιουργηθεί ως:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Διορθώστε τις επισημασμένες καταχωρήσεις.</value>
@@ -1631,13 +1631,13 @@
     <value>{adapter} – μη συνδεδεμένος</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Διαμόρφωση: {folder}</value>
+    <value>Διαμόρφωση:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Δίσκοι: {folder}</value>
+    <value>Δίσκοι:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Η εικονική μηχανή χρησιμοποιεί τα αρχεία απευθείας στο «{folder}».</value>
+    <value>Η εικονική μηχανή χρησιμοποιεί τα αρχεία απευθείας στο:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Δεν βρέθηκε εικονική μηχανή που έχει εξαχθεί στο «{folder}» (φάκελος «Virtual Machines» με αρχείο .vmcx).</value>

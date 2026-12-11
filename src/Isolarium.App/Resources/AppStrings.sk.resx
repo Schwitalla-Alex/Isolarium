@@ -939,7 +939,7 @@ Aktuálny stav virtuálneho počítača sa zachová, ale k tomuto kontrolnému b
     <value>Hyper-V v ňom vytvorí podpriečinok s názvom virtuálneho počítača.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Vytvorí sa ako: {path}</value>
+    <value>Vytvorí sa ako:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Opravte označené údaje.</value>
@@ -1631,13 +1631,13 @@ Potom tu zvoľte „Skontrolovať znova“.</value>
     <value>{adapter} – nepripojený</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfigurácia: {folder}</value>
+    <value>Konfigurácia:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Disky: {folder}</value>
+    <value>Disky:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Virtuálny počítač používa súbory priamo v „{folder}“.</value>
+    <value>Virtuálny počítač používa súbory priamo v:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>V „{folder}“ sa nenašiel žiadny exportovaný virtuálny počítač (priečinok „Virtual Machines“ so súborom .vmcx).</value>

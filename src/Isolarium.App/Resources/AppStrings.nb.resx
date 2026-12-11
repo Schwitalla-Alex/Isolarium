@@ -939,7 +939,7 @@ Den nåværende tilstanden til VM-en beholdes, men du kan ikke lenger gå tilbak
     <value>Hyper-V oppretter en undermappe med navnet på VM-en der.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Opprettes som: {path}</value>
+    <value>Opprettes som:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Rett de merkede oppføringene.</value>
@@ -1631,13 +1631,13 @@ Velg deretter «Kontroller på nytt» her.</value>
     <value>{adapter} – ikke tilkoblet</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfigurasjon: {folder}</value>
+    <value>Konfigurasjon:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Disker: {folder}</value>
+    <value>Disker:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>VM-en bruker filene direkte i «{folder}».</value>
+    <value>VM-en bruker filene direkte i:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Fant ingen eksportert VM i «{folder}» (mappen «Virtual Machines» med en .vmcx-fil).</value>

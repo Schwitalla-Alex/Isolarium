@@ -51,7 +51,17 @@
                         </RadioButton>
                         <TextBlock Margin="28,2,0,10" Style="{StaticResource SecondaryText}" TextWrapping="Wrap"
                                    Text="{x:Static res:AppStrings.Import_RegisterHint}" />
-                        <TextBlock Text="{Binding TargetText}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
+                        <!-- Ziel: Beschriftung und Pfad getrennt, der Pfad läuft immer links nach rechts -->
+                        <ItemsControl ItemsSource="{Binding TargetLines}" Focusable="False">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel>
+                                        <TextBlock DockPanel.Dock="Left" Text="{Binding Label}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,0,4,0" />
+                                        <TextBlock Text="{Binding Path}" Style="{StaticResource PathText}" />
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
                     </StackPanel>
                 </Border>
 

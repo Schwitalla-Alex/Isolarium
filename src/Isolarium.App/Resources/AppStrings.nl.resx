@@ -939,7 +939,7 @@ De huidige status van de VM blijft behouden, maar je kunt niet meer naar dit con
     <value>Hyper-V maakt daarin een submap met de naam van de VM.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Wordt gemaakt als: {path}</value>
+    <value>Wordt gemaakt als:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Corrigeer de gemarkeerde invoer.</value>
@@ -1631,13 +1631,13 @@ Kies daarna hier “Opnieuw controleren”.</value>
     <value>{adapter} – niet verbonden</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Configuratie: {folder}</value>
+    <value>Configuratie:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Schijven: {folder}</value>
+    <value>Schijven:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>De VM gebruikt de bestanden direct in “{folder}”.</value>
+    <value>De VM gebruikt de bestanden direct in:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Er is geen geëxporteerde VM gevonden in “{folder}” (map “Virtual Machines” met een .vmcx-bestand).</value>

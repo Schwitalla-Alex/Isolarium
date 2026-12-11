@@ -73,8 +73,9 @@ the status bar; the window switches immediately. "As system" (default) follows t
 language; if Isolarium does not support it, the interface is English.
 
 In Arabic the whole window is mirrored (right to left); paths, commands, file names, sizes and
-numbers keep their left-to-right order and Latin digits. Known limitation: a path that itself
-contains Arabic folder or file names may show its parts in reverse order outside of input fields.
+numbers keep their left-to-right order and Latin digits. Paths always run left to right, even
+with Arabic folder or file names (only a path inside a sentence of a message may still show an
+Arabic part in reverse order).
 
 > **Machine-translated:** German is the original and English is reviewed by hand. All other
 > languages are translated with AI (with a glossary per language, see `docs/i18n-glossar/`, and a

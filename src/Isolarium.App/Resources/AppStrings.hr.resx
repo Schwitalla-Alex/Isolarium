@@ -939,7 +939,7 @@ Trenutačno stanje virtualnog stroja ostaje, ali se više nećete moći vratiti 
     <value>Hyper-V u njoj stvara podmapu s nazivom virtualnog stroja.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Bit će stvoreno kao: {path}</value>
+    <value>Bit će stvoreno kao:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Ispravite označene unose.</value>
@@ -1631,13 +1631,13 @@ Zatim ovdje odaberite „Ponovno provjeri“.</value>
     <value>{adapter} – nije povezan</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfiguracija: {folder}</value>
+    <value>Konfiguracija:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Diskovi: {folder}</value>
+    <value>Diskovi:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Virtualni stroj upotrebljava datoteke izravno u mapi „{folder}“.</value>
+    <value>Virtualni stroj upotrebljava datoteke izravno u mapi:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>U mapi „{folder}“ nije pronađen izvezeni virtualni stroj (mapa „Virtual Machines“ s datotekom .vmcx).</value>

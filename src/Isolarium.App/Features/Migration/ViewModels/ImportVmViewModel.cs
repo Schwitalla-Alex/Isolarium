@@ -14,6 +14,8 @@ using Isolarium.Core.Models;
 using Isolarium.Core.Services;
 using Isolarium.Migration;
 
+using Isolarium.App.Controls;
+
 namespace Isolarium.App.Features.Migration.ViewModels;
 
 /// <summary>Eine Auswahl im Netzwerk-Feld einer Netzwerkkarte.</summary>
@@ -110,7 +112,7 @@ public sealed partial class ImportVmViewModel : ObservableObject
     }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsCopy), nameof(IsRegister), nameof(TargetText))]
+    [NotifyPropertyChangedFor(nameof(IsCopy), nameof(IsRegister), nameof(TargetLines))]
     public partial ImportMode Mode { get; set; } = ImportMode.CopyWithNewId;
 
     partial void OnModeChanged(ImportMode value)
@@ -123,7 +125,7 @@ public sealed partial class ImportVmViewModel : ObservableObject
     public bool IsRegister { get => Mode == ImportMode.RegisterInPlace; set { if (value) Mode = ImportMode.RegisterInPlace; } }
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(HasPreview), nameof(TargetText))]
+    [NotifyPropertyChangedFor(nameof(HasPreview), nameof(TargetLines))]
     [NotifyCanExecuteChangedFor(nameof(ImportCommand))]
     public partial ImportPreview? Preview { get; private set; }
 
@@ -135,7 +137,7 @@ public sealed partial class ImportVmViewModel : ObservableObject
 
     /// <summary>Name nach dem Import (vorbelegt mit dem Namen aus dem Export, bei Konflikt mit einem freien Namen).</summary>
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(TargetText))]
+    [NotifyPropertyChangedFor(nameof(TargetLines))]
     [NotifyCanExecuteChangedFor(nameof(ImportCommand))]
     public partial string VmName { get; set; } = "";
 
@@ -175,10 +177,9 @@ public sealed partial class ImportVmViewModel : ObservableObject
     public VirtualMachineInfo? ImportedVm { get; private set; }
 
     /// <summary>Wohin beim Kopieren importiert wird.</summary>
-    public string TargetText => IsCopy
-        ? Loc.Format(AppStrings.Import_Target_Config, ("folder", VmFolder)) + Environment.NewLine
-          + Loc.Format(AppStrings.Import_Target_Disks, ("folder", DiskFolder))
-        : Loc.Format(AppStrings.Import_Target_Register, ("folder", SelectedEntry?.ExportFolder));
+    public IReadOnlyList<PathLine> TargetLines => IsCopy
+        ? [new(AppStrings.Import_Target_Config, VmFolder), new(AppStrings.Import_Target_Disks, DiskFolder)]
+        : [new(AppStrings.Import_Target_Register, SelectedEntry?.ExportFolder ?? "")];
 
     private string SafeName => string.IsNullOrWhiteSpace(VmName) ? Preview?.Name ?? "VM" : VmName.Trim();
     private string VmFolder => Path.Combine(_host.VirtualMachinePath, SafeName);

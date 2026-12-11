@@ -939,7 +939,7 @@
     <value>ينشئ Hyper-V بداخله مجلدًا فرعيًا باسم الجهاز الظاهري.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>سيتم الإنشاء باسم: {path}</value>
+    <value>سيتم الإنشاء باسم:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>يرجى تصحيح الإدخالات المحددة.</value>
@@ -1631,13 +1631,13 @@
     <value>{adapter} – غير متصل</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>التكوين: {folder}</value>
+    <value>التكوين:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>الأقراص: {folder}</value>
+    <value>الأقراص:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>يستخدم الجهاز الظاهري الملفات مباشرة في «{folder}».</value>
+    <value>يستخدم الجهاز الظاهري الملفات مباشرة في:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>لم يتم العثور على جهاز ظاهري مصدّر في «{folder}» (مجلد «Virtual Machines» يحتوي على ملف ‎.vmcx).</value>

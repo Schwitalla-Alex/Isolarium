@@ -939,7 +939,7 @@ Lo stato attuale della VM viene mantenuto, ma non potrai più tornare a questo c
     <value>Hyper-V vi crea una sottocartella con il nome della VM.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Verrà creato come: {path}</value>
+    <value>Verrà creato come:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Correggi le voci evidenziate.</value>
@@ -1631,13 +1631,13 @@ Al termine scegli qui “Controlla di nuovo”.</value>
     <value>{adapter} – non connessa</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Configurazione: {folder}</value>
+    <value>Configurazione:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Dischi: {folder}</value>
+    <value>Dischi:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>La VM usa i file direttamente in “{folder}”.</value>
+    <value>La VM usa i file direttamente in:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Nessuna VM esportata trovata in “{folder}” (cartella “Virtual Machines” con un file .vmcx).</value>

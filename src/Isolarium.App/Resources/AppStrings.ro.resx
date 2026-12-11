@@ -939,7 +939,7 @@ Starea curentă a mașinii virtuale se păstrează, dar nu vă mai puteți înto
     <value>Hyper-V creează în aceasta un subfolder cu numele mașinii virtuale.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Va fi creat ca: {path}</value>
+    <value>Va fi creat ca:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Corectați intrările marcate.</value>
@@ -1631,13 +1631,13 @@ Apoi alegeți aici „Verificare din nou”.</value>
     <value>{adapter} – neconectat</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Configurație: {folder}</value>
+    <value>Configurație:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Discuri: {folder}</value>
+    <value>Discuri:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Mașina virtuală utilizează fișierele direct din „{folder}”.</value>
+    <value>Mașina virtuală utilizează fișierele direct din:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Nu s-a găsit nicio mașină virtuală exportată în „{folder}” (folderul „Virtual Machines” cu un fișier .vmcx).</value>

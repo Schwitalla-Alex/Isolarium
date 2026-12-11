@@ -122,7 +122,11 @@
                                 <TextBlock Text="{x:Static res:AppStrings.NewVm_DiskSize}" VerticalAlignment="Center" Margin="0,0,8,0" />
                                 <TextBox Text="{Binding NewDiskSizeGB, UpdateSourceTrigger=PropertyChanged}" Width="120" />
                             </StackPanel>
-                            <TextBlock Text="{Binding NewDiskPathPreview}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,4,0,0" TextWrapping="Wrap" />
+                            <!-- Beschriftung und Pfad getrennt: der Pfad läuft immer links nach rechts -->
+                            <DockPanel Margin="0,4,0,0" Visibility="{Binding NewDiskPathPreview, Converter={StaticResource NullToCollapsed}}">
+                                <TextBlock DockPanel.Dock="Left" Text="{x:Static res:AppStrings.NewVm_DiskPreview}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,0,4,0" />
+                                <TextBlock Text="{Binding NewDiskPathPreview}" Style="{StaticResource PathText}" />
+                            </DockPanel>
                             <TextBlock Text="{x:Static res:AppStrings.NewVm_DiskGrows}" Style="{StaticResource SecondaryText}" FontSize="12" />
                             <TextBlock Text="{Binding Errors[NewDiskSizeGB]}" Style="{StaticResource FieldErrorText}" />
                         </StackPanel>

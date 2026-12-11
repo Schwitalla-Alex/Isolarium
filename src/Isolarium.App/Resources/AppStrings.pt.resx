@@ -939,7 +939,7 @@ O estado atual da VM mantém-se, mas deixará de ser possível voltar a este pon
     <value>O Hyper-V cria aí uma subpasta com o nome da VM.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Será criado como: {path}</value>
+    <value>Será criado como:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Corrija as entradas assinaladas.</value>
@@ -1631,13 +1631,13 @@ Em seguida, escolha aqui «Verificar novamente».</value>
     <value>{adapter} – não ligada</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Configuração: {folder}</value>
+    <value>Configuração:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Discos: {folder}</value>
+    <value>Discos:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>A VM utiliza os ficheiros diretamente em «{folder}».</value>
+    <value>A VM utiliza os ficheiros diretamente em:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Não foi encontrada nenhuma VM exportada em «{folder}» (pasta «Virtual Machines» com um ficheiro .vmcx).</value>

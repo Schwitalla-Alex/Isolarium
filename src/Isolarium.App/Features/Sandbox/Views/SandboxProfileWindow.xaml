@@ -120,7 +120,7 @@
                                                 </StackPanel>
                                                 <StackPanel>
                                                     <StackPanel Orientation="Horizontal">
-                                                        <TextBlock Text="{Binding Path, Converter={StaticResource Isolate}}" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
+                                                        <TextBlock Text="{Binding Path}" FlowDirection="LeftToRight" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
                                                         <Border Margin="10,0,0,0" Padding="6,0" CornerRadius="4" VerticalAlignment="Center"
                                                                 Background="{DynamicResource SystemFillColorCautionBrush}"
                                                                 Visibility="{Binding AllowWrite, Converter={StaticResource BoolToVisibility}}">

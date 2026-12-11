@@ -963,7 +963,7 @@ Der aktuelle Zustand der VM bleibt erhalten; Sie können aber nicht mehr zu dies
     <value>Hyper-V legt darin einen Unterordner mit dem Namen der VM an.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Wird angelegt als: {path}</value>
+    <value>Wird angelegt als:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Bitte korrigieren Sie die markierten Eingaben.</value>
@@ -1664,13 +1664,13 @@ Danach hier „Erneut prüfen“ wählen.</value>
     <value>{adapter} – nicht verbunden</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfiguration: {folder}</value>
+    <value>Konfiguration:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Festplatten: {folder}</value>
+    <value>Festplatten:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Die VM nutzt die Dateien direkt in „{folder}“.</value>
+    <value>Die VM nutzt die Dateien direkt in:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>In „{folder}“ wurde keine exportierte VM gefunden (Ordner „Virtual Machines“ mit einer .vmcx-Datei).</value>

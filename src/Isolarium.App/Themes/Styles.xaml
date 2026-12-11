@@ -53,6 +53,18 @@
     </Style>
 
     <!--
+        Reine Pfadanzeige: ein Pfad läuft immer links nach rechts, auch mit arabischen Ordnernamen und in einer
+        Rechts-nach-links-Oberfläche (Marken allein ordnen arabische Abschnitte im Pfad falsch an). Links ausgerichtet =
+        am Zeilenanfang, in RTL-Fenstern also rechts. Bricht bei Platzmangel auch mitten im Pfad um.
+    -->
+    <Style x:Key="PathText" TargetType="TextBlock" BasedOn="{StaticResource SecondaryText}">
+        <Setter Property="FlowDirection" Value="LeftToRight" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <!--
         Buttons: Gesperrte Buttons werden deutlich blasser (auch farbige Symbole darin),
         damit sie nicht mit aktiven verwechselt werden.
     -->

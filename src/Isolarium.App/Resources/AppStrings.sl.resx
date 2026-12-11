@@ -939,7 +939,7 @@ Trenutno stanje navideznega računalnika se ohrani, vendar se na to kontrolno to
     <value>Hyper-V v njem ustvari podmapo z imenom navideznega računalnika.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Bo ustvarjen kot: {path}</value>
+    <value>Bo ustvarjen kot:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Popravite označene vnose.</value>
@@ -1631,13 +1631,13 @@ Nato tukaj izberite „Preveri znova“.</value>
     <value>{adapter} – ni povezana</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfiguracija: {folder}</value>
+    <value>Konfiguracija:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Diski: {folder}</value>
+    <value>Diski:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Navidezni računalnik uporablja datoteke neposredno v „{folder}“.</value>
+    <value>Navidezni računalnik uporablja datoteke neposredno v:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>V „{folder}“ ni bil najden noben izvoženi navidezni računalnik (mapa „Virtual Machines“ z datoteko .vmcx).</value>

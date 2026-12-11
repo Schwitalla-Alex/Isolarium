@@ -939,7 +939,7 @@ Aktuální stav virtuálního počítače zůstane zachován, ale do tohoto kont
     <value>Hyper-V v ní vytvoří podsložku pojmenovanou podle virtuálního počítače.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Bude vytvořen jako: {path}</value>
+    <value>Bude vytvořen jako:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Opravte označené položky.</value>
@@ -1631,13 +1631,13 @@ Potom zde zvolte „Zkontrolovat znovu“.</value>
     <value>{adapter} – nepřipojen</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfigurace: {folder}</value>
+    <value>Konfigurace:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Disky: {folder}</value>
+    <value>Disky:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Virtuální počítač používá soubory přímo ve složce „{folder}“.</value>
+    <value>Virtuální počítač používá soubory přímo ve složce:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Ve složce „{folder}“ nebyl nalezen žádný exportovaný virtuální počítač (složka „Virtual Machines“ se souborem .vmcx).</value>

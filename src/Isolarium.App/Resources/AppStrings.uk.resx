@@ -939,7 +939,7 @@
     <value>Hyper-V створить у цьому розташуванні вкладену папку з іменем VM.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Буде створено як: {path}</value>
+    <value>Буде створено як:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Виправте позначені поля.</value>
@@ -1631,13 +1631,13 @@
     <value>{adapter} – не підключено</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Конфігурація: {folder}</value>
+    <value>Конфігурація:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Диски: {folder}</value>
+    <value>Диски:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>VM використовує файли безпосередньо в «{folder}».</value>
+    <value>VM використовує файли безпосередньо в:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>У «{folder}» не знайдено експортованої VM (папка «Virtual Machines» з файлом .vmcx).</value>

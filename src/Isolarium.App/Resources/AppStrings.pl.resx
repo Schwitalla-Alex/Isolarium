@@ -939,7 +939,7 @@ Bieżący stan maszyny wirtualnej zostanie zachowany, ale nie będzie można ju�
     <value>Hyper-V utworzy w nim podfolder o nazwie maszyny wirtualnej.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Zostanie utworzony jako: {path}</value>
+    <value>Zostanie utworzony jako:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Popraw zaznaczone pola.</value>
@@ -1631,13 +1631,13 @@ Następnie wybierz tutaj „Sprawdź ponownie”.</value>
     <value>{adapter} – niepołączona</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfiguracja: {folder}</value>
+    <value>Konfiguracja:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Dyski: {folder}</value>
+    <value>Dyski:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Maszyna wirtualna używa plików bezpośrednio w „{folder}”.</value>
+    <value>Maszyna wirtualna używa plików bezpośrednio w:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>W „{folder}” nie znaleziono wyeksportowanej maszyny wirtualnej (folder „Virtual Machines” z plikiem .vmcx).</value>

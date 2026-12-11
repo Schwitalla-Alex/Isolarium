@@ -939,7 +939,7 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>Hyper-V luo siihen virtuaalikoneen mukaan nimetyn alikansion.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Luodaan nimellä: {path}</value>
+    <value>Luodaan nimellä:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Korjaa merkityt kohdat.</value>
@@ -1631,13 +1631,13 @@ Valitse sen jälkeen tässä ”Tarkista uudelleen”.</value>
     <value>{adapter} – ei yhdistetty</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Kokoonpano: {folder}</value>
+    <value>Kokoonpano:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Levyt: {folder}</value>
+    <value>Levyt:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>Virtuaalikone käyttää tiedostoja suoraan kansiossa ”{folder}”.</value>
+    <value>Virtuaalikone käyttää tiedostoja suoraan kansiossa:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Kansiosta ”{folder}” ei löytynyt vietyä virtuaalikonetta (kansio ”Virtual Machines”, jossa on .vmcx-tiedosto).</value>

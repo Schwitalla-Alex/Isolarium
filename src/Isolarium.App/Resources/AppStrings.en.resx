@@ -939,7 +939,7 @@ The current state of the VM is kept, but you can no longer return to this checkp
     <value>Hyper-V creates a subfolder named after the VM in it.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Will be created as: {path}</value>
+    <value>Will be created as:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Please correct the marked entries.</value>
@@ -1631,13 +1631,13 @@ Afterwards choose “Check again” here.</value>
     <value>{adapter} – not connected</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Configuration: {folder}</value>
+    <value>Configuration:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Disks: {folder}</value>
+    <value>Disks:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>The VM uses the files directly in “{folder}”.</value>
+    <value>The VM uses the files directly in:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>No exported VM was found in “{folder}” (“Virtual Machines” folder with a .vmcx file).</value>

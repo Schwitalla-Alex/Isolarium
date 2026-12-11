@@ -751,9 +751,15 @@ Weitere Stellen:
 - .NET formatiert „ar“ mit lateinischen Ziffern und den Trennern ٬ ٫ („1٫0 TB“); diese zählen in
   `BidiText.IsRightToLeftChar` als schwach, damit Größen LTR bleiben. Nur ar-SA rechnet mit dem Hijri-Kalender
   (UmAlQura); die Oberfläche nutzt das neutrale „ar“, also gregorianisch.
-- Bekannte Grenze: Ein Pfad, der selbst arabische Abschnitte enthält („C:\…\جهاز ظاهري جديد.vhdx“ als Vorschau in
-  „Neue VM“), erscheint in umgekehrter Abschnittsreihenfolge (von rechts gelesen logisch richtig). Ohne echte
-  LTR-Einbettung lässt sich das in WPF-Textblöcken nicht ändern; Eingabefelder für Pfade sind LTR und zeigen ihn richtig.
+- **Pfade immer links nach rechts:** Ein Pfad mit arabischen Abschnitten („C:\…\جهاز ظاهري جديد.vhdx“) erschien mit
+  Marken in umgekehrter Abschnittsreihenfolge – Marken können keine LTR-Einbettung erzeugen. Reine Pfadanzeigen sind
+  deshalb eigene Textblöcke mit dem Stil `PathText` (`FlowDirection="LeftToRight"`, links = Zeilenanfang, bricht auch im
+  Pfad um), wie die Eingabefelder. Beschriftung und Pfad stehen getrennt: Die Texte „Wird angelegt als:“,
+  „Konfiguration:“, „Festplatten:“ und „Die VM nutzt die Dateien direkt in:“ haben keinen Platzhalter mehr, die Ansicht
+  setzt den Pfad daneben (`PathLine` für mehrere Zeilen, im Import). Ebenso der Pfad einer Sandbox-Freigabe. Pfade
+  mitten in einem Satz (Meldungen) bleiben isoliert; dort kann ein arabischer Abschnitt weiter umgekehrt stehen.
+  Geprüft per Pixelvergleich: Ein LTR-Textblock im RTL-Fenster zeichnet den Pfad spaltengleich mit einer LTR-Referenz
+  (bis auf Kantenglättung); die Bilderkennung liest die Zeile dagegen in logischer Reihenfolge und taugt dafür nicht.
 - Oberflächenprüfung (UI Automation + PrintWindow, mit `--screenshot`): Übersicht, Details, Checkpoints, Menüs, neue VM,
   Checkpoint, Sandbox-Profil mit Laufwerksauswahl, Systemabbild, „Über“. Befunde (Ziffern, Klammern, Laufwerks-
   buchstaben, Größen, abgeschnittene Spaltenüberschrift in der Laufwerksauswahl, Pfeil ▸) sind behoben. Übernahme und

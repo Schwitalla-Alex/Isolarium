@@ -179,9 +179,10 @@ public sealed partial class NewVmViewModel : ObservableObject
         ? Loc.Format(AppStrings.NewVm_LocationHintDefault, ("folder", _host.VirtualHardDiskPath))
         : AppStrings.NewVm_LocationHintCustom;
 
-    /// <summary>Vorschau, wo die neue VHDX angelegt wird.</summary>
+    /// <summary>Vorschau, wo die neue VHDX angelegt wird (nur der Pfad; die Beschriftung steht in der Ansicht, damit der Pfad
+    /// links nach rechts laufen kann).</summary>
     public string NewDiskPathPreview =>
-        string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Path) ? "" : Loc.Format(AppStrings.NewVm_DiskPreview, ("path", BuildRequest(out _).GetNewDiskPath()));
+        string.IsNullOrWhiteSpace(Name) || string.IsNullOrWhiteSpace(Path) ? "" : BuildRequest(out _).GetNewDiskPath();
 
     [ObservableProperty]
     [NotifyCanExecuteChangedFor(nameof(CreateCommand), nameof(CancelCommand))]

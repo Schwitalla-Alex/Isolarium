@@ -939,7 +939,7 @@ A virtuális gép jelenlegi állapota megmarad, de erre az ellenőrzőpontra tö
     <value>A Hyper-V ebben létrehoz egy, a virtuális gépről elnevezett almappát.</value>
   </data>
   <data name="NewVm_DiskPreview" xml:space="preserve">
-    <value>Létrejön: {path}</value>
+    <value>Létrejön:</value>
   </data>
   <data name="NewVm_CorrectInputs" xml:space="preserve">
     <value>Javítsa ki a megjelölt bejegyzéseket.</value>
@@ -1631,13 +1631,13 @@ Ezután válassza itt az „Újraellenőrzés” gombot.</value>
     <value>{adapter} – nincs csatlakoztatva</value>
   </data>
   <data name="Import_Target_Config" xml:space="preserve">
-    <value>Konfiguráció: {folder}</value>
+    <value>Konfiguráció:</value>
   </data>
   <data name="Import_Target_Disks" xml:space="preserve">
-    <value>Lemezek: {folder}</value>
+    <value>Lemezek:</value>
   </data>
   <data name="Import_Target_Register" xml:space="preserve">
-    <value>A virtuális gép közvetlenül az itt lévő fájlokat használja: „{folder}”.</value>
+    <value>A virtuális gép közvetlenül az itt lévő fájlokat használja:</value>
   </data>
   <data name="Import_NoExport" xml:space="preserve">
     <value>Nem található exportált virtuális gép („Virtual Machines” mappa .vmcx fájllal) ebben a mappában: „{folder}”.</value>
