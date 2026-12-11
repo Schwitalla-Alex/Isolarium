@@ -1,5 +1,8 @@
 # Isolarium
 
+[![Build](https://github.com/Schwitalla-Alex/Isolarium/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Schwitalla-Alex/Isolarium/actions/workflows/ci.yml)
+[![Latest release](https://img.shields.io/github/v/release/Schwitalla-Alex/Isolarium)](https://github.com/Schwitalla-Alex/Isolarium/releases/latest)
+
 A Windows desktop app (WPF, .NET 10) that makes Hyper-V and Windows Sandbox easier to set up
 and use on your own PC: create and manage virtual machines, checkpoints and sandbox profiles,
 import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX system image.
@@ -8,9 +11,50 @@ import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX syst
 > European languages, Arabic, Chinese (Simplified) and Japanese are available as well (machine-translated) – see [Languages](#-languages).
 > Code comments and the design notes in `docs/` are German.
 
-<!-- Screenshots: add images under docs/images/ and reference them here, e.g.
-![Overview](docs/images/overview.png)
-Start the app with --screenshot so that computer and user name show neutral placeholders. -->
+![Isolarium overview with a VM, a sandbox profile and a system image](docs/images/overview-en.png)
+
+<details>
+<summary>More screenshots (dialogs in the German interface)</summary>
+
+| | |
+|---|---|
+| ![Menu “+ New”](docs/images/new-menu.png) | ![Dialog “New virtual machine”](docs/images/new-vm.png) |
+| Menu “+ New” | New virtual machine |
+| ![Sandbox profile](docs/images/sandbox-profile.png) | ![Support Isolarium](docs/images/support.png) |
+| Windows Sandbox profile | Support Isolarium |
+| ![Overview in German](docs/images/overview-de.png) | ![Overview in Arabic](docs/images/overview-ar.png) |
+| Overview in German (original) | Overview in Arabic (right to left) |
+
+</details>
+
+<!-- Screenshots: always start the app with --screenshot and use only TEST entries (see docs/Entscheidungen.md). -->
+
+## Download & installation
+
+1. **Requirements**
+   - Windows 11 **Pro, Enterprise or Education** (64-bit, x64). Hyper-V and Windows Sandbox are not
+     available in Windows 11 Home.
+   - **Hyper-V** enabled for virtual machines and/or **Windows Sandbox** enabled for sandboxes
+     (*Settings › System › Optional features › More Windows features*, or `scripts\Test-HyperV.ps1`).
+   - Administrator rights or membership in "Hyper-V Administrators" (see [Requirements](#requirements)).
+   - **No .NET installation needed** – the download contains the .NET 10 runtime.
+2. **Download** `Isolarium-<version>-win-x64.zip` from the
+   [latest release](https://github.com/Schwitalla-Alex/Isolarium/releases/latest).
+3. **Check the checksum** (optional, recommended). The release page and the file
+   `Isolarium-<version>-win-x64.zip.sha256` show the SHA-256 value; compare it in PowerShell:
+
+   ```powershell
+   Get-FileHash .\Isolarium-0.1.0-win-x64.zip -Algorithm SHA256
+   ```
+
+4. **Extract** the ZIP to a folder of your choice (e.g. `C:\Tools\Isolarium`) – right-click ›
+   *Extract All…*. Do not start the app from inside the ZIP.
+5. **Start** `Isolarium.exe`. There is no installer; to remove Isolarium delete the folder (and
+   `%LOCALAPPDATA%\Isolarium`, see [Data folder](#data-folder)).
+
+> **SmartScreen:** `Isolarium.exe` is not code-signed. On the first start Windows SmartScreen may
+> show “Windows protected your PC”. Click **More info** › **Run anyway** – only if the checksum
+> matches the one on the release page.
 
 ## Features
 
@@ -91,7 +135,7 @@ systems use English.
 ## Requirements
 
 - Windows 11 with Hyper-V enabled (including the Hyper-V management tools)
-- [.NET 10 SDK](https://dotnet.microsoft.com/download) to build (`global.json` pins SDK 10)
+- To build from source: [.NET 10 SDK](https://dotnet.microsoft.com/download) (`global.json` pins SDK 10)
 - For sandboxes: Windows Sandbox, preferably the new version with the `wsb.exe` command line.
   Without `wsb.exe` the app starts the sandbox through a temporary `.wsb` file; it can then
   only be closed from the sandbox window.
@@ -115,6 +159,16 @@ dotnet run --project src\Isolarium.App
 
 In Visual Studio open `Isolarium.slnx`, set `Isolarium.App` as startup project and press F5.
 The executable is `src\Isolarium.App\bin\Debug\net10.0-windows\Isolarium.exe`.
+
+The release package (self-contained, win-x64, ZIP with SHA-256 checksum in `artifacts\`) is
+built by the same script the release workflow uses:
+
+```powershell
+.\scripts\Publish-Release.ps1
+```
+
+Pushing a tag `v<version>` (matching `Directory.Build.props` and a section in `CHANGELOG.md`)
+starts the [release workflow](.github/workflows/release.yml).
 
 ### Screenshot mode
 
