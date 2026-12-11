@@ -6,6 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <SatelliteResourceLanguages>de;en</SatelliteResourceLanguages>
+    <!--
+      Nur Windows x64. Mit fester Runtime-Kennung liegen die Windows-Dateien des PowerShell SDK direkt neben der Exe
+      (= $PSHOME) statt unter runtimes\win\…; sonst finden Module wie Microsoft.PowerShell.Diagnostics (Get-WinEvent)
+      ihre DLL nicht. Ausgabeordner ohne „win-x64“, damit die gewohnten Pfade bleiben.
+    -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
   </PropertyGroup>
 
   <!--

@@ -6,7 +6,21 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.10" />
+    <PackageReference Include="Microsoft.PowerShell.SDK" Version="7.6.10" GeneratePathProperty="true" />
+  </ItemGroup>
+
+  <!--
+    Eingebaute Module von PowerShell (Microsoft.PowerShell.Utility, …Management, …Diagnostics usw.): Das Paket legt sie
+    unter runtimes\win\lib\net10.0\Modules ab, PowerShell sucht sie aber nur unter $PSHOME\Modules ($PSHOME = Ordner der
+    Exe). Ohne diese Kopie fehlen z. B. Select-Object, Sort-Object, ConvertTo-Json und Get-WinEvent. Die Einträge gehen
+    über die Projektverweise auch in die Ausgabe der App, der Tests und in den Publish-Ordner.
+  -->
+  <ItemGroup Condition="'$(PkgMicrosoft_PowerShell_SDK)' != ''">
+    <None Include="$(PkgMicrosoft_PowerShell_SDK)\contentFiles\any\any\runtimes\win\lib\net10.0\Modules\**\*"
+          Link="Modules\%(RecursiveDir)%(Filename)%(Extension)"
+          CopyToOutputDirectory="PreserveNewest"
+          CopyToPublishDirectory="PreserveNewest"
+          Visible="false" />
   </ItemGroup>
 
   <ItemGroup>
