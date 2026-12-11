@@ -780,8 +780,43 @@ Weitere Stellen:
 - Oberflächenprüfung (UI Automation + PrintWindow, mit `--screenshot`): Übersicht, Details, Checkpoints, Menüs, neue VM,
   Checkpoint, Sandbox-Profil mit Laufwerksauswahl, Systemabbild, „Über“. Befunde (Ziffern, Klammern, Laufwerks-
   buchstaben, Größen, abgeschnittene Spaltenüberschrift in der Laufwerksauswahl, Pfeil ▸) sind behoben. Übernahme und
-  Import beginnen mit dem Dateidialog von Windows und wurden nicht weiter geöffnet.
+  Import zunächst nur bis zum Dateidialog; inzwischen über den Testzugang (`TestFilePickerService`) ganz geprüft.
 - Prüf-Stolperfallen: PrintWindow liefert RTL-Fenster gespiegelt (Bild zurückspiegeln, wenn `WS_EX_LAYOUTRTL` gesetzt
   ist). Beim Lesen von Bildern arabischer Zeilen gibt die Bilderkennung den Text in logischer Reihenfolge wieder – die
   Lage lateinischer Teile lässt sich so nicht sicher beurteilen; objektiv prüft ein Pixelvergleich mit einer
   LTR-Referenz oder der Text per UI Automation (Marken sichtbar). Keine Bildschirmaufnahmen (erfassen fremde Fenster).
+
+## Welle 4: Chinesisch (vereinfacht) und Japanisch
+
+- `zh` (neutral = vereinfachtes Chinesisch, angezeigt „中文（简体）“, wie StudyScope) und `ja`, Glossare
+  `docs/i18n-glossar/zh.md` und `ja.md`, Review-Listen `docs/i18n-review-welle-4-zh.csv` und `…-ja.csv` (nur lokal).
+  Erstellt wie Welle 2/3 (JSON → Kopie der englischen resx), `ResourceTests.CompleteLanguages` enthält beide; Mehrzahl
+  nur `other`. Traditionelle Systeme (zh-TW/HK/MO/Hant) bekommen Englisch (`UiLanguage.IsTraditionalChinese`), von Hand
+  ist 中文（简体） wählbar.
+- **Schreibregeln:** zh mit „你“, vollbreiten Satzzeichen （：，。；“…”）, ja mit です/ます, 「…」 und halbbreiten
+  ? ! : ( ). Zwischen CJK und Latein/Ziffern/Platzhaltern steht ein Leerzeichen (beide Sprachen, wie Windows), keines vor
+  „…“. Tastenkürzel wie in Windows hinter dem Text: „新建(_C)…“, „新規作成(_C)…“ – Buchstabe aus dem Englischen
+  (WPF zeigt „(C)“ und unterstreicht bei Alt). Begriffe wie der Hyper-V-Manager der jeweiligen Sprache (zh 检查点/关闭,
+  ja チェックポイント/停止). „关闭“ steht wie dort für den Zustand „Aus“ und den Befehl „Ausschalten“.
+- **Sprachkennung = Schriftwahl:** WPF wählt die Ersatzschrift für CJK-Zeichen nach `Language` (xml:lang), Segoe UI hat
+  keine. Gemessen über die Glyphen-Schriften eines GlyphRun: `zh`, `zh-CN`, `zh-Hans` → alles Microsoft YaHei UI; `ja` →
+  Yu Gothic UI; ohne bzw. mit deutscher Kennung eine Mischung aus Yu Gothic UI und Microsoft JhengHei (traditionelle
+  Formen) – sichtbar falsche Zeichenformen. Deshalb `UiLanguage.LanguageTag` (neutrales „zh“ → „zh-Hans“, wie das HTML
+  in StudyScope; sonst `IetfLanguageTag`) an Fenstern **und** über `App.OnPopupLoaded` an ContextMenu, ToolTip und
+  Popup (eigene Fenster, erben die Sprache nicht). RTL-Oberflächen behalten `XmlLanguage.Empty` (siehe Welle 3).
+- Vollbreite Satzzeichen (：，。（）「」) kommen aus YaHei/Yu Gothic mit voller Breite (Segoe UI hat sie nicht); der
+  Freiraum hinter „显示：“ steckt im Zeichen. U+2011 (geschützter Bindestrich) fehlt in YaHei UI – nur in RTL-Texten.
+- **Umbruch:** WPF bricht CJK-Text zwischen beliebigen Zeichen um und hält dabei Satzzeichen am Zeilenende; lateinische
+  Wörter bleiben ganz. Lange Hinweise in Dialogen brechen damit sinnvoll. Ausnahme waren Aufzählungen mit „ / “:
+  „银行卡 / Google Pay / Apple Pay“ brach in „Apple | Pay“ – in zh/ja ohne Leerzeichen um die Schrägstriche.
+- Wortstellung: „Lizenz: Licensed under the [Link]“ passt nicht wörtlich; zh „采用 Apache License 2.0“, ja
+  „使用許諾条件 Apache License 2.0“.
+- Oberflächenprüfung (UI Automation + PrintWindow, `--screenshot`) in beiden Sprachen: Übersicht (bei 960 px ohne
+  waagrechten Bildlauf), Menüs mit Kürzeln, neue VM, Sandbox-Profil (mit „Erweitert“), Import und Übernahme über den
+  Testzugang, Systemabbild, „Über“, „Unterstützen“ – keine Kästchen, keine abgeschnittenen Texte. Behoben: Lizenzzeile,
+  „Apple Pay“-Umbruch, zh „账户“ statt „帐户“ (wie Windows 11). „Netzwerkkarte“ im Import ist der Adaptername aus der
+  exportierten VM (Daten, keine Übersetzung).
+- `qemu-img.exe` liest Argumente in der ANSI-Codepage (siehe Welle 3) – betrifft auch Pfade mit chinesischen oder
+  japanischen Zeichen (offen).
+- Prüf-Stolperfalle: PrintWindow-Skripte müssen DPI-bewusst sein (`SetProcessDPIAware`), sonst ist das Bild bei 125 %
+  auf 80 % der Fenstergröße abgeschnitten.

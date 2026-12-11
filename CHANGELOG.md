@@ -9,6 +9,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 ## [Unveröffentlicht]
 
 ### Neu
+- **Chinesisch (vereinfacht) und Japanisch:** maschinell übersetzt mit Glossar, mit den Windows-Schriften Microsoft YaHei UI bzw. Yu Gothic UI (auch in Menüs und Tooltips) und Tastenkürzeln hinter dem Text wie in Windows („新建(C)…“). Systeme mit traditionellem Chinesisch erhalten Englisch.
 - **Sprache der Oberfläche:** Knopf in der Statusleiste mit „Wie System“, Deutsch und Englisch; der Wechsel wirkt sofort, die Einstellung steht in `einstellungen.json`. Alle Bereiche (Übersicht, neue VM, Checkpoints, Sandbox, Übernahme, Systemabbild, Fehlermeldungen) gibt es jetzt auch auf Englisch; Zahlen, Größen, Datum und Uhrzeit folgen der gewählten Sprache, ebenso die Vorschläge für Namen neuer VMs und Checkpoints sowie die Ordnernamen auf dem Desktop der Sandbox („Laufwerk D“ / „Drive D“).
 - **Arabisch** mit Schreibrichtung von rechts nach links: Fenster, Menüs, Tabellen und Dialoge sind gespiegelt, Richtungssymbole zeigen in die passende Richtung. Pfade, Befehle, Dateinamen, Laufwerksbuchstaben, Größen und Zahlen behalten ihre Reihenfolge von links nach rechts und lateinische Ziffern. Ebenfalls maschinell übersetzt mit Glossar.
 - **Vierzehn weitere Sprachen:** Schwedisch, Dänisch, Norwegisch (Bokmål), Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch, Slowenisch, Ukrainisch und Russisch – ebenfalls maschinell übersetzt mit einem Glossar je Sprache.
