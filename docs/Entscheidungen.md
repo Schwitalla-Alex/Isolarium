@@ -437,6 +437,10 @@ gebauten DLLs, parallele Testklassen) reicht das Limit nicht mehr, und ein vorha
   Test einen Pool-Thread bis zu 10 s und bremst andere Tests aus.
 - Fehlschläge mit `--logger "trx;LogFileName=…"` festhalten; die Konsolenausgabe allein nennt
   den Test bei normaler Ausführlichkeit nicht zuverlässig.
+- Erste Läufe auf GitHub (Windows-Runner, Dezember 2026): Der Checkout hat **CRLF** – reguläre Ausdrücke mit `$`
+  im Multiline-Modus brauchen `\r?$`. WPF-Tests, die nach einer Änderung (z. B. `Visibility`) Bindungen oder Loaded
+  prüfen, arbeiten vorher die Warteschlange ab (`Dispatcher.Invoke(…, DispatcherPriority.ContextIdle)`) – auf dem
+  langsameren Runner war der Text sonst gelegentlich noch leer.
 
 ## Mehrsprachigkeit (aus StudyScope übernommen)
 

@@ -186,6 +186,9 @@ public class ScreenshotMaskingTests
         {
             ScreenshotMasking.Attach(window, Screenshot());   // wie beim Loaded des Fensters
             card.Visibility = System.Windows.Visibility.Visible;
+            // Bindung und Loaded laufen über die Warteschlange des Dispatchers – erst abarbeiten, dann prüfen
+            // (auf dem langsameren CI-Rechner war der Text sonst gelegentlich noch leer)
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
             Assert.Equal(@"C:\Users\Benutzer\x.vdi", box.Text);
         }
         finally
