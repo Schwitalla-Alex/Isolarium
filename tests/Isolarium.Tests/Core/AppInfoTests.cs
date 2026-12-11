@@ -32,7 +32,7 @@ public class AppInfoTests
     {
         var changelog = File.ReadAllText(Path.Combine(RepositoryRoot.Path, "CHANGELOG.md"));
         Assert.Contains("## [Unveröffentlicht]", changelog);
-        Assert.Matches(new Regex(@"^## \[" + Regex.Escape(AppInfo.Version) + @"\] – \d{4}-\d{2}-\d{2}$", RegexOptions.Multiline), changelog);
+        Assert.Matches(new Regex(@"^## \[" + Regex.Escape(AppInfo.Version) + @"\] – \d{4}-\d{2}-\d{2}\r?$", RegexOptions.Multiline), changelog);   // \r: CI checkt mit CRLF aus
     }
 
     [Theory]
