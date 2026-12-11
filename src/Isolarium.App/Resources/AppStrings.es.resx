@@ -118,7 +118,7 @@
     <value>Mostrar datos bancarios (SEPA)</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>Tarjeta / Google Pay / Apple Pay</value>
+    <value>Tarjeta / Google Pay / Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>Abre la página del proveedor de pago</value>

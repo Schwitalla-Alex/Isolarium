@@ -126,7 +126,7 @@
     <value>Bankverbindung anzeigen (SEPA)</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>Karte / Google Pay / Apple Pay</value>
+    <value>Karte / Google Pay / Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>Öffnet die Seite des Zahlungsanbieters</value>

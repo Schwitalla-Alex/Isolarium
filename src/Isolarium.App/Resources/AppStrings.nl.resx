@@ -118,7 +118,7 @@
     <value>Bankgegevens tonen (SEPA)</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>Kaart / Google Pay / Apple Pay</value>
+    <value>Kaart / Google Pay / Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>Opent de pagina van de betaalprovider</value>

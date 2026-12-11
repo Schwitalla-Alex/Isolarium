@@ -118,7 +118,7 @@
     <value>Показать банковские реквизиты (SEPA)</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>Карта / Google Pay / Apple Pay</value>
+    <value>Карта / Google Pay / Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>Открывает страницу платежного сервиса</value>

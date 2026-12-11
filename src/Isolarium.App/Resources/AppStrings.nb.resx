@@ -118,7 +118,7 @@
     <value>Vis bankopplysninger (SEPA)</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>Kort / Google Pay / Apple Pay</value>
+    <value>Kort / Google Pay / Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>Åpner siden til betalingsleverandøren</value>

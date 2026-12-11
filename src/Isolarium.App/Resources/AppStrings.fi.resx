@@ -118,7 +118,7 @@
     <value>Näytä pankkitiedot (SEPA)</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>Kortti / Google Pay / Apple Pay</value>
+    <value>Kortti / Google Pay / Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>Avaa maksupalvelun sivun</value>
