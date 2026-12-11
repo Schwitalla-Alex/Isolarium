@@ -57,10 +57,10 @@ public static class BidiText
     /// <summary>Enthält Zeichen einer rechts-nach-links-Schrift (Hebräisch, Arabisch und deren Darstellungsformen).</summary>
     public static bool ContainsRightToLeft(string? text) => text != null && text.Any(IsRightToLeftChar);
 
-    /// <summary>Buchstabe einer rechts-nach-links-Schrift (ohne arabisch-indische Ziffern – die sind im Bidi-Algorithmus schwach).</summary>
+    /// <summary>Buchstabe einer rechts-nach-links-Schrift (ohne arabisch-indische Ziffern und die arabischen Dezimal- und Tausendertrenner ٫ ٬ – die sind im Bidi-Algorithmus schwach; „1٫0 TB“ bleibt so eine Einheit von links nach rechts).</summary>
     public static bool IsRightToLeftChar(char c) =>
         c is (>= '\u0590' and <= '\u08FF' or >= '\uFB1D' and <= '\uFDFF' or >= '\uFE70' and <= '\uFEFE')
-            and not (>= '\u0660' and <= '\u0669' or >= '\u06F0' and <= '\u06F9');
+            and not (>= '\u0660' and <= '\u066C' or >= '\u06F0' and <= '\u06F9');
 
     /// <summary>Entfernt die Richtungsmarken (z. B. bevor ein angezeigter Text weiterverwendet wird).</summary>
     public static string RemoveMarks(string? text) =>

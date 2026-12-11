@@ -37,7 +37,7 @@
     <value>الأجهزة الظاهرية والأقراص (*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd)|*.vbox;*.vmx;*.ovf;*.ova;*.vdi;*.vmdk;*.vhd|VirtualBox (*.vbox;*.vdi)|*.vbox;*.vdi|VMware (*.vmx;*.vmdk)|*.vmx;*.vmdk|OVF/OVA (*.ovf;*.ova)|*.ovf;*.ova|كل الملفات (*.*)|*.*</value>
   </data>
   <data name="Analyze_UnsupportedType" xml:space="preserve">
-    <value>الملفات من النوع «{extension}» غير مدعومة. الأنواع المدعومة هي: .vbox، .vmx، .ovf، .ova، .vdi، .vmdk، ‎.vhd.</value>
+    <value>الملفات من النوع «{extension}» غير مدعومة. الأنواع المدعومة هي: ‎.vbox، ‎.vmx، ‎.ovf، ‎.ova، ‎.vdi، ‎.vmdk، ‎.vhd.</value>
   </data>
   <data name="Analyze_ConfigTooLarge" xml:space="preserve">
     <value>الملف «{file}» كبير جدًا بالنسبة لملف تكوين.</value>
@@ -172,7 +172,7 @@
     <value>تتطلب أقراص VDI وVMDK أداة qemu-img (جزء من QEMU، برنامج حر بموجب GPL-2). الأداة غير مثبتة.</value>
   </data>
   <data name="Check_Tool_Missing_Action" xml:space="preserve">
-    <value>يمكن تثبيتها عبر «تثبيت QEMU (winget)»، أو فتح صفحة التنزيل، أو تحديد مسار qemu-img.exe.</value>
+    <value>يمكن تثبيتها عبر «تثبيت QEMU (winget)‎»، أو فتح صفحة التنزيل، أو تحديد مسار qemu-img.exe.</value>
   </data>
   <data name="Check_Snapshots_None" xml:space="preserve">
     <value>لم يتم العثور على لقطات أو أقراص تفريق.</value>

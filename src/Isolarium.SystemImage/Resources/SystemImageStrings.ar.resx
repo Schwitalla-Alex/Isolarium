@@ -28,7 +28,7 @@
     <value>قسم نظام EFI – يجب تحديده، وإلا فلن يبدأ تشغيل الجهاز الظاهري.</value>
   </data>
   <data name="Volume_Reason_Recovery" xml:space="preserve">
-    <value>استرداد Windows (WinRE) – يجب تحديده.</value>
+    <value>استرداد Windows (WinRE)‎ – يجب تحديده.</value>
   </data>
   <data name="Volume_Reason_OtherOnSystemDisk" xml:space="preserve">
     <value>قسم آخر (مثل قسم الاسترداد الخاص بالشركة المصنعة) – غير مطلوب للجهاز الظاهري، يجب عدم تحديده.</value>
@@ -37,10 +37,10 @@
     <value>توفر أداة Disk2vhd</value>
   </data>
   <data name="Check_Disk2Vhd_Missing" xml:space="preserve">
-    <value>تعذّر العثور على أداة Disk2vhd (Sysinternals).</value>
+    <value>تعذّر العثور على أداة Disk2vhd (Sysinternals)‎.</value>
   </data>
   <data name="Check_Disk2Vhd_MissingAction" xml:space="preserve">
-    <value>يرجى تثبيت Sysinternals Suite عبر «تثبيت Disk2vhd (winget)»، أو تنزيل Disk2vhd عبر «فتح صفحة التنزيل» ثم تحديده عبر «اختيار مسار Disk2vhd …».</value>
+    <value>يرجى تثبيت Sysinternals Suite عبر «تثبيت Disk2vhd (winget)‎»، أو تنزيل Disk2vhd عبر «فتح صفحة التنزيل» ثم تحديده عبر «اختيار مسار Disk2vhd …».</value>
   </data>
   <data name="Check_Signature_Title" xml:space="preserve">
     <value>توقيع Disk2vhd</value>

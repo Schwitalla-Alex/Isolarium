@@ -125,6 +125,8 @@ public static class RtlLatinRuns
     {
         var result = new StringBuilder(text.Length + 4);
         var i = 0;
+        var previousLatin = false;
+        var openLatinParen = false;
         while (i < text.Length)
         {
             if (char.IsWhiteSpace(text[i]))
@@ -137,15 +139,40 @@ public static class RtlLatinRuns
                 // Auszeichnung wie <b> … </b> gehört nicht zum Ausdruck
                 result.Append(text, i, tag);
                 i += tag;
+                previousLatin = openLatinParen = false;
                 continue;
             }
             var start = i;
             while (i < text.Length && !char.IsWhiteSpace(text[i]) && TagLength(text, i) == 0)
                 i++;
-            result.Append(MarkToken(text[start..i]));
+            var token = text[start..i];
+            var marked = MarkToken(token);
+            var latin = IsLatinToken(token);
+            if (latin)
+            {
+                // „Disk2vhd (winget)“: Die öffnende Klammer steht zwischen lateinischen Zeichen und läuft links nach rechts,
+                // die schließende am Ende aber rechts nach links (WPF kennt die Klammerpaare von Unicode nicht) – eine LRM
+                // hinter „)“ hält sie beim lateinischen Ausdruck.
+                var open = token.IndexOf('(');
+                if (open >= 0 && (open > 0 && char.IsLetterOrDigit(token[open - 1]) || open == token.TakeWhile(c => c == Lrm).Count() && previousLatin))
+                    openLatinParen = true;
+                var close = marked.LastIndexOf(')');
+                if (openLatinParen && close > marked.IndexOf('('))
+                {
+                    if (close + 1 >= marked.Length || marked[close + 1] != Lrm)
+                        marked = marked.Insert(close + 1, Lrm.ToString());
+                    openLatinParen = false;
+                }
+            }
+            else
+                openLatinParen = false;
+            previousLatin = latin;
+            result.Append(marked);
         }
         return result.ToString();
     }
+
+    private static bool IsLatinToken(string token) => token.Any(IsAsciiLetter) && !token.Any(IsRightToLeftLetter);
 
     private static string MarkToken(string token)
     {
@@ -184,6 +211,7 @@ public static class RtlLatinRuns
 
     private static bool IsAsciiLetter(char c) => c is >= 'A' and <= 'Z' or >= 'a' and <= 'z';
 
+    // Nur Buchstaben: Satzzeichen wie „،“ oder „؛“ am Ausdruck machen ihn nicht arabisch.
     private static bool IsRightToLeftLetter(char c) =>
-        c is >= '\u0590' and <= '\u08FF' or >= '\uFB1D' and <= '\uFDFF' or >= '\uFE70' and <= '\uFEFE';
+        char.IsLetter(c) && c is >= '\u0590' and <= '\u08FF' or >= '\uFB1D' and <= '\uFDFF' or >= '\uFE70' and <= '\uFEFE';
 }

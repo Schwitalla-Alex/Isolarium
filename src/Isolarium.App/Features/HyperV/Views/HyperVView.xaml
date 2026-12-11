@@ -43,13 +43,13 @@
                     <TextBlock Grid.Row="1" Text="{x:Static res:AppStrings.Overview_Detail_Generation}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding Generation}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="2" Text="{x:Static res:AppStrings.Overview_Detail_Processors}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ProcessorText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding ProcessorText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_Memory}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MemoryConfigurationText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MemoryConfigurationText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Assigned}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MemoryAssignedText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding MemoryAssignedText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="5" Text="{x:Static res:AppStrings.Overview_Detail_Uptime}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding UptimeText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding UptimeText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="6" Text="{x:Static res:AppStrings.Overview_Detail_Configuration}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="6" Grid.Column="1" Text="{Binding ConfigurationText}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="7" Text="{x:Static res:AppStrings.Overview_Detail_Location}" Style="{StaticResource LabelText}" />
@@ -90,7 +90,7 @@
                     <TextBlock Grid.Row="2" Text="{x:Static res:AppStrings.Overview_Detail_Internet}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding NetworkingText}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_Memory}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MemoryText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding MemoryText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Devices}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding DevicesText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
                     <TextBlock Grid.Row="5" Text="{x:Static res:AppStrings.Overview_Detail_LogonCommand}" Style="{StaticResource LabelText}" />
@@ -118,9 +118,9 @@
                     <TextBlock Grid.Row="0" Text="{x:Static res:AppStrings.Overview_Detail_Status}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StatusText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
                     <TextBlock Grid.Row="1" Text="{x:Static res:AppStrings.Overview_Detail_Size}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SizeText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SizeText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="2" Text="{x:Static res:AppStrings.Overview_Detail_AddedAt}" Style="{StaticResource LabelText}" />
-                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding AddedAtText}" Style="{StaticResource ValueText}" />
+                    <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding AddedAtText, Converter={StaticResource Isolate}}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_UsedBy}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding UsedByText}" Style="{StaticResource ValueText}" TextWrapping="Wrap" />
                     <TextBlock Grid.Row="4" Text="{x:Static res:AppStrings.Overview_Detail_Path}" Style="{StaticResource LabelText}" />
@@ -406,9 +406,9 @@
                             </DataGridTemplateColumn>
                             <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Generation}" Binding="{Binding GenerationColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
                             <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Cpus}" Binding="{Binding ProcessorColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Memory}" Binding="{Binding MemoryColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_CpuLoad}" Binding="{Binding CpuUsageColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
-                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Uptime}" Binding="{Binding UptimeColumn}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Memory}" Binding="{Binding MemoryColumn, Converter={StaticResource Isolate}}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_CpuLoad}" Binding="{Binding CpuUsageColumn, Converter={StaticResource Isolate}}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
+                            <DataGridTextColumn Header="{x:Static res:AppStrings.Overview_Column_Uptime}" Binding="{Binding UptimeColumn, Converter={StaticResource Isolate}}" Width="Auto" ElementStyle="{StaticResource GridCellText}" />
                             <!-- Zeilen-Buttons: nur bei Abbildern mit fehlender Datei -->
                             <DataGridTemplateColumn Header="" Width="72" CanUserSort="False" CanUserResize="False">
                                 <DataGridTemplateColumn.CellTemplate>

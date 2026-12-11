@@ -42,6 +42,8 @@ public partial class App : Application
         // Sprache vor allen Texten festlegen; jedes Fenster bekommt Schreibrichtung und Sprache der Oberfläche.
         var language = UiLanguageService.CreateForApp();
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
+        foreach (var type in new[] { typeof(System.Windows.Controls.ContextMenu), typeof(System.Windows.Controls.ToolTip), typeof(System.Windows.Controls.Primitives.Popup) })
+            EventManager.RegisterClassHandler(type, FrameworkElement.LoadedEvent, new RoutedEventHandler(UseEuropeanDigits));
 
         // --screenshot: Platzhalter statt Rechner- und Benutzername. Der Schalter geht nicht an den
         // .NET-Host weiter, der ihn sonst als Konfigurationsschlüssel auslegen würde.
@@ -77,7 +79,24 @@ public partial class App : Application
             return;
         var culture = System.Globalization.CultureInfo.CurrentUICulture;
         window.FlowDirection = culture.TextInfo.IsRightToLeft ? FlowDirection.RightToLeft : FlowDirection.LeftToRight;
-        window.Language = System.Windows.Markup.XmlLanguage.GetLanguage(culture.IetfLanguageTag);
+        // Bei rechts-nach-links ohne Sprachkennung: Unter Language="ar" behandelt WPF lateinische Ziffern immer wie arabische
+        // Zahlen – „TEST VM (2)“ erschien trotz Richtungsmarken als „(2) TEST VM“, „512 MB“ als „MB 512“. Ohne Kennung gilt
+        // der Bidi-Algorithmus nach Unicode, auf den BidiText und die LRM-Marken der Übersetzungen ausgelegt sind.
+        window.Language = culture.TextInfo.IsRightToLeft
+            ? System.Windows.Markup.XmlLanguage.Empty
+            : System.Windows.Markup.XmlLanguage.GetLanguage(culture.IetfLanguageTag);
+        UseEuropeanDigits(window, e);
+    }
+
+    /// <summary>
+    /// Ziffern immer lateinisch, wie .NET sie formatiert (auch „ar“: 1٬234٫5, 9:40). WPF ersetzt sie in rechts-nach-links-
+    /// Fenstern sonst je nach Umgebung durch arabisch-indische Ziffern – „٩:٤٠“ stand neben „PC01“. Gesetzt an jedem
+    /// Fenster und an Menüs, Tooltips und Popups, die eigene Bäume haben (eine Vorgabe über die Metadaten lässt WPF nicht zu).
+    /// </summary>
+    private static void UseEuropeanDigits(object sender, RoutedEventArgs e)
+    {
+        if (sender is DependencyObject element)
+            System.Windows.Media.NumberSubstitution.SetSubstitution(element, System.Windows.Media.NumberSubstitutionMethod.European);
     }
 
     /// <summary>

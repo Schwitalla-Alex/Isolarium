@@ -1,6 +1,7 @@
 using System.IO;
 using System.Text;
 using Isolarium.App.Resources;
+using Isolarium.Core.Localization;
 
 namespace Isolarium.App.Services;
 
@@ -74,8 +75,10 @@ public sealed class ErrorLog(string folder, Func<DateTime>? now = null)
     public static string UserMessage(Exception exception, string? logFile, bool mustExit)
     {
         // Absätze getrennt durch eine Leerzeile; jeder Absatz ist ein eigener, vollständiger Text.
-        var paragraphs = new List<string> { AppStrings.Error_Unexpected, exception.GetBaseException().Message };
-        paragraphs.Add(logFile is null ? AppStrings.Error_NotLogged : AppStrings.Error_LogFile + "\n" + logFile);
+        // Meldung und Pfad als eigene Einheit (Richtungsmarken): Im rechts-nach-links-Meldungsfenster zerfiele der Pfad sonst
+        // an „\“ und „-“, und Anführungszeichen der englischen Meldung sprängen an das andere Ende.
+        var paragraphs = new List<string> { AppStrings.Error_Unexpected, BidiText.Isolate(exception.GetBaseException().Message) };
+        paragraphs.Add(logFile is null ? AppStrings.Error_NotLogged : AppStrings.Error_LogFile + "\n" + BidiText.Isolate(logFile));
         if (mustExit)
             paragraphs.Add(AppStrings.Error_MustExit);
         return string.Join("\n\n", paragraphs);

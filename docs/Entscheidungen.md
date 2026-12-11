@@ -465,7 +465,7 @@ Aufbau wie in StudyScope, damit beide Programme gleich gepflegt werden:
   (Auswahl, laufende Abläufe) bleibt, Texte aus XAML werden neu gelesen; Texte, die ein ViewModel
   selbst bildet, brauchen `RefreshTexts`.
 - Jedes Fenster bekommt beim Laden `FlowDirection` und `Language` der Oberfläche (Klassen-Handler in
-  `App`), vorbereitet für Rechts-nach-links.
+  `App`); bei Rechts-nach-links ist `Language` leer (siehe „Welle 3“).
 - `CurrentCulture` folgt der Oberflächensprache. Die Konsolen-Codepage von `wsb.exe` deshalb über
   `GetOEMCP()` statt `CurrentCulture.TextInfo.OEMCodePage` (bei Englisch käme sonst 437 statt 850).
 - Die Sprachwahl sitzt in der Statusleiste, weil das Menü „Hilfe“ genau drei Einträge hat.
@@ -708,3 +708,49 @@ Weitere Stellen:
   Keine abgeschnittenen Texte, keine deutschen oder englischen Reste; Aktionsleiste bei 1280 und 960 px einzeilig (auch
   ru). Das Prüfskript hielt ungarische Texte wegen ö/ü zunächst für deutsch – für Sprachen mit eigenen Umlauten prüft es
   jetzt nur deutsche Wörter.
+
+## Welle 3: Arabisch (rechts nach links)
+
+- `ar` mit Glossar `docs/i18n-glossar/ar.md` (Hocharabisch, höflich-neutral, Ziffern lateinisch, „،“ und „؛“, «…»,
+  Mehrzahl mit allen sechs CLDR-Kategorien) und Review-Liste `docs/i18n-review-welle-3-ar.csv` (nur lokal). Erstellt wie
+  Welle 2 (JSON → Kopie der englischen resx). `ResourceTests.CompleteLanguages` enthält `ar`.
+- Spiegelung: Fenster, Kontextmenüs, ToolTips und Popups bekommen `FlowDirection` der Oberfläche (Klassen-Handler in
+  `App`). Felder mit Pfaden, Befehlen und Adressen sind ausdrücklich `FlowDirection="LeftToRight"`. Richtungssymbole
+  (Zurück/Weiter, Untermenüpfeil) über den Stil `IconTextDirectional`, der bei RTL spiegelt; Symbole ohne Richtung
+  bleiben ungespiegelt. „›“ spiegelt Unicode selbst (Bidi_Mirrored), „▸“ nicht – im Arabischen steht „◂“.
+- **WPF kennt die Unicode-Isolate (U+2066–2069) nicht** und wertet auch Einbettungen (LRE/PDF) nicht aus; nur LRM/RLM
+  wirken. `BidiText.Isolate` bildet ein Isolat deshalb mit `RLM LRM … LRM RLM` nach (bei LTR-Oberfläche unverändert).
+  `Loc.Format` isoliert in RTL-Oberflächen jeden einfachen Wert mit lateinischem Anfang (Pfade, Namen, Größen; nicht die
+  Werte von plural/select), `Loc.List` jeden Eintrag. `Loc.FormatName` (Namen, die außerhalb der App weiterleben:
+  VM-, Checkpoint-, Ordnernamen) setzt nie Marken und entfernt sie auch aus Datum/Uhrzeit der Kultur (.NET schreibt für
+  „ar“ U+200F in Datumsangaben). Werte aus Bindungen isoliert der `BidiIsolateConverter` (`{StaticResource Isolate}`) –
+  in Tabellen und Details auch Laufwerksbuchstaben, Größen, Arbeitsspeicher, Auslastung und Laufzeit.
+- In den arabischen Texten selbst steht eine LRM, wo ein lateinischer Ausdruck mit einem neutralen Zeichen beginnt
+  oder endet („‎.wsb“, „C:\‎“, „(winget)‎“ nach einem lateinischen Wort, Komma „،“ direkt dahinter). Die Regeln stehen in
+  `tests/…/Localization/RtlLatinRuns.cs`, `ResourceTests.RightToLeftTexts_MarkLatinRunsThatStartOrEndWithNeutrals`
+  verlangt sie für jede RTL-Sprache, `RtlLatinRunsTests` zeigt sie an Beispielen. Ein Skript setzt die Marken beim
+  Erstellen der resx. Namensvorlagen (`NewVm_DefaultName`, `Checkpoint_DefaultName`, `Desktop_*`) bleiben ohne Marken.
+- Feste lateinische Angaben in XAML (Entwickler, Technik im Dialog „Über“) stehen als `&#x200F;&#x200E;…&#x200E;&#x200F;`.
+- Win32-Meldungsfenster (`MessageBox`) spiegeln nicht von selbst: `RtlMessageBox` setzt `MessageBoxOptions.RtlReading | RightAlign`;
+  die Fehlermeldung isoliert Meldungstext und Logpfad (`ErrorLog.UserMessage`).
+- **Sprache des Fensters bei RTL leer:** Mit `Language="ar"` (xml:lang) behandelt WPF lateinische Ziffern wie arabische
+  Zahlen – auch mit Marken und `NumberSubstitution`-Vorgaben: „TEST VM (2)“ wurde „(2) TEST VM“, „512 MB“ wurde „MB 512“.
+  Mit `XmlLanguage.Empty` gilt der Bidi-Algorithmus wie beschrieben (im Render-Test Zeile für Zeile verglichen). RTL-
+  Fenster bekommen deshalb `XmlLanguage.Empty`; die Schrift (Segoe UI) deckt Arabisch trotzdem ab.
+- WPF ersetzte in RTL-Fenstern Ziffern durch arabisch-indische („٩:٤٠“). `NumberSubstitution.SetSubstitution(…,
+  European)` per Loaded-Handler an Fenstern, ContextMenu, ToolTip und Popup; `OverrideMetadata` auf
+  `FrameworkElement` geht nicht („PropertyMetadata is already registered“, Absturz beim Start).
+- .NET formatiert „ar“ mit lateinischen Ziffern und den Trennern ٬ ٫ („1٫0 TB“); diese zählen in
+  `BidiText.IsRightToLeftChar` als schwach, damit Größen LTR bleiben. Nur ar-SA rechnet mit dem Hijri-Kalender
+  (UmAlQura); die Oberfläche nutzt das neutrale „ar“, also gregorianisch.
+- Bekannte Grenze: Ein Pfad, der selbst arabische Abschnitte enthält („C:\…\جهاز ظاهري جديد.vhdx“ als Vorschau in
+  „Neue VM“), erscheint in umgekehrter Abschnittsreihenfolge (von rechts gelesen logisch richtig). Ohne echte
+  LTR-Einbettung lässt sich das in WPF-Textblöcken nicht ändern; Eingabefelder für Pfade sind LTR und zeigen ihn richtig.
+- Oberflächenprüfung (UI Automation + PrintWindow, mit `--screenshot`): Übersicht, Details, Checkpoints, Menüs, neue VM,
+  Checkpoint, Sandbox-Profil mit Laufwerksauswahl, Systemabbild, „Über“. Befunde (Ziffern, Klammern, Laufwerks-
+  buchstaben, Größen, abgeschnittene Spaltenüberschrift in der Laufwerksauswahl, Pfeil ▸) sind behoben. Übernahme und
+  Import beginnen mit dem Dateidialog von Windows und wurden nicht weiter geöffnet.
+- Prüf-Stolperfallen: PrintWindow liefert RTL-Fenster gespiegelt (Bild zurückspiegeln, wenn `WS_EX_LAYOUTRTL` gesetzt
+  ist). Beim Lesen von Bildern arabischer Zeilen gibt die Bilderkennung den Text in logischer Reihenfolge wieder – die
+  Lage lateinischer Teile lässt sich so nicht sicher beurteilen; objektiv prüft ein Pixelvergleich mit einer
+  LTR-Referenz oder der Text per UI Automation (Marken sichtbar). Keine Bildschirmaufnahmen (erfassen fremde Fenster).

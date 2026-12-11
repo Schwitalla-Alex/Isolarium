@@ -74,6 +74,7 @@ public class LocTests
     [Theory]
     [InlineData("abc", false)]
     [InlineData("١ abc", false)]
+    [InlineData("1٫0 TB", false)]
     [InlineData("(م)", true)]
     [InlineData("123", null)]
     public void FirstStrong_FindsTheFirstLetter(string text, bool? expected)

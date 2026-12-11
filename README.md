@@ -5,7 +5,7 @@ and use on your own PC: create and manage virtual machines, checkpoints and sand
 import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX system image.
 
 > **Note:** The original user interface is **German**; **English** is reviewed by hand. 20 more
-> European languages are available as well (machine-translated) – see [Languages](#-languages).
+> European languages and Arabic are available as well (machine-translated) – see [Languages](#-languages).
 > Code comments and the design notes in `docs/` are German.
 
 <!-- Screenshots: add images under docs/images/ and reference them here, e.g.
@@ -57,8 +57,8 @@ Start the app with --screenshot so that computer and user name show neutral plac
 - **Privilege check at startup** – without administrator rights or membership in
   "Hyper-V Administrators" the app offers to restart elevated.
 - Light and dark Windows theme (WPF Fluent).
-- **Language** – German, English, French, Spanish, Italian, Portuguese (Portugal), Dutch and
-  Polish; the language button in the status bar switches immediately, "As system" follows Windows
+- **Language** – German, English and 21 machine-translated languages, including Arabic with a
+  right-to-left layout; the language button in the status bar switches immediately, "As system" follows Windows
   (unsupported languages fall back to English).
 - **Help menu** in the action bar: *About Isolarium* (version with commit hash, license,
   source, contact), *Report a translation error* (opens a prefilled GitHub issue) and
@@ -68,9 +68,13 @@ Start the app with --screenshot so that computer and user name show neutral plac
 
 Isolarium is available in German (original), English, French, Spanish, Italian, Portuguese
 (Portugal), Dutch, Polish, Swedish, Danish, Norwegian (Bokmål), Finnish, Czech, Slovak, Hungarian,
-Romanian, Greek, Bulgarian, Croatian, Slovenian, Ukrainian and Russian. Choose the language with the language button at the bottom right of
+Romanian, Greek, Bulgarian, Croatian, Slovenian, Ukrainian, Russian and Arabic. Choose the language with the language button at the bottom right of
 the status bar; the window switches immediately. "As system" (default) follows the Windows display
 language; if Isolarium does not support it, the interface is English.
+
+In Arabic the whole window is mirrored (right to left); paths, commands, file names, sizes and
+numbers keep their left-to-right order and Latin digits. Known limitation: a path that itself
+contains Arabic folder or file names may show its parts in reverse order outside of input fields.
 
 > **Machine-translated:** German is the original and English is reviewed by hand. All other
 > languages are translated with AI (with a glossary per language, see `docs/i18n-glossar/`, and a

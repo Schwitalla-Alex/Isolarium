@@ -32,9 +32,10 @@
 
                 <Border Style="{StaticResource Card}" Padding="12,10" Margin="0,0,0,12">
                     <StackPanel>
+                        <!-- Lateinische Angaben isoliert (RLM LRM … LRM RLM), damit Klammer und Punkt in Rechts-nach-links-Sprachen beim Text bleiben -->
                         <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
                             <Run Text="{x:Static res:AppStrings.About_Developer}" FontWeight="SemiBold" />
-                            <Run Text="Alexander Schwitalla (Forchheim, Oberfranken)" />
+                            <Run Text="&#x200F;&#x200E;Alexander Schwitalla (Forchheim, Oberfranken)&#x200E;&#x200F;" />
                         </TextBlock>
                         <TextBlock TextWrapping="Wrap" Margin="0,0,0,4">
                             <Run Text="{x:Static res:AppStrings.About_Features}" FontWeight="SemiBold" />
@@ -42,7 +43,7 @@
                         </TextBlock>
                         <TextBlock TextWrapping="Wrap">
                             <Run Text="{x:Static res:AppStrings.About_Architecture}" FontWeight="SemiBold" />
-                            <Run Text=".NET 10, WPF, MVVM, PowerShell SDK" />
+                            <Run Text="&#x200F;&#x200E;.NET 10, WPF, MVVM, PowerShell SDK&#x200E;&#x200F;" />
                         </TextBlock>
                     </StackPanel>
                 </Border>

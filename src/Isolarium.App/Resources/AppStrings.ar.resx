@@ -643,7 +643,7 @@
     <value>حذف نقطة التحقق المحددة</value>
   </data>
   <data name="Overview_Checkpoint_Current" xml:space="preserve">
-    <value>▸ الحالة الحالية للجهاز الظاهري مبنية على هذه النقطة</value>
+    <value>◂ الحالة الحالية للجهاز الظاهري مبنية على هذه النقطة</value>
   </data>
   <data name="Overview_Checkpoint_None" xml:space="preserve">
     <value>لا توجد نقاط تحقق لهذا الجهاز الظاهري بعد.</value>
@@ -1394,7 +1394,7 @@
     <value>تثبيت QEMU (يتضمن qemu-img) باستخدام أداة winget</value>
   </data>
   <data name="Adopt_InstallQemu" xml:space="preserve">
-    <value>تثبيت QEMU (winget)</value>
+    <value>تثبيت QEMU (winget)‎</value>
   </data>
   <data name="Adopt_OpenDownloadPage" xml:space="preserve">
     <value>فتح صفحة التنزيل</value>
@@ -1727,7 +1727,7 @@
     <value>الفحوصات</value>
   </data>
   <data name="SystemImage_InstallDisk2Vhd" xml:space="preserve">
-    <value>تثبيت Disk2vhd (winget)</value>
+    <value>تثبيت Disk2vhd (winget)‎</value>
   </data>
   <data name="SystemImage_InstallDisk2VhdToolTip" xml:space="preserve">
     <value>تثبيت Sysinternals Suite من Microsoft باستخدام أداة winget</value>

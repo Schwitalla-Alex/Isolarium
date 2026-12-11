@@ -151,7 +151,7 @@ public class LocalizationCoverageTests
         (@"Isolarium.App\Shell\MainWindow.xaml", "AutomationProperties.Name=\"Windows Sandbox\"", "Produktname von Microsoft"),
         (@"Isolarium.App\Features\Help\Views\AboutWindow.xaml", "nach: AppStrings.About_Developer",
             "Angaben zum Entwickler (Ausnahme für persönliche Angaben laut CLAUDE.md)"),
-        (@"Isolarium.App\Features\Help\Views\AboutWindow.xaml", "Text=\".NET 10, WPF, MVVM, PowerShell SDK\"", "Namen von Techniken"),
+        (@"Isolarium.App\Features\Help\Views\AboutWindow.xaml", "Text=\"&#x200F;&#x200E;.NET 10, WPF, MVVM, PowerShell SDK&#x200E;&#x200F;\"", "Namen von Techniken"),
     ];
 
     private static bool IsComment(string trimmed) =>
