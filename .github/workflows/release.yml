@@ -1,0 +1,134 @@
+# Release: startet bei einem Tag v<Version> (z. B. v0.1.0), baut und testet, erzeugt das self-contained Paket
+# Isolarium-<Version>-win-x64.zip mit SHA-256-Prüfsumme und legt ein GitHub-Release mit dem Text des passenden
+# CHANGELOG-Abschnitts an.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+# ─── Einstellung ────────────────────────────────────────────────────────────────────────────────────────────────
+# RELEASE_DRAFT: 'true'  → Das Release entsteht als Entwurf; veröffentlicht wird von Hand auf der Release-Seite.
+#                'false' → Das Release wird sofort veröffentlicht (als „Latest“).
+# Für v0.1.0 bewusst 'true' (siehe docs/Entscheidungen.md, „Veröffentlichung“).
+env:
+  RELEASE_DRAFT: 'true'
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build, Tests und Paket
+    runs-on: windows-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # für die Prüfung, ob der Tag auf main liegt
+
+      - name: .NET-SDK aus global.json
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Tag, Version und CHANGELOG prüfen
+        id: check
+        shell: pwsh
+        run: |
+          $tag = '${{ github.ref_name }}'
+          [xml]$props = Get-Content -Raw -Encoding UTF8 Directory.Build.props
+          $version = $props.SelectSingleNode("/Project/PropertyGroup/Version").InnerText
+          if ($tag -ne "v$version") { throw "Der Tag '$tag' passt nicht zur Version '$version' in Directory.Build.props (erwartet: v$version)." }
+          git fetch origin main --quiet
+          git merge-base --is-ancestor HEAD origin/main
+          if ($LASTEXITCODE -ne 0) { throw "Der Tag '$tag' zeigt auf keinen Commit in main." }
+          ./scripts/Get-ChangelogSection.ps1 -Version $version | Out-Null
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Release-Build (Warnungen sind Fehler)
+        run: dotnet build Isolarium.slnx -c Release -warnaserror
+
+      - name: Tests
+        run: dotnet test Isolarium.slnx -c Release --no-build --logger "trx;LogFileName=tests.trx" --results-directory TestResults
+
+      - name: Paket bauen und prüfen
+        shell: pwsh
+        run: ./scripts/Publish-Release.ps1 -OutputDirectory artifacts
+
+      - name: Release-Text aus dem CHANGELOG
+        shell: pwsh
+        run: |
+          $version = '${{ steps.check.outputs.version }}'
+          $name = "Isolarium-$version-win-x64.zip"
+          $hash = (Get-Content "artifacts/$name.sha256" -Raw).Split(' ')[0]
+          $notes = ./scripts/Get-ChangelogSection.ps1 -Version $version
+          $download = @(
+            '',
+            '---',
+            '',
+            '### Download',
+            '',
+            "- **$name** – self-contained for Windows 11 x64 (no .NET installation needed). Extract the ZIP and run ``Isolarium.exe``.",
+            '- Requirements: Windows 11 Pro, Enterprise or Education with Hyper-V and/or Windows Sandbox enabled.',
+            '- The executable is not code-signed; Windows SmartScreen may warn on first start (“More info” → “Run anyway”).',
+            '',
+            "SHA-256: ``$hash``",
+            '',
+            '```powershell',
+            "(Get-FileHash .\$name -Algorithm SHA256).Hash -eq '$hash'   # True = Datei unverändert",
+            '```'
+          ) -join "`n"
+          [System.IO.File]::WriteAllText("$PWD/artifacts/release-notes.md", $notes + "`n" + $download + "`n", (New-Object System.Text.UTF8Encoding($false)))
+
+      - name: Paket hochladen
+        uses: actions/upload-artifact@v7
+        with:
+          name: release
+          path: |
+            artifacts/*.zip
+            artifacts/*.zip.sha256
+            artifacts/release-notes.md
+          retention-days: 7
+          if-no-files-found: error
+
+  release:
+    name: GitHub-Release anlegen
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release
+          path: release
+
+      - name: Release anlegen
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "::error::Zum Tag $TAG gibt es schon ein Release – es wird nicht überschrieben."
+            exit 1
+          fi
+          draft=()
+          if [ "$RELEASE_DRAFT" = "true" ]; then draft=(--draft); fi
+          gh release create "$TAG" \
+            "release/Isolarium-$VERSION-win-x64.zip" \
+            "release/Isolarium-$VERSION-win-x64.zip.sha256" \
+            --title "Isolarium $VERSION" \
+            --notes-file release/release-notes.md \
+            --verify-tag \
+            "${draft[@]}"

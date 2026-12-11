@@ -820,3 +820,86 @@ Weitere Stellen:
   japanischen Zeichen (offen).
 - Prüf-Stolperfalle: PrintWindow-Skripte müssen DPI-bewusst sein (`SetProcessDPIAware`), sonst ist das Bild bei 125 %
   auf 80 % der Fenstergröße abgeschnitten.
+
+## Veröffentlichung (Release 0.1.0, Dezember 2026)
+
+**Entscheidung:** self-contained für **win-x64**, als **Ordner** (kein Single-File), gepackt als
+`Isolarium-<Version>-win-x64.zip` mit `….zip.sha256` (Format wie `sha256sum`). Ohne `.pdb`.
+
+**Geprüft (Probe-Builds):**
+
+| Art | ZIP | entpackt |
+|---|---|---|
+| framework-abhängig | 16 MB | 45 MB |
+| self-contained, Ordner | 73 MB | 177 MB |
+| Single-File | – | 170 MB, trotzdem mit Ordner `runtimes\` |
+
+- *Framework-abhängig* verworfen: Die .NET 10 Desktop Runtime ist auf Windows 11 nicht vorinstalliert, und in der
+  Windows Sandbox (sauberes System) startet die App sonst gar nicht. Nachteil von self-contained: Ein Sicherheitsupdate
+  der Laufzeit braucht ein neues Release. Das SDK steht deshalb in `global.json` auf dem neuesten Patch (10.0.116 →
+  Laufzeit 10.0.16); vor jedem Release `dotnet sdk check` ausführen.
+- *Single-File* verworfen: PowerShell braucht seine Module als Dateien unter `$PSHOME\Modules`; der Bundler legt den
+  Ordner `runtimes\` trotzdem daneben und schließt `build.manifest` mit Warnung NETSDK1236 aus. Kein Vorteil, nur Risiko.
+- *win-arm64* vorerst nicht: Hyper-V und Sandbox gibt es auch auf ARM64, aber ohne ARM-Gerät ist nichts davon prüfbar
+  (auch Disk2vhd und qemu-img nicht).
+- Sprachen: Alle eigenen Übersetzungen kommen als Satellitenassemblies mit. `SatelliteResourceLanguages` nennt alle 25
+  Sprachen der Oberfläche, damit auch WPF-eigene Texte (Kontextmenü von Textfeldern usw.) der Laufzeit in diesen
+  Sprachen im Paket sind (`ReleaseLanguagesTests` vergleicht die Liste mit den `AppStrings.*.resx`). Die Pseudosprache
+  kann nicht ins Release (Release-Build bricht ab, das Skript prüft zusätzlich).
+
+**Fehler gefunden: Eingebaute PowerShell-Module fehlten.** Das NuGet-Paket `Microsoft.PowerShell.SDK` legt die Module
+(`Microsoft.PowerShell.Utility`, `…Management`, `…Diagnostics`, `…Security`, `CimCmdlets` …) unter
+`runtimes\win\lib\net10.0\Modules` ab, PowerShell sucht sie aber nur unter `$PSHOME\Modules` (`$PSHOME` = Ordner der Exe).
+Folge: `Select-Object`, `Sort-Object`, `ConvertTo-Json`, `Get-WinEvent` usw. waren unbekannt; Hyper-V-Cmdlets liefen.
+Betroffen waren „Neue VM“ der Generation 1 mit ISO (`Get-VMDvdDrive | Select-Object -First 1` → Abbruch) und die
+Ereignisse in den Fehlerdetails (still leer). Lösung:
+- `Isolarium.HyperV.csproj` kopiert die Module per `None`-Einträgen (`GeneratePathProperty`, `Link="Modules\…"`) in die
+  Ausgabe; über die Projektverweise landen sie bei App, Tests und im Publish-Ordner.
+- `RuntimeIdentifier` `win-x64` in `Directory.Build.props` (mit `AppendRuntimeIdentifierToOutputPath=false`, die Pfade
+  bleiben): Nur so liegen die DLLs der Module (z. B. `Microsoft.PowerShell.Commands.Diagnostics.dll`) neben der Exe.
+  Ohne Runtime-Kennung liegen sie unter `runtimes\win\…`, und `Microsoft.PowerShell.Diagnostics` lädt nicht.
+- Stolperfalle beim Testen: Ohne `ExecutionPolicy = Bypass` (wie im `PowerShellRunner`) lehnt die Ausführungsrichtlinie
+  die `.ps1xml`-Dateien der Module ab („AuthorizationManager check failed“).
+- `PowerShellModulesTests` prüft Dateien, Befehle und dass **jeder** Befehl in `HyperVScripts` (außer Hyper-V-Cmdlets
+  und eigenen Funktionen) im eingebetteten PowerShell auffindbar ist – ohne Hyper-V, läuft also auch in der CI.
+- Echt geprüft: TEST-VM Generation 1 ohne Platte mit einer 52-kB-Test-ISO (erzeugt mit `IMAPI2FS.MsftFileSystemImage`)
+  über den Dialog „Neue VM“ per UI Automation; ISO in IDE 1:0, Start von CD. Danach entfernt.
+
+**Warnung NU1902:** Das PowerShell SDK zieht `System.Net.Http.WinHttpHandler` 10.0.15 mit bekannter Sicherheitslücke nach;
+10.0.16 steht deshalb direkt im HyperV-Projekt. Wird das PowerShell SDK angehoben, prüfen, ob der Eintrag noch nötig ist.
+Die CI baut mit `-warnaserror` – eine neue Meldung von NuGet Audit lässt den Build also fehlschlagen (gewollt).
+
+**Workflows und Skripte:**
+- `.github/workflows/ci.yml`: Push/PR auf `main`, `windows-latest`, SDK aus `global.json`, `dotnet build -c Release
+  -warnaserror`, Tests mit trx-Artefakt. Kein Test braucht Hyper-V, Sandbox, qemu-img, Disk2vhd oder Adminrechte (alles
+  hinter Interfaces mit Attrappen). Sollte ein Test auf dem Server doch nicht laufen können, wird er gekennzeichnet und
+  dort übersprungen, nicht gelöscht.
+- `.github/workflows/release.yml`: bei Tag `v*`. Prüft Tag = `v<Version>` aus `Directory.Build.props`, Tag auf `main`,
+  CHANGELOG-Abschnitt vorhanden; baut, testet, ruft `scripts\Publish-Release.ps1` und legt mit `gh release create
+  --verify-tag` das Release an (nie über ein vorhandenes). Nur der Job „GitHub-Release anlegen“ hat `contents: write`.
+- **Einstellung `RELEASE_DRAFT`** oben im Release-Workflow: `'true'` = Entwurf, der Benutzer veröffentlicht auf der
+  Release-Seite selbst; `'false'` = sofort veröffentlicht. Für v0.1.0 bewusst `'true'` (Wunsch des Benutzers: erstes
+  Release vorher ansehen). Für spätere Releases darf es auf `'false'` stehen.
+- `scripts\Publish-Release.ps1` (5.1 und 7): Publish, Prüfungen (Exe, `hostfxr.dll`, jede Übersetzung, Module, keine
+  Pseudosprache, keine `.pdb`), ZIP mit Basisordner `Isolarium-<Version>-win-x64\`, Prüfsumme. Lokal und im Workflow
+  dasselbe Skript. `scripts\Get-ChangelogSection.ps1` liefert den Text des Releases.
+
+**Screenshots** (`docs\images`): App mit `--screenshot`, nur TEST-Einträge (TEST-VM ohne Platte, TEST-Sandbox-Profil,
+Abbild-Eintrag auf eine 1-GB-TEST-VHDX in `%TEMP%`), Bilder per `PrintWindow` (Menüs per Bildschirmkopie, weil Popups
+eigene Fenster sind). Stolperfalle: Bei Rechts-nach-links-Fenstern liefert `PrintWindow` das Bild **seitenverkehrt** –
+für Arabisch danach waagrecht spiegeln. Vorher jedes Bild auf Namen und Pfade prüfen, danach alle TEST-Einträge und
+`%LOCALAPPDATA%\Isolarium` entfernen.
+
+**Prüfung des Pakets (0.1.0):** lokal aus `%TEMP%` entpackt gestartet (Übersicht, Sprachwechsel) und in einer frischen
+Windows Sandbox (ohne .NET, ohne Hyper-V; ZIP schreibgeschützt eingebunden, Prüfskript per `wsb exec -r ExistingLogin`
+mit UI Automation): App startet, Sprachwechsel auf Englisch wirkt sofort. Befund dabei: Ohne Hyper-V meldete die
+Übersicht nur „Die eingebettete PowerShell konnte nicht gestartet werden“. Ursache: `ImportPSModule("Hyper-V")` ist
+allein kein Abbruchgrund, aber zusammen mit `ErrorActionPreference = Stop` in der `InitialSessionState` wirft schon
+`RunspacePool.Open()` (nicht `RunspaceOpenModuleLoadException`, sondern ein Fehler mit Kennung `Modules_ModuleNotFound`).
+`PowerShellRunner.StartFailure` erkennt das sprachunabhängig an der Kennung und meldet die vorhandene Meldung
+`Error_ModuleMissing` („Das Hyper-V-PowerShell-Modul ist nicht verfügbar …“). Test: `PowerShellStartFailureTests`
+(öffnet einen Pool mit einem nicht vorhandenen Modul, läuft ohne Hyper-V). Stolperfallen der Sandbox-Prüfung:
+`CopyFromScreen`/`PrintWindow` gehen über `wsb exec` nicht (ungültiges Handle bzw. leeres Bild) – geprüft wird über
+die UIA-Texte; die Meldung steht in einer schreibgeschützten TextBox (Wert über `ValuePattern`, nicht `Name`); das
+Sprachmenü ist ein eigenes Popup-Fenster; die gewählte Sprache bleibt in `%LOCALAPPDATA%\Isolarium` der Sandbox gespeichert.
+Bereits angezeigte Fehlermeldungen bleiben nach dem Sprachwechsel in der alten Sprache (wie bisher gewollt).

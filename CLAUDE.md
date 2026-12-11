@@ -66,6 +66,9 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
 - Jede Änderung für Benutzer sofort in `CHANGELOG.md` unter `## [Unveröffentlicht]` eintragen.
   Die Versionsnummer wird erst beim Release angehoben; Tags und Releases nur gemeinsam mit dem
   Benutzer.
+- Release: Tag `v<Version>` startet `.github/workflows/release.yml` (Einstellung `RELEASE_DRAFT`);
+  lokal dasselbe Paket mit `scripts\Publish-Release.ps1`. Neue Sprache der Oberfläche auch in
+  `SatelliteResourceLanguages` (`Directory.Build.props`) eintragen.
 
 ## Dokumentation pflegen
 

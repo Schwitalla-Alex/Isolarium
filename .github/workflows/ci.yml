@@ -1,0 +1,52 @@
+# CI: Release-Build ohne Warnungen und alle Unit-Tests bei jedem Push und Pull Request auf main.
+# Die Tests greifen nie auf echtes Hyper-V, die Windows Sandbox oder echte Laufwerke zu (Attrappen) und laufen deshalb
+# auch auf dem GitHub-Server ohne Hyper-V, Sandbox, qemu-img und Disk2vhd.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  DOTNET_NOLOGO: true
+  DOTNET_CLI_TELEMETRY_OPTOUT: true
+
+jobs:
+  build:
+    name: Build und Tests
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: .NET-SDK aus global.json
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Wiederherstellen
+        run: dotnet restore Isolarium.slnx
+
+      - name: Release-Build (Warnungen sind Fehler)
+        run: dotnet build Isolarium.slnx -c Release --no-restore -warnaserror
+
+      - name: Tests
+        run: dotnet test Isolarium.slnx -c Release --no-build --logger "trx;LogFileName=tests.trx" --results-directory TestResults
+
+      - name: Testergebnisse hochladen
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: testergebnisse
+          path: TestResults/*.trx
+          retention-days: 14
+          if-no-files-found: ignore
