@@ -136,5 +136,6 @@ Weitere feste Formen:
 | Fehler / Warnung / Info | Error / Warning / Info | 错误 / 警告 / 信息 | |
 | Tag (Laufzeit) | day | 天 | |
 | Datei / Ordner | file / folder | 文件 / 文件夹 | |
+| Konto | account | 账户 | wie Windows 11 (nicht „帐户“) |
 | Pfad | path | 路径 | |
 | Spende / spenden | donation / donate | 捐赠 | |

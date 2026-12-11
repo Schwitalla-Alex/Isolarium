@@ -76,7 +76,7 @@
     <value>许可证：</value>
   </data>
   <data name="About_LicensedUnder" xml:space="preserve">
-    <value>授权许可：</value>
+    <value>采用</value>
   </data>
   <data name="About_Source" xml:space="preserve">
     <value>源代码：</value>
@@ -103,7 +103,7 @@
     <value>PayPal</value>
   </data>
   <data name="Support_Method_PayPalHint" xml:space="preserve">
-    <value>也可用银行卡支付，无需 PayPal 帐户</value>
+    <value>也可用银行卡支付，无需 PayPal 账户</value>
   </data>
   <data name="Support_Method_KoFi" xml:space="preserve">
     <value>Ko-fi</value>
@@ -118,7 +118,7 @@
     <value>显示银行信息（SEPA）</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>银行卡 / Google Pay / Apple Pay</value>
+    <value>银行卡/Google Pay/Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>打开支付服务商的页面</value>
@@ -133,7 +133,7 @@
     <value>请在银行的转账表单中填写以下信息。在 SEPA 区域内无需 BIC。</value>
   </data>
   <data name="Support_Bank_Holder" xml:space="preserve">
-    <value>帐户持有人</value>
+    <value>账户持有人</value>
   </data>
   <data name="Support_Bank_Iban" xml:space="preserve">
     <value>IBAN</value>
@@ -187,7 +187,7 @@
     <value>没有 Hyper-V 权限</value>
   </data>
   <data name="Privilege_Text" xml:space="preserve">
-    <value>要显示和控制虚拟机，Isolarium 需要&lt;b&gt;管理员权限&lt;/b&gt;，或者你的用户帐户必须是&lt;b&gt;“Hyper-V Administrators”&lt;/b&gt;组的成员。</value>
+    <value>要显示和控制虚拟机，Isolarium 需要&lt;b&gt;管理员权限&lt;/b&gt;，或者你的用户账户必须是&lt;b&gt;“Hyper-V Administrators”&lt;/b&gt;组的成员。</value>
   </data>
   <data name="Privilege_RestartHint" xml:space="preserve">
     <value>你现在可以以管理员身份重新启动应用。Windows 随后会请求你的同意。</value>

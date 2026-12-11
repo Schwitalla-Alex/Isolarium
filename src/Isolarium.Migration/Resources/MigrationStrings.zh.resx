@@ -217,7 +217,7 @@
     <value>无法访问“{folder}”所在的驱动器。</value>
   </data>
   <data name="Check_Target_NotWritable" xml:space="preserve">
-    <value>此帐户无权写入“{folder}”。</value>
+    <value>此账户无权写入“{folder}”。</value>
   </data>
   <data name="Check_Target_NotWritable_Action" xml:space="preserve">
     <value>请选择其他文件夹，例如 Hyper-V 虚拟硬盘的默认文件夹。</value>

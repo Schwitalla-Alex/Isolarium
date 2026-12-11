@@ -76,7 +76,7 @@
     <value>ライセンス:</value>
   </data>
   <data name="About_LicensedUnder" xml:space="preserve">
-    <value>適用ライセンス:</value>
+    <value>使用許諾条件</value>
   </data>
   <data name="About_Source" xml:space="preserve">
     <value>ソース コード:</value>
@@ -118,7 +118,7 @@
     <value>口座情報を表示 (SEPA)</value>
   </data>
   <data name="Support_Method_Card" xml:space="preserve">
-    <value>カード / Google Pay / Apple Pay</value>
+    <value>カード/Google Pay/Apple Pay</value>
   </data>
   <data name="Support_Method_ProviderHint" xml:space="preserve">
     <value>決済サービスのページを開きます</value>
