@@ -29,7 +29,7 @@ public class DisplayFormatCultureTests
     public void Arabisch_GroesseImFormatDerOberflaeche_AuchWennDieFormatkulturDeutschIst()
     {
         using var scope = ArabicUiGermanFormat();
-        Assert.Equal("4\u066B0 GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));   // arabischer Dezimaltrenner, kein Komma
+        Assert.Equal("4.0 GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));   // Trennzeichen lateinischer Ziffern, kein Komma, kein ٫
         Assert.Equal("512 MB", DisplayFormat.Bytes(512L * 1024 * 1024));
         Assert.DoesNotContain(",", DisplayFormat.Bytes(1536L * 1024 * 1024));
     }
@@ -41,7 +41,21 @@ public class DisplayFormatCultureTests
         var date = new DateTime(2026, 12, 11, 9, 40, 0);
         Assert.Equal(date.ToString("d", Arabic), DisplayFormat.Date(date));
         Assert.Equal(date.ToString("G", Arabic), DisplayFormat.DateTime(date));
-        Assert.Same(Arabic, UiLanguage.FormatCulture);
+        Assert.Equal("ar", UiLanguage.FormatCulture.Name);
+    }
+
+    [Fact]
+    public void Arabisch_TrennzeichenLateinischerZiffern_NameUndDatumBleiben()
+    {
+        using var scope = ArabicUiGermanFormat();
+        var culture = UiLanguage.FormatCulture;
+        Assert.Equal("1,234,567", 1234567.ToString("N0", culture));
+        Assert.Equal("-1.5", (-1.5).ToString("0.0", culture));
+        Assert.DoesNotContain(culture.NumberFormat.NumberDecimalSeparator, "٫٬");
+        Assert.Equal(Arabic.DateTimeFormat.ShortDatePattern, culture.DateTimeFormat.ShortDatePattern);
+        // Andere Sprachen bleiben dieselbe Instanz
+        var german = CultureInfo.GetCultureInfo("de-DE");
+        Assert.Same(german, UiLanguage.WithLatinDigitSymbols(german));
     }
 
     [Fact]

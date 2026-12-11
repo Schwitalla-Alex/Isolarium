@@ -85,15 +85,43 @@ public static class UiLanguage
 
     /// <summary>
     /// Kultur für Zahlen, Größen und Datumsangaben in der Anzeige: die Oberflächensprache (<see cref="CultureInfo.CurrentUICulture"/>,
-    /// samt Region, z. B. de-AT), nicht <see cref="CultureInfo.CurrentCulture"/>. Beide setzt <see cref="Apply"/> gleich, sie
-    /// wandern aber getrennt mit dem Ausführungskontext: Nach einem Sprachwechsel auf Arabisch kamen die Texte schon arabisch,
-    /// Größen im Detailbereich aber noch im deutschen Format („4,0 GB“ statt „4٫0 GB“). Texte und Zahlen folgen so derselben
-    /// Quelle. Die Pseudosprache formatiert wie Englisch (ihre Texte stammen daraus).
+    /// samt Region, z. B. de-AT), nicht <see cref="CultureInfo.CurrentCulture"/> – beide setzt <see cref="Apply"/> gleich, sie
+    /// wandern aber getrennt mit dem Ausführungskontext; Texte und Zahlen folgen so immer derselben Quelle. Arabisch mit den
+    /// Trennzeichen lateinischer Ziffern (<see cref="WithLatinDigitSymbols"/>), die Pseudosprache wie Englisch.
     /// </summary>
     public static CultureInfo FormatCulture =>
         CultureInfo.CurrentUICulture is var ui && ui.Name.Equals(PseudoLanguage, StringComparison.OrdinalIgnoreCase)
             ? CultureInfo.GetCultureInfo(FallbackLanguage)
-            : ui;
+            : WithLatinDigitSymbols(ui);
+
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, CultureInfo> LatinDigitCultures =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>
+    /// Isolarium zeigt Ziffern immer lateinisch (in der App per <c>NumberSubstitution</c>). .NET kombiniert für „ar“ aber
+    /// lateinische Ziffern mit den arabischen Trennzeichen ٫ und ٬ – „4٫0 GB“, und Segoe UI zeichnet ٫ fast wie ein Komma:
+    /// Es sah aus wie das deutsche „4,0 GB“. Zu lateinischen Ziffern gehören nach CLDR (Zahlensystem „latn“ für Arabisch)
+    /// „.“ als Dezimal- und „,“ als Tausendertrenner, dazu „%“ und „-“ ohne Richtungsmarke: „4.0 GB“, „1,234.5“.
+    /// Kulturen mit anderen Trennzeichen bleiben unverändert (dieselbe Instanz). Name und Datumsformat bleiben.
+    /// </summary>
+    public static CultureInfo WithLatinDigitSymbols(CultureInfo culture)
+    {
+        var format = culture.NumberFormat;
+        if (format.NumberDecimalSeparator != "٫" && format.NumberGroupSeparator != "٬")
+            return culture;
+        return LatinDigitCultures.GetOrAdd(culture.Name, _ =>
+        {
+            var clone = (CultureInfo)culture.Clone();
+            var n = clone.NumberFormat;
+            n.NumberDecimalSeparator = n.CurrencyDecimalSeparator = n.PercentDecimalSeparator = ".";
+            n.NumberGroupSeparator = n.CurrencyGroupSeparator = n.PercentGroupSeparator = ",";
+            n.PercentSymbol = "%";
+            n.PerMilleSymbol = "‰";
+            n.NegativeSign = "-";
+            n.PositiveSign = "+";
+            return CultureInfo.ReadOnly(clone);
+        });
+    }
 
     /// <summary>Setzt Oberflächen- und Formatkultur für den aktuellen und alle künftigen Threads.</summary>
     public static void Apply(CultureInfo culture)

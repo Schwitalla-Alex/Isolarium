@@ -10,7 +10,7 @@ namespace Isolarium.Core.Localization;
 /// Setzt Texte mit Platzhaltern im ICU-MessageFormat zusammen, z. B.
 /// <c>{count, plural, one {# Checkpoint} other {# Checkpoints}}</c> oder <c>VM „{name}“ löschen</c>.
 /// Die Pluralregeln stammen aus CLDR (Bibliothek MessageFormat) und richten sich nach der
-/// Oberflächensprache (<see cref="CultureInfo.CurrentUICulture"/>), Zahlen nach <see cref="CultureInfo.CurrentCulture"/>.
+/// Oberflächensprache (<see cref="CultureInfo.CurrentUICulture"/>), Zahlen ebenso (Arabisch mit <see cref="UiLanguage.WithLatinDigitSymbols"/>).
 /// Texte ohne Platzhalter werden direkt aus der Ressourcenklasse gelesen, nicht über diese Klasse.
 /// Übernommen aus StudyScope (gleicher Urheber, Apache 2.0).
 /// </summary>
@@ -72,7 +72,7 @@ public static class Loc
         if (string.IsNullOrEmpty(pattern))
             return string.Empty;
 
-        var culture = PluralCulture(CultureInfo.CurrentUICulture);
+        var culture = UiLanguage.WithLatinDigitSymbols(PluralCulture(CultureInfo.CurrentUICulture));
         var formatter = Formatters.GetOrAdd(culture.Name, _ => new MessageFormatter(culture: culture));
         lock (formatter)
             return formatter.FormatMessage(pattern, values);

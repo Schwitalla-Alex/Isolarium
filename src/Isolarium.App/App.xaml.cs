@@ -109,7 +109,7 @@ public partial class App : Application
             : System.Windows.Markup.XmlLanguage.GetLanguage(UiLanguage.LanguageTag(culture));
 
     /// <summary>
-    /// Ziffern immer lateinisch, wie .NET sie formatiert (auch „ar“: 1٬234٫5, 9:40). WPF ersetzt sie in rechts-nach-links-
+    /// Ziffern immer lateinisch, wie .NET sie formatiert (auch „ar“: 1,234.5 über UiLanguage.FormatCulture, 9:40). WPF ersetzt sie in rechts-nach-links-
     /// Fenstern sonst je nach Umgebung durch arabisch-indische Ziffern – „٩:٤٠“ stand neben „PC01“. Gesetzt an jedem
     /// Fenster und an Menüs, Tooltips und Popups, die eigene Bäume haben (eine Vorgabe über die Metadaten lässt WPF nicht zu).
     /// </summary>

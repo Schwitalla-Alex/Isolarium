@@ -788,11 +788,14 @@ Weitere Stellen:
   ist). Beim Lesen von Bildern arabischer Zeilen gibt die Bilderkennung den Text in logischer Reihenfolge wieder – die
   Lage lateinischer Teile lässt sich so nicht sicher beurteilen; objektiv prüft ein Pixelvergleich mit einer
   LTR-Referenz oder der Text per UI Automation (Marken sichtbar). Keine Bildschirmaufnahmen (erfassen fremde Fenster).
-- **Format nach der Oberflächensprache (Release-Prüfung 0.1.0):** Nach dem Wechsel auf Arabisch stand im Detailbereich
-  „4,0 GB“ (deutsches Komma statt „4٫0“), obwohl die Texte schon arabisch waren. `CurrentUICulture` und
-  `CurrentCulture` setzt `UiLanguage.Apply` gleich, sie wandern aber getrennt mit dem Ausführungskontext. Alle Anzeigen
-  formatieren und lesen Zahlen deshalb über `UiLanguage.FormatCulture` (= Oberflächensprache samt Region, Pseudosprache
-  wie Englisch), nie über `CultureInfo.CurrentCulture` – ein Test im Quelltext wacht darüber.
+- **Format nach der Oberflächensprache (Release-Prüfung 0.1.0):** Auf Arabisch stand im Detailbereich scheinbar
+  „4,0 GB“. Tatsächlich war es „4٫0“: .NET kombiniert für „ar“ lateinische Ziffern mit dem arabischen Dezimalzeichen
+  U+066B, und Segoe UI zeichnet es fast wie ein Komma (per UI Automation erkennbar, im Bild nicht).
+  `UiLanguage.WithLatinDigitSymbols` setzt für solche Kulturen die CLDR-Trennzeichen lateinischer Ziffern („.“, „,“,
+  „%“, „-“ ohne Marke): „4.0 GB“. Außerdem formatieren und lesen alle Anzeigen Zahlen über `UiLanguage.FormatCulture`
+  (= Oberflächensprache samt Region, Pseudosprache wie Englisch), nie über `CultureInfo.CurrentCulture` –
+  `CurrentUICulture` und `CurrentCulture` setzt `UiLanguage.Apply` gleich, sie wandern aber getrennt mit dem
+  Ausführungskontext. `Loc.Format` nutzt dieselben Trennzeichen. Ein Test im Quelltext wacht darüber.
 - **Zusammengesetzte Angaben:** „Größe · Datum“ der Abbilder erschien als „2026/12/MB · 11 4“ – Ziffern, Einheit und die
   Schrägstriche des arabischen Datums (mit RLM) wurden über den Trenner hinweg neu geordnet. Solche Angaben entstehen
   nur über `DisplayFormat.Join` (jede Angabe einzeln mit `BidiText.Isolate`, Trenner außerhalb) oder `Loc.Format`

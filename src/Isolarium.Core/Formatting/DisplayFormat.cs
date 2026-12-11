@@ -13,7 +13,7 @@ public static class DisplayFormat
     /// <summary>Trenner zusammengesetzter Angaben, z. B. „4 MB · 11.12.2026“.</summary>
     public const string Separator = " · ";
 
-    /// <summary>Speichergröße, z. B. "512 MB", "4,0 GB" (deutsch), "4.0 GB" (englisch) oder "4٫0 GB" (arabisch).</summary>
+    /// <summary>Speichergröße, z. B. "512 MB", "4,0 GB" (deutsch), "4.0 GB" (englisch) und arabisch ("4.0 GB", Trennzeichen lateinischer Ziffern).</summary>
     public static string Bytes(long bytes)
     {
         if (bytes <= 0)
