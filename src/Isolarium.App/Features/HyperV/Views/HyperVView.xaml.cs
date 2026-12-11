@@ -5,7 +5,9 @@ using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Data;
 using System.Windows.Threading;
+using Isolarium.App.Resources;
 using Isolarium.App.Features.HyperV.ViewModels;
 
 namespace Isolarium.App.Features.HyperV.Views;
@@ -39,31 +41,109 @@ public partial class HyperVView : UserControl
         Loaded += (_, _) =>
         {
             HookDeviceMessages();
-            FitColumnsToHeaders();
+            foreach (var column in EntryGrid.Columns)
+                _designMinWidths[column] = column.MinWidth;
+            UpdateColumns();
         };
         Unloaded += (_, _) => UnhookDeviceMessages();
+        EntryGrid.SizeChanged += (_, _) => ScheduleColumnUpdate();
+        ((System.Collections.Specialized.INotifyCollectionChanged)EntryGrid.Items).CollectionChanged += (_, _) => ScheduleColumnUpdate();
+        DataContextChanged += (_, e) =>
+        {
+            if (e.OldValue is System.ComponentModel.INotifyPropertyChanged old)
+                old.PropertyChanged -= OnViewModelPropertyChanged;
+            if (e.NewValue is System.ComponentModel.INotifyPropertyChanged now)
+                now.PropertyChanged += OnViewModelPropertyChanged;
+        };
     }
 
     /// <summary>
-    /// Jede Spalte mindestens so breit wie ihre Überschrift in der aktuellen Sprache (plus Rand und Sortierpfeil).
-    /// Ohne Mindestbreite drückt die Liste bei wenig Platz die „Auto“-Spalten auf 20 Pixel zusammen („Gen.“, „CPUs“
-    /// verschwanden, „Arbeitsspeicher“ wurde abgeschnitten); so scrollt sie stattdessen waagerecht.
+    /// Spaltenbreiten der Übersicht: Jede Spalte ist mindestens so breit wie ihre Überschrift in der aktuellen Sprache
+    /// (sonst drückte die Liste „Gen.“ und „CPUs“ auf 20 Pixel zusammen). Reicht der Platz nicht, fallen statt eines
+    /// waagrechten Bildlaufs die weniger wichtigen Zahlenspalten weg (Reihenfolge in <see cref="HideOrder"/>); ihre Werte
+    /// stehen weiter in den Details der Auswahl. Die Spalte mit den Knöpfen für fehlende Abbilder erscheint nur, wenn ein
+    /// Eintrag sie braucht.
     /// </summary>
-    private void FitColumnsToHeaders()
+    private void UpdateColumns()
     {
+        _columnsPending = false;
+        if (!IsLoaded || EntryGrid.ActualWidth <= 0)
+            return;
         var dpi = VisualTreeHelper.GetDpi(this).PixelsPerDip;
-        var typeface = new Typeface(EntryGrid.FontFamily, FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
+        var headerFace = new Typeface(EntryGrid.FontFamily, FontStyles.Normal, FontWeights.SemiBold, FontStretches.Normal);
+        var cellFace = new Typeface(EntryGrid.FontFamily, FontStyles.Normal, FontWeights.Normal, FontStretches.Normal);
+        double Measure(string text, Typeface face) =>
+            Math.Ceiling(new FormattedText(text, CultureInfo.CurrentUICulture, FlowDirection, face, EntryGrid.FontSize, Brushes.Black, dpi)
+                .WidthIncludingTrailingWhitespace);
+
+        var entries = EntryGrid.Items.OfType<EntryItemViewModel>().ToList();
+        var needsButtons = entries.OfType<SystemImageItemViewModel>().Any(i => i.IsFileMissing);
+        var demands = new List<ColumnDemand>();
         foreach (var column in EntryGrid.Columns)
         {
-            if (column.Header is not string { Length: > 0 } header)
-                continue;
-            var text = new FormattedText(header, CultureInfo.CurrentUICulture, FlowDirection, typeface, EntryGrid.FontSize, Brushes.Black, dpi);
-            column.MinWidth = Math.Max(column.MinWidth, Math.Ceiling(text.WidthIncludingTrailingWhitespace) + HeaderExtraWidth);
+            var header = column.Header as string ?? "";
+            var headerWidth = header.Length > 0 ? Measure(header, headerFace) + HeaderExtraWidth : 0;
+            column.MinWidth = Math.Max(_designMinWidths.GetValueOrDefault(column), headerWidth);
+            double width;
+            if (header.Length == 0)
+                width = needsButtons ? column.Width.DisplayValue : 0;
+            else if (column is DataGridTextColumn { Binding: Binding { Path.Path: { } path } })
+            {
+                var widest = entries.Select(e => e.GetType().GetProperty(path)?.GetValue(e) as string)
+                    .Where(v => !string.IsNullOrEmpty(v)).Select(v => Measure(v!, cellFace) + CellExtraWidth).DefaultIfEmpty(0).Max();
+                width = Math.Max(column.MinWidth, widest);
+            }
+            else if (column.SortMemberPath == "Kind")
+                width = Math.Max(column.MinWidth, entries.Select(e => Measure(e.KindText, cellFace) + KindIconWidth + CellExtraWidth).DefaultIfEmpty(0).Max());
+            else
+                width = column.MinWidth;
+            demands.Add(new ColumnDemand(width, HideOrder.TryGetValue(header, out var order) ? order : null));
+        }
+
+        // Platz ohne senkrechte Bildlaufleiste und Rahmen
+        var available = EntryGrid.ActualWidth - SystemParameters.VerticalScrollBarWidth - 4;
+        var hidden = ColumnFit.Hidden(available, demands);
+        for (var i = 0; i < EntryGrid.Columns.Count; i++)
+        {
+            var column = EntryGrid.Columns[i];
+            var visible = !hidden.Contains(i) && (column.Header is not "" || needsButtons);
+            column.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         }
     }
 
+    /// <summary>Spalten neu anpassen, gesammelt einmal je Durchlauf der Oberfläche.</summary>
+    private void ScheduleColumnUpdate()
+    {
+        if (_columnsPending)
+            return;
+        _columnsPending = true;
+        Dispatcher.BeginInvoke(UpdateColumns, DispatcherPriority.Background);
+    }
+
+    private bool _columnsPending;
+    private readonly Dictionary<DataGridColumn, double> _designMinWidths = [];
+
+    /// <summary>Reihenfolge, in der Spalten bei Platzmangel wegfallen (kleinste Zahl zuerst); als Eigenschaft, weil die Überschriften der Sprache folgen.</summary>
+    private static Dictionary<string, int> HideOrder => new()
+    {
+        [AppStrings.Overview_Column_Generation] = 1,
+        [AppStrings.Overview_Column_CpuLoad] = 2,
+        [AppStrings.Overview_Column_Cpus] = 3,
+        [AppStrings.Overview_Column_Uptime] = 4,
+        [AppStrings.Overview_Column_Memory] = 5,
+    };
+
     /// <summary>Innenabstand der Spaltenüberschrift und Platz für den Sortierpfeil.</summary>
     private const double HeaderExtraWidth = 30;
+
+    /// <summary>Innenabstand einer Zelle.</summary>
+    private const double CellExtraWidth = 16;
+
+    /// <summary>Symbol vor dem Typ samt Abstand.</summary>
+    private const double KindIconWidth = 20;
+
+    /// <summary>Nach jeder Aktualisierung können Werte breiter geworden sein (Laufzeit, Auslastung).</summary>
+    private void OnViewModelPropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e) => ScheduleColumnUpdate();
 
     /// <summary>„+ Neu ▾“: Menü unter dem Button öffnen (auch per Tastatur mit Enter oder Leertaste).</summary>
     private void OnHelpButtonClick(object sender, RoutedEventArgs e)

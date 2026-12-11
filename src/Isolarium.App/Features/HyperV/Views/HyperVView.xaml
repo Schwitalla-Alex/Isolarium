@@ -380,7 +380,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Name}" Width="2*" MinWidth="160" SortMemberPath="Name">
+                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Name}" Width="2*" MinWidth="120" SortMemberPath="Name">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:EntryItemViewModel}">
                                         <TextBlock x:Name="NameText" Text="{Binding Name, Converter={StaticResource Isolate}}" FontWeight="SemiBold" VerticalAlignment="Center"
@@ -394,7 +394,7 @@
                                     </DataTemplate>
                                 </DataGridTemplateColumn.CellTemplate>
                             </DataGridTemplateColumn>
-                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Status}" Width="1.6*" MinWidth="210" SortMemberPath="StatusText">
+                            <DataGridTemplateColumn Header="{x:Static res:AppStrings.Overview_Column_Status}" Width="1.6*" MinWidth="150" SortMemberPath="StatusText">
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate DataType="{x:Type vm:EntryItemViewModel}">
                                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">

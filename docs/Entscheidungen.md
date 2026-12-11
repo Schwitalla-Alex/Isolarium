@@ -639,9 +639,17 @@ Weitere Stellen:
     8.3-Kurznamen, die Autovervollständigung springt dann in einen falschen Ordner).
   - In PowerShell sind `$p` und `$script:P` dieselbe Variable (Groß-/Kleinschreibung zählt nicht).
 - Spaltenbreiten der Übersicht: `Width="Auto"` reicht nicht – bei wenig Platz drückt das DataGrid solche Spalten auf
-  20 px zusammen. `HyperVView.FitColumnsToHeaders` setzt beim Laden eine Mindestbreite aus der Überschrift in der
-  aktuellen Sprache (+ 30 px für Rand und Sortierpfeil); „Typ“ ist `Auto` mit Mindestbreite 96, weil „Sandbox“ und
-  „Abbild“ je nach Sprache verschieden lang sind.
+  20 px zusammen. `HyperVView.UpdateColumns` setzt eine Mindestbreite aus der Überschrift in der aktuellen Sprache
+  (+ 30 px für Rand und Sortierpfeil); „Typ“ ist `Auto` mit Mindestbreite 96, weil „Sandbox“ und „Abbild“ je nach
+  Sprache verschieden lang sind.
+- **Kein waagrechter Bildlauf in der Übersicht** (auch bei 960 px, in jeder Sprache): `UpdateColumns` misst Überschrift
+  und Werte jeder Spalte und blendet bei Platzmangel Zahlenspalten aus, in fester Reihenfolge Gen., CPU-Last, CPUs,
+  Laufzeit, Arbeitsspeicher (Rechnung in `ColumnFit`, getestet). Die Werte stehen weiter in den Details der Auswahl.
+  Name (min. 120) und Status (min. 150) kürzen mit „…“ und Tooltip. Die Knopfspalte für fehlende Abbilder erscheint nur,
+  wenn ein Eintrag sie braucht. Neu berechnet bei Größenänderung (auch über den GridSplitter), geänderter Liste und
+  jeder Aktualisierung. Kurztexte für Überschriften wurden verworfen: Abkürzungen wären in jeder Sprache neu zu
+  übersetzen, und Platz für alle sieben Spalten gibt es bei 960 px ohnehin nicht. Geprüft per UI Automation
+  (`ScrollPattern.HorizontallyScrollable`) in de, ar, el und der Pseudosprache bei 960, 1100 und 1280 px.
 - Einträge eines `ItemsControl` meldet WPF dem Screenreader über `ToString()` – Datenklassen, die dort angezeigt
   werden, überschreiben `ToString` mit ihrem Anzeigenamen (`DonationTile`, `ImportAdapterViewModel`, `VolumeChoice`). Ohne
   Überschreibung las die Sprachausgabe den Klassennamen bzw. bei Records den ganzen Datensatz vor (`ScreenReaderNamesTests`).
