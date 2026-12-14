@@ -6,6 +6,8 @@
     <AssemblyName>Isolarium</AssemblyName>
     <RootNamespace>Isolarium.App</RootNamespace>
     <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- App-Symbol (Exe, Fenster, Taskleiste, Verknüpfungen, Eintrag unter „Apps“); Quelle und Erzeugung: assets\icon -->
+    <ApplicationIcon>..\..\assets\icon\Isolarium.ico</ApplicationIcon>
     <!-- Fluent-Design (ThemeMode) ist in WPF noch als experimentell markiert -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
   </PropertyGroup>

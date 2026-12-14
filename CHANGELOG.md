@@ -9,6 +9,9 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Neu
+- **App-Symbol:** Isolarium hat ein eigenes Symbol (Würfel mit Schild) – für App und Setup, in allen Fenstern, in der Taskleiste, in den Verknüpfungen und unter „Einstellungen“ › „Apps“. Die Datei enthält alle Größen von 16 bis 256 Pixel, die kleinen nachgeschärft.
+
 ## [0.2.0] – 2026-12-14
 
 Installationsprogramm mit Systemprüfung, Update und Deinstallation; mit Administratorrechten läuft beim Systemabbild nichts mehr aus dem Programmordner; Übernahme meldet nicht löschbare Dateien.

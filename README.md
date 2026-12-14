@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon/isolarium-256.png" width="128" height="128" alt="Isolarium icon">
+</p>
+
 # Isolarium
 
 [![Build](https://github.com/Schwitalla-Alex/Isolarium/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Schwitalla-Alex/Isolarium/actions/workflows/ci.yml)
@@ -240,6 +244,8 @@ src\Isolarium.Migration    VM import (.vbox/.vmx/.ovf/.ova readers, disk headers
 src\Isolarium.Setup.Core   Installer logic: install, update, uninstall, system check, Hyper-V group – no WPF
 src\Isolarium.Setup        Installer windows (WPF); built as one file by scripts\Publish-Release.ps1
 tests\Isolarium.Tests      xUnit tests with fakes – never touch the real Hyper-V
+assets\icon                App icon (ICO with 16–256 px, PNGs, GitHub social preview) and its Gemini original
+scripts\IconTool           Regenerates the icon files from the original (not part of the solution)
 docs\                      Design decisions and pitfalls (German)
 ```
 

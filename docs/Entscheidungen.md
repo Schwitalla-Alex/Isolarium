@@ -1172,3 +1172,39 @@ Testdateien unter Windows PowerShell 5.1 aus (auch Fehlerfälle) und prüft, das
 Stolperfalle: Tests, die das eingebettete PowerShell 7 öffnen, ändern `PSModulePath` des Testprozesses; ein daraus
 gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B. `Get-FileHash` nicht – beim Start
 `PSModulePath` aus der Umgebung des Kindprozesses entfernen (einzeln lief der Test, im Gesamtlauf nicht).
+
+## App-Symbol (Dezember 2026)
+
+- **Quelle:** von Gemini erzeugtes Bild, abgelegt unverändert als `assets\icon\original\isolarium-gemini-2048.jpeg`.
+  Es war entgegen dem Dateinamen ein **JPEG mit 2048 × 2048** (nicht 1024, kein PNG, kein Alphakanal). Ein
+  Gemini-Wasserzeichen gab es nicht: Außer dem Symbol selbst (und dem Schild darin) enthält das Bild keinen
+  nicht-weißen Bereich, alle vier Ecken sind reines Weiß. Ein zweites Gemini-Bild („Micro-Icon Variante“, ein
+  Schaubild mit Text) ist nicht als Symbol brauchbar und liegt nicht im Repository.
+- **Erzeugung:** `scripts\IconTool` (eigenes kleines Projekt, nicht in der Solution, nur WPF-Bordmittel) –
+  `dotnet run --project scripts\IconTool -- build <Original> <Ausgabeordner>` erzeugt alle Dateien zeichengleich neu
+  (dazu `vorschau-klein.png` zum Beurteilen der kleinen Größen; die gehört nicht nach `assets`). Danach die Dateien
+  nach `assets\icon` kopieren. `analyze <Bild>` listet die nicht-weißen Bereiche und prüft die Ecken (Wasserzeichen).
+- **Freistellen:** Weiß, das von außen zusammenhängt, wird durchsichtig (Schild und Innenflächen bleiben, weil sie von
+  der Kontur umschlossen sind). Im Übergang zur Kontur wird der Weißanteil herausgerechnet (Deckkraft aus dem Abstand
+  zur Konturfarbe #0167BF) – glatte Kante ohne weißen Saum auf dunklem Grund. Danach quadratisch zugeschnitten
+  (Symbol füllt 94 %).
+- **Verkleinern:** Lanczos-3 auf vormultiplizierten Farben; 16, 20 und 24 px mit Unscharfmaskierung (Stärke 0,7 / 0,6 /
+  0,5) nachgeschärft – Farben ohne Alpha geschärft, damit außen keine Farbsäume entstehen. Randpixel unter 50 %
+  Deckkraft bekommen die Farbe ihrer Nachbarn („ausbluten“), sonst wären sie fast schwarz.
+- **ICO:** 16, 20, 24, 32, 40, 48, 64, 96, 128 als 32-Bit-BMP (mit AND-Maske, gesetzt unter 50 % Deckkraft), 256 als
+  PNG. `AppIconTests` prüft Größen, Bittiefe, die PNG-Maße und die Einbindung.
+- **Einbindung:** nur `ApplicationIcon` in `Isolarium.App.csproj` und `Isolarium.Setup.csproj`. Daraus kommt alles
+  andere: WPF-Fenster ohne eigenes `Icon` nehmen das Symbol der Exe (Titelleiste, Alt+Tab, Taskleiste – geprüft mit
+  `WM_GETICON`), die Verknüpfungen verweisen schon auf `Isolarium.exe,0`, `DisplayIcon` unter „Apps“ auf
+  `Isolarium.exe`, und das Deinstallationsprogramm ist dieselbe `Isolarium.Setup.exe`. Ein `Icon=` in jedem Fenster
+  wäre also überflüssig.
+- **Social-Preview** (`social-preview-1280x640.png`) muss auf GitHub von Hand hochgeladen werden: Settings › General ›
+  Social preview.
+
+**Stolperfallen:**
+- In der `.gitignore` (Vorlage von GitHub) stand `Icon` für die macOS-Datei `Icon\r`; das `\r` war verloren gegangen.
+  Wegen `core.ignorecase` ignorierte Git damit auch die Ordner `ICON\` und `assets\icon\`. Jetzt `Icon?`.
+- Zum Prüfen gezeichnete Symbole: `DrawIconEx` in den Gerätekontext einer GDI+-Bitmap mischt den Alphakanal nicht und
+  zeigt einen dunklen, gepunkteten Saum, den das Symbol gar nicht hat. Mit `Icon.FromHandle(h).ToBitmap()` zeichnen.
+- Eine Bildschirmaufnahme der echten Taskleiste (`CopyFromScreen`) kam aus der Sitzung des Agenten nur schwarz;
+  geprüft wurde deshalb mit den Symbolen aus der fertigen Exe auf nachgebildeter Titel- und Taskleiste.

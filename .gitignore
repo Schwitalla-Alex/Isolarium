@@ -435,8 +435,8 @@ test-results/
 .AppleDouble
 .LSOverride
 
-# Icon must end with two \r
-Icon
+# macOS-Ordnersymbol „Icon\r“ (das Steuerzeichen ging verloren; „Icon“ allein träfe wegen core.ignorecase auch assets/icon)
+Icon?
 
 
 # Thumbnails
