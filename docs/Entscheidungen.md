@@ -979,7 +979,7 @@ System32, wartet per `Wait-Process` auf die PID, löscht nur die genannten Datei
 Dateien, die beide mitbringen (Laufzeit, `Isolarium.Core.dll`, Pakete), müssen **byte-gleich** sein, sonst bricht das
 Skript ab. Daraus wird `payload.zip` (ohne Wurzelordner) und per `-p:PayloadZip=` als Ressource in die Einzeldatei
 (`PublishSingleFile`, `IncludeNativeLibrariesForSelfExtract`, `EnableCompressionInSingleFile`, self-contained)
-eingebettet. Probelauf 0.1.0: ZIP 76,5 MB, Setup **137,6 MB** (eigene WPF-Laufzeit rund 61 MB + Paket rund 77 MB;
+eingebettet. Probelauf 0.1.0: ZIP 76,5 MB, Setup **137,6 MB** (Probe 0.2.x: 137,9 MB; installiert 861 Dateien, 186 MB) (eigene WPF-Laufzeit rund 61 MB + Paket rund 77 MB;
 die Laufzeit steckt also zweimal drin – ein kleinerer Weg wäre ein Setup, das die Laufzeit aus dem Paket benutzt, was
 eine native Startdatei bräuchte; für ein internes Werkzeug nicht lohnend). LICENSE, NOTICE und THIRD-PARTY-NOTICES.md
 liegen jetzt in ZIP und Paket (Apache 2.0, Abschnitt 4 – fehlte bis 0.1.0).
@@ -1028,3 +1028,21 @@ nur Administratoren können den Ordner ändern).
   Kleiner Schritt jetzt möglich: Die App erkennt, dass ihr Ordner für Nicht-Administratoren beschreibbar ist (ACL
   prüfen), und empfiehlt im Rechte-Fenster zuerst die Gruppe „Hyper-V-Administratoren“ (braucht danach nie wieder
   Adminrechte) statt des Neustarts.
+
+**Echttest in der Windows Sandbox (Dezember 2026):** frische Sandbox (Windows Enterprise, Deutsch, ohne .NET, ohne
+Hyper-V, ohne Netzwerk), Probe-Setups 0.2.0 und 0.2.1 (`-ProbeVersion`) schreibgeschützt eingebunden, Ablauf als
+`LogonCommand` (läuft in der Sitzung des Benutzers – dort gehen `PrintWindow` und UI Automation, über `wsb exec`
+nicht), Ergebnisse in einen beschreibbaren Ausgabeordner. Geprüft und bestanden:
+1. Neuinstallation 0.2.0 auf Deutsch: Dateien, `install.json`, LICENSE, Eintrag unter „Apps“ (mit Größe),
+   Verknüpfungen in Startmenü und Desktop; keine `einstellungen.json` (Sprache = Vorgabe).
+2. Update auf 0.2.1 auf Englisch: Hinweis „bereits installiert“, Einstellungen und Sandbox-Profil bleiben,
+   „Isolarium jetzt starten“ startet die App aus dem Installationsordner.
+3. Deinstallation ohne Daten: Programmordner, Eintrag und Verknüpfungen weg (auch die gesperrte Exe über das
+   Lösch-Skript), Daten bleiben.
+4. Neuinstallation auf Arabisch (rechts nach links): vorhandene Spracheinstellung der App bleibt unverändert.
+5. Deinstallation mit Datenlöschung und Sicherheitsabfrage: Einstellungen und Profil gelöscht, eine TEST-`.vhdx` im
+   Datenordner bleibt und wird angezeigt; kein Lösch-Skript bleibt in `%TEMP%` zurück.
+Systemprüfung in der Sandbox: Edition ✓, Hyper-V und Sandbox als Hinweis „nicht aktiviert“, Gruppe vorhanden, Konto
+kein Mitglied → Häkchen angeboten (nicht gesetzt). Offen/klein: Sind alle vier Punkte Warnungen, muss man auf der
+Prüfseite scrollen, um den Hinweis zur Gruppe ganz zu sehen. Die Aufnahme in die Gruppe selbst (UAC) ist nur in den
+Unit-Tests mit Attrappen geprüft, nicht echt.
