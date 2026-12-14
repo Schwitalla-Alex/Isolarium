@@ -1151,3 +1151,10 @@ Netzwerk; Ablauf als `LogonCommand`, Bedienung per UI Automation):
 - `ISOLARIUM_UI_CULTURE` (Sprache für Prüfungen) gilt für den ganzen Prozess und wird an Kindprozesse vererbt – auch an
   die App, die das Setup über „Isolarium jetzt starten“ öffnet, und dort hat sie Vorrang vor `einstellungen.json`.
   Für Prüfungen der Spracheinstellung die Variable vor dem Start der App entfernen.
+
+**Release-Workflow scheiterte beim ersten Tag v0.2.0:** Der Schritt „Release-Text aus dem CHANGELOG“ brach mit
+`ParserError` ab – `"SHA-256 $setup: …"` liest PowerShell als Variable mit Bereichsangabe (wie `$env:`), ein Doppelpunkt
+direkt nach einer Variablen in einer Zeichenkette braucht `${setup}:`. Die Zeilen kamen mit dem Setup dazu und liefen
+vor dem Tag nie. Build, Tests und Paket waren grün; der Entwurf entstand nicht. Den Schritt vor einem Release lokal
+ausführen (Text zwischen `run: |` und dem nächsten Schritt herauslösen, Version einsetzen, mit den `.sha256` des lokalen
+Pakets laufen lassen) – ein Workflow ohne `workflow_dispatch` lässt sich nur über einen neuen Tag erneut starten.
