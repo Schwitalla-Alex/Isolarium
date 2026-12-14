@@ -493,19 +493,19 @@
                             <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoints}" Style="{StaticResource SubtitleText}" />
                         </DockPanel>
                         <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8">
-                            <Button Command="{Binding CreateCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_CreateToolTip}">
+                            <Button Command="{Binding CreateCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_CreateToolTip}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Checkpoint_Create}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE722;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
                                     <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoint_Create}" />
                                 </StackPanel>
                             </Button>
-                            <Button Command="{Binding ApplyCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_ApplyToolTip}">
+                            <Button Command="{Binding ApplyCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_ApplyToolTip}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Checkpoint_Apply}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE7A7;" Style="{StaticResource IconTextDirectional}" Margin="0,0,8,0" />
                                     <TextBlock Text="{x:Static res:AppStrings.Overview_Checkpoint_Apply}" />
                                 </StackPanel>
                             </Button>
-                            <Button Command="{Binding DeleteCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_DeleteToolTip}">
+                            <Button Command="{Binding DeleteCheckpointCommand}" Style="{StaticResource ToolbarButton}" ToolTip="{x:Static res:AppStrings.Overview_Checkpoint_DeleteToolTip}" AutomationProperties.Name="{x:Static res:AppStrings.Overview_Toolbar_Delete}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE74D;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
                                     <TextBlock Text="{x:Static res:AppStrings.Overview_Toolbar_Delete}" />

@@ -80,7 +80,7 @@
                         Visibility="{Binding ShowDetails, Converter={StaticResource BoolToVisibility}}">
                     <StackPanel>
                         <DockPanel Margin="0,0,0,4">
-                            <Button DockPanel.Dock="Right" Command="{Binding RefreshChecksCommand}" IsEnabled="{Binding IsPreparing}">
+                            <Button DockPanel.Dock="Right" Command="{Binding RefreshChecksCommand}" IsEnabled="{Binding IsPreparing}" AutomationProperties.Name="{x:Static res:AppStrings.Adopt_Recheck}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE72C;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
                                     <TextBlock Text="{x:Static res:AppStrings.Adopt_Recheck}" />
@@ -97,7 +97,8 @@
                         <WrapPanel Margin="0,10,0,0" IsEnabled="{Binding IsPreparing}">
                             <Button Command="{Binding InstallQemuCommand}" Margin="0,0,8,6"
                                     Visibility="{Binding IsQemuMissing, Converter={StaticResource BoolToVisibility}}"
-                                    ToolTip="{x:Static res:AppStrings.Adopt_InstallQemuToolTip}">
+                                    ToolTip="{x:Static res:AppStrings.Adopt_InstallQemuToolTip}"
+                                    AutomationProperties.Name="{x:Static res:AppStrings.Adopt_InstallQemu}">
                                 <StackPanel Orientation="Horizontal">
                                     <TextBlock Text="&#xE896;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
                                     <TextBlock Text="{x:Static res:AppStrings.Adopt_InstallQemu}" />
@@ -133,7 +134,8 @@
                                   Visibility="{Binding HasError, Converter={StaticResource BoolToVisibility}}" />
             <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
                 <Button Command="{Binding StartCommand}" Style="{StaticResource AccentButton}" MinWidth="110" IsDefault="True" Margin="0,0,8,0"
-                        Visibility="{Binding IsFailed, Converter={StaticResource InverseBoolToVisibility}}">
+                        Visibility="{Binding IsFailed, Converter={StaticResource InverseBoolToVisibility}}"
+                        AutomationProperties.Name="{x:Static res:AppStrings.Adopt_Start}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="&#xE8AB;" Style="{StaticResource IconText}" Margin="0,0,8,0" />
                         <TextBlock Text="{x:Static res:AppStrings.Adopt_Start}" />

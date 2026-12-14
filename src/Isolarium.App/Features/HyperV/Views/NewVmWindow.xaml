@@ -21,6 +21,7 @@
             <StackPanel Margin="24,20,24,12">
                 <DockPanel Margin="0,0,0,16">
                     <Button DockPanel.Dock="Right" Command="{Binding ApplyWindows11PresetCommand}" VerticalAlignment="Center"
+                            AutomationProperties.Name="{x:Static res:AppStrings.NewVm_Windows11Preset}"
                             ToolTip="{x:Static res:AppStrings.NewVm_Windows11PresetToolTip}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE945;" Style="{StaticResource IconText}" Margin="0,0,8,0" />

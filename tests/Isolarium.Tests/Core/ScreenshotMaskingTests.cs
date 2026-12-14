@@ -197,6 +197,41 @@ public class ScreenshotMaskingTests
         }
     });
 
+    /// <summary>
+    /// Nach dem Laden erzeugte Listeneinträge (Freigaben im Detailbereich der Sandbox) bekamen kein Loaded und blieben
+    /// unmaskiert. Das Fenster zieht neue Elemente nach jedem Layoutdurchgang nach – auch Namen für UI Automation.
+    /// </summary>
+    [Fact]
+    public void SpaeterErzeugteListeneintraege_WerdenMaskiert() => Sta(() =>
+    {
+        var template = new System.Windows.DataTemplate();
+        var factory = new System.Windows.FrameworkElementFactory(typeof(TextBlock));
+        factory.SetBinding(TextBlock.TextProperty, new Binding());
+        factory.SetBinding(System.Windows.Automation.AutomationProperties.NameProperty, new Binding());
+        template.VisualTree = factory;
+        var list = new ItemsControl { ItemTemplate = template };
+        var window = new System.Windows.Window
+        {
+            Content = list, ShowInTaskbar = false, ShowActivated = false, WindowStyle = System.Windows.WindowStyle.None,
+            Width = 400, Height = 100, Left = -3000,
+        };
+        window.Show();
+        try
+        {
+            ScreenshotMasking.Attach(window, Screenshot());
+            list.ItemsSource = new[] { @"C:\Users\mmuster.FIRMA\Freigabe (nur lesen)" };
+            window.Dispatcher.Invoke(() => { }, System.Windows.Threading.DispatcherPriority.ContextIdle);
+            var block = Assert.IsType<TextBlock>(System.Windows.Media.VisualTreeHelper.GetChild(
+                (System.Windows.DependencyObject)list.ItemContainerGenerator.ContainerFromIndex(0), 0));
+            Assert.Equal(@"C:\Users\Benutzer\Freigabe (nur lesen)", block.Text);
+            Assert.Equal(@"C:\Users\Benutzer\Freigabe (nur lesen)", System.Windows.Automation.AutomationProperties.GetName(block));
+        }
+        finally
+        {
+            window.Close();
+        }
+    });
+
     [Fact]
     public void Fenstertitel_WirdMaskiert() => Sta(() =>
     {

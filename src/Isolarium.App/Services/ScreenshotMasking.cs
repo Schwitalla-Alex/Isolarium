@@ -1,6 +1,7 @@
-using System.ComponentModel;
+﻿using System.ComponentModel;
 using System.Globalization;
 using System.Windows;
+using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Data;
 using System.Windows.Documents;
@@ -43,6 +44,7 @@ public static class ScreenshotMasking
     private static readonly DependencyPropertyDescriptor RunText = DependencyPropertyDescriptor.FromProperty(Run.TextProperty, typeof(Run));
     private static readonly DependencyPropertyDescriptor TextBoxText = DependencyPropertyDescriptor.FromProperty(TextBox.TextProperty, typeof(TextBox));
     private static readonly DependencyPropertyDescriptor WindowTitle = DependencyPropertyDescriptor.FromProperty(Window.TitleProperty, typeof(Window));
+    private static readonly DependencyPropertyDescriptor AutomationName = DependencyPropertyDescriptor.FromProperty(AutomationProperties.NameProperty, typeof(FrameworkElement));
 
     /// <summary>Beim Start einmal aufrufen; ohne Screenshot-Modus geschieht nichts.</summary>
     public static void Enable(DisplayIdentity identity)
@@ -65,6 +67,11 @@ public static class ScreenshotMasking
             return;
         element.SetValue(AttachedProperty, true);
 
+        // Namen für Bildschirmleser und UI Automation (z. B. „Schreibzugriff für C:\Users\…“): nur, wo einer gesetzt ist
+        if (element is FrameworkElement
+            && DependencyPropertyHelper.GetValueSource(element, AutomationProperties.NameProperty).BaseValueSource != BaseValueSource.Default)
+            Keep(element, AutomationProperties.NameProperty, AutomationName, identity);
+
         switch (element)
         {
             case TextBox box:
@@ -85,6 +92,14 @@ public static class ScreenshotMasking
                 // wenn sie später erscheinen. Deshalb das ganze Fenster einmal durchgehen.
                 foreach (var child in Descendants(window))
                     Attach(child, identity);
+                // Loaded erreicht nicht jedes später erzeugte Element (WPF verteilt es nur in Teilbäume mit eigenem
+                // Loaded-Handler – so blieben die Freigaben im Detailbereich unmaskiert). Nach jedem Layoutdurchgang, also
+                // vor dem Zeichnen, deshalb neue Elemente nachziehen; schon bearbeitete kehren sofort zurück.
+                window.LayoutUpdated += (_, _) =>
+                {
+                    foreach (var child in Descendants(window))
+                        Attach(child, identity);
+                };
                 break;
         }
     }
