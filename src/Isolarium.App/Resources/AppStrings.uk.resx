@@ -1941,4 +1941,10 @@
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Перетворення скасовано. Ці неповні цільові файли не вдалося видалити, їх потрібно видалити вручну: {files}. Джерело не змінено.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Ці цільові файли не вдалося видалити, їх потрібно видалити вручну: {files}. Джерело не змінено.</value>
+  </data>
 </root>

@@ -1941,4 +1941,10 @@ Cette action est irréversible.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>La conversion a été annulée. Ces fichiers de destination incomplets n&apos;ont pas pu être supprimés et doivent être retirés manuellement : {files}. La source est inchangée.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Ces fichiers de destination n&apos;ont pas pu être supprimés et doivent être retirés manuellement : {files}. La source est inchangée.</value>
+  </data>
 </root>

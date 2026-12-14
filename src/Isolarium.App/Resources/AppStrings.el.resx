@@ -1941,4 +1941,10 @@
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Η μετατροπή ακυρώθηκε. Αυτά τα ημιτελή αρχεία προορισμού δεν ήταν δυνατό να διαγραφούν και πρέπει να αφαιρεθούν χειροκίνητα: {files}. Η πηγή δεν άλλαξε.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Αυτά τα αρχεία προορισμού δεν ήταν δυνατό να διαγραφούν και πρέπει να αφαιρεθούν χειροκίνητα: {files}. Η πηγή δεν άλλαξε.</value>
+  </data>
 </root>

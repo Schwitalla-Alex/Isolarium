@@ -1941,4 +1941,10 @@ Tega ni mogoče razveljaviti.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Pretvorba je bila preklicana. Teh nepopolnih ciljnih datotek ni bilo mogoče izbrisati in jih je treba odstraniti ročno: {files}. Vir je nespremenjen.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Teh ciljnih datotek ni bilo mogoče izbrisati in jih je treba odstraniti ročno: {files}. Vir je nespremenjen.</value>
+  </data>
 </root>

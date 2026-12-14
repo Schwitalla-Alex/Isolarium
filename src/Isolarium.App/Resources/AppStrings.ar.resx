@@ -1941,4 +1941,10 @@
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>تم إلغاء التحويل. تعذّر حذف ملفات الوجهة غير المكتملة التالية ويجب إزالتها يدويًا: «{files}». المصدر لم يتغير.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} تعذّر حذف ملفات الوجهة التالية ويجب إزالتها يدويًا: «{files}». المصدر لم يتغير.</value>
+  </data>
 </root>

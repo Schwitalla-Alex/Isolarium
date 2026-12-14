@@ -63,9 +63,12 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
 
             return targets;
         }
-        catch
+        catch (Exception ex)
         {
-            await DeleteAllAsync(created);
+            // Was sich nicht löschen ließ, nennt die App – nie still liegen lassen und „gelöscht“ melden.
+            var left = await DeleteAllAsync(created);
+            if (left.Count > 0)
+                ex.Data[LeftoverFilesKey] = left;
             throw;
         }
     }
@@ -149,9 +152,17 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
         }
     }
 
-    /// <summary>Löscht die angelegten Zieldateien; wartet, bis eine noch gesperrte Datei frei ist.</summary>
-    private async Task DeleteAllAsync(IEnumerable<string> files)
+    /// <summary>Schlüssel in <see cref="Exception.Data"/>: Zieldateien, die nach einem Fehler oder Abbruch liegen blieben.</summary>
+    public const string LeftoverFilesKey = "Isolarium.LeftoverFiles";
+
+    /// <summary>Zieldateien, die sich nach einem Fehler oder Abbruch nicht löschen ließen (Datei und Grund).</summary>
+    public static IReadOnlyList<LeftoverFile> GetLeftoverFiles(Exception exception) =>
+        exception.Data[LeftoverFilesKey] as IReadOnlyList<LeftoverFile> ?? [];
+
+    /// <summary>Löscht die angelegten Zieldateien; wartet, bis eine noch gesperrte Datei frei ist. Gibt zurück, was blieb.</summary>
+    private async Task<List<LeftoverFile>> DeleteAllAsync(IEnumerable<string> files)
     {
+        var left = new List<LeftoverFile>();
         foreach (var file in files)
         {
             var until = DateTime.UtcNow + DeleteRetryTime;
@@ -166,13 +177,22 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
                 catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
                 {
                     if (DateTime.UtcNow > until)
-                        break; // bleibt liegen; der Dialog nennt die Datei
+                    {
+                        left.Add(new LeftoverFile(file, ex.Message));
+                        break;
+                    }
+
                     await Task.Delay(250, CancellationToken.None);
                 }
             }
         }
+
+        return left;
     }
 
     [GeneratedRegex(@"\((\d+(?:\.\d+)?)/100%\)")]
     private static partial Regex QemuProgress();
 }
+
+/// <summary>Eine Zieldatei, die sich nicht löschen ließ, mit dem Grund.</summary>
+public sealed record LeftoverFile(string Path, string Reason);

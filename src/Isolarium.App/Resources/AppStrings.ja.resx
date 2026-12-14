@@ -1941,4 +1941,10 @@
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>変換はキャンセルされました。次の不完全な変換先ファイルを削除できなかったため、手動で削除してください: {files}。変換元は変更されていません。</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} 次の変換先ファイルを削除できなかったため、手動で削除してください: {files}。変換元は変更されていません。</value>
+  </data>
 </root>

@@ -1941,4 +1941,10 @@ To se ne može poništiti.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Pretvorba je otkazana. Ove nepotpune odredišne datoteke nije bilo moguće izbrisati i treba ih ručno ukloniti: {files}. Izvor je nepromijenjen.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Ove odredišne datoteke nije bilo moguće izbrisati i treba ih ručno ukloniti: {files}. Izvor je nepromijenjen.</value>
+  </data>
 </root>

@@ -1941,4 +1941,10 @@ Dit kan niet ongedaan worden gemaakt.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>De conversie is geannuleerd. Deze onvolledige doelbestanden konden niet worden verwijderd en moeten handmatig worden verwijderd: {files}. De bron is ongewijzigd.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Deze doelbestanden konden niet worden verwijderd en moeten handmatig worden verwijderd: {files}. De bron is ongewijzigd.</value>
+  </data>
 </root>

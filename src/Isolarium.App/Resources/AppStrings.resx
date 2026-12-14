@@ -1985,4 +1985,12 @@ Das lässt sich nicht rückgängig machen.</value>
     <value>{vm} - ({date} - {time})</value>
     <comment>Vorschlag für den Namen eines neuen Checkpoints wie in Hyper-V; date/time im Format der Oberflächensprache</comment>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Die Umwandlung wurde abgebrochen. Diese unvollständigen Zieldateien ließen sich nicht löschen und müssen von Hand entfernt werden: {files}. Die Quelle ist unverändert.</value>
+    <comment>{files} = Liste der Zieldateien, die sich nicht löschen ließen</comment>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Diese Zieldateien ließen sich nicht löschen und müssen von Hand entfernt werden: {files}. Die Quelle ist unverändert.</value>
+    <comment>{message} = Fehlermeldung, {files} = Liste der Zieldateien, die sich nicht löschen ließen</comment>
+  </data>
 </root>

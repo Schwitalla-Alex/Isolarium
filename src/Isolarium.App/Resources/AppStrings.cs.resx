@@ -1941,4 +1941,10 @@ Tuto akci nelze vrátit zpět.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Převod byl zrušen. Tyto neúplné cílové soubory se nepodařilo odstranit a je nutné je odebrat ručně: {files}. Zdroj zůstal beze změny.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Tyto cílové soubory se nepodařilo odstranit a je nutné je odebrat ručně: {files}. Zdroj zůstal beze změny.</value>
+  </data>
 </root>

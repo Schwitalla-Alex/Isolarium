@@ -1941,4 +1941,10 @@ Tätä ei voi kumota.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Muunnos peruutettiin. Näitä keskeneräisiä kohdetiedostoja ei voitu poistaa, ja ne on poistettava käsin: {files}. Lähde on ennallaan.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Näitä kohdetiedostoja ei voitu poistaa, ja ne on poistettava käsin: {files}. Lähde on ennallaan.</value>
+  </data>
 </root>

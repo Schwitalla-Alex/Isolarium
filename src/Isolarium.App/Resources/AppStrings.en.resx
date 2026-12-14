@@ -1941,4 +1941,10 @@ This cannot be undone.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>The conversion was canceled. These incomplete destination files could not be deleted and must be removed manually: {files}. The source is unchanged.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} These destination files could not be deleted and must be removed manually: {files}. The source is unchanged.</value>
+  </data>
 </root>

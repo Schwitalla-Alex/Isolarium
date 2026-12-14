@@ -1941,4 +1941,10 @@ L’operazione non può essere annullata.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>La conversione è stata annullata. Questi file di destinazione incompleti non sono stati eliminati e devono essere rimossi manualmente: {files}. L&apos;origine è invariata.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Questi file di destinazione non sono stati eliminati e devono essere rimossi manualmente: {files}. L&apos;origine è invariata.</value>
+  </data>
 </root>

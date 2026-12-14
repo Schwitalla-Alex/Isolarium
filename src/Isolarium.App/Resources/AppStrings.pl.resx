@@ -1941,4 +1941,10 @@ Tej operacji nie można cofnąć.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Konwersję anulowano. Nie można usunąć tych niekompletnych plików docelowych – trzeba je usunąć ręcznie: {files}. Źródło pozostało bez zmian.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Nie można usunąć tych plików docelowych – trzeba je usunąć ręcznie: {files}. Źródło pozostało bez zmian.</value>
+  </data>
 </root>

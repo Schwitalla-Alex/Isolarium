@@ -1941,4 +1941,10 @@ Dette kan ikke angres.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Konverteringen ble avbrutt. Disse ufullstendige målfilene kunne ikke slettes og må fjernes manuelt: {files}. Kilden er uendret.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Disse målfilene kunne ikke slettes og må fjernes manuelt: {files}. Kilden er uendret.</value>
+  </data>
 </root>

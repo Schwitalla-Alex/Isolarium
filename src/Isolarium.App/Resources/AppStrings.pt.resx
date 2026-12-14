@@ -1941,4 +1941,10 @@ Esta ação não pode ser anulada.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>A conversão foi cancelada. Não foi possível eliminar estes ficheiros de destino incompletos; remova-os manualmente: {files}. A origem não foi alterada.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Não foi possível eliminar estes ficheiros de destino; remova-os manualmente: {files}. A origem não foi alterada.</value>
+  </data>
 </root>

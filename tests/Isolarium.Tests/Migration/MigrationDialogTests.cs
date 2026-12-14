@@ -176,6 +176,42 @@ public sealed class AdoptForeignVmViewModelTests : IDisposable
     }
 
     [Fact]
+    public async Task Abbruch_GesperrteZieldatei_WirdGenanntStattAlsGeloeschtGemeldet()
+    {
+        FileStream? locked = null;
+        _tools.Handler = async (_, args, onLine, ct) =>
+        {
+            File.WriteAllBytes(args[^1], [1, 2, 3]);
+            // Ein anderes Programm hält die Datei offen – Löschen scheitert auch nach den Wiederholungen.
+            locked = new FileStream(args[^1], FileMode.Open, FileAccess.Read, FileShare.Read);
+            onLine?.Invoke("    (10.00/100%)");
+            await Task.Delay(Timeout.Infinite, ct);
+            return new ToolResult(0, "", "");
+        };
+        try
+        {
+            using var vm = Create(WriteVbox());
+            await vm.LoadAsync();
+
+            var run = vm.StartCommand.ExecuteAsync(null);
+            await WaitUntil(() => File.Exists(Path.Combine(Target, "TEST-VM.vhdx")));
+            Assert.False(vm.CanClose()); // fragt nach und bricht ab
+            await run;
+
+            var target = Path.Combine(Target, "TEST-VM.vhdx");
+            Assert.True(File.Exists(target));
+            Assert.Contains("abgebrochen", vm.ErrorMessage);
+            Assert.DoesNotContain("wurden gelöscht", vm.ErrorMessage);
+            Assert.Contains(target, vm.ErrorMessage);
+            Assert.Contains(target, vm.ErrorDetails);
+        }
+        finally
+        {
+            locked?.Dispose();
+        }
+    }
+
+    [Fact]
     public async Task QemuFehlt_KnopfInstalliertPerWinget()
     {
         _probe.Environment = () => new ForeignVmEnvironment { FreeBytes = 500L << 30, TargetFolderExists = true, TargetWritable = true };

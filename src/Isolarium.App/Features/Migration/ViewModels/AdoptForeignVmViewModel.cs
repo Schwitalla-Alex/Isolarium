@@ -427,24 +427,32 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         {
             created = await _converter.ConvertAsync(info, request, progress, _conversion.Token);
         }
-        catch (OperationCanceledException)
+        catch (OperationCanceledException ex)
         {
-            ErrorMessage = AppStrings.Adopt_Cancelled;
+            ErrorMessage = DiskConversionRunner.GetLeftoverFiles(ex) is { Count: > 0 } left
+                ? Loc.Format(AppStrings.Adopt_CancelledFilesLeft, ("files", Loc.List(left.Select(l => l.Path))))
+                : AppStrings.Adopt_Cancelled;
+            ErrorDetails = LeftoverDetails(ex);
             Phase = AdoptPhase.Prepare;
             await RefreshChecksAsync();
             return;
         }
         catch (MigrationException ex)
         {
-            ErrorMessage = Loc.Format(AppStrings.Adopt_FailedCleaned, ("message", ex.Message));
-            ErrorDetails = ex.TechnicalDetails;
+            ErrorMessage = DiskConversionRunner.GetLeftoverFiles(ex) is { Count: > 0 } left
+                ? Loc.Format(AppStrings.Adopt_FailedFilesLeft, ("message", ex.Message), ("files", Loc.List(left.Select(l => l.Path))))
+                : Loc.Format(AppStrings.Adopt_FailedCleaned, ("message", ex.Message));
+            ErrorDetails = LeftoverDetails(ex) is { } leftDetails ? string.Join(Environment.NewLine, new[] { ex.TechnicalDetails, leftDetails }.OfType<string>()) : ex.TechnicalDetails;
             Phase = AdoptPhase.Prepare;
             await RefreshChecksAsync();
             return;
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.ComponentModel.Win32Exception)
         {
-            ErrorMessage = Loc.Format(AppStrings.Adopt_Failed, ("reason", ex.Message));
+            var failed = Loc.Format(AppStrings.Adopt_Failed, ("reason", ex.Message));
+            ErrorMessage = DiskConversionRunner.GetLeftoverFiles(ex) is { Count: > 0 } left
+                ? Loc.Format(AppStrings.Adopt_FailedFilesLeft, ("message", failed), ("files", Loc.List(left.Select(l => l.Path))))
+                : failed;
             ErrorDetails = ex.ToString();
             Phase = AdoptPhase.Prepare;
             await RefreshChecksAsync();
@@ -474,6 +482,12 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         Dispose(); // entpackte .ova sofort aufräumen
         CloseRequested?.Invoke(this, true);
     }
+
+    /// <summary>Zieldateien, die nicht gelöscht werden konnten, mit Grund (für „Details“); null, wenn alle gelöscht sind.</summary>
+    private static string? LeftoverDetails(Exception ex) =>
+        DiskConversionRunner.GetLeftoverFiles(ex) is { Count: > 0 } left
+            ? string.Join(Environment.NewLine, left.Select(l => $"{l.Path}: {l.Reason}"))
+            : null;
 
     private bool CanCancelConversion() => IsConverting && !IsCancelRequested;
 

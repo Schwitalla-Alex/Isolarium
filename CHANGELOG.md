@@ -17,6 +17,10 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ### Geändert
 - ZIP und Setup enthalten jetzt LICENSE, NOTICE und THIRD-PARTY-NOTICES.md.
+- **Systemabbild sicherer:** Mit Administratorrechten läuft nur noch die Windows PowerShell aus System32 mit einem festen Skript (Signaturprüfung, Start und Abbruch von Disk2vhd) – nicht mehr `Isolarium.exe` und keine Datei aus dem Programmordner. Kann der Hilfsprozess seinen Zustand nicht melden, zeigt die App das an und nennt das Protokoll.
+
+### Behoben
+- Übernahme aus VirtualBox/VMware: Ließen sich unvollständige Zieldateien nach Abbruch oder Fehler nicht löschen, meldete die App sie trotzdem als gelöscht. Jetzt nennt sie die Dateien, die von Hand entfernt werden müssen.
 
 ## [0.1.0] – 2026-12-11
 

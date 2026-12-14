@@ -1941,4 +1941,10 @@ Det går inte att ångra.</value>
   <data name="Checkpoint_DefaultName" xml:space="preserve">
     <value>{vm} - ({date} - {time})</value>
   </data>
+  <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
+    <value>Konverteringen avbröts. Dessa ofullständiga målfiler kunde inte tas bort och måste tas bort manuellt: {files}. Källan är oförändrad.</value>
+  </data>
+  <data name="Adopt_FailedFilesLeft" xml:space="preserve">
+    <value>{message} Dessa målfiler kunde inte tas bort och måste tas bort manuellt: {files}. Källan är oförändrad.</value>
+  </data>
 </root>
