@@ -6,7 +6,6 @@ using Isolarium.App.Startup;
 using Isolarium.Core;
 using Isolarium.Core.Localization;
 using Isolarium.Core.Services;
-using Isolarium.SystemImage;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -17,28 +16,16 @@ public partial class App : Application
     private IHost? _host;
 
     private readonly ErrorLog _errorLog = new(ErrorLog.DefaultFolder);
-    private bool _isHelper;
 
     protected override void OnStartup(StartupEventArgs e)
     {
         base.OnStartup(e);
 
-        // Unerwartete Fehler nie kommentarlos: protokollieren und (außer im Hilfsmodus) anzeigen.
-        _isHelper = e.Args.Length > 0 && e.Args[0] == HelperProtocol.Switch;
+        // Unerwartete Fehler nie kommentarlos: protokollieren und anzeigen.
         DispatcherUnhandledException += OnDispatcherUnhandledException;
         AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
         TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
         _errorLog.DeleteOld();
-
-        // Hilfsmodus für das Systemabbild: läuft mit Administratorrechten, ohne Fenster und ohne Host.
-        if (_isHelper)
-        {
-            // Meldungen des Hilfsprozesses zeigt die App an – daher in deren Sprache (Einstellung des Kontos bzw. Windows).
-            UiLanguageService.CreateForApp();
-            var helper = new Disk2VhdHelper(new AuthenticodeVerifier(), new ProcessStarter());
-            Shutdown(helper.Run(e.Args[1..]));
-            return;
-        }
 
         // Sprache vor allen Texten festlegen; jedes Fenster bekommt Schreibrichtung und Sprache der Oberfläche.
         var language = UiLanguageService.CreateForApp();
@@ -162,8 +149,7 @@ public partial class App : Application
     {
         e.Handled = true;
         var file = _errorLog.Write("Oberfläche", e.Exception);
-        if (!_isHelper)
-            ShowError(ErrorLog.UserMessage(e.Exception, file, mustExit: false));
+        ShowError(ErrorLog.UserMessage(e.Exception, file, mustExit: false));
     }
 
     /// <summary>
@@ -174,8 +160,7 @@ public partial class App : Application
     {
         var exception = e.ExceptionObject as Exception ?? new Exception(e.ExceptionObject?.ToString() ?? Isolarium.App.Resources.AppStrings.Error_Unknown);
         var file = _errorLog.Write(e.IsTerminating ? "Hintergrund-Thread (App beendet)" : "Hintergrund-Thread", exception);
-        if (!_isHelper)
-            ShowError(ErrorLog.UserMessage(exception, file, mustExit: e.IsTerminating));
+        ShowError(ErrorLog.UserMessage(exception, file, mustExit: e.IsTerminating));
     }
 
     /// <summary>Fehler in einer nicht abgewarteten Task: protokollieren und auf der Oberfläche anzeigen.</summary>
@@ -183,8 +168,7 @@ public partial class App : Application
     {
         e.SetObserved();
         var file = _errorLog.Write("Hintergrundaufgabe", e.Exception);
-        if (!_isHelper)
-            Dispatcher.BeginInvoke(() => ShowError(ErrorLog.UserMessage(e.Exception, file, mustExit: false)));
+        Dispatcher.BeginInvoke(() => ShowError(ErrorLog.UserMessage(e.Exception, file, mustExit: false)));
     }
 
     /// <summary>Win32-Meldungsfenster: funktioniert aus jedem Thread, auch wenn die Oberfläche hängt.</summary>

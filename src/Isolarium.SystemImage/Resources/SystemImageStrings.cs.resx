@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>Proces nebyl spuštěn.</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>Pomocný proces s právy správce nemohl spolehlivě hlásit svůj stav: {details} Zkontrolujte, zda Disk2vhd stále běží a zda je soubor {target} úplný. Protokol: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>Zrušeno. Neúplný soubor se nepodařilo odstranit: {error}</value>
+  </data>
 </root>

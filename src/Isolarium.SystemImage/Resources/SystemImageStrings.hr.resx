@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>Proces nije pokrenut.</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>Pomoćni proces s administratorskim pravima nije mogao pouzdano javiti svoje stanje: {details} Provjerite radi li Disk2vhd još uvijek i je li datoteka {target} potpuna. Zapisnik: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>Otkazano. Nepotpunu datoteku nije bilo moguće izbrisati: {error}</value>
+  </data>
 </root>

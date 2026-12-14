@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>进程未启动。</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>具有管理员权限的帮助进程无法可靠地报告其状态：{details} 请检查 Disk2vhd 是否仍在运行，以及文件 {target} 是否完整。日志：{log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>已取消。无法删除不完整的文件：{error}</value>
+  </data>
 </root>

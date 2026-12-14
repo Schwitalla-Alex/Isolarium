@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>プロセスは起動されませんでした。</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>管理者権限で実行されるヘルパー プロセスが状態を正しく報告できませんでした: {details} Disk2vhd がまだ実行中かどうか、またファイル {target} が完全かどうかを確認してください。ログ: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>キャンセルしました。不完全なファイルを削除できませんでした: {error}</value>
+  </data>
 </root>

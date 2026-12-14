@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>A folyamat nem indult el.</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>A rendszergazdai jogokkal futó segédfolyamat nem tudta megbízhatóan jelenteni az állapotát: {details} Ellenőrizze, hogy a Disk2vhd még fut-e, és hogy a(z) {target} fájl teljes-e. Napló: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>Megszakítva. A befejezetlen fájlt nem sikerült törölni: {error}</value>
+  </data>
 </root>

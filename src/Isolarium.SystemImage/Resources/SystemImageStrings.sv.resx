@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>Processen startades inte.</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>Hjälpprocessen med administratörsbehörighet kunde inte rapportera sin status på ett tillförlitligt sätt: {details} Kontrollera om Disk2vhd fortfarande körs och om filen {target} är fullständig. Logg: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>Avbrutet. Den ofullständiga filen kunde inte tas bort: {error}</value>
+  </data>
 </root>

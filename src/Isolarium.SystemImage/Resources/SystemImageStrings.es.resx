@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>No se ha iniciado el proceso.</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>El proceso auxiliar con derechos de administrador no pudo informar de su estado de forma fiable: {details} Compruebe si Disk2vhd sigue en ejecución y si el archivo {target} está completo. Registro: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>Cancelado. No se pudo eliminar el archivo incompleto: {error}</value>
+  </data>
 </root>

@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>Procesul nu a fost pornit.</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>Procesul auxiliar cu drepturi de administrator nu și-a putut raporta starea în mod fiabil: {details} Verificați dacă Disk2vhd încă rulează și dacă fișierul {target} este complet. Jurnal: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>Anulat. Fișierul incomplet nu a putut fi șters: {error}</value>
+  </data>
 </root>

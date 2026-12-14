@@ -18,8 +18,6 @@ public static class SystemImageRegistration
         services.AddSingleton<IElevatedLauncher, UacElevatedLauncher>();
         services.AddSingleton<ISystemImageRunner>(sp => new SystemImageRunner(
             sp.GetRequiredService<IElevatedLauncher>(),
-            // Der Hilfsprozess ist diese Anwendung selbst (Schalter --systemabbild-helfer).
-            Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "Isolarium.exe"),
             global::Isolarium.Core.AppDataPaths.In("Systemabbild")));
         services.AddSingleton<ISystemImageShell, SystemImageShell>();
 

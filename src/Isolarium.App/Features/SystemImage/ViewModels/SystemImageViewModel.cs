@@ -372,6 +372,9 @@ public sealed partial class SystemImageViewModel : ObservableObject
                 ResultText = p.Message ?? AppStrings.SystemImage_Cancelled;
                 break;
             default:
+                // Disk2vhd ist beendet, aber der Hilfsprozess meldet ein Problem (z. B. Zustand nicht immer meldbar).
+                if (p.Message is not null)
+                    ErrorMessage = p.Message;
                 if (p.WrittenBytes > 0)
                 {
                     IsSuccess = true;

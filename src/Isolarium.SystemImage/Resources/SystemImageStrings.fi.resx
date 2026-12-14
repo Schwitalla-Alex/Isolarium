@@ -258,4 +258,10 @@
   <data name="Helper_ProcessNotStarted" xml:space="preserve">
     <value>Prosessia ei käynnistetty.</value>
   </data>
+  <data name="Runner_StatusWriteFailed" xml:space="preserve">
+    <value>Järjestelmänvalvojan oikeuksin toimiva apuprosessi ei pystynyt ilmoittamaan tilaansa luotettavasti: {details} Tarkista, onko Disk2vhd yhä käynnissä ja onko tiedosto {target} täydellinen. Loki: {log}</value>
+  </data>
+  <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
+    <value>Peruutettu. Keskeneräistä tiedostoa ei voitu poistaa: {error}</value>
+  </data>
 </root>

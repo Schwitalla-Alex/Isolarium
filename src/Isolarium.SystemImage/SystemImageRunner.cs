@@ -34,21 +34,35 @@ public interface ISystemImageRun
     void Cancel();
 }
 
-/// <summary>Startet den Abbild-Vorgang: nur der Hilfsprozess läuft mit Administratorrechten, nicht die App.</summary>
+/// <summary>
+/// Startet den Abbild-Vorgang: Mit Administratorrechten läuft nur die Windows PowerShell aus System32 mit dem festen
+/// Skript <see cref="ElevatedHelperScript"/> – weder die App noch eine Datei aus ihrem Programmordner.
+/// </summary>
 public interface ISystemImageRunner
 {
     /// <summary>Null, wenn die UAC-Abfrage abgebrochen wurde.</summary>
     ISystemImageRun? Start(string disk2VhdPath, string targetPath, long expectedBytes);
 }
 
-public sealed class SystemImageRunner(IElevatedLauncher launcher, string helperExecutable, string runsFolder) : ISystemImageRunner
+public sealed class SystemImageRunner(IElevatedLauncher launcher, string runsFolder) : ISystemImageRunner
 {
     public ISystemImageRun? Start(string disk2VhdPath, string targetPath, long expectedBytes)
     {
         var runFolder = Path.Combine(runsFolder, DateTime.Now.ToString("yyyyMMdd-HHmmss") + "-" + Guid.NewGuid().ToString("N")[..6]);
         Directory.CreateDirectory(runFolder);
 
-        var process = launcher.StartElevated(helperExecutable, HelperProtocol.BuildArguments(runFolder, disk2VhdPath, targetPath));
+        IReadOnlyList<string> arguments;
+        try
+        {
+            arguments = ElevatedHelperScript.BuildArguments(runFolder, disk2VhdPath, targetPath);
+        }
+        catch (ArgumentException ex)
+        {
+            TryDelete(runFolder);
+            throw new HyperVException(SystemImageStrings.Runner_ElevationFailed, ex) { TechnicalDetails = ex.Message };
+        }
+
+        var process = launcher.StartElevated(ElevatedHelperScript.PowerShellPath, arguments);
         if (process is null)
         {
             TryDelete(runFolder);
@@ -84,7 +98,22 @@ public sealed class SystemImageRunner(IElevatedLauncher launcher, string helperE
                     status = new HelperStatus(HelperState.Failed, Loc.Format(SystemImageStrings.Runner_HelperExited, ("code", helper.ExitCode)));
             }
 
-            return new SystemImageProgress(status?.State, written, expectedBytes, finished, status?.Message, status?.ExitCode);
+            // Konnte das Skript seinen Zustand nicht (immer) melden, endet es mit Exitcode 5 und hinterlässt „fehler.log“.
+            // Nach der letzten Meldung endet es sofort – kurz darauf warten, damit der Exitcode sicher bekannt ist.
+            if (finished && (helper.HasExited || helper.WaitForExit(TimeSpan.FromSeconds(2)))
+                && helper.ExitCode == ElevatedHelperScript.ExitStatusWriteFailed)
+            {
+                var message = Loc.Format(SystemImageStrings.Runner_StatusWriteFailed,
+                    ("details", HelperProtocol.ReadLastErrorLogLine(runFolder) ?? Loc.Format(SystemImageStrings.Runner_HelperExited, ("code", helper.ExitCode))),
+                    ("target", targetPath),
+                    ("log", HelperProtocol.ErrorLogFile(runFolder)));
+                // Ein fertiges Abbild bleibt fertig (die Meldung erscheint zusätzlich), sonst gilt der Lauf als fehlgeschlagen.
+                status = status?.State == HelperState.Exited
+                    ? status with { Message = message }
+                    : new HelperStatus(HelperState.Failed, message);
+            }
+
+            return new SystemImageProgress(status?.State, written, expectedBytes, finished, status?.Describe(), status?.ExitCode);
         }
 
         public void Cancel()
