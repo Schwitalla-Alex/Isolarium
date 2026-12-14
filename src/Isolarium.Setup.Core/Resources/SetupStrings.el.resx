@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>Άδεια χρήσης</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Ορισμένα αρχεία του Isolarium δεν ήταν δυνατό να καταργηθούν. Η λίστα βρίσκεται στο {log}· μπορείτε να διαγράψετε τα αρχεία χειροκίνητα.</value>
+  </data>
 </root>

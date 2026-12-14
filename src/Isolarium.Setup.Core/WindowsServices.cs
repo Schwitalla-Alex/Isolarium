@@ -3,6 +3,7 @@ using System.Diagnostics;
 using System.Reflection;
 using System.Text;
 using Isolarium.Core;
+using Isolarium.Core.Localization;
 using Isolarium.Setup.Core.Resources;
 using Microsoft.Win32;
 
@@ -186,7 +187,7 @@ public sealed class DeferredDeleter : IDeferredDeleter
     {
         var script = Path.Combine(Path.GetTempPath(), $"Isolarium-Deinstallation-{Guid.NewGuid():N}.ps1");
         // Mit BOM, damit Windows PowerShell 5.1 Pfade mit Umlauten richtig liest
-        File.WriteAllText(script, BuildScript(Environment.ProcessId, files, directory), new UTF8Encoding(true));
+        File.WriteAllText(script, BuildScript(Environment.ProcessId, files, directory, LogFile), new UTF8Encoding(true));
 
         var system = Environment.GetFolderPath(Environment.SpecialFolder.System);
         var powershell = Path.Combine(system, "WindowsPowerShell", "v1.0", "powershell.exe");
@@ -199,10 +200,34 @@ public sealed class DeferredDeleter : IDeferredDeleter
         })?.Dispose();
     }
 
-    /// <summary>Inhalt des Skripts (Pfade in einfachen Anführungszeichen, „'“ verdoppelt).</summary>
-    public static string BuildScript(int processId, IReadOnlyList<string> files, string directory)
+    /// <summary>Liste der Dateien, die sich nicht löschen ließen (nur vorhanden, wenn etwas übrig blieb).</summary>
+    public static string LogFile => Path.Combine(Path.GetTempPath(), "Isolarium-Deinstallation.log");
+
+    /// <summary>
+    /// Zeichenkettenliteral in einfachen Anführungszeichen. Als Anführungszeichen gelten in PowerShell neben ' auch die
+    /// typografischen ‘ ’ ‚ ‛ (z. B. in „O’Brien“) – jedes davon wird verdoppelt.
+    /// </summary>
+    public static string Quote(string s)
     {
-        static string Quote(string s) => "'" + s.Replace("'", "''") + "'";
+        var sb = new StringBuilder("'", s.Length + 2);
+        foreach (var c in s)
+        {
+            sb.Append(c);
+            if (c is '\'' or '\u2018' or '\u2019' or '\u201A' or '\u201B')
+                sb.Append(c);
+        }
+
+        return sb.Append('\'').ToString();
+    }
+
+    /// <summary>
+    /// Inhalt des Skripts. Was sich auch nach den Wiederholungen nicht löschen lässt, bleibt nicht still liegen: Das Skript
+    /// schreibt die Dateien nach <paramref name="logFile"/> und zeigt einen Hinweis in der Sprache der Deinstallation.
+    /// </summary>
+    public static string BuildScript(int processId, IReadOnlyList<string> files, string directory, string logFile)
+    {
+        var rightToLeft = System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft;
+        var message = Loc.Format(SetupStrings.Uninstall_LeftoverFiles, ("log", DisplayPath.Format(logFile)));
 
         var sb = new StringBuilder();
         sb.AppendLine("$ErrorActionPreference = 'SilentlyContinue'");
@@ -223,6 +248,16 @@ public sealed class DeferredDeleter : IDeferredDeleter
         sb.AppendLine("    if (-not (Get-ChildItem -LiteralPath $_.FullName -Force)) { Remove-Item -LiteralPath $_.FullName -Force }");
         sb.AppendLine("  }");
         sb.AppendLine("  if (-not (Get-ChildItem -LiteralPath $dir -Force)) { Remove-Item -LiteralPath $dir -Force }");
+        sb.AppendLine("}");
+        sb.AppendLine("$left = @($files | Where-Object { Test-Path -LiteralPath $_ })");
+        sb.AppendLine("if ($left.Count -gt 0) {");
+        sb.AppendLine($"  $log = {Quote(logFile)}");
+        sb.AppendLine("  [IO.File]::WriteAllLines($log, [string[]](@((Get-Date -Format 'yyyy-MM-dd HH:mm:ss')) + $left))");
+        sb.AppendLine("  Add-Type -AssemblyName PresentationFramework");
+        sb.AppendLine(rightToLeft
+            ? "  $options = [System.Windows.MessageBoxOptions]'RtlReading, RightAlign'"
+            : "  $options = [System.Windows.MessageBoxOptions]::None");
+        sb.AppendLine($"  [void][System.Windows.MessageBox]::Show({Quote(message)}, {Quote(SetupStrings.Window_UninstallTitle)}, 'OK', 'Warning', 'OK', $options)");
         sb.AppendLine("}");
         sb.AppendLine("Remove-Item -LiteralPath $PSCommandPath -Force");
         return sb.ToString();

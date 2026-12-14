@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>Licenca</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Nekaterih datotek programa Isolarium ni bilo mogoče odstraniti. Seznam je v {log}; datoteke lahko izbrišete ročno.</value>
+  </data>
 </root>

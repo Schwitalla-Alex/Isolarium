@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>ライセンス</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Isolarium の一部のファイルを削除できませんでした。一覧は {log} にあります。手動で削除できます。</value>
+  </data>
 </root>

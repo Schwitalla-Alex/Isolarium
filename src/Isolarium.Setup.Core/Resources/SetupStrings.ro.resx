@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>Licență</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Unele fișiere Isolarium nu au putut fi eliminate. Lista se află în {log}; puteți șterge fișierele manual.</value>
+  </data>
 </root>

@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>Licenza</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Alcuni file di Isolarium non sono stati rimossi. L&apos;elenco si trova in {log}; è possibile eliminarli manualmente.</value>
+  </data>
 </root>

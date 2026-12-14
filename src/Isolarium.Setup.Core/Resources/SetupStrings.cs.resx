@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>Licence</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Některé soubory aplikace Isolarium se nepodařilo odebrat. Seznam je v {log}; soubory můžete odstranit ručně.</value>
+  </data>
 </root>

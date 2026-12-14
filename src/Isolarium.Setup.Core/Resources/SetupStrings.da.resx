@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>Licens</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Nogle Isolarium-filer kunne ikke fjernes. Listen findes i {log}; du kan slette filerne manuelt.</value>
+  </data>
 </root>

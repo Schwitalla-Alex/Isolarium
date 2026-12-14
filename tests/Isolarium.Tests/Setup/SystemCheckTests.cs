@@ -130,7 +130,7 @@ public sealed class SystemCheckTests
     [Fact]
     public void LoeschSkript_WartetAufDenProzess_UndMaskiertPfade()
     {
-        var script = DeferredDeleter.BuildScript(4711, [@"C:\Users\O'Brien\Programs\Isolarium\Isolarium.Setup.exe"], @"C:\Users\O'Brien\Programs\Isolarium");
+        var script = DeferredDeleter.BuildScript(4711, [@"C:\Users\O'Brien\Programs\Isolarium\Isolarium.Setup.exe"], @"C:\Users\O'Brien\Programs\Isolarium", @"C:\Temp\Isolarium-Deinstallation.log");
 
         Assert.Contains("Wait-Process -Id 4711", script);
         Assert.Contains(@"'C:\Users\O''Brien\Programs\Isolarium\Isolarium.Setup.exe'", script);
@@ -139,4 +139,22 @@ public sealed class SystemCheckTests
         // Nur ausdrücklich genannte Dateien, nie ein rekursives Löschen des ganzen Ordners
         Assert.DoesNotMatch(new Regex(@"Remove-Item[^\r\n]*-Recurse"), script);
     }
+
+    [Fact]
+    public void LoeschSkript_MeldetUebrigeDateien_StattSieStillLiegenZuLassen()
+    {
+        var script = DeferredDeleter.BuildScript(1, [@"C:\P\a.dll"], @"C:\P", @"C:\Temp\Isolarium-Deinstallation.log");
+
+        Assert.Contains("$left = @($files | Where-Object { Test-Path -LiteralPath $_ })", script);
+        Assert.Contains(@"$log = 'C:\Temp\Isolarium-Deinstallation.log'", script);
+        Assert.Contains("[System.Windows.MessageBox]::Show('Einige Dateien von Isolarium ließen sich nicht entfernen.", script);
+        // Hinweis vor dem Selbstlöschen des Skripts
+        Assert.True(script.IndexOf("MessageBox", StringComparison.Ordinal) < script.IndexOf("$PSCommandPath", StringComparison.Ordinal));
+    }
+
+    [Theory]
+    [InlineData("C:\\O\u2019Brien", "'C:\\O\u2019\u2019Brien'")]
+    [InlineData("C:\\a\u2018\u201A\u201Bb'", "'C:\\a\u2018\u2018\u201A\u201A\u201B\u201Bb'''")]
+    public void LoeschSkript_VerdoppeltAuchTypografischeApostrophe(string value, string expected) =>
+        Assert.Equal(expected, DeferredDeleter.Quote(value));
 }

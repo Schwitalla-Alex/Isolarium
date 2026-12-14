@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>Ліцензія</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>Деякі файли Isolarium не вдалося видалити. Їх список міститься в {log}; ви можете видалити файли вручну.</value>
+  </data>
 </root>

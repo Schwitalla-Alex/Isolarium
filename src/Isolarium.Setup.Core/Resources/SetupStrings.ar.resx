@@ -396,4 +396,7 @@
   <data name="License_Title" xml:space="preserve">
     <value>الترخيص</value>
   </data>
+  <data name="Uninstall_LeftoverFiles" xml:space="preserve">
+    <value>تعذّرت إزالة بعض ملفات Isolarium. توجد قائمتها في «{log}»؛ يمكنك حذف الملفات يدويًا.</value>
+  </data>
 </root>
