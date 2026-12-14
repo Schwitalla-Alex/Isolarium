@@ -22,6 +22,8 @@
     <ProjectReference Include="..\..\src\Isolarium.Sandbox\Isolarium.Sandbox.csproj" />
     <!-- Systemabbild: Prüfungen mit Attrappen; es wird nie ein echtes Abbild erstellt -->
     <ProjectReference Include="..\..\src\Isolarium.SystemImage\Isolarium.SystemImage.csproj" />
+    <!-- Installationsprogramm: Logik mit Attrappen, nie Startmenü, Registry oder echter Datenordner -->
+    <ProjectReference Include="..\..\src\Isolarium.Setup.Core\Isolarium.Setup.Core.csproj" />
   </ItemGroup>
 
   <ItemGroup>

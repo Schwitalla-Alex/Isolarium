@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Installer Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Afinstaller Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Trin {step} af {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Næste</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Tilbage</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Annuller</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Luk</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Opdater</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Udfør</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Gennemse …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Standardmappe</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Prøv igen</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Afinstaller</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licens (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Velkommen</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Denne guide installerer Isolarium {version} – Hyper-V-VM’er, Windows Sandbox og systembilleder i én brugerflade.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Sprog</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Gælder for denne installation og ved en ny installation også for Isolarium. Du kan til enhver tid skifte sprog i appen.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium er allerede installeret</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Version {installed} er installeret i {folder}. Den erstattes af version {version}; dine indstillinger og sandkasseprofiler bevares.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>Den nyere version {installed} er installeret i {folder}. Hvis du fortsætter, erstattes den af den ældre version {version}; dine indstillinger og sandkasseprofiler bevares.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Installationspakken mangler</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Denne fil indeholder ingen installationspakke. Download installationsprogrammet igen fra udgivelsessiden.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Installeres kun for din brugerkonto, uden administratorrettigheder.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Indstillinger og sandkasseprofiler bevares, når du opdaterer.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Installationsprogrammet ændrer ingen virtuelle maskiner, diske, kontrolpunkter eller switches.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Fjern det når som helst via »Indstillinger« › »Apps«.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Systemkontrol</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Hvad denne computer stiller til rådighed for Isolarium. Kontrollen ændrer ingenting.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Du kan installere under alle omstændigheder. Hvis noget mangler, skjuler Isolarium de berørte områder eller forklarer, hvad du skal gøre.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Bemærk</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Advarsel</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Windows-udgave</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V og Windows Sandbox understøttes.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V og Windows Sandbox findes ikke i denne udgave. Du kan stadig installere Isolarium, men det er først nyttigt efter en opgradering til Pro, Enterprise eller Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – her installeres Hyper-V som serverrolle; Windows Sandbox findes ikke på servere.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Slået til, VM-administrationen kører.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Slået til, men tjenesten »Hyper-V Virtual Machine Management« (vmms) kører ikke. Genstart computeren, hvis Hyper-V først for nylig er slået til.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Ikke slået til. Uden Hyper-V viser Isolarium kun sandkasser og systembilleder. Slå det til under »Slå Windows-funktioner til eller fra« › »Hyper-V«, og genstart derefter.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Slået til, med kommandolinjen wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Slået til, men uden kommandolinjen wsb.exe (ældre version). Isolarium starter så profiler via .wsb-filer; status og stop er ikke tilgængelige. Løsning: Opdater Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Ikke slået til. Uden Windows Sandbox har Isolarium ingen sandkasseprofiler. Slå det til under »Slå Windows-funktioner til eller fra« › »Windows Sandbox«, og genstart derefter.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Gruppen »Hyper-V-administratorer«</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Din konto er medlem – Isolarium administrerer VM’er uden administratorrettigheder.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Din konto er medlem, men Windows anvender det først, når du har logget af og på igen.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Din konto er ikke medlem. Uden medlemskab skal Isolarium have administratorrettigheder til VM’er (UAC-prompt ved hver start).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Gruppen findes først, når Hyper-V er slået til.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Føj min konto til gruppen »Hyper-V-administratorer«</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Kræver administratorrettigheder én gang: Efter installationen beder Kontrol af brugerkonti om dem. Træder i kraft, når du har logget af og på igen. Medlemmer af gruppen kan styre alle VM’er på denne computer.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Installationsmappe</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium installeres for din brugerkonto. Standardmappen kræver ingen administratorrettigheder.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Mappe</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>En opdatering installeres altid i mappen med den eksisterende installation.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Angiv en mappe.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Mappenavnet indeholder ugyldige tegn.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Angiv en fuld sti, f.eks. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Stien er ikke gyldig.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Installer ikke direkte i roden af et drev; brug en mappe.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Installer ikke direkte i din brugermappe; brug en undermappe.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Mappen overlapper datamappen for Isolarium ({path}). Vælg en anden mappe.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Der findes allerede en fil på denne placering.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Mappen er ikke tom og indeholder ingen Isolarium-installation. Vælg en tom eller ny mappe.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Indstillinger</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Genveje og oversigt.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Genvej i menuen Start</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Genvej på skrivebordet</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Oversigt</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Handling</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Ny installation af version {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Opdatering fra version {from} til {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – ændres ikke.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Gruppen »Hyper-V-administratorer«</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Tilføj konto (med UAC-prompt)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Ingen ændring</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Installationen mislykkedes</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Forbereder installationen …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Kopierer {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Fjerner filer fra den gamle version …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Opretter genveje …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Føjer Isolarium til »Apps« …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Installationen er fuldført.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Opdateringen er fuldført.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Føjer din konto til gruppen »Hyper-V-administratorer« …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Fjerner genveje …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Fjerner {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Sletter Isolarium-data …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium er fjernet.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Færdig</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} er installeret i {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium er opdateret til version {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Start Isolarium nu</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Din konto er nu medlem af gruppen »Hyper-V-administratorer«. Log af, og log på igen én gang, så Windows anvender det.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Tilføjelsen af din konto til gruppen »Hyper-V-administratorer« blev annulleret. Isolarium beder om administratorrettigheder efter behov.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Din konto kunne ikke føjes til gruppen »Hyper-V-administratorer«. Isolarium beder om administratorrettigheder efter behov.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>Installationspakken mangler i denne fil.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium kører stadig. Luk Isolarium, og prøv igen.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Installationspakken indeholder en ugyldig sti ({path}) og bruges ikke.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Ingen skriveadgang til denne mappe. Vælg en anden mappe.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>En fil er stadig i brug. Luk Isolarium, og prøv igen.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Filerne kunne ikke kopieres: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Opdateringen kunne ikke fuldføres: {error} Kør installationsprogrammet igen for at prøve igen.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Installationspakken er beskadiget. Download installationsprogrammet igen.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Installationen blev annulleret.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Uventet fejl: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Administrer Hyper-V, Windows Sandbox og systembilleder</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Genveje kan ikke oprettes, fordi Windows Script Host mangler.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Afinstaller Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} fjernes fra {folder} sammen med genvejene og posten i »Apps«.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Der blev ikke fundet nogen installation af Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Virtuelle maskiner, diske (VHDX), kontrolpunkter, switches og systembilleder forbliver uændrede – installationsprogrammet tilgår aldrig Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Medlemskabet af gruppen »Hyper-V-administratorer« bevares.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Slet også Isolarium-data ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Sandkasseprofiler, billedliste, indstillinger og logfiler. Virtuelle diske og VM-filer i denne mappe slettes aldrig.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Vil du virkelig slette dataene?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Sandkasseprofiler, billedliste og indstillinger i {folder} slettes permanent. Selve billederne (VHDX) bevares.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Ja, slet og afinstaller</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Afinstallerer</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium er afinstalleret</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Dine data ligger stadig i {folder}. De er tilgængelige igen efter en ny installation.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Isolarium-dataene er slettet.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Disse filer blev bevidst ikke slettet:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licens</value>
+  </data>
+</root>

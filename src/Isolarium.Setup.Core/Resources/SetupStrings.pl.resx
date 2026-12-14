@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Zainstaluj Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Odinstaluj Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Krok {step} z {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Dalej</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Wstecz</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Anuluj</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Zamknij</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Zainstaluj</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Aktualizuj</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Zakończ</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Przeglądaj …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Folder domyślny</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Spróbuj ponownie</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Odinstaluj</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licencja (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Witamy</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Ten kreator instaluje Isolarium {version} – maszyny wirtualne Hyper-V, Piaskownicę systemu Windows i obrazy systemu w jednym interfejsie.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Język</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Dotyczy tego instalatora, a przy nowej instalacji również Isolarium. Język możesz w każdej chwili zmienić w aplikacji.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium jest już zainstalowane</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>W folderze {folder} jest zainstalowana wersja {installed}. Zostanie zastąpiona wersją {version}; twoje ustawienia i profile piaskownicy zostaną zachowane.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>W folderze {folder} jest zainstalowana nowsza wersja {installed}. Jeśli będziesz kontynuować, zostanie zastąpiona starszą wersją {version}; twoje ustawienia i profile piaskownicy zostaną zachowane.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Brak pakietu instalacyjnego</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Ten plik nie zawiera pakietu instalacyjnego. Pobierz instalator ponownie ze strony wydań.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Instalacja tylko dla twojego konta użytkownika, bez uprawnień administratora.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Ustawienia i profile piaskownicy są zachowywane podczas aktualizacji.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Instalator nie zmienia żadnych maszyn wirtualnych, dysków, punktów kontrolnych ani przełączników.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Możesz je w każdej chwili usunąć w obszarze „Ustawienia” › „Aplikacje”.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Sprawdzanie systemu</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Co ten komputer zapewnia dla Isolarium. Sprawdzanie niczego nie zmienia.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Instalacja jest możliwa w każdym przypadku. Jeśli czegoś brakuje, Isolarium ukrywa odpowiednie obszary lub wyjaśnia, co zrobić.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Informacja</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Uwaga</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Wersja systemu Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – funkcja Hyper-V i Piaskownica systemu Windows są obsługiwane.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – funkcja Hyper-V i Piaskownica systemu Windows nie są dostępne w tej wersji. Możesz mimo to zainstalować Isolarium, ale przyda się ono dopiero po uaktualnieniu do wersji Pro, Enterprise lub Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – funkcja Hyper-V jest tam instalowana jako rola serwera; Piaskownica systemu Windows nie jest dostępna na serwerach.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Włączona, zarządzanie maszynami wirtualnymi działa.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Włączona, ale usługa „Zarządzanie maszynami wirtualnymi funkcji Hyper-V” (vmms) nie działa. Uruchom ponownie komputer, jeśli funkcja Hyper-V została włączona dopiero niedawno.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Niewłączona. Bez funkcji Hyper-V Isolarium pokazuje tylko piaskownice i obrazy systemu. Włącz ją w oknie „Włącz lub wyłącz funkcje systemu Windows” › „Hyper-V”, a następnie uruchom ponownie komputer.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Piaskownica systemu Windows</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Włączona, z wierszem polecenia wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Włączona, ale bez wiersza polecenia wsb.exe (starsza wersja). Isolarium uruchamia wtedy profile za pomocą plików .wsb; stan i zatrzymywanie są niedostępne. Rozwiązanie: zaktualizuj system Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Niewłączona. Bez Piaskownicy systemu Windows w Isolarium nie ma profili piaskownicy. Włącz ją w oknie „Włącz lub wyłącz funkcje systemu Windows” › „Piaskownica systemu Windows”, a następnie uruchom ponownie komputer.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Grupa „Administratorzy funkcji Hyper-V”</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Twoje konto jest członkiem – Isolarium zarządza maszynami wirtualnymi bez uprawnień administratora.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Twoje konto jest członkiem, ale system Windows uwzględni to dopiero po wylogowaniu się i ponownym zalogowaniu.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Twoje konto nie jest członkiem. Bez członkostwa Isolarium potrzebuje uprawnień administratora do obsługi maszyn wirtualnych (monit UAC przy każdym uruchomieniu).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Grupa istnieje dopiero po włączeniu funkcji Hyper-V.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Dodaj moje konto do grupy „Administratorzy funkcji Hyper-V”</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Jednorazowo wymaga uprawnień administratora: po instalacji poprosi o nie Kontrola konta użytkownika. Zaczyna działać po wylogowaniu się i ponownym zalogowaniu. Członkowie grupy mogą sterować wszystkimi maszynami wirtualnymi na tym komputerze.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Folder instalacji</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium zostanie zainstalowane dla twojego konta użytkownika. Folder domyślny nie wymaga uprawnień administratora.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Aktualizacja jest zawsze instalowana w folderze istniejącej instalacji.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Podaj folder.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Nazwa folderu zawiera nieprawidłowe znaki.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Podaj pełną ścieżkę, np. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Ta ścieżka jest nieprawidłowa.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Nie instaluj bezpośrednio w katalogu głównym dysku, tylko w folderze.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Nie instaluj bezpośrednio w swoim folderze użytkownika, tylko w podfolderze.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Folder nakłada się na folder danych Isolarium ({path}). Wybierz inny folder.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>W tej lokalizacji istnieje już plik.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Folder nie jest pusty i nie zawiera instalacji Isolarium. Wybierz pusty lub nowy folder.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Opcje</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Skróty i podsumowanie.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Skrót w menu Start</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Skrót na pulpicie</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Podsumowanie</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Operacja</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Nowa instalacja wersji {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Aktualizacja z wersji {from} do {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Dane</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – bez zmian.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Grupa „Administratorzy funkcji Hyper-V”</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Dodaj konto (z monitem UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Bez zmian</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Instalacja</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Instalacja nie powiodła się</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Przygotowywanie instalacji …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Kopiowanie: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Usuwanie plików starej wersji …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Tworzenie skrótów …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Dodawanie wpisu Isolarium w obszarze „Aplikacje” …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Instalacja zakończona.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Aktualizacja zakończona.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Dodawanie twojego konta do grupy „Administratorzy funkcji Hyper-V” …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Usuwanie skrótów …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Usuwanie: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Usuwanie danych Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Usunięto Isolarium.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Gotowe</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} zostało zainstalowane w folderze {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium zaktualizowano do wersji {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Uruchom teraz Isolarium</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Twoje konto jest teraz członkiem grupy „Administratorzy funkcji Hyper-V”. Wyloguj się raz i zaloguj ponownie, aby system Windows to uwzględnił.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Anulowano dodawanie twojego konta do grupy „Administratorzy funkcji Hyper-V”. W razie potrzeby Isolarium poprosi o uprawnienia administratora.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Nie można dodać twojego konta do grupy „Administratorzy funkcji Hyper-V”. W razie potrzeby Isolarium poprosi o uprawnienia administratora.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>W tym pliku brakuje pakietu instalacyjnego.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium nadal działa. Zamknij Isolarium i spróbuj ponownie.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Pakiet instalacyjny zawiera nieprawidłową ścieżkę ({path}) i nie zostanie użyty.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Brak dostępu do zapisu w tym folderze. Wybierz inny folder.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Plik jest nadal używany. Zamknij Isolarium i spróbuj ponownie.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Nie można skopiować plików: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Nie można ukończyć aktualizacji: {error} Uruchom instalator ponownie, aby spróbować jeszcze raz.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Pakiet instalacyjny jest uszkodzony. Pobierz instalator ponownie.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Anulowano instalację.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Nieoczekiwany błąd: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Zarządzaj funkcją Hyper-V, Piaskownicą systemu Windows i obrazami systemu</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Nie można utworzyć skrótów, ponieważ brakuje składnika Windows Script Host.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Odinstaluj Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} zostanie usunięte z folderu {folder} wraz ze skrótami i wpisem w obszarze „Aplikacje”.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Nie znaleziono instalacji Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Maszyny wirtualne, dyski (VHDX), punkty kontrolne, przełączniki i obrazy systemu pozostają bez zmian – instalator nigdy nie korzysta z funkcji Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Członkostwo w grupie „Administratorzy funkcji Hyper-V” zostaje zachowane.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Usuń również dane Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Profile piaskownicy, lista obrazów, ustawienia i dzienniki. Dyski wirtualne i pliki maszyn wirtualnych w tym folderze nigdy nie są usuwane.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Czy na pewno usunąć dane?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Profile piaskownicy, lista obrazów i ustawienia w folderze {folder} zostaną trwale usunięte. Same obrazy (VHDX) zostaną zachowane.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Tak, usuń i odinstaluj</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Odinstalowywanie</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Odinstalowano Isolarium</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Twoje dane pozostają w folderze {folder}. Po ponownej instalacji będą znów dostępne.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Usunięto dane Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Tych plików celowo nie usunięto:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licencja</value>
+  </data>
+</root>

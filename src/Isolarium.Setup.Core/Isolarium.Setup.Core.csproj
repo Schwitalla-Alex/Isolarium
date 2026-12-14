@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Logik des Installationsprogramms ohne WPF: Installation, Update, Deinstallation, Systemprüfung, Gruppe
+    „Hyper-V-Administratoren“ und ViewModels. Aufbau übernommen aus StudyScope (gleicher Urheber, Apache 2.0).
+    Alle Texte des Setups stehen hier in Resources\SetupStrings.resx (neutral Deutsch), damit sie testbar sind.
+  -->
+  <PropertyGroup>
+    <RootNamespace>Isolarium.Setup.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Isolarium.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
+  </ItemGroup>
+
+</Project>

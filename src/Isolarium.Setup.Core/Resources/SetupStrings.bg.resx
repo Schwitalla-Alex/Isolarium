@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Инсталиране на Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Деинсталиране на Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Стъпка {step} от {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Напред</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Отказ</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Затвори</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Инсталирай</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Актуализирай</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Преглед …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Папка по подразбиране</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Опитай отново</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Деинсталирай</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Лиценз (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Добре дошли</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Този съветник инсталира Isolarium {version} – виртуални машини на Hyper-V, Windows Sandbox и системни образи в един интерфейс.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Език</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Важи за тази инсталационна програма, а при нова инсталация – и за Isolarium. Езикът може да се промени в приложението по всяко време.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium вече е инсталиран</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Инсталирана е версия {installed} в {folder}. Тя ще бъде заменена с версия {version}; вашите настройки и профили на пясъчници се запазват.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>Инсталирана е по-новата версия {installed} в {folder}. Ако продължите, тя ще бъде заменена с по-старата версия {version}; вашите настройки и профили на пясъчници се запазват.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Инсталационният пакет липсва</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Този файл не съдържа инсталационен пакет. Изтеглете инсталационната програма отново от страницата на изданието.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Инсталира се само за вашия потребителски акаунт, без администраторски права.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Настройките и профилите на пясъчници се запазват при актуализиране.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Инсталационната програма не променя виртуални машини, дискове, контролни точки или комутатори.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Можете да премахнете Isolarium по всяко време чрез „Настройки“ › „Приложения“.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Проверка на системата</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Какво предлага този компютър за Isolarium. Проверката не променя нищо.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Инсталирането е възможно във всеки случай. Ако нещо липсва, Isolarium скрива засегнатите области или обяснява какво да направите.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Забележка</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Внимание</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Издание на Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V и Windows Sandbox се поддържат.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V и Windows Sandbox не са налични в това издание. Можете все пак да инсталирате Isolarium, но той ще е полезен едва след надстройка до Pro, Enterprise или Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – там Hyper-V се инсталира като сървърна роля; функцията Windows Sandbox не е налична на сървъри.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Включен, управлението на виртуалните машини работи.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Включен, но услугата „Управление на виртуални машини на Hyper-V“ (vmms) не работи. Рестартирайте компютъра, ако Hyper-V е бил включен съвсем наскоро.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Не е включен. Без Hyper-V Isolarium показва само пясъчници и системни образи. Включете го в „Включване или изключване на функции на Windows“ › „Hyper-V“ и рестартирайте компютъра.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Включена, с командния ред wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Включена, но без командния ред wsb.exe (по-стара версия). Тогава Isolarium стартира профилите чрез .wsb файлове; състоянието и спирането не са налични. Решение: актуализирайте Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Не е включена. Без функцията Windows Sandbox в Isolarium няма профили на пясъчници. Включете я в „Включване или изключване на функции на Windows“ › „Windows Sandbox“ и рестартирайте компютъра.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Група „Администратори на Hyper-V“</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Вашият акаунт е член – Isolarium управлява виртуалните машини без администраторски права.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Вашият акаунт е член, но Windows прилага това едва след като излезете и влезете отново.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Вашият акаунт не е член. Без членство Isolarium се нуждае от администраторски права за виртуалните машини (подкана на UAC при всяко стартиране).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Групата съществува едва след като Hyper-V бъде включен.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Добави моя акаунт към групата „Администратори на Hyper-V“</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Еднократно са нужни администраторски права: след инсталирането ще ги поиска контролът на потребителските акаунти. Влиза в сила, след като излезете и влезете отново. Членовете на групата могат да управляват всички виртуални машини на този компютър.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Папка за инсталиране</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium се инсталира за вашия потребителски акаунт. Папката по подразбиране не изисква администраторски права.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Папка</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Актуализацията винаги се инсталира в папката на съществуващата инсталация.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Въведете папка.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Името на папката съдържа невалидни знаци.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Въведете пълен път, напр. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Този път е невалиден.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Не инсталирайте направо в главната папка на устройство; използвайте папка.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Не инсталирайте направо в потребителската си папка; използвайте подпапка.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Папката се припокрива с папката с данни на Isolarium ({path}). Изберете друга папка.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>На това място вече има файл.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Папката не е празна и не съдържа инсталация на Isolarium. Изберете празна или нова папка.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Опции</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Преки пътища и обобщение.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Пряк път в менюто „Старт“</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Пряк път на работния плот</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Обобщение</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Действие</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Нова инсталация на версия {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Актуализация от версия {from} до {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Данни</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – не се променя.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Група „Администратори на Hyper-V“</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Добави акаунта (с подкана на UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Без промяна</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Инсталиране</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Инсталирането не бе успешно</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Подготовка на инсталирането …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Копиране: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Премахване на файловете от старата версия …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Създаване на преки пътища …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Добавяне на Isolarium в „Приложения“ …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Инсталирането завърши.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Актуализирането завърши.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Добавяне на вашия акаунт към групата „Администратори на Hyper-V“ …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Премахване на преките пътища …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Премахване: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Изтриване на данните на Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium е премахнат.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Готово</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} е инсталиран в {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium е актуализиран до версия {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Стартирай Isolarium сега</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Вашият акаунт вече е член на групата „Администратори на Hyper-V“. Излезте и влезте отново веднъж, за да може Windows да приложи промяната.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Добавянето на вашия акаунт към групата „Администратори на Hyper-V“ беше отменено. При нужда Isolarium ще поиска администраторски права.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Вашият акаунт не можа да бъде добавен към групата „Администратори на Hyper-V“. При нужда Isolarium ще поиска администраторски права.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>В този файл липсва инсталационният пакет.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium все още работи. Затворете Isolarium и опитайте отново.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Инсталационният пакет съдържа невалиден път ({path}) и няма да бъде използван.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Няма достъп за запис до тази папка. Изберете друга папка.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Файл все още се използва. Затворете Isolarium и опитайте отново.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Файловете не можаха да бъдат копирани: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Актуализацията не можа да бъде завършена: {error} Стартирайте инсталационната програма отново, за да опитате пак.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Инсталационният пакет е повреден. Изтеглете инсталационната програма отново.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Инсталирането беше отменено.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Неочаквана грешка: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Управление на Hyper-V, Windows Sandbox и системни образи</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Не могат да бъдат създадени преки пътища, защото Windows Script Host липсва.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Деинсталиране на Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} ще бъде премахнат от {folder} заедно с преките пътища и записа в „Приложения“.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Не е намерена инсталация на Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Виртуалните машини, дисковете (VHDX), контролните точки, комутаторите и системните образи остават непроменени – инсталационната програма никога не осъществява достъп до Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Членството в групата „Администратори на Hyper-V“ се запазва.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Изтрий и данните на Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Профили на пясъчници, списък с образи, настройки и журнали. Виртуалните дискове и файловете на виртуални машини в тази папка никога не се изтриват.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Наистина ли да се изтрият данните?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Профилите на пясъчници, списъкът с образи и настройките в {folder} ще бъдат изтрити окончателно. Самите образи (VHDX) се запазват.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Да, изтрий и деинсталирай</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Деинсталиране</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium е деинсталиран</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Вашите данни остават в {folder}. Ще бъдат налични отново след нова инсталация.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Данните на Isolarium са изтрити.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Тези файлове умишлено не бяха изтрити:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Лиценз</value>
+  </data>
+</root>

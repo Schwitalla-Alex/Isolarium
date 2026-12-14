@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Instalace aplikace Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Odinstalace aplikace Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Krok {step} z {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Další</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Zpět</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Zrušit</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Zavřít</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Instalovat</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Aktualizovat</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Dokončit</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Procházet …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Výchozí složka</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Zkusit znovu</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Odinstalovat</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licence (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Vítejte</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Tento průvodce nainstaluje Isolarium {version} – virtuální počítače Hyper-V, Windows Sandbox a bitové kopie systému v jednom rozhraní.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Platí pro tento instalační program a při nové instalaci také pro Isolarium. Jazyk můžete v aplikaci kdykoli změnit.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Aplikace Isolarium je již nainstalována</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Ve složce {folder} je nainstalována verze {installed}. Bude nahrazena verzí {version}; vaše nastavení a profily sandboxu zůstanou zachovány.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>Ve složce {folder} je nainstalována novější verze {installed}. Pokud budete pokračovat, bude nahrazena starší verzí {version}; vaše nastavení a profily sandboxu zůstanou zachovány.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Chybí instalační balíček</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Tento soubor neobsahuje instalační balíček. Stáhněte instalační program znovu ze stránky vydání.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Instalace jen pro váš uživatelský účet, bez oprávnění správce.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Nastavení a profily sandboxu zůstanou při aktualizaci zachovány.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Instalační program nemění žádné virtuální počítače, disky, kontrolní body ani přepínače.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Aplikaci můžete kdykoli odebrat v části „Nastavení“ › „Aplikace“.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Kontrola systému</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Co tento počítač nabízí pro Isolarium. Kontrola nic nemění.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Instalace je možná v každém případě. Pokud něco chybí, Isolarium dotčené oblasti skryje nebo vysvětlí, co dělat.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Upozornění</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Edice Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V a Windows Sandbox jsou podporovány.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V a Windows Sandbox nejsou v této edici k dispozici. Isolarium můžete přesto nainstalovat, užitečné ale bude až po upgradu na Pro, Enterprise nebo Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – Hyper-V se zde instaluje jako role serveru; funkce Windows Sandbox není na serverech k dispozici.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Zapnuto, správa virtuálních počítačů běží.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Zapnuto, ale služba „Správa virtuálních počítačů technologie Hyper-V“ (vmms) neběží. Pokud byla technologie Hyper-V zapnuta teprve nedávno, restartujte počítač.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Nezapnuto. Bez Hyper-V zobrazuje Isolarium jen sandboxy a bitové kopie systému. Zapněte ji v okně „Zapnout nebo vypnout funkce systému Windows“ › „Hyper-V“ a potom restartujte počítač.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Zapnuto, s příkazovým řádkem wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Zapnuto, ale bez příkazového řádku wsb.exe (starší verze). Isolarium pak spouští profily přes soubory .wsb; stav a zastavení nejsou k dispozici. Řešení: aktualizujte Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Nezapnuto. Bez funkce Windows Sandbox nejsou v Isolarium k dispozici profily sandboxu. Zapněte ji v okně „Zapnout nebo vypnout funkce systému Windows“ › „Windows Sandbox“ a potom restartujte počítač.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Skupina „Správci technologie Hyper-V“</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Váš účet je členem – Isolarium spravuje virtuální počítače bez oprávnění správce.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Váš účet je členem, ale Windows to uplatní až po odhlášení a opětovném přihlášení.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Váš účet není členem. Bez členství potřebuje Isolarium pro virtuální počítače oprávnění správce (výzva UAC při každém spuštění).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Skupina existuje až po zapnutí Hyper-V.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Přidat můj účet do skupiny „Správci technologie Hyper-V“</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Jednou jsou potřeba oprávnění správce: po instalaci o ně požádá Řízení uživatelských účtů. Projeví se po odhlášení a opětovném přihlášení. Členové skupiny mohou ovládat všechny virtuální počítače na tomto počítači.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Instalační složka</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium se nainstaluje pro váš uživatelský účet. Výchozí složka nevyžaduje oprávnění správce.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Složka</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Aktualizace se vždy nainstaluje do složky stávající instalace.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Zadejte složku.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Název složky obsahuje neplatné znaky.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Zadejte úplnou cestu, např. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Tato cesta není platná.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Neinstalujte přímo do kořenového adresáře jednotky; použijte složku.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Neinstalujte přímo do své uživatelské složky; použijte podsložku.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Složka se překrývá s datovou složkou Isolarium ({path}). Zvolte jinou složku.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Na tomto místě již existuje soubor.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Složka není prázdná a neobsahuje instalaci Isolarium. Zvolte prázdnou nebo novou složku.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Zástupci a souhrn.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Zástupce v nabídce Start</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Zástupce na ploše</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Souhrn</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Akce</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Nová instalace verze {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Aktualizace z verze {from} na {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – beze změny.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Skupina „Správci technologie Hyper-V“</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Přidat účet (s výzvou UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Beze změny</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Instalace</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Instalace se nezdařila</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Příprava instalace …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Kopírování: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Odebírání souborů staré verze …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Vytváření zástupců …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Přidávání Isolarium do seznamu „Aplikace“ …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Instalace byla dokončena.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Aktualizace byla dokončena.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Přidávání vašeho účtu do skupiny „Správci technologie Hyper-V“ …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Odebírání zástupců …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Odebírání: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Odstraňování dat Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Aplikace Isolarium byla odebrána.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Aplikace Isolarium {version} je nainstalována ve složce {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Aplikace Isolarium byla aktualizována na verzi {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Spustit Isolarium</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Váš účet je nyní členem skupiny „Správci technologie Hyper-V“. Jednou se odhlaste a znovu přihlaste, aby to Windows uplatnil.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Přidání vašeho účtu do skupiny „Správci technologie Hyper-V“ bylo zrušeno. Isolarium v případě potřeby požádá o oprávnění správce.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Váš účet se nepodařilo přidat do skupiny „Správci technologie Hyper-V“. Isolarium v případě potřeby požádá o oprávnění správce.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>V tomto souboru chybí instalační balíček.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium stále běží. Zavřete Isolarium a zkuste to znovu.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Instalační balíček obsahuje neplatnou cestu ({path}) a nebude použit.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>K této složce nemáte přístup pro zápis. Zvolte jinou složku.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Soubor se stále používá. Zavřete Isolarium a zkuste to znovu.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Soubory se nepodařilo zkopírovat: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Aktualizaci se nepodařilo dokončit: {error} Chcete-li to zkusit znovu, spusťte instalační program ještě jednou.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Instalační balíček je poškozený. Stáhněte instalační program znovu.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Instalace byla zrušena.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Neočekávaná chyba: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Správa Hyper-V, Windows Sandbox a bitových kopií systému</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Zástupce nelze vytvořit, protože chybí Windows Script Host.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Odinstalace aplikace Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Aplikace Isolarium {version} bude odebrána ze složky {folder} spolu se zástupci a položkou v seznamu „Aplikace“.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Nebyla nalezena žádná instalace Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Virtuální počítače, disky (VHDX), kontrolní body, přepínače a bitové kopie systému zůstanou beze změny – instalační program nikdy nepřistupuje k Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Členství ve skupině „Správci technologie Hyper-V“ zůstane zachováno.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Odstranit také data Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Profily sandboxu, seznam bitových kopií, nastavení a protokoly. Virtuální disky a soubory virtuálních počítačů v této složce se nikdy neodstraňují.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Opravdu odstranit data?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Profily sandboxu, seznam bitových kopií a nastavení ve složce {folder} budou trvale odstraněny. Samotné bitové kopie (VHDX) zůstanou zachovány.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Ano, odstranit a odinstalovat</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Odinstalace</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Aplikace Isolarium byla odinstalována</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Vaše data zůstávají ve složce {folder}. Po nové instalaci budou opět k dispozici.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Data Isolarium byla odstraněna.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Tyto soubory nebyly záměrně odstraněny:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+</root>

@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Fenster des Installationsprogramms (WPF, gleiches Fluent-Design wie die App). Die Logik und alle Texte liegen in
+    Isolarium.Setup.Core. Zwei Fassungen entstehen im Release-Skript (scripts\Publish-Release.ps1):
+    - Isolarium-<Version>-Setup.exe: eine Datei mit eigener .NET-Laufzeit und eingebettetem Paket (payload.zip),
+    - Isolarium.Setup.exe im Installationsordner als Deinstallationsprogramm: ohne Paket, nutzt die Laufzeit der App.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>Isolarium.Setup</AssemblyName>
+    <RootNamespace>Isolarium.Setup</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <!-- Fluent-Design (ThemeMode) ist in WPF noch als experimentell markiert -->
+    <NoWarn>$(NoWarn);WPF0001</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />
+    <ProjectReference Include="..\Isolarium.Setup.Core\Isolarium.Setup.Core.csproj" />
+  </ItemGroup>
+
+  <!-- Lizenztext für „Lizenz (Apache 2.0)“ – offline lesbar -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="LICENSE.txt" WithCulture="false" />
+  </ItemGroup>
+
+  <!-- Installationspaket: vom Release-Skript per -p:PayloadZip=<Pfad zum ZIP> eingebunden -->
+  <ItemGroup Condition="'$(PayloadZip)' != ''">
+    <EmbeddedResource Include="$(PayloadZip)" LogicalName="payload.zip" WithCulture="false" />
+  </ItemGroup>
+
+</Project>

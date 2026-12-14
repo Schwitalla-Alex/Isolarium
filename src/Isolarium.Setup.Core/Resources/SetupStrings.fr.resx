@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Installer Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Désinstaller Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Étape {step} sur {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Suivant</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Retour</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Annuler</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Installer</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Mettre à jour</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Terminer</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Parcourir …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Dossier par défaut</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Réessayer</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Désinstaller</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licence (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Bienvenue</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Cet assistant installe Isolarium {version} – machines virtuelles Hyper-V, Bac à sable Windows et images système dans une seule interface.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Langue</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>S’applique à ce programme d’installation et, pour une nouvelle installation, aussi à Isolarium. Vous pouvez changer la langue dans l’application à tout moment.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium est déjà installé</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>La version {installed} est installée dans {folder}. Elle sera remplacée par la version {version} ; vos paramètres et vos profils de bac à sable sont conservés.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>La version plus récente {installed} est installée dans {folder}. Si vous continuez, elle sera remplacée par l’ancienne version {version} ; vos paramètres et vos profils de bac à sable sont conservés.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Le package d’installation est manquant</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Ce fichier ne contient pas de package d’installation. Téléchargez à nouveau le programme d’installation depuis la page des versions.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Installation pour votre compte d’utilisateur uniquement, sans droits d’administrateur.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Les paramètres et les profils de bac à sable sont conservés lors d’une mise à jour.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Le programme d’installation ne modifie aucune machine virtuelle, aucun disque, point de contrôle ou commutateur.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Désinstallation possible à tout moment via « Paramètres » › « Applications ».</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Vérification du système</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Ce que cet ordinateur offre à Isolarium. La vérification ne modifie rien.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>L’installation est possible dans tous les cas. S’il manque quelque chose, Isolarium masque les zones concernées ou explique la marche à suivre.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Remarque</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Attention</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Édition de Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V et le Bac à sable Windows sont pris en charge.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Famille – Hyper-V et le Bac à sable Windows ne sont pas disponibles dans cette édition. Vous pouvez quand même installer Isolarium, mais il ne sera utile qu’après une mise à niveau vers Professionnel, Entreprise ou Éducation.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – Hyper-V y est installé en tant que rôle de serveur ; le Bac à sable Windows n’est pas disponible sur les serveurs.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Activé, la gestion des VM est en cours d’exécution.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Activé, mais le service « Gestion des machines virtuelles Hyper-V » (vmms) n’est pas en cours d’exécution. Redémarrez l’ordinateur si Hyper-V vient d’être activé.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Non activé. Sans Hyper-V, Isolarium affiche uniquement les bacs à sable et les images système. Activez-le dans « Activer ou désactiver des fonctionnalités Windows » › « Hyper-V », puis redémarrez.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Bac à sable Windows</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Activé, avec la ligne de commande wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Activé, mais sans la ligne de commande wsb.exe (ancienne version). Isolarium démarre alors les profils via des fichiers .wsb ; l’état et l’arrêt ne sont pas disponibles. Solution : mettez à jour Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Non activé. Sans le Bac à sable Windows, Isolarium ne propose pas de profils de bac à sable. Activez-le dans « Activer ou désactiver des fonctionnalités Windows » › « Bac à sable Windows », puis redémarrez.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Groupe « Administrateurs Hyper-V »</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Votre compte est membre – Isolarium gère les VM sans droits d’administrateur.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Votre compte est membre, mais Windows n’en tient compte qu’après une déconnexion puis une reconnexion.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Votre compte n’est pas membre. Sans cette appartenance, Isolarium a besoin de droits d’administrateur pour les VM (invite UAC à chaque démarrage).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Le groupe n’existe qu’une fois Hyper-V activé.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Ajouter mon compte au groupe « Administrateurs Hyper-V »</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Nécessite une seule fois des droits d’administrateur : après l’installation, le Contrôle de compte d’utilisateur les demande. Prend effet après une déconnexion puis une reconnexion. Les membres du groupe peuvent contrôler toutes les VM de cet ordinateur.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Dossier d’installation</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium est installé pour votre compte d’utilisateur. Le dossier par défaut ne nécessite pas de droits d’administrateur.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Dossier</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Une mise à jour est toujours installée dans le dossier de l’installation existante.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Indiquez un dossier.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Le nom du dossier contient des caractères non valides.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Indiquez un chemin complet, p. ex. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Ce chemin n’est pas valide.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>N’installez pas directement à la racine d’un lecteur ; utilisez un dossier.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>N’installez pas directement dans votre dossier utilisateur ; utilisez un sous-dossier.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Le dossier chevauche le dossier de données d’Isolarium ({path}). Choisissez un autre dossier.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Un fichier existe déjà à cet emplacement.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Le dossier n’est pas vide et ne contient pas d’installation d’Isolarium. Choisissez un dossier vide ou nouveau.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Raccourcis et récapitulatif.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Raccourci dans le menu Démarrer</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Raccourci sur le Bureau</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Récapitulatif</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Nouvelle installation de la version {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Mise à jour de la version {from} vers la version {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Données</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – ne sera pas modifié.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Groupe « Administrateurs Hyper-V »</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Ajouter le compte (avec invite UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Aucune modification</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>L’installation a échoué</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Préparation de l’installation …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Copie de {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Suppression des fichiers de l’ancienne version …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Création des raccourcis …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Ajout d’Isolarium à « Applications » …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Installation terminée.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Mise à jour terminée.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Ajout de votre compte au groupe « Administrateurs Hyper-V » …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Suppression des raccourcis …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Suppression de {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Suppression des données d’Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium a été supprimé.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Terminé</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} est installé dans {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium a été mis à jour vers la version {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Démarrer Isolarium maintenant</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Votre compte est désormais membre du groupe « Administrateurs Hyper-V ». Déconnectez-vous puis reconnectez-vous une fois pour que Windows l’applique.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>L’ajout de votre compte au groupe « Administrateurs Hyper-V » a été annulé. Isolarium demandera des droits d’administrateur si nécessaire.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Votre compte n’a pas pu être ajouté au groupe « Administrateurs Hyper-V ». Isolarium demandera des droits d’administrateur si nécessaire.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>Le package d’installation est absent de ce fichier.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium est toujours en cours d’exécution. Fermez Isolarium et réessayez.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Le package d’installation contient un chemin non valide ({path}) et ne sera pas utilisé.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Pas d’accès en écriture à ce dossier. Choisissez un autre dossier.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Un fichier est encore en cours d’utilisation. Fermez Isolarium et réessayez.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Impossible de copier les fichiers : {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Impossible de terminer la mise à jour : {error} Exécutez à nouveau le programme d’installation pour réessayer.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Le package d’installation est endommagé. Téléchargez à nouveau le programme d’installation.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>L’installation a été annulée.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Erreur inattendue : {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Gérer Hyper-V, le Bac à sable Windows et les images système</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Impossible de créer les raccourcis, car Windows Script Host est absent.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Désinstaller Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} sera supprimé de {folder}, ainsi que ses raccourcis et son entrée dans « Applications ».</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Aucune installation d’Isolarium n’a été trouvée.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Les machines virtuelles, disques (VHDX), points de contrôle, commutateurs et images système restent inchangés – le programme d’installation n’accède jamais à Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>L’appartenance au groupe « Administrateurs Hyper-V » est conservée.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Supprimer aussi les données d’Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Profils de bac à sable, liste des images, paramètres et journaux. Les disques virtuels et les fichiers de VM de ce dossier ne sont jamais supprimés.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Supprimer vraiment les données ?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Les profils de bac à sable, la liste des images et les paramètres dans {folder} seront définitivement supprimés. Les images elles-mêmes (VHDX) sont conservées.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Oui, supprimer et désinstaller</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Désinstallation</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium a été désinstallé</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Vos données restent dans {folder}. Elles seront de nouveau disponibles après une nouvelle installation.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Les données d’Isolarium ont été supprimées.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Ces fichiers n’ont volontairement pas été supprimés :</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+</root>

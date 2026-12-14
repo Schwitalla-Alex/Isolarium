@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Isolarium のインストール</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Isolarium のアンインストール</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>ステップ {step}/{count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>次へ</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>戻る</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>キャンセル</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>閉じる</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>参照…</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>既定のフォルダー</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>再試行</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>アンインストール</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>ライセンス (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>ようこそ</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>このウィザードでは Isolarium {version} をインストールします。Hyper-V の仮想マシン、Windows サンドボックス、システム イメージをひとつの画面で扱えます。</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>言語</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>このセットアップに適用され、新規インストールの場合は Isolarium にも適用されます。言語はアプリでいつでも変更できます。</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium は既にインストールされています</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>バージョン {installed} が {folder} にインストールされています。バージョン {version} に置き換えられます。設定とサンドボックス プロファイルは保持されます。</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>より新しいバージョン {installed} が {folder} にインストールされています。続行すると、古いバージョン {version} に置き換えられます。設定とサンドボックス プロファイルは保持されます。</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>インストール パッケージがありません</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>このファイルにはインストール パッケージが含まれていません。リリース ページからセットアップをもう一度ダウンロードしてください。</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>管理者権限なしで、ご使用のユーザー アカウントにのみインストールします。</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>更新しても、設定とサンドボックス プロファイルは保持されます。</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>セットアップは仮想マシン、ディスク、チェックポイント、スイッチを一切変更しません。</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>「設定」›「アプリ」からいつでも削除できます。</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>システム チェック</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>このコンピューターで Isolarium に利用できる機能です。チェックでは何も変更されません。</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>どのような場合でもインストールできます。不足しているものがある場合、Isolarium は該当する領域を非表示にするか、対処方法を説明します。</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>情報</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>警告</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Windows のエディション</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition}: Hyper-V と Windows サンドボックスがサポートされています。</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home: このエディションでは Hyper-V と Windows サンドボックスを使用できません。Isolarium はインストールできますが、Pro、Enterprise、Education にアップグレードするまでは役に立ちません。</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition}: Hyper-V はサーバーの役割としてインストールされます。Windows サンドボックスはサーバーでは使用できません。</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>有効です。仮想マシン管理は実行中です。</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>有効ですが、「Hyper-V 仮想マシン管理」サービス (vmms) が実行されていません。Hyper-V を有効にしたばかりの場合は、コンピューターを再起動してください。</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>無効です。Hyper-V がない場合、Isolarium にはサンドボックスとシステム イメージのみが表示されます。「Windows の機能の有効化または無効化」›「Hyper-V」で有効にしてから再起動してください。</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows サンドボックス</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>有効です。wsb.exe コマンド ラインを使用できます。</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>有効ですが、wsb.exe コマンド ラインがありません (古いバージョン)。この場合、Isolarium は .wsb ファイルを使ってプロファイルを起動し、状態の表示と停止は使用できません。解決方法: Windows を更新してください。</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>無効です。Windows サンドボックスがない場合、Isolarium ではサンドボックス プロファイルを使用できません。「Windows の機能の有効化または無効化」›「Windows サンドボックス」で有効にしてから再起動してください。</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>「Hyper-V Administrators」グループ</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>アカウントはメンバーです。Isolarium は管理者権限なしで仮想マシンを管理できます。</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>アカウントはメンバーですが、Windows に反映されるのはサインアウトして再度サインインした後です。</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>アカウントはメンバーではありません。メンバーでない場合、Isolarium で仮想マシンを扱うには管理者権限が必要です (起動のたびに UAC のプロンプトが表示されます)。</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>このグループは Hyper-V を有効にした後に作成されます。</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>自分のアカウントを「Hyper-V Administrators」グループに追加する</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>一度だけ管理者権限が必要です。インストール後にユーザー アカウント制御 (UAC) で確認されます。サインアウトして再度サインインすると有効になります。グループのメンバーは、このコンピューター上のすべての仮想マシンを操作できます。</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>インストール フォルダー</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium はご使用のユーザー アカウント用にインストールされます。既定のフォルダーには管理者権限は必要ありません。</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>フォルダー</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>更新は常に既存のインストールのフォルダーにインストールされます。</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>フォルダーを入力してください。</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>フォルダー名に無効な文字が含まれています。</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>完全なパスを入力してください (例: {example})。</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>このパスは無効です。</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>ドライブのルートに直接インストールせず、フォルダーを指定してください。</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>ユーザー フォルダーに直接インストールせず、サブフォルダーを指定してください。</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>このフォルダーは Isolarium のデータ フォルダー ({path}) と重なっています。別のフォルダーを選択してください。</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>この場所には既にファイルが存在します。</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>このフォルダーは空ではなく、Isolarium のインストールも含まれていません。空のフォルダーまたは新しいフォルダーを選択してください。</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>オプション</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>ショートカットと概要。</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>スタート メニューのショートカット</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>デスクトップのショートカット</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>概要</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>バージョン {version} の新規インストール</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>バージョン {from} から {to} への更新</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>データ</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} (変更されません)</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>「Hyper-V Administrators」グループ</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>アカウントを追加 (UAC のプロンプトあり)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>変更しない</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>インストール</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>インストールに失敗しました</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>インストールの準備中…</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>コピー中: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>古いバージョンのファイルを削除中…</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>ショートカットを作成中…</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Isolarium を「アプリ」に登録中…</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>インストールが完了しました。</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>更新が完了しました。</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>アカウントを「Hyper-V Administrators」グループに追加中…</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>ショートカットを削除中…</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>削除中: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Isolarium のデータを削除中…</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium を削除しました。</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>完了</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} を {folder} にインストールしました。</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium をバージョン {version} に更新しました ({folder})。</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>今すぐ Isolarium を起動する</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>アカウントが「Hyper-V Administrators」グループのメンバーになりました。Windows に反映させるため、一度サインアウトして再度サインインしてください。</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>「Hyper-V Administrators」グループへのアカウントの追加はキャンセルされました。Isolarium は必要に応じて管理者権限を要求します。</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>アカウントを「Hyper-V Administrators」グループに追加できませんでした。Isolarium は必要に応じて管理者権限を要求します。</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>このファイルにはインストール パッケージが含まれていません。</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium はまだ実行中です。Isolarium を閉じてから、もう一度お試しください。</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>インストール パッケージに無効なパス ({path}) が含まれているため、使用されません。</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>このフォルダーへの書き込みアクセス権がありません。別のフォルダーを選択してください。</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>ファイルがまだ使用中です。Isolarium を閉じてから、もう一度お試しください。</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>ファイルをコピーできませんでした: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>更新を完了できませんでした: {error} もう一度セットアップを実行して再試行してください。</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>インストール パッケージが破損しています。セットアップをもう一度ダウンロードしてください。</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>インストールはキャンセルされました。</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>予期しないエラー: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Hyper-V、Windows サンドボックス、システム イメージの管理</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Windows Script Host がないため、ショートカットを作成できません。</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Isolarium のアンインストール</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} を、ショートカットおよび「アプリ」のエントリと共に {folder} から削除します。</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Isolarium のインストールが見つかりませんでした。</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>仮想マシン、ディスク (VHDX)、チェックポイント、スイッチ、システム イメージは変更されません。セットアップが Hyper-V にアクセスすることはありません。</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>「Hyper-V Administrators」グループのメンバーシップはそのまま残ります。</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Isolarium のデータも削除する ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>サンドボックス プロファイル、イメージの一覧、設定、ログ。このフォルダー内の仮想ディスクと仮想マシンのファイルが削除されることはありません。</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>データを削除しますか?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>{folder} 内のサンドボックス プロファイル、イメージの一覧、設定は完全に削除されます。イメージ自体 (VHDX) は保持されます。</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>はい、削除してアンインストール</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>アンインストール中</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium をアンインストールしました</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>データは引き続き {folder} にあります。再インストールすると、再び使用できます。</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Isolarium のデータを削除しました。</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>次のファイルは意図的に削除されていません:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>ライセンス</value>
+  </data>
+</root>

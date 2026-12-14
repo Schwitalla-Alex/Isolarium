@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Install Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Uninstall Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Step {step} of {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Next</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Install</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Update</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Finish</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Browse…</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Default folder</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Try again</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Uninstall</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>License (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Welcome</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>This wizard installs Isolarium {version} – Hyper-V VMs, Windows Sandbox and system images in one interface.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Language</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Applies to this setup and, for a new installation, to Isolarium as well. You can change the language in the app at any time.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium is already installed</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Version {installed} is installed in {folder}. It will be replaced by version {version}; your settings and sandbox profiles are kept.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>The newer version {installed} is installed in {folder}. If you continue, it will be replaced by the older version {version}; your settings and sandbox profiles are kept.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>The installation package is missing</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>This file does not contain an installation package. Download the setup again from the release page.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Installs for your user account only, without administrator rights.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Settings and sandbox profiles are kept when you update.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>The setup does not change any virtual machines, disks, checkpoints or switches.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Remove it at any time via “Settings” › “Apps”.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>System check</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>What this computer provides for Isolarium. The check changes nothing.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>You can install in any case. If something is missing, Isolarium hides the affected areas or explains what to do.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Note</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Attention</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Windows edition</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V and Windows Sandbox are supported.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V and Windows Sandbox are not available in this edition. You can still install Isolarium, but it is only useful after an upgrade to Pro, Enterprise or Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – Hyper-V is installed there as a server role; Windows Sandbox is not available on servers.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Enabled, VM management is running.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Enabled, but the “Hyper-V Virtual Machine Management” service (vmms) is not running. Restart the computer if Hyper-V was enabled only recently.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Not enabled. Without Hyper-V, Isolarium shows only sandboxes and system images. Enable it under “Turn Windows features on or off” › “Hyper-V”, then restart.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Enabled, with the wsb.exe command line.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Enabled, but without the wsb.exe command line (older version). Isolarium then starts profiles via .wsb files; status and stopping are not available. Fix: update Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Not enabled. Without Windows Sandbox, Isolarium has no sandbox profiles. Enable it under “Turn Windows features on or off” › “Windows Sandbox”, then restart.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>“Hyper-V Administrators” group</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Your account is a member – Isolarium manages VMs without administrator rights.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Your account is a member, but Windows applies this only after you sign out and sign in again.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Your account is not a member. Without membership, Isolarium needs administrator rights for VMs (User Account Control prompt at every start).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>The group exists only once Hyper-V is enabled.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Add my account to the “Hyper-V Administrators” group</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Needs administrator rights once: after the installation, User Account Control asks for them. Takes effect after you sign out and sign in again. Members of the group can control all VMs on this computer.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Installation folder</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium is installed for your user account. The default folder needs no administrator rights.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>An update is always installed into the folder of the existing installation.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Please enter a folder.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>The folder name contains invalid characters.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Please enter a full path, e.g. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>This path is not valid.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Please do not install directly into the root of a drive; use a folder.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Please do not install directly into your user folder; use a subfolder.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>The folder overlaps the Isolarium data folder ({path}). Please choose another folder.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>A file already exists at this location.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>The folder is not empty and does not contain an Isolarium installation. Please choose an empty or new folder.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Options</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Shortcuts and summary.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Start menu shortcut</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Desktop shortcut</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Summary</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Action</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>New installation of version {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Update from version {from} to {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Data</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – will not be changed.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>“Hyper-V Administrators” group</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Add account (with User Account Control prompt)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>No change</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Installation</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>The installation failed</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Preparing installation…</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Copying {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Removing files of the old version…</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Creating shortcuts…</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Adding Isolarium to “Apps”…</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Installation complete.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Update complete.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Adding your account to the “Hyper-V Administrators” group…</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Removing shortcuts…</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Removing {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Deleting Isolarium data…</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium has been removed.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Done</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} is installed in {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium has been updated to version {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Start Isolarium now</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Your account is now a member of the “Hyper-V Administrators” group. Sign out and sign in again once so that Windows applies it.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Adding your account to the “Hyper-V Administrators” group was cancelled. Isolarium asks for administrator rights when needed.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Your account could not be added to the “Hyper-V Administrators” group. Isolarium asks for administrator rights when needed.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>The installation package is missing from this file.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium is still running. Please close Isolarium and try again.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>The installation package contains an invalid path ({path}) and will not be used.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>No write access to this folder. Please choose another folder.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>A file is still in use. Please close Isolarium and try again.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>The files could not be copied: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>The update could not be completed: {error} Run the setup again to retry.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>The installation package is damaged. Please download the setup again.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>The installation was cancelled.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Unexpected error: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Manage Hyper-V, Windows Sandbox and system images</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Shortcuts cannot be created because Windows Script Host is missing.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Uninstall Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} will be removed from {folder}, together with its shortcuts and its entry in “Apps”.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>No installation of Isolarium was found.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Virtual machines, disks (VHDX), checkpoints, switches and system images stay unchanged – the setup never accesses Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Membership in the “Hyper-V Administrators” group is kept.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Also delete Isolarium data ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Sandbox profiles, image list, settings and logs. Virtual disks and VM files in this folder are never deleted.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Really delete the data?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Sandbox profiles, image list and settings in {folder} will be deleted permanently. The images themselves (VHDX) are kept.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Yes, delete and uninstall</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Uninstalling</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium has been uninstalled</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Your data remains in {folder}. It will be available again after a new installation.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>The Isolarium data has been deleted.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>These files were deliberately not deleted:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>License</value>
+  </data>
+</root>

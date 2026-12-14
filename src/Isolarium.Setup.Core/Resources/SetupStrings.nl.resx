@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Isolarium installeren</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Isolarium verwijderen</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Stap {step} van {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Volgende</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Vorige</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Annuleren</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Sluiten</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Installeren</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Bijwerken</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Voltooien</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Bladeren …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Standaardmap</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Opnieuw proberen</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Verwijderen</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licentie (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Welkom</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Deze wizard installeert Isolarium {version} – Hyper-V-VM’s, Windows Sandbox en systeemimages in één interface.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Taal</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Geldt voor deze installatie en bij een nieuwe installatie ook voor Isolarium. Je kunt de taal in de app altijd wijzigen.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium is al geïnstalleerd</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Versie {installed} is geïnstalleerd in {folder}. Deze wordt vervangen door versie {version}; je instellingen en sandboxprofielen blijven behouden.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>De nieuwere versie {installed} is geïnstalleerd in {folder}. Als je doorgaat, wordt deze vervangen door de oudere versie {version}; je instellingen en sandboxprofielen blijven behouden.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Het installatiepakket ontbreekt</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Dit bestand bevat geen installatiepakket. Download het installatieprogramma opnieuw van de releasepagina.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Installatie alleen voor je gebruikersaccount, zonder administratorrechten.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Instellingen en sandboxprofielen blijven bij een update behouden.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Het installatieprogramma wijzigt geen virtuele machines, schijven, controlepunten of switches.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Je kunt het op elk moment verwijderen via “Instellingen” › “Apps”.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Systeemcontrole</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Wat deze computer voor Isolarium biedt. De controle wijzigt niets.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Installeren is altijd mogelijk. Als er iets ontbreekt, verbergt Isolarium de betreffende onderdelen of legt het uit wat je moet doen.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Opmerking</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Let op</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Windows-editie</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V en Windows Sandbox worden ondersteund.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V en Windows Sandbox zijn niet beschikbaar in deze editie. Je kunt Isolarium toch installeren, maar het is pas nuttig na een upgrade naar Pro, Enterprise of Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – Hyper-V wordt daar als serverrol geïnstalleerd; Windows Sandbox is niet beschikbaar op servers.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Ingeschakeld, VM-beheer is actief.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Ingeschakeld, maar de service “Hyper-V-beheer van virtuele machines” (vmms) is niet actief. Start de computer opnieuw op als Hyper-V pas net is ingeschakeld.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Niet ingeschakeld. Zonder Hyper-V toont Isolarium alleen sandboxes en systeemimages. Schakel het in via “Windows-onderdelen in- of uitschakelen” › “Hyper-V” en start daarna opnieuw op.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Ingeschakeld, met de opdrachtregel wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Ingeschakeld, maar zonder de opdrachtregel wsb.exe (oudere versie). Isolarium start profielen dan via .wsb-bestanden; status en stoppen zijn niet beschikbaar. Oplossing: werk Windows bij.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Niet ingeschakeld. Zonder Windows Sandbox heeft Isolarium geen sandboxprofielen. Schakel het in via “Windows-onderdelen in- of uitschakelen” › “Windows Sandbox” en start daarna opnieuw op.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Groep “Hyper-V-administrators”</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Je account is lid – Isolarium beheert VM’s zonder administratorrechten.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Je account is lid, maar Windows past dit pas toe nadat je je hebt afgemeld en opnieuw hebt aangemeld.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Je account is geen lid. Zonder lidmaatschap heeft Isolarium administratorrechten nodig voor VM’s (UAC-venster bij elke start).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>De groep bestaat pas als Hyper-V is ingeschakeld.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Mijn account toevoegen aan de groep “Hyper-V-administrators”</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Vereist eenmalig administratorrechten: na de installatie vraagt Gebruikersaccountbeheer erom. Werkt pas nadat je je hebt afgemeld en opnieuw hebt aangemeld. Leden van de groep kunnen alle VM’s op deze computer beheren.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Installatiemap</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium wordt geïnstalleerd voor je gebruikersaccount. Voor de standaardmap zijn geen administratorrechten nodig.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Map</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Een update wordt altijd geïnstalleerd in de map van de bestaande installatie.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Geef een map op.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>De mapnaam bevat ongeldige tekens.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Geef een volledig pad op, bijvoorbeeld {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Dit pad is ongeldig.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Installeer niet direct in de hoofdmap van een station, maar in een map.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Installeer niet direct in je gebruikersmap, maar in een submap.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>De map overlapt met de gegevensmap van Isolarium ({path}). Kies een andere map.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Op deze locatie staat al een bestand.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>De map is niet leeg en bevat geen Isolarium-installatie. Kies een lege of nieuwe map.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Opties</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Snelkoppelingen en overzicht.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Snelkoppeling in het menu Start</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Snelkoppeling op het bureaublad</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Overzicht</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Actie</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Nieuwe installatie van versie {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Update van versie {from} naar {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Gegevens</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – wordt niet gewijzigd.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Groep “Hyper-V-administrators”</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Account toevoegen (met UAC-venster)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Niet wijzigen</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Installatie</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>De installatie is mislukt</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Installatie voorbereiden …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>{file} kopiëren</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Bestanden van de oude versie verwijderen …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Snelkoppelingen maken …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Isolarium toevoegen aan “Apps” …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Installatie voltooid.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Update voltooid.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Je account toevoegen aan de groep “Hyper-V-administrators” …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Snelkoppelingen verwijderen …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>{file} verwijderen</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Gegevens van Isolarium verwijderen …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium is verwijderd.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Klaar</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} is geïnstalleerd in {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium is bijgewerkt naar versie {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Isolarium nu starten</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Je account is nu lid van de groep “Hyper-V-administrators”. Meld je één keer af en weer aan, zodat Windows dit toepast.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Het toevoegen van je account aan de groep “Hyper-V-administrators” is geannuleerd. Isolarium vraagt indien nodig om administratorrechten.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Je account kan niet worden toegevoegd aan de groep “Hyper-V-administrators”. Isolarium vraagt indien nodig om administratorrechten.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>Het installatiepakket ontbreekt in dit bestand.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium is nog actief. Sluit Isolarium en probeer het opnieuw.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Het installatiepakket bevat een ongeldig pad ({path}) en wordt niet gebruikt.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Geen schrijftoegang tot deze map. Kies een andere map.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Er is nog een bestand in gebruik. Sluit Isolarium en probeer het opnieuw.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>De bestanden kunnen niet worden gekopieerd: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>De update kan niet worden voltooid: {error} Voer het installatieprogramma opnieuw uit om het nog eens te proberen.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Het installatiepakket is beschadigd. Download het installatieprogramma opnieuw.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>De installatie is geannuleerd.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Onverwachte fout: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Hyper-V, Windows Sandbox en systeemimages beheren</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Snelkoppelingen kunnen niet worden gemaakt, omdat Windows Script Host ontbreekt.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Isolarium verwijderen</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} wordt verwijderd uit {folder}, samen met de snelkoppelingen en de vermelding in “Apps”.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Er is geen installatie van Isolarium gevonden.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Virtuele machines, schijven (VHDX), controlepunten, switches en systeemimages blijven ongewijzigd – het installatieprogramma gebruikt Hyper-V nooit.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Het lidmaatschap van de groep “Hyper-V-administrators” blijft behouden.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Ook de gegevens van Isolarium verwijderen ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Sandboxprofielen, imagelijst, instellingen en logboeken. Virtuele schijven en VM-bestanden in deze map worden nooit verwijderd.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Gegevens echt verwijderen?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Sandboxprofielen, imagelijst en instellingen in {folder} worden definitief verwijderd. De images zelf (VHDX) blijven behouden.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Ja, gegevens en app verwijderen</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Bezig met verwijderen</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium is verwijderd</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Je gegevens blijven in {folder}. Na een nieuwe installatie zijn ze weer beschikbaar.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>De gegevens van Isolarium zijn verwijderd.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Deze bestanden zijn bewust niet verwijderd:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licentie</value>
+  </data>
+</root>

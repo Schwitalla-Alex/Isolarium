@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Εγκατάσταση του Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Κατάργηση εγκατάστασης του Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Βήμα {step} από {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Επόμενο</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Πίσω</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Άκυρο</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Κλείσιμο</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Ενημέρωση</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Τέλος</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Αναζήτηση …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Προεπιλεγμένος φάκελος</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Επανάληψη</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Κατάργηση εγκατάστασης</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Άδεια χρήσης (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Καλώς ορίσατε</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Αυτός ο οδηγός εγκαθιστά το Isolarium {version} – εικονικές μηχανές Hyper-V, Windows Sandbox και είδωλα συστήματος σε ένα περιβάλλον.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Γλώσσα</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Ισχύει για αυτό το πρόγραμμα εγκατάστασης και, σε νέα εγκατάσταση, και για το Isolarium. Μπορείτε να αλλάξετε τη γλώσσα στην εφαρμογή ανά πάσα στιγμή.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Το Isolarium είναι ήδη εγκατεστημένο</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Η έκδοση {installed} είναι εγκατεστημένη στον φάκελο {folder}. Θα αντικατασταθεί από την έκδοση {version}· οι ρυθμίσεις και τα προφίλ sandbox σας διατηρούνται.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>Η νεότερη έκδοση {installed} είναι εγκατεστημένη στον φάκελο {folder}. Αν συνεχίσετε, θα αντικατασταθεί από την παλαιότερη έκδοση {version}· οι ρυθμίσεις και τα προφίλ sandbox σας διατηρούνται.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Λείπει το πακέτο εγκατάστασης</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Αυτό το αρχείο δεν περιέχει πακέτο εγκατάστασης. Κατεβάστε ξανά το πρόγραμμα εγκατάστασης από τη σελίδα της έκδοσης.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Εγκαθίσταται μόνο για τον λογαριασμό χρήστη σας, χωρίς δικαιώματα διαχειριστή.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Οι ρυθμίσεις και τα προφίλ sandbox διατηρούνται κατά την ενημέρωση.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Το πρόγραμμα εγκατάστασης δεν αλλάζει εικονικές μηχανές, δίσκους, σημεία ελέγχου ή μεταγωγείς.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Μπορείτε να το καταργήσετε ανά πάσα στιγμή από τις «Ρυθμίσεις» › «Εφαρμογές».</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Έλεγχος συστήματος</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Τι παρέχει αυτός ο υπολογιστής για το Isolarium. Ο έλεγχος δεν αλλάζει τίποτα.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Η εγκατάσταση είναι δυνατή σε κάθε περίπτωση. Αν λείπει κάτι, το Isolarium αποκρύπτει τις σχετικές περιοχές ή εξηγεί τι πρέπει να κάνετε.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Σημείωση</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Προσοχή</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Έκδοση των Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – υποστηρίζονται το Hyper-V και το Windows Sandbox.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – το Hyper-V και το Windows Sandbox δεν είναι διαθέσιμα σε αυτήν την έκδοση. Μπορείτε να εγκαταστήσετε το Isolarium, αλλά θα είναι χρήσιμο μόνο μετά από αναβάθμιση σε Pro, Enterprise ή Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – εδώ το Hyper-V εγκαθίσταται ως ρόλος διακομιστή· το Windows Sandbox δεν είναι διαθέσιμο σε διακομιστές.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Ενεργοποιημένο, η διαχείριση εικονικών μηχανών εκτελείται.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Ενεργοποιημένο, αλλά η υπηρεσία «Διαχείριση εικονικών μηχανών Hyper-V» (vmms) δεν εκτελείται. Επανεκκινήστε τον υπολογιστή, αν το Hyper-V ενεργοποιήθηκε μόλις πρόσφατα.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Δεν είναι ενεργοποιημένο. Χωρίς το Hyper-V, το Isolarium εμφανίζει μόνο sandbox και είδωλα συστήματος. Ενεργοποιήστε το στην επιλογή «Ενεργοποίηση ή απενεργοποίηση λειτουργιών των Windows» › «Hyper-V» και, στη συνέχεια, κάντε επανεκκίνηση.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Ενεργοποιημένο, με τη γραμμή εντολών wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Ενεργοποιημένο, αλλά χωρίς τη γραμμή εντολών wsb.exe (παλαιότερη έκδοση). Το Isolarium ξεκινά τότε τα προφίλ μέσω αρχείων .wsb· η κατάσταση και η διακοπή δεν είναι διαθέσιμες. Λύση: ενημερώστε τα Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Δεν είναι ενεργοποιημένο. Χωρίς το Windows Sandbox, το Isolarium δεν έχει προφίλ sandbox. Ενεργοποιήστε το στην επιλογή «Ενεργοποίηση ή απενεργοποίηση λειτουργιών των Windows» › «Windows Sandbox» και, στη συνέχεια, κάντε επανεκκίνηση.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Ομάδα «Διαχειριστές Hyper-V»</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Ο λογαριασμός σας είναι μέλος – το Isolarium διαχειρίζεται εικονικές μηχανές χωρίς δικαιώματα διαχειριστή.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Ο λογαριασμός σας είναι μέλος, αλλά τα Windows το εφαρμόζουν μόνο αφού αποσυνδεθείτε και συνδεθείτε ξανά.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Ο λογαριασμός σας δεν είναι μέλος. Χωρίς συμμετοχή, το Isolarium χρειάζεται δικαιώματα διαχειριστή για τις εικονικές μηχανές (μήνυμα UAC σε κάθε εκκίνηση).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Η ομάδα υπάρχει μόνο αφού ενεργοποιηθεί το Hyper-V.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Προσθήκη του λογαριασμού μου στην ομάδα «Διαχειριστές Hyper-V»</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Απαιτούνται δικαιώματα διαχειριστή μία φορά: μετά την εγκατάσταση, ο Έλεγχος λογαριασμού χρήστη θα τα ζητήσει. Ισχύει αφού αποσυνδεθείτε και συνδεθείτε ξανά. Τα μέλη της ομάδας μπορούν να ελέγχουν όλες τις εικονικές μηχανές σε αυτόν τον υπολογιστή.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Φάκελος εγκατάστασης</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Το Isolarium εγκαθίσταται για τον λογαριασμό χρήστη σας. Ο προεπιλεγμένος φάκελος δεν απαιτεί δικαιώματα διαχειριστή.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Φάκελος</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Μια ενημέρωση εγκαθίσταται πάντα στον φάκελο της υπάρχουσας εγκατάστασης.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Πληκτρολογήστε έναν φάκελο.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Το όνομα του φακέλου περιέχει μη έγκυρους χαρακτήρες.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Πληκτρολογήστε μια πλήρη διαδρομή, π.χ. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Αυτή η διαδρομή δεν είναι έγκυρη.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Μην κάνετε εγκατάσταση απευθείας στη ρίζα μιας μονάδας δίσκου· χρησιμοποιήστε έναν φάκελο.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Μην κάνετε εγκατάσταση απευθείας στον φάκελο χρήστη σας· χρησιμοποιήστε έναν υποφάκελο.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Ο φάκελος επικαλύπτεται με τον φάκελο δεδομένων του Isolarium ({path}). Επιλέξτε άλλον φάκελο.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Υπάρχει ήδη ένα αρχείο σε αυτήν τη θέση.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Ο φάκελος δεν είναι κενός και δεν περιέχει εγκατάσταση του Isolarium. Επιλέξτε έναν κενό ή νέο φάκελο.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Επιλογές</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Συντομεύσεις και σύνοψη.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Συντόμευση στο μενού «Έναρξη»</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Συντόμευση στην επιφάνεια εργασίας</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Σύνοψη</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Ενέργεια</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Νέα εγκατάσταση της έκδοσης {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Ενημέρωση από την έκδοση {from} στην {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Δεδομένα</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – δεν θα αλλάξει.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Ομάδα «Διαχειριστές Hyper-V»</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Προσθήκη λογαριασμού (με μήνυμα UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Καμία αλλαγή</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Εγκατάσταση</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Η εγκατάσταση απέτυχε</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Προετοιμασία εγκατάστασης …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Αντιγραφή: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Κατάργηση αρχείων της παλιάς έκδοσης …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Δημιουργία συντομεύσεων …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Προσθήκη του Isolarium στις «Εφαρμογές» …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Η εγκατάσταση ολοκληρώθηκε.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Η ενημέρωση ολοκληρώθηκε.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Προσθήκη του λογαριασμού σας στην ομάδα «Διαχειριστές Hyper-V» …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Κατάργηση συντομεύσεων …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Κατάργηση: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Διαγραφή δεδομένων του Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Το Isolarium καταργήθηκε.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Ολοκληρώθηκε</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Το Isolarium {version} εγκαταστάθηκε στον φάκελο {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Το Isolarium ενημερώθηκε στην έκδοση {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Εκκίνηση του Isolarium τώρα</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Ο λογαριασμός σας είναι πλέον μέλος της ομάδας «Διαχειριστές Hyper-V». Αποσυνδεθείτε και συνδεθείτε ξανά μία φορά, ώστε να το εφαρμόσουν τα Windows.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Η προσθήκη του λογαριασμού σας στην ομάδα «Διαχειριστές Hyper-V» ακυρώθηκε. Το Isolarium ζητά δικαιώματα διαχειριστή όταν χρειάζεται.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η προσθήκη του λογαριασμού σας στην ομάδα «Διαχειριστές Hyper-V». Το Isolarium ζητά δικαιώματα διαχειριστή όταν χρειάζεται.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>Λείπει το πακέτο εγκατάστασης από αυτό το αρχείο.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Το Isolarium εκτελείται ακόμα. Κλείστε το Isolarium και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Το πακέτο εγκατάστασης περιέχει μη έγκυρη διαδρομή ({path}) και δεν θα χρησιμοποιηθεί.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Δεν υπάρχει πρόσβαση εγγραφής σε αυτόν τον φάκελο. Επιλέξτε άλλον φάκελο.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Ένα αρχείο χρησιμοποιείται ακόμα. Κλείστε το Isolarium και δοκιμάστε ξανά.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η αντιγραφή των αρχείων: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η ολοκλήρωση της ενημέρωσης: {error} Εκτελέστε ξανά το πρόγραμμα εγκατάστασης για να επαναλάβετε τη διαδικασία.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Το πακέτο εγκατάστασης είναι κατεστραμμένο. Κατεβάστε ξανά το πρόγραμμα εγκατάστασης.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Η εγκατάσταση ακυρώθηκε.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Μη αναμενόμενο σφάλμα: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Διαχείριση Hyper-V, Windows Sandbox και ειδώλων συστήματος</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Δεν είναι δυνατή η δημιουργία συντομεύσεων, επειδή λείπει το Windows Script Host.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Κατάργηση εγκατάστασης του Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Το Isolarium {version} θα καταργηθεί από τον φάκελο {folder}, μαζί με τις συντομεύσεις και την καταχώρησή του στις «Εφαρμογές».</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Δεν βρέθηκε εγκατάσταση του Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Οι εικονικές μηχανές, οι δίσκοι (VHDX), τα σημεία ελέγχου, οι μεταγωγείς και τα είδωλα συστήματος παραμένουν αμετάβλητα – το πρόγραμμα εγκατάστασης δεν έχει ποτέ πρόσβαση στο Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Η συμμετοχή στην ομάδα «Διαχειριστές Hyper-V» διατηρείται.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Διαγραφή και των δεδομένων του Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Προφίλ sandbox, λίστα ειδώλων, ρυθμίσεις και αρχεία καταγραφής. Οι εικονικοί δίσκοι και τα αρχεία εικονικών μηχανών σε αυτόν τον φάκελο δεν διαγράφονται ποτέ.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Να διαγραφούν οριστικά τα δεδομένα;</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Τα προφίλ sandbox, η λίστα ειδώλων και οι ρυθμίσεις στον φάκελο {folder} θα διαγραφούν οριστικά. Τα ίδια τα είδωλα (VHDX) διατηρούνται.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Ναι, διαγραφή και κατάργηση</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Κατάργηση εγκατάστασης</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Η εγκατάσταση του Isolarium καταργήθηκε</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Τα δεδομένα σας παραμένουν στον φάκελο {folder}. Θα είναι ξανά διαθέσιμα μετά από νέα εγκατάσταση.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Τα δεδομένα του Isolarium διαγράφηκαν.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Αυτά τα αρχεία σκόπιμα δεν διαγράφηκαν:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Άδεια χρήσης</value>
+  </data>
+</root>

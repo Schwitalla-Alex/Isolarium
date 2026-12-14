@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>安装 Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>卸载 Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>第 {step} 步，共 {count} 步</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>下一步</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>上一步</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>取消</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>关闭</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>更新</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>浏览…</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>默认文件夹</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>重试</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>卸载</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>许可证（Apache 2.0）</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>欢迎</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>此向导将安装 Isolarium {version}，在一个界面中管理 Hyper-V 虚拟机、Windows 沙盒和系统映像。</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>语言</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>适用于此安装程序；如果是全新安装，也适用于 Isolarium。你可以随时在应用中更改语言。</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium 已安装</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>{folder} 中已安装版本 {installed}，它将被替换为版本 {version}；你的设置和沙盒配置文件将保留。</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>{folder} 中已安装较新的版本 {installed}。如果继续，它将被替换为较旧的版本 {version}；你的设置和沙盒配置文件将保留。</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>缺少安装包</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>此文件不包含安装包。请从发布页面重新下载安装程序。</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>仅为你的用户账户安装，无需管理员权限。</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>更新时将保留设置和沙盒配置文件。</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>安装程序不会更改任何虚拟机、磁盘、检查点或交换机。</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>可随时通过“设置”›“应用”卸载。</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>系统检查</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>此计算机可为 Isolarium 提供的功能。检查不会更改任何内容。</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>在任何情况下都可以安装。如果缺少某些内容，Isolarium 会隐藏受影响的区域，或说明应如何处理。</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>正常</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>提示</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>注意</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Windows 版本</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition}：支持 Hyper-V 和 Windows 沙盒。</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows 家庭版：此版本不提供 Hyper-V 和 Windows 沙盒。你仍可以安装 Isolarium，但只有升级到专业版、企业版或教育版后才能使用其功能。</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition}：Hyper-V 在此作为服务器角色安装；Windows 沙盒在服务器上不可用。</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>已启用，虚拟机管理正在运行。</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>已启用，但“Hyper-V 虚拟机管理”服务（vmms）未运行。如果最近才启用 Hyper-V，请重启计算机。</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>未启用。没有 Hyper-V 时，Isolarium 只显示沙盒和系统映像。请在“启用或关闭 Windows 功能”›“Hyper-V”中启用，然后重启。</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows 沙盒</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>已启用，包含 wsb.exe 命令行。</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>已启用，但没有 wsb.exe 命令行（旧版本）。此时 Isolarium 通过 .wsb 文件启动配置文件，无法显示状态，也无法停止。解决方法：更新 Windows。</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>未启用。没有 Windows 沙盒时，Isolarium 中没有沙盒配置文件。请在“启用或关闭 Windows 功能”›“Windows 沙盒”中启用，然后重启。</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>“Hyper-V Administrators”组</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>你的账户是成员，Isolarium 无需管理员权限即可管理虚拟机。</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>你的账户是成员，但 Windows 要在你注销并重新登录后才会应用。</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>你的账户不是成员。如果不是成员，Isolarium 需要管理员权限才能管理虚拟机（每次启动时都会出现 UAC 提示）。</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>只有启用 Hyper-V 后才会有该组。</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>将我的账户添加到“Hyper-V Administrators”组</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>需要一次管理员权限：安装后，用户账户控制（UAC）会请求该权限。注销并重新登录后生效。该组的成员可以控制此计算机上的所有虚拟机。</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>安装文件夹</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium 将为你的用户账户安装。默认文件夹无需管理员权限。</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>文件夹</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>更新始终安装到现有安装所在的文件夹。</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>请输入文件夹。</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>文件夹名称包含无效字符。</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>请输入完整路径，例如 {example}。</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>此路径无效。</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>请不要直接安装到驱动器的根目录，而应安装到某个文件夹中。</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>请不要直接安装到你的用户文件夹，而应安装到子文件夹中。</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>该文件夹与 Isolarium 数据文件夹（{path}）重叠。请选择其他文件夹。</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>此位置已存在一个文件。</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>该文件夹不为空，且不包含 Isolarium 安装。请选择空文件夹或新文件夹。</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>选项</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>快捷方式和摘要。</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>“开始”菜单快捷方式</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>桌面快捷方式</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>摘要</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>操作</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>全新安装版本 {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>从版本 {from} 更新到 {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>数据</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder}（不会更改）</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>“Hyper-V Administrators”组</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>添加账户（会出现 UAC 提示）</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>不更改</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>安装</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>安装失败</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>正在准备安装…</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>正在复制 {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>正在删除旧版本的文件…</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>正在创建快捷方式…</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>正在将 Isolarium 添加到“应用”…</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>安装完成。</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>更新完成。</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>正在将你的账户添加到“Hyper-V Administrators”组…</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>正在删除快捷方式…</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>正在删除 {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>正在删除 Isolarium 数据…</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>已删除 Isolarium。</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>完成</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} 已安装到 {folder}。</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium 已更新到版本 {version}（{folder}）。</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>立即启动 Isolarium</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>你的账户现在是“Hyper-V Administrators”组的成员。请注销并重新登录一次，以便 Windows 应用此更改。</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>已取消将你的账户添加到“Hyper-V Administrators”组。Isolarium 会在需要时请求管理员权限。</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>无法将你的账户添加到“Hyper-V Administrators”组。Isolarium 会在需要时请求管理员权限。</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>此文件中缺少安装包。</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium 仍在运行。请关闭 Isolarium，然后重试。</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>安装包包含无效路径（{path}），将不会使用。</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>没有此文件夹的写入权限。请选择其他文件夹。</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>某个文件仍在使用中。请关闭 Isolarium，然后重试。</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>无法复制文件：{error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>无法完成更新：{error} 请重新运行安装程序以重试。</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>安装包已损坏。请重新下载安装程序。</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>安装已取消。</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>意外错误：{error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>管理 Hyper-V、Windows 沙盒和系统映像</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>无法创建快捷方式，因为缺少 Windows Script Host。</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>卸载 Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>将从 {folder} 中删除 Isolarium {version}，包括其快捷方式和“应用”中的条目。</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>未找到 Isolarium 的安装。</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>虚拟机、磁盘（VHDX）、检查点、交换机和系统映像保持不变，安装程序从不访问 Hyper-V。</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>“Hyper-V Administrators”组的成员身份将保留。</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>同时删除 Isolarium 数据（{folder}）</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>沙盒配置文件、映像列表、设置和日志。此文件夹中的虚拟磁盘和虚拟机文件永远不会被删除。</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>确实要删除数据吗？</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>{folder} 中的沙盒配置文件、映像列表和设置将被永久删除。映像本身（VHDX）将保留。</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>是，删除并卸载</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>正在卸载</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium 已卸载</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>你的数据仍保留在 {folder} 中。重新安装后即可再次使用。</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>已删除 Isolarium 数据。</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>以下文件被有意保留，未删除：</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>许可证</value>
+  </data>
+</root>

@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Asenna Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Poista Isolariumin asennus</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Vaihe {step}/{count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Seuraava</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Takaisin</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Peruuta</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Sulje</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Asenna</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Päivitä</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Selaa …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Oletuskansio</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Yritä uudelleen</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Poista asennus</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Lisenssi (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Tervetuloa</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Tämä ohjattu toiminto asentaa Isolarium {version} -sovelluksen – Hyper-V-virtuaalikoneet, Windows Sandboxin ja järjestelmän näköistiedostot yhdessä käyttöliittymässä.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Kieli</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Koskee tätä asennusohjelmaa ja uudessa asennuksessa myös Isolariumia. Voit vaihtaa kielen sovelluksessa milloin tahansa.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium on jo asennettu</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Versio {installed} on asennettu kansioon {folder}. Se korvataan versiolla {version}; asetuksesi ja hiekkalaatikkoprofiilisi säilyvät.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>Uudempi versio {installed} on asennettu kansioon {folder}. Jos jatkat, se korvataan vanhemmalla versiolla {version}; asetuksesi ja hiekkalaatikkoprofiilisi säilyvät.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Asennuspaketti puuttuu</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Tämä tiedosto ei sisällä asennuspakettia. Lataa asennusohjelma uudelleen julkaisusivulta.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Asennetaan vain käyttäjätilillesi ilman järjestelmänvalvojan oikeuksia.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Asetukset ja hiekkalaatikkoprofiilit säilyvät päivitettäessä.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Asennusohjelma ei muuta virtuaalikoneita, levyjä, tarkistuspisteitä tai kytkimiä.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Voit poistaa sen milloin tahansa kohdassa ”Asetukset” › ”Sovellukset”.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Järjestelmän tarkistus</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Mitä tämä tietokone tarjoaa Isolariumille. Tarkistus ei muuta mitään.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Voit asentaa joka tapauksessa. Jos jotain puuttuu, Isolarium piilottaa asianomaiset osat tai kertoo, mitä tehdä.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Huomautus</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Huomio</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Windows-versio</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V ja Windows Sandbox ovat tuettuja.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V ja Windows Sandbox eivät ole käytettävissä tässä versiossa. Voit silti asentaa Isolariumin, mutta siitä on hyötyä vasta päivitettyäsi versioon Pro, Enterprise tai Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – Hyper-V asennetaan siinä palvelinroolina; Windows Sandbox ei ole käytettävissä palvelimissa.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Käytössä, virtuaalikoneiden hallinta on käynnissä.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Käytössä, mutta palvelu ”Hyper-V-virtuaalikoneiden hallinta” (vmms) ei ole käynnissä. Käynnistä tietokone uudelleen, jos Hyper-V otettiin käyttöön vasta äskettäin.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Ei käytössä. Ilman Hyper-V:tä Isolarium näyttää vain hiekkalaatikot ja järjestelmän näköistiedostot. Ota se käyttöön kohdassa ”Ota Windowsin ominaisuuksia käyttöön tai poista niitä käytöstä” › ”Hyper-V” ja käynnistä tietokone sitten uudelleen.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Käytössä, wsb.exe-komentorivi on käytettävissä.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Käytössä, mutta ilman wsb.exe-komentoriviä (vanhempi versio). Isolarium käynnistää profiilit silloin .wsb-tiedostojen kautta; tila ja pysäyttäminen eivät ole käytettävissä. Ratkaisu: päivitä Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Ei käytössä. Ilman Windows Sandboxia Isolariumissa ei ole hiekkalaatikkoprofiileja. Ota se käyttöön kohdassa ”Ota Windowsin ominaisuuksia käyttöön tai poista niitä käytöstä” › ”Windows Sandbox” ja käynnistä tietokone sitten uudelleen.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Ryhmä ”Hyper-V-järjestelmänvalvojat”</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Tilisi on jäsen – Isolarium hallitsee virtuaalikoneita ilman järjestelmänvalvojan oikeuksia.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Tilisi on jäsen, mutta Windows ottaa tämän käyttöön vasta, kun olet kirjautunut ulos ja takaisin sisään.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Tilisi ei ole jäsen. Ilman jäsenyyttä Isolarium tarvitsee virtuaalikoneisiin järjestelmänvalvojan oikeudet (UAC-kehote jokaisella käynnistyskerralla).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Ryhmä on olemassa vasta, kun Hyper-V on otettu käyttöön.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Lisää tilini ryhmään ”Hyper-V-järjestelmänvalvojat”</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Vaatii kerran järjestelmänvalvojan oikeudet: asennuksen jälkeen Käyttäjätilien valvonta pyytää niitä. Tulee voimaan, kun olet kirjautunut ulos ja takaisin sisään. Ryhmän jäsenet voivat hallita kaikkia tämän tietokoneen virtuaalikoneita.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Asennuskansio</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium asennetaan käyttäjätilillesi. Oletuskansio ei vaadi järjestelmänvalvojan oikeuksia.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Kansio</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Päivitys asennetaan aina nykyisen asennuksen kansioon.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Anna kansio.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Kansion nimessä on virheellisiä merkkejä.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Anna täydellinen polku, esim. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Polku ei kelpaa.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Älä asenna suoraan aseman juureen; käytä kansiota.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Älä asenna suoraan käyttäjäkansioosi; käytä alikansiota.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Kansio on päällekkäin Isolariumin tietokansion ({path}) kanssa. Valitse toinen kansio.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Tässä sijainnissa on jo tiedosto.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Kansio ei ole tyhjä eikä sisällä Isolarium-asennusta. Valitse tyhjä tai uusi kansio.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Vaihtoehdot</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Pikakuvakkeet ja yhteenveto.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Pikakuvake Käynnistä-valikkoon</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Pikakuvake työpöydälle</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Yhteenveto</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Toiminto</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Uusi asennus, versio {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Päivitys versiosta {from} versioon {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Tiedot</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – ei muuteta.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Ryhmä ”Hyper-V-järjestelmänvalvojat”</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Lisää tili (UAC-kehotteen kautta)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Ei muutosta</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Asennus</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Asennus epäonnistui</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Valmistellaan asennusta …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Kopioidaan: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Poistetaan vanhan version tiedostoja …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Luodaan pikakuvakkeita …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Lisätään Isolarium kohtaan ”Sovellukset” …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Asennus on valmis.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Päivitys on valmis.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Lisätään tiliäsi ryhmään ”Hyper-V-järjestelmänvalvojat” …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Poistetaan pikakuvakkeita …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Poistetaan: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Poistetaan Isolariumin tietoja …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium on poistettu.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Valmis</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} on asennettu kansioon {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium on päivitetty versioon {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Käynnistä Isolarium nyt</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Tilisi on nyt ryhmän ”Hyper-V-järjestelmänvalvojat” jäsen. Kirjaudu kerran ulos ja takaisin sisään, jotta Windows ottaa muutoksen käyttöön.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Tilisi lisääminen ryhmään ”Hyper-V-järjestelmänvalvojat” peruutettiin. Isolarium pyytää järjestelmänvalvojan oikeuksia tarvittaessa.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Tiliäsi ei voitu lisätä ryhmään ”Hyper-V-järjestelmänvalvojat”. Isolarium pyytää järjestelmänvalvojan oikeuksia tarvittaessa.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>Tästä tiedostosta puuttuu asennuspaketti.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium on yhä käynnissä. Sulje Isolarium ja yritä uudelleen.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Asennuspaketti sisältää virheellisen polun ({path}), eikä sitä käytetä.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Tähän kansioon ei ole kirjoitusoikeutta. Valitse toinen kansio.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Tiedosto on yhä käytössä. Sulje Isolarium ja yritä uudelleen.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Tiedostoja ei voitu kopioida: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Päivitystä ei voitu viedä loppuun: {error} Yritä uudelleen suorittamalla asennusohjelma uudelleen.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Asennuspaketti on vioittunut. Lataa asennusohjelma uudelleen.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Asennus peruutettiin.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Odottamaton virhe: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Hallitse Hyper-V:tä, Windows Sandboxia ja järjestelmän näköistiedostoja</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Pikakuvakkeita ei voi luoda, koska Windows Script Host puuttuu.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Poista Isolariumin asennus</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} poistetaan kansiosta {folder} yhdessä pikakuvakkeiden ja ”Sovellukset”-merkinnän kanssa.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Isolariumin asennusta ei löytynyt.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Virtuaalikoneet, levyt (VHDX), tarkistuspisteet, kytkimet ja järjestelmän näköistiedostot säilyvät ennallaan – asennusohjelma ei koskaan käytä Hyper-V:tä.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Jäsenyys ryhmässä ”Hyper-V-järjestelmänvalvojat” säilyy.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Poista myös Isolariumin tiedot ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Hiekkalaatikkoprofiilit, näköistiedostoluettelo, asetukset ja lokit. Tämän kansion virtuaalilevyjä ja virtuaalikonetiedostoja ei koskaan poisteta.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Poistetaanko tiedot varmasti?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Kansion {folder} hiekkalaatikkoprofiilit, näköistiedostoluettelo ja asetukset poistetaan pysyvästi. Itse näköistiedostot (VHDX) säilyvät.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Kyllä, poista tiedot ja asennus</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Poistetaan asennusta</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolariumin asennus on poistettu</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Tietosi ovat edelleen kansiossa {folder}. Ne ovat taas käytettävissä uuden asennuksen jälkeen.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Isolariumin tiedot on poistettu.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Näitä tiedostoja ei tarkoituksella poistettu:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Lisenssi</value>
+  </data>
+</root>

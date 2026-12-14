@@ -1,0 +1,20 @@
+<Window x:Class="Isolarium.Setup.LicenseWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:res="clr-namespace:Isolarium.Setup.Core.Resources;assembly=Isolarium.Setup.Core"
+        Title="{x:Static res:SetupStrings.License_Title}"
+        Width="720" Height="600" MinWidth="480" MinHeight="360"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <!-- Der Lizenztext ist englisch und läuft immer links nach rechts -->
+        <TextBox x:Name="LicenseText" IsReadOnly="True" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"
+                 FontFamily="Consolas" FontSize="12" FlowDirection="LeftToRight"
+                 AutomationProperties.Name="{x:Static res:SetupStrings.License_Title}" />
+        <Button Grid.Row="1" Content="{x:Static res:SetupStrings.Button_Close}" IsCancel="True" IsDefault="True"
+                HorizontalAlignment="Right" MinWidth="100" Padding="16,6" Margin="0,12,0,0" Click="OnClose" />
+    </Grid>
+</Window>

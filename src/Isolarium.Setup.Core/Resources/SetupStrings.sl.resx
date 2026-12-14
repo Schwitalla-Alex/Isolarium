@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Namestitev programa Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Odstranitev programa Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Korak {step} od {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Naprej</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Nazaj</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Prekliči</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Zapri</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Namesti</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Posodobi</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Dokončaj</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Prebrskaj …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Privzeta mapa</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Poskusi znova</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Odstrani</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licenca (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Dobrodošli</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Ta čarovnik namesti Isolarium {version} – navidezne računalnike Hyper-V, Peskovnik Windows in slike sistema v enem vmesniku.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Jezik</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Velja za to namestitev in pri novi namestitvi tudi za Isolarium. Jezik lahko v aplikaciji kadar koli spremenite.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium je že nameščen</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>V mapi {folder} je nameščena različica {installed}. Zamenjala jo bo različica {version}; vaše nastavitve in profili peskovnika se ohranijo.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>V mapi {folder} je nameščena novejša različica {installed}. Če nadaljujete, jo bo zamenjala starejša različica {version}; vaše nastavitve in profili peskovnika se ohranijo.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Namestitveni paket manjka</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Ta datoteka ne vsebuje namestitvenega paketa. Namestitveni program znova prenesite s strani izdaje.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Namestitev samo za vaš uporabniški račun, brez skrbniških pravic.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Nastavitve in profili peskovnika se pri posodobitvi ohranijo.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Namestitveni program ne spreminja navideznih računalnikov, diskov, kontrolnih točk ali stikal.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Program lahko kadar koli odstranite v „Nastavitve“ › „Aplikacije“.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Preverjanje sistema</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Kaj ta računalnik ponuja za Isolarium. Preverjanje ničesar ne spremeni.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Namestitev je mogoča v vsakem primeru. Če kaj manjka, Isolarium prizadetih področij ne prikaže ali pa razloži, kaj storiti.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>V redu</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Opomba</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Pozor</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Izdaja sistema Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V in Peskovnik Windows sta podprta.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V in Peskovnik Windows v tej izdaji nista na voljo. Isolarium lahko kljub temu namestite, vendar bo uporaben šele po nadgradnji na Pro, Enterprise ali Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – Hyper-V se tam namesti kot strežniška vloga; Peskovnik Windows v strežnikih ni na voljo.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Vklopljeno, upravljanje navideznih računalnikov se izvaja.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Vklopljeno, vendar se storitev „Upravljanje navideznih računalnikov Hyper-V“ (vmms) ne izvaja. Če je bil Hyper-V vklopljen šele pred kratkim, znova zaženite računalnik.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Ni vklopljeno. Brez Hyper-V Isolarium prikazuje samo peskovnike in slike sistema. Vklopite ga v oknu „Vklop ali izklop funkcij sistema Windows“ › „Hyper-V“ in nato znova zaženite računalnik.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Peskovnik Windows</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Vklopljeno, z ukazno vrstico wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Vklopljeno, vendar brez ukazne vrstice wsb.exe (starejša različica). Isolarium nato zaganja profile prek datotek .wsb; stanje in ustavljanje nista na voljo. Rešitev: posodobite Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Ni vklopljeno. Brez Peskovnika Windows Isolarium nima profilov peskovnika. Vklopite ga v oknu „Vklop ali izklop funkcij sistema Windows“ › „Peskovnik Windows“ in nato znova zaženite računalnik.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Skupina „Skrbniki za Hyper-V“</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Vaš račun je član – Isolarium upravlja navidezne računalnike brez skrbniških pravic.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Vaš račun je član, vendar Windows to uveljavi šele, ko se odjavite in znova prijavite.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Vaš račun ni član. Brez članstva Isolarium za navidezne računalnike potrebuje skrbniške pravice (poziv UAC ob vsakem zagonu).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Skupina obstaja šele, ko je Hyper-V vklopljen.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Dodaj moj račun v skupino „Skrbniki za Hyper-V“</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Enkrat so potrebne skrbniške pravice: po namestitvi jih zahteva Nadzor uporabniških računov. Začne veljati, ko se odjavite in znova prijavite. Člani skupine lahko upravljajo vse navidezne računalnike v tem računalniku.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Namestitvena mapa</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium se namesti za vaš uporabniški račun. Privzeta mapa ne zahteva skrbniških pravic.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Mapa</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Posodobitev se vedno namesti v mapo obstoječe namestitve.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Vnesite mapo.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Ime mape vsebuje neveljavne znake.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Vnesite celotno pot, npr. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Ta pot ni veljavna.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Ne nameščajte neposredno v korenski imenik pogona; uporabite mapo.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Ne nameščajte neposredno v svojo uporabniško mapo; uporabite podmapo.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Mapa se prekriva s podatkovno mapo programa Isolarium ({path}). Izberite drugo mapo.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Na tem mestu že obstaja datoteka.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Mapa ni prazna in ne vsebuje namestitve programa Isolarium. Izberite prazno ali novo mapo.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Bližnjice in povzetek.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Bližnjica v meniju Start</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Bližnjica na namizju</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Povzetek</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Dejanje</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Nova namestitev različice {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Posodobitev z različice {from} na {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Podatki</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – brez sprememb.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Skupina „Skrbniki za Hyper-V“</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Dodaj račun (s pozivom UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Brez sprememb</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Namestitev</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Namestitev ni uspela</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Pripravljanje namestitve …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Kopiranje: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Odstranjevanje datotek stare različice …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Ustvarjanje bližnjic …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Dodajanje programa Isolarium v „Aplikacije“ …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Namestitev je končana.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Posodobitev je končana.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Dodajanje vašega računa v skupino „Skrbniki za Hyper-V“ …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Odstranjevanje bližnjic …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Odstranjevanje: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Brisanje podatkov programa Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium je odstranjen.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Končano</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} je nameščen v mapi {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium je posodobljen na različico {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Zaženi Isolarium zdaj</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Vaš račun je zdaj član skupine „Skrbniki za Hyper-V“. Enkrat se odjavite in znova prijavite, da Windows to uveljavi.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Dodajanje vašega računa v skupino „Skrbniki za Hyper-V“ je bilo preklicano. Isolarium bo po potrebi zahteval skrbniške pravice.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Vašega računa ni bilo mogoče dodati v skupino „Skrbniki za Hyper-V“. Isolarium bo po potrebi zahteval skrbniške pravice.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>V tej datoteki manjka namestitveni paket.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium se še izvaja. Zaprite Isolarium in poskusite znova.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Namestitveni paket vsebuje neveljavno pot ({path}) in ne bo uporabljen.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Za to mapo nimate dostopa za pisanje. Izberite drugo mapo.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Datoteka je še v uporabi. Zaprite Isolarium in poskusite znova.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Datotek ni bilo mogoče kopirati: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Posodobitve ni bilo mogoče dokončati: {error} Za ponoven poskus znova zaženite namestitveni program.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Namestitveni paket je poškodovan. Namestitveni program znova prenesite.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Namestitev je bila preklicana.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Nepričakovana napaka: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Upravljanje Hyper-V, Peskovnika Windows in slik sistema</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Bližnjic ni mogoče ustvariti, ker manjka Windows Script Host.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Odstranitev programa Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} bo odstranjen iz mape {folder}, skupaj z bližnjicami in vnosom v „Aplikacije“.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Namestitve programa Isolarium ni bilo mogoče najti.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Navidezni računalniki, diski (VHDX), kontrolne točke, stikala in slike sistema ostanejo nespremenjeni – namestitveni program nikoli ne dostopa do Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Članstvo v skupini „Skrbniki za Hyper-V“ ostane.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Izbriši tudi podatke programa Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Profili peskovnika, seznam slik, nastavitve in dnevniki. Navidezni diski in datoteke navideznih računalnikov v tej mapi se nikoli ne izbrišejo.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Želite res izbrisati podatke?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Profili peskovnika, seznam slik in nastavitve v mapi {folder} bodo trajno izbrisani. Same slike (VHDX) se ohranijo.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Da, izbriši in odstrani</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Odstranjevanje</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Program Isolarium je odstranjen</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Vaši podatki ostanejo v mapi {folder}. Po novi namestitvi bodo znova na voljo.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Podatki programa Isolarium so izbrisani.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Te datoteke namenoma niso bile izbrisane:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licenca</value>
+  </data>
+</root>

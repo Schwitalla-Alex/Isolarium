@@ -5,6 +5,8 @@
     <Project Path="src/Isolarium.HyperV/Isolarium.HyperV.csproj" />
     <Project Path="src/Isolarium.Migration/Isolarium.Migration.csproj" />
     <Project Path="src/Isolarium.Sandbox/Isolarium.Sandbox.csproj" />
+    <Project Path="src/Isolarium.Setup.Core/Isolarium.Setup.Core.csproj" />
+    <Project Path="src/Isolarium.Setup/Isolarium.Setup.csproj" />
     <Project Path="src/Isolarium.SystemImage/Isolarium.SystemImage.csproj" />
   </Folder>
   <Folder Name="/tests/">

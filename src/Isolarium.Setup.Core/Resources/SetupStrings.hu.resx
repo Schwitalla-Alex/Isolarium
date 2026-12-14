@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Az Isolarium telepítése</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Az Isolarium eltávolítása</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Lépés: {step} / {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Tovább</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Vissza</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Mégse</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Bezárás</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Telepítés</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Frissítés</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Befejezés</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Tallózás …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Alapértelmezett mappa</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Újrapróbálkozás</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licenc (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Üdvözöljük</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Ez a varázsló telepíti az Isolarium {version} verzióját – Hyper-V virtuális gépek, Windows-homokozó és rendszerképek egyetlen felületen.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Nyelv</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Erre a telepítőre, új telepítés esetén pedig az Isolarium alkalmazásra is vonatkozik. A nyelv az alkalmazásban bármikor módosítható.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Az Isolarium már telepítve van</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Telepített verzió: {installed} (mappa: {folder}). A helyére az új verzió kerül ({version}); a beállítások és a homokozóprofilok megmaradnak.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>Egy újabb verzió van telepítve: {installed} (mappa: {folder}). Ha folytatja, a helyére a régebbi verzió kerül ({version}); a beállítások és a homokozóprofilok megmaradnak.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Hiányzik a telepítőcsomag</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Ez a fájl nem tartalmaz telepítőcsomagot. Töltse le újra a telepítőt a kiadási oldalról.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Telepítés csak az Ön felhasználói fiókjára, rendszergazdai jogosultság nélkül.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>A beállítások és a homokozóprofilok frissítéskor megmaradnak.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>A telepítő nem módosít virtuális gépeket, lemezeket, ellenőrzőpontokat vagy kapcsolókat.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Bármikor eltávolítható itt: „Gépház” › „Alkalmazások”.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Rendszerellenőrzés</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Mit biztosít ez a számítógép az Isolarium számára. Az ellenőrzés semmit sem módosít.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>A telepítés mindenképpen lehetséges. Ha valami hiányzik, az Isolarium elrejti az érintett területeket, vagy elmagyarázza, mi a teendő.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>Rendben</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Megjegyzés</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Figyelem</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Windows-kiadás</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – a Hyper-V és a Windows-homokozó támogatott.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – ebben a kiadásban nem érhető el a Hyper-V és a Windows-homokozó. Az Isolarium ennek ellenére telepíthető, de csak a Pro, Enterprise vagy Education kiadásra való frissítés után hasznos.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – itt a Hyper-V kiszolgálói szerepkörként települ; a Windows-homokozó kiszolgálókon nem érhető el.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Engedélyezve, a virtuálisgép-kezelés fut.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Engedélyezve, de a „Hyper-V virtuálisgép-kezelés” szolgáltatás (vmms) nem fut. Indítsa újra a számítógépet, ha a Hyper-V szolgáltatást csak nemrég engedélyezték.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Nincs engedélyezve. Hyper-V nélkül az Isolarium csak homokozókat és rendszerképeket jelenít meg. Engedélyezés: „Windows-szolgáltatások be- és kikapcsolása” › „Hyper-V”, majd újraindítás.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows-homokozó</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Engedélyezve, a wsb.exe parancssori eszközzel.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Engedélyezve, de a wsb.exe parancssori eszköz nélkül (régebbi verzió). Az Isolarium ilyenkor .wsb-fájlokon keresztül indítja a profilokat; az állapot és a leállítás nem érhető el. Megoldás: frissítse a Windows rendszert.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Nincs engedélyezve. Windows-homokozó nélkül az Isolarium alkalmazásban nincsenek homokozóprofilok. Engedélyezés: „Windows-szolgáltatások be- és kikapcsolása” › „Windows-homokozó”, majd újraindítás.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>„Hyper-V-rendszergazdák” csoport</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Az Ön fiókja tag – az Isolarium rendszergazdai jogosultság nélkül kezeli a virtuális gépeket.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Az Ön fiókja tag, de a Windows ezt csak kijelentkezés és újbóli bejelentkezés után veszi figyelembe.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Az Ön fiókja nem tag. Tagság nélkül az Isolarium alkalmazásnak rendszergazdai jogosultság kell a virtuális gépekhez (UAC-megerősítés minden indításkor).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>A csoport csak a Hyper-V engedélyezése után jön létre.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Fiókom felvétele a „Hyper-V-rendszergazdák” csoportba</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Egyszer rendszergazdai jogosultság kell hozzá: a telepítés után a Felhasználói fiókok felügyelete (UAC) kéri. Kijelentkezés és újbóli bejelentkezés után lép érvénybe. A csoport tagjai a számítógép összes virtuális gépét vezérelhetik.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Telepítési mappa</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Az Isolarium az Ön felhasználói fiókjára települ. Az alapértelmezett mappához nem kell rendszergazdai jogosultság.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Mappa</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>A frissítés mindig a meglévő telepítés mappájába kerül.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Adjon meg egy mappát.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>A mappa neve érvénytelen karaktereket tartalmaz.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Adjon meg teljes elérési utat, pl. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Ez az elérési út érvénytelen.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Ne közvetlenül a meghajtó gyökerébe telepítsen, hanem egy mappába.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Ne közvetlenül a felhasználói mappájába telepítsen, hanem egy almappába.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>A mappa átfedésben van az Isolarium adatmappájával ({path}). Válasszon másik mappát.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Ezen a helyen már van egy fájl.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>A mappa nem üres, és nem tartalmaz Isolarium-telepítést. Válasszon üres vagy új mappát.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Beállítások</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Parancsikonok és összegzés.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Parancsikon a Start menüben</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Parancsikon az asztalon</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Összegzés</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Művelet</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Új telepítés, verzió: {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Frissítés: {from} verzióról {to} verzióra</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Adatok</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – nem változik.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>„Hyper-V-rendszergazdák” csoport</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Fiók felvétele (UAC-megerősítéssel)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Nincs változás</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Telepítés</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>A telepítés nem sikerült</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Telepítés előkészítése …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Másolás: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>A régi verzió fájljainak eltávolítása …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Parancsikonok létrehozása …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Az Isolarium felvétele az „Alkalmazások” közé …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>A telepítés befejeződött.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>A frissítés befejeződött.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Fiók felvétele a „Hyper-V-rendszergazdák” csoportba …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Parancsikonok eltávolítása …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Eltávolítás: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Az Isolarium adatainak törlése …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Az Isolarium eltávolítása megtörtént.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Kész</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Az Isolarium {version} verziója telepítve lett ide: {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Az Isolarium frissítése megtörtént, új verzió: {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Az Isolarium indítása most</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Az Ön fiókja mostantól a „Hyper-V-rendszergazdák” csoport tagja. Jelentkezzen ki, majd jelentkezzen be újra, hogy a Windows érvényesítse a változást.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>A „Hyper-V-rendszergazdák” csoportba való felvétel megszakadt. Az Isolarium szükség esetén rendszergazdai jogosultságot kér.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Az Ön fiókját nem sikerült felvenni a „Hyper-V-rendszergazdák” csoportba. Az Isolarium szükség esetén rendszergazdai jogosultságot kér.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>Ebből a fájlból hiányzik a telepítőcsomag.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Az Isolarium még fut. Zárja be az Isolarium alkalmazást, és próbálja újra.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>A telepítőcsomag érvénytelen elérési utat tartalmaz ({path}), ezért nem használható.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Nincs írási hozzáférés ehhez a mappához. Válasszon másik mappát.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Egy fájl még használatban van. Zárja be az Isolarium alkalmazást, és próbálja újra.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Nem sikerült átmásolni a fájlokat: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>A frissítést nem sikerült befejezni: {error} Az újrapróbálkozáshoz futtassa ismét a telepítőt.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>A telepítőcsomag sérült. Töltse le újra a telepítőt.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>A telepítés megszakadt.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Váratlan hiba: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Hyper-V, Windows-homokozó és rendszerképek kezelése</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>A parancsikonok nem hozhatók létre, mert hiányzik a Windows Script Host.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Az Isolarium eltávolítása</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Az Isolarium {version} verziója a parancsikonokkal és az „Alkalmazások” alatti bejegyzéssel együtt eltávolításra kerül innen: {folder}.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Nem található Isolarium-telepítés.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>A virtuális gépek, lemezek (VHDX), ellenőrzőpontok, kapcsolók és rendszerképek változatlanok maradnak – a telepítő soha nem fér hozzá a Hyper-V szolgáltatáshoz.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>A „Hyper-V-rendszergazdák” csoportban lévő tagság megmarad.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Az Isolarium adatainak törlése is ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Homokozóprofilok, lemezképlista, beállítások és naplók. Az ebben a mappában lévő virtuális lemezek és virtuálisgép-fájlok soha nem törlődnek.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Biztosan törli az adatokat?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>A homokozóprofilok, a lemezképlista és a beállítások véglegesen törlődnek ebből a mappából: {folder}. Maguk a lemezképek (VHDX) megmaradnak.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Igen, törlés és eltávolítás</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Eltávolítás</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Az Isolarium eltávolítása megtörtént</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Az adatai továbbra is itt találhatók: {folder}. Új telepítés után ismét elérhetők lesznek.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Az Isolarium adatai törölve lettek.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Ezek a fájlok szándékosan nem lettek törölve:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licenc</value>
+  </data>
+</root>

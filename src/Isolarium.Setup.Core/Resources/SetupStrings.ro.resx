@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Instalare Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Dezinstalare Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Pasul {step} din {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Următorul</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Înapoi</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Anulare</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Închidere</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Instalare</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Actualizare</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Terminare</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Răsfoire …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Folder implicit</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Reîncercare</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Dezinstalare</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licență (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Bun venit</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Acest expert instalează Isolarium {version} – mașini virtuale Hyper-V, Windows Sandbox și imagini de sistem într-o singură interfață.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Limbă</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Se aplică acestui program de instalare și, la o instalare nouă, și aplicației Isolarium. Limba se poate schimba oricând în aplicație.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Isolarium este deja instalat</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>Versiunea {installed} este instalată în {folder}. Va fi înlocuită cu versiunea {version}; setările și profilurile de sandbox se păstrează.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>Versiunea mai nouă {installed} este instalată în {folder}. Dacă continuați, va fi înlocuită cu versiunea mai veche {version}; setările și profilurile de sandbox se păstrează.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Pachetul de instalare lipsește</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Acest fișier nu conține un pachet de instalare. Descărcați din nou programul de instalare de pe pagina versiunii.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Instalare doar pentru contul dvs. de utilizator, fără drepturi de administrator.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Setările și profilurile de sandbox se păstrează la actualizare.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Programul de instalare nu modifică mașini virtuale, discuri, puncte de control sau comutatoare.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Se poate elimina oricând din „Setări” › „Aplicații”.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Verificarea sistemului</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Ce oferă acest computer pentru Isolarium. Verificarea nu modifică nimic.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Instalarea este posibilă în orice caz. Dacă lipsește ceva, Isolarium ascunde zonele afectate sau explică ce trebuie făcut.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Notă</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Atenție</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Ediția Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V și Windows Sandbox sunt acceptate.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V și Windows Sandbox nu sunt disponibile în această ediție. Puteți instala totuși Isolarium, dar acesta devine util abia după un upgrade la Pro, Enterprise sau Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – aici Hyper-V se instalează ca rol de server; Windows Sandbox nu este disponibil pe servere.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Activat, gestionarea mașinilor virtuale rulează.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Activat, dar serviciul „Gestionare mașini virtuale Hyper-V” (vmms) nu rulează. Reporniți computerul dacă Hyper-V a fost activat abia recent.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Neactivat. Fără Hyper-V, Isolarium afișează doar sandboxuri și imagini de sistem. Activați-l din „Activarea sau dezactivarea caracteristicilor Windows” › „Hyper-V”, apoi reporniți.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Activat, cu linia de comandă wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Activat, dar fără linia de comandă wsb.exe (versiune mai veche). Isolarium pornește atunci profilurile prin fișiere .wsb; starea și oprirea nu sunt disponibile. Soluție: actualizați Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Neactivat. Fără Windows Sandbox, Isolarium nu are profiluri de sandbox. Activați-l din „Activarea sau dezactivarea caracteristicilor Windows” › „Windows Sandbox”, apoi reporniți.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Grupul „Administratori Hyper-V”</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Contul dvs. este membru – Isolarium gestionează mașinile virtuale fără drepturi de administrator.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Contul dvs. este membru, dar Windows aplică acest lucru abia după ce vă deconectați și vă conectați din nou.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Contul dvs. nu este membru. Fără această apartenență, Isolarium are nevoie de drepturi de administrator pentru mașinile virtuale (solicitare UAC la fiecare pornire).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Grupul există abia după activarea Hyper-V.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Adăugați contul meu în grupul „Administratori Hyper-V”</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Necesită o singură dată drepturi de administrator: după instalare, Controlul contului de utilizator (UAC) le solicită. Are efect după ce vă deconectați și vă conectați din nou. Membrii grupului pot controla toate mașinile virtuale de pe acest computer.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Folder de instalare</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium se instalează pentru contul dvs. de utilizator. Folderul implicit nu necesită drepturi de administrator.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Folder</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>O actualizare se instalează întotdeauna în folderul instalării existente.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Introduceți un folder.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Numele folderului conține caractere nevalide.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Introduceți o cale completă, de ex. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Această cale nu este validă.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Nu instalați direct în rădăcina unei unități; utilizați un folder.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Nu instalați direct în folderul dvs. de utilizator; utilizați un subfolder.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Folderul se suprapune cu folderul de date Isolarium ({path}). Alegeți alt folder.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>În această locație există deja un fișier.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Folderul nu este gol și nu conține o instalare Isolarium. Alegeți un folder gol sau nou.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Opțiuni</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Comenzi rapide și rezumat.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Comandă rapidă în meniul Start</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Comandă rapidă pe desktop</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Rezumat</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Acțiune</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Instalare nouă a versiunii {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Actualizare de la versiunea {from} la {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – nu va fi modificat.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Grupul „Administratori Hyper-V”</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Adăugare cont (cu solicitare UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Nicio modificare</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Instalare</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Instalarea nu a reușit</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Se pregătește instalarea …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Se copiază {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Se elimină fișierele versiunii vechi …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Se creează comenzile rapide …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Se adaugă Isolarium la „Aplicații” …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Instalare finalizată.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Actualizare finalizată.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Se adaugă contul dvs. în grupul „Administratori Hyper-V” …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Se elimină comenzile rapide …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Se elimină {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Se șterg datele Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Isolarium a fost eliminat.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Gata</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Isolarium {version} este instalat în {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Isolarium a fost actualizat la versiunea {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Porniți Isolarium acum</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Contul dvs. este acum membru al grupului „Administratori Hyper-V”. Deconectați-vă și conectați-vă din nou o dată, pentru ca Windows să aplice modificarea.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Adăugarea contului dvs. în grupul „Administratori Hyper-V” a fost anulată. Isolarium solicită drepturi de administrator atunci când este nevoie.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Contul dvs. nu a putut fi adăugat în grupul „Administratori Hyper-V”. Isolarium solicită drepturi de administrator atunci când este nevoie.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>Pachetul de instalare lipsește din acest fișier.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium încă rulează. Închideți Isolarium și încercați din nou.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Pachetul de instalare conține o cale nevalidă ({path}) și nu va fi utilizat.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Nu există acces la scriere pentru acest folder. Alegeți alt folder.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Un fișier este încă în uz. Închideți Isolarium și încercați din nou.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Fișierele nu au putut fi copiate: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Actualizarea nu a putut fi finalizată: {error} Rulați din nou programul de instalare pentru a reîncerca.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Pachetul de instalare este deteriorat. Descărcați din nou programul de instalare.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Instalarea a fost anulată.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Eroare neașteptată: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Gestionare Hyper-V, Windows Sandbox și imagini de sistem</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Comenzile rapide nu pot fi create, deoarece lipsește Windows Script Host.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Dezinstalare Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Isolarium {version} va fi eliminat din {folder}, împreună cu comenzile rapide și intrarea din „Aplicații”.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Nu a fost găsită nicio instalare Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Mașinile virtuale, discurile (VHDX), punctele de control, comutatoarele și imaginile de sistem rămân neschimbate – programul de instalare nu accesează niciodată Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Apartenența la grupul „Administratori Hyper-V” se păstrează.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Ștergeți și datele Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Profiluri de sandbox, lista de imagini, setări și jurnale. Discurile virtuale și fișierele mașinilor virtuale din acest folder nu sunt șterse niciodată.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Sigur doriți să ștergeți datele?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Profilurile de sandbox, lista de imagini și setările din {folder} vor fi șterse definitiv. Imaginile propriu-zise (VHDX) se păstrează.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Da, ștergere și dezinstalare</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Dezinstalare</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Isolarium a fost dezinstalat</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Datele dvs. rămân în {folder}. Vor fi din nou disponibile după o instalare nouă.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Datele Isolarium au fost șterse.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Aceste fișiere nu au fost șterse intenționat:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licență</value>
+  </data>
+</root>

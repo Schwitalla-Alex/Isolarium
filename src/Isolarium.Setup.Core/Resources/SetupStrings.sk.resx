@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="Window_SetupTitle" xml:space="preserve">
+    <value>Inštalácia aplikácie Isolarium</value>
+  </data>
+  <data name="Window_UninstallTitle" xml:space="preserve">
+    <value>Odinštalovanie aplikácie Isolarium</value>
+  </data>
+  <data name="Wizard_Step" xml:space="preserve">
+    <value>Krok {step} z {count}</value>
+  </data>
+  <data name="Button_Next" xml:space="preserve">
+    <value>Ďalej</value>
+  </data>
+  <data name="Button_Back" xml:space="preserve">
+    <value>Späť</value>
+  </data>
+  <data name="Button_Cancel" xml:space="preserve">
+    <value>Zrušiť</value>
+  </data>
+  <data name="Button_Close" xml:space="preserve">
+    <value>Zavrieť</value>
+  </data>
+  <data name="Button_Install" xml:space="preserve">
+    <value>Inštalovať</value>
+  </data>
+  <data name="Button_Update" xml:space="preserve">
+    <value>Aktualizovať</value>
+  </data>
+  <data name="Button_Finish" xml:space="preserve">
+    <value>Dokončiť</value>
+  </data>
+  <data name="Button_Browse" xml:space="preserve">
+    <value>Prehľadávať …</value>
+  </data>
+  <data name="Button_DefaultFolder" xml:space="preserve">
+    <value>Predvolený priečinok</value>
+  </data>
+  <data name="Button_Retry" xml:space="preserve">
+    <value>Skúsiť znova</value>
+  </data>
+  <data name="Button_Uninstall" xml:space="preserve">
+    <value>Odinštalovať</value>
+  </data>
+  <data name="Button_License" xml:space="preserve">
+    <value>Licencia (Apache 2.0)</value>
+  </data>
+  <data name="Welcome_Title" xml:space="preserve">
+    <value>Vitajte</value>
+  </data>
+  <data name="Welcome_Lead" xml:space="preserve">
+    <value>Tento sprievodca nainštaluje Isolarium {version} – virtuálne počítače Hyper-V, Windows Sandbox a obrazy systému v jednom rozhraní.</value>
+  </data>
+  <data name="Welcome_Language" xml:space="preserve">
+    <value>Jazyk</value>
+  </data>
+  <data name="Welcome_LanguageHint" xml:space="preserve">
+    <value>Platí pre tento inštalačný program a pri novej inštalácii aj pre Isolarium. Jazyk môžete v aplikácii kedykoľvek zmeniť.</value>
+  </data>
+  <data name="Welcome_UpdateTitle" xml:space="preserve">
+    <value>Aplikácia Isolarium je už nainštalovaná</value>
+  </data>
+  <data name="Welcome_UpdateText" xml:space="preserve">
+    <value>V priečinku {folder} je nainštalovaná verzia {installed}. Nahradí ju verzia {version}; vaše nastavenia a profily sandboxu zostanú zachované.</value>
+  </data>
+  <data name="Welcome_DowngradeText" xml:space="preserve">
+    <value>V priečinku {folder} je nainštalovaná novšia verzia {installed}. Ak budete pokračovať, nahradí ju staršia verzia {version}; vaše nastavenia a profily sandboxu zostanú zachované.</value>
+  </data>
+  <data name="Welcome_NoPayloadTitle" xml:space="preserve">
+    <value>Chýba inštalačný balík</value>
+  </data>
+  <data name="Welcome_NoPayloadText" xml:space="preserve">
+    <value>Tento súbor neobsahuje inštalačný balík. Stiahnite inštalačný program znova zo stránky vydania.</value>
+  </data>
+  <data name="Welcome_PerUser" xml:space="preserve">
+    <value>Inštalácia iba pre vaše používateľské konto, bez oprávnení správcu.</value>
+  </data>
+  <data name="Welcome_KeepsData" xml:space="preserve">
+    <value>Nastavenia a profily sandboxu zostanú pri aktualizácii zachované.</value>
+  </data>
+  <data name="Welcome_NoVmChanges" xml:space="preserve">
+    <value>Inštalačný program nemení žiadne virtuálne počítače, disky, kontrolné body ani prepínače.</value>
+  </data>
+  <data name="Welcome_Uninstall" xml:space="preserve">
+    <value>Aplikáciu môžete kedykoľvek odstrániť v časti „Nastavenia“ › „Aplikácie“.</value>
+  </data>
+  <data name="Check_PageTitle" xml:space="preserve">
+    <value>Kontrola systému</value>
+  </data>
+  <data name="Check_PageLead" xml:space="preserve">
+    <value>Čo tento počítač poskytuje pre Isolarium. Kontrola nič nemení.</value>
+  </data>
+  <data name="Check_AlwaysPossible" xml:space="preserve">
+    <value>Inštalácia je možná v každom prípade. Ak niečo chýba, Isolarium príslušné časti skryje alebo vysvetlí, čo treba urobiť.</value>
+  </data>
+  <data name="Check_State_Ok" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Check_State_Info" xml:space="preserve">
+    <value>Poznámka</value>
+  </data>
+  <data name="Check_State_Warning" xml:space="preserve">
+    <value>Upozornenie</value>
+  </data>
+  <data name="Check_Edition_Title" xml:space="preserve">
+    <value>Edícia Windows</value>
+  </data>
+  <data name="Check_Edition_Ok" xml:space="preserve">
+    <value>{edition} – Hyper-V a Windows Sandbox sú podporované.</value>
+  </data>
+  <data name="Check_Edition_Home" xml:space="preserve">
+    <value>Windows Home – Hyper-V a Windows Sandbox nie sú v tejto edícii k dispozícii. Isolarium môžete napriek tomu nainštalovať, užitočné však bude až po inovácii na Pro, Enterprise alebo Education.</value>
+  </data>
+  <data name="Check_Edition_Server" xml:space="preserve">
+    <value>{edition} – Hyper-V sa tu inštaluje ako rola servera; Windows Sandbox nie je na serveroch k dispozícii.</value>
+  </data>
+  <data name="Check_HyperV_Title" xml:space="preserve">
+    <value>Hyper-V</value>
+  </data>
+  <data name="Check_HyperV_Ok" xml:space="preserve">
+    <value>Zapnuté, správa virtuálnych počítačov je spustená.</value>
+  </data>
+  <data name="Check_HyperV_Stopped" xml:space="preserve">
+    <value>Zapnuté, ale služba „Správa virtuálnych počítačov technológie Hyper-V“ (vmms) nie je spustená. Ak bola technológia Hyper-V zapnutá len nedávno, reštartujte počítač.</value>
+  </data>
+  <data name="Check_HyperV_Missing" xml:space="preserve">
+    <value>Nezapnuté. Bez Hyper-V zobrazuje Isolarium iba sandboxy a obrazy systému. Zapnite ho v okne „Zapnúť alebo vypnúť súčasti systému Windows“ › „Hyper-V“ a potom reštartujte počítač.</value>
+  </data>
+  <data name="Check_Sandbox_Title" xml:space="preserve">
+    <value>Windows Sandbox</value>
+  </data>
+  <data name="Check_Sandbox_Ok" xml:space="preserve">
+    <value>Zapnuté, s príkazovým riadkom wsb.exe.</value>
+  </data>
+  <data name="Check_Sandbox_NoWsb" xml:space="preserve">
+    <value>Zapnuté, ale bez príkazového riadka wsb.exe (staršia verzia). Isolarium potom spúšťa profily cez súbory .wsb; stav a zastavenie nie sú k dispozícii. Riešenie: aktualizujte Windows.</value>
+  </data>
+  <data name="Check_Sandbox_Missing" xml:space="preserve">
+    <value>Nezapnuté. Bez Windows Sandbox nie sú v Isolarium k dispozícii profily sandboxu. Zapnite ho v okne „Zapnúť alebo vypnúť súčasti systému Windows“ › „Windows Sandbox“ a potom reštartujte počítač.</value>
+  </data>
+  <data name="Check_Group_Title" xml:space="preserve">
+    <value>Skupina „Správcovia technológie Hyper-V“</value>
+  </data>
+  <data name="Check_Group_Member" xml:space="preserve">
+    <value>Vaše konto je členom – Isolarium spravuje virtuálne počítače bez oprávnení správcu.</value>
+  </data>
+  <data name="Check_Group_Relogon" xml:space="preserve">
+    <value>Vaše konto je členom, ale Windows to uplatní až po odhlásení a opätovnom prihlásení.</value>
+  </data>
+  <data name="Check_Group_NotMember" xml:space="preserve">
+    <value>Vaše konto nie je členom. Bez členstva potrebuje Isolarium na virtuálne počítače oprávnenia správcu (výzva UAC pri každom spustení).</value>
+  </data>
+  <data name="Check_Group_NoGroup" xml:space="preserve">
+    <value>Skupina existuje až po zapnutí Hyper-V.</value>
+  </data>
+  <data name="Check_JoinGroup" xml:space="preserve">
+    <value>Pridať moje konto do skupiny „Správcovia technológie Hyper-V“</value>
+  </data>
+  <data name="Check_JoinGroupHint" xml:space="preserve">
+    <value>Raz sú potrebné oprávnenia správcu: po inštalácii o ne požiada Kontrola používateľských kont. Prejaví sa po odhlásení a opätovnom prihlásení. Členovia skupiny môžu ovládať všetky virtuálne počítače v tomto počítači.</value>
+  </data>
+  <data name="Folder_Title" xml:space="preserve">
+    <value>Priečinok inštalácie</value>
+  </data>
+  <data name="Folder_Lead" xml:space="preserve">
+    <value>Isolarium sa nainštaluje pre vaše používateľské konto. Predvolený priečinok nevyžaduje oprávnenia správcu.</value>
+  </data>
+  <data name="Folder_Label" xml:space="preserve">
+    <value>Priečinok</value>
+  </data>
+  <data name="Folder_UpdateHint" xml:space="preserve">
+    <value>Aktualizácia sa vždy nainštaluje do priečinka existujúcej inštalácie.</value>
+  </data>
+  <data name="Folder_Empty" xml:space="preserve">
+    <value>Zadajte priečinok.</value>
+  </data>
+  <data name="Folder_InvalidChars" xml:space="preserve">
+    <value>Názov priečinka obsahuje neplatné znaky.</value>
+  </data>
+  <data name="Folder_NotFullyQualified" xml:space="preserve">
+    <value>Zadajte úplnú cestu, napr. {example}.</value>
+  </data>
+  <data name="Folder_Invalid" xml:space="preserve">
+    <value>Táto cesta nie je platná.</value>
+  </data>
+  <data name="Folder_DriveRoot" xml:space="preserve">
+    <value>Neinštalujte priamo do koreňového priečinka jednotky; použite priečinok.</value>
+  </data>
+  <data name="Folder_HomeDirectory" xml:space="preserve">
+    <value>Neinštalujte priamo do svojho používateľského priečinka; použite podpriečinok.</value>
+  </data>
+  <data name="Folder_OverlapsUserData" xml:space="preserve">
+    <value>Priečinok sa prekrýva s priečinkom údajov Isolarium ({path}). Vyberte iný priečinok.</value>
+  </data>
+  <data name="Folder_IsFile" xml:space="preserve">
+    <value>Na tomto mieste už existuje súbor.</value>
+  </data>
+  <data name="Folder_NotEmpty" xml:space="preserve">
+    <value>Priečinok nie je prázdny a neobsahuje inštaláciu Isolarium. Vyberte prázdny alebo nový priečinok.</value>
+  </data>
+  <data name="Options_Title" xml:space="preserve">
+    <value>Možnosti</value>
+  </data>
+  <data name="Options_Lead" xml:space="preserve">
+    <value>Odkazy a súhrn.</value>
+  </data>
+  <data name="Options_MenuShortcut" xml:space="preserve">
+    <value>Odkaz v ponuke Štart</value>
+  </data>
+  <data name="Options_DesktopShortcut" xml:space="preserve">
+    <value>Odkaz na pracovnej ploche</value>
+  </data>
+  <data name="Options_Summary" xml:space="preserve">
+    <value>Súhrn</value>
+  </data>
+  <data name="Options_Action" xml:space="preserve">
+    <value>Akcia</value>
+  </data>
+  <data name="Options_ActionNew" xml:space="preserve">
+    <value>Nová inštalácia verzie {version}</value>
+  </data>
+  <data name="Options_ActionUpdate" xml:space="preserve">
+    <value>Aktualizácia z verzie {from} na {to}</value>
+  </data>
+  <data name="Options_UserData" xml:space="preserve">
+    <value>Údaje</value>
+  </data>
+  <data name="Options_UserDataKept" xml:space="preserve">
+    <value>{folder} – bez zmeny.</value>
+  </data>
+  <data name="Options_Group" xml:space="preserve">
+    <value>Skupina „Správcovia technológie Hyper-V“</value>
+  </data>
+  <data name="Options_GroupYes" xml:space="preserve">
+    <value>Pridať konto (s výzvou UAC)</value>
+  </data>
+  <data name="Options_GroupNo" xml:space="preserve">
+    <value>Bez zmeny</value>
+  </data>
+  <data name="Progress_Title" xml:space="preserve">
+    <value>Inštalácia</value>
+  </data>
+  <data name="Progress_ErrorTitle" xml:space="preserve">
+    <value>Inštalácia zlyhala</value>
+  </data>
+  <data name="Progress_Preparing" xml:space="preserve">
+    <value>Pripravuje sa inštalácia …</value>
+  </data>
+  <data name="Progress_Copying" xml:space="preserve">
+    <value>Kopíruje sa: {file}</value>
+  </data>
+  <data name="Progress_RemovingObsolete" xml:space="preserve">
+    <value>Odstraňujú sa súbory starej verzie …</value>
+  </data>
+  <data name="Progress_CreatingShortcuts" xml:space="preserve">
+    <value>Vytvárajú sa odkazy …</value>
+  </data>
+  <data name="Progress_Registering" xml:space="preserve">
+    <value>Isolarium sa pridáva do zoznamu „Aplikácie“ …</value>
+  </data>
+  <data name="Progress_InstallDone" xml:space="preserve">
+    <value>Inštalácia je dokončená.</value>
+  </data>
+  <data name="Progress_UpdateDone" xml:space="preserve">
+    <value>Aktualizácia je dokončená.</value>
+  </data>
+  <data name="Progress_JoiningGroup" xml:space="preserve">
+    <value>Vaše konto sa pridáva do skupiny „Správcovia technológie Hyper-V“ …</value>
+  </data>
+  <data name="Progress_RemovingShortcuts" xml:space="preserve">
+    <value>Odstraňujú sa odkazy …</value>
+  </data>
+  <data name="Progress_Removing" xml:space="preserve">
+    <value>Odstraňuje sa: {file}</value>
+  </data>
+  <data name="Progress_RemovingUserData" xml:space="preserve">
+    <value>Odstraňujú sa údaje Isolarium …</value>
+  </data>
+  <data name="Progress_Removed" xml:space="preserve">
+    <value>Aplikácia Isolarium bola odstránená.</value>
+  </data>
+  <data name="Finish_Title" xml:space="preserve">
+    <value>Hotovo</value>
+  </data>
+  <data name="Finish_InstallText" xml:space="preserve">
+    <value>Aplikácia Isolarium {version} je nainštalovaná v priečinku {folder}.</value>
+  </data>
+  <data name="Finish_UpdateText" xml:space="preserve">
+    <value>Aplikácia Isolarium bola aktualizovaná na verziu {version} ({folder}).</value>
+  </data>
+  <data name="Finish_Launch" xml:space="preserve">
+    <value>Spustiť Isolarium</value>
+  </data>
+  <data name="Finish_GroupJoined" xml:space="preserve">
+    <value>Vaše konto je teraz členom skupiny „Správcovia technológie Hyper-V“. Raz sa odhláste a znova prihláste, aby to Windows uplatnil.</value>
+  </data>
+  <data name="Finish_GroupCancelled" xml:space="preserve">
+    <value>Pridanie vášho konta do skupiny „Správcovia technológie Hyper-V“ bolo zrušené. Isolarium v prípade potreby požiada o oprávnenia správcu.</value>
+  </data>
+  <data name="Finish_GroupFailed" xml:space="preserve">
+    <value>Vaše konto sa nepodarilo pridať do skupiny „Správcovia technológie Hyper-V“. Isolarium v prípade potreby požiada o oprávnenia správcu.</value>
+  </data>
+  <data name="Install_NoPayload" xml:space="preserve">
+    <value>V tomto súbore chýba inštalačný balík.</value>
+  </data>
+  <data name="Install_AppRunning" xml:space="preserve">
+    <value>Isolarium je stále spustené. Zavrite Isolarium a skúste to znova.</value>
+  </data>
+  <data name="Install_InvalidPackagePath" xml:space="preserve">
+    <value>Inštalačný balík obsahuje neplatnú cestu ({path}) a nepoužije sa.</value>
+  </data>
+  <data name="Error_NoWriteAccess" xml:space="preserve">
+    <value>Do tohto priečinka nemáte prístup na zápis. Vyberte iný priečinok.</value>
+  </data>
+  <data name="Error_FileInUse" xml:space="preserve">
+    <value>Súbor sa stále používa. Zavrite Isolarium a skúste to znova.</value>
+  </data>
+  <data name="Error_CopyFailed" xml:space="preserve">
+    <value>Súbory sa nepodarilo skopírovať: {error}</value>
+  </data>
+  <data name="Error_CopyFailedUpdate" xml:space="preserve">
+    <value>Aktualizáciu sa nepodarilo dokončiť: {error} Ak to chcete skúsiť znova, spustite inštalačný program ešte raz.</value>
+  </data>
+  <data name="Error_PackageCorrupt" xml:space="preserve">
+    <value>Inštalačný balík je poškodený. Stiahnite inštalačný program znova.</value>
+  </data>
+  <data name="Error_Cancelled" xml:space="preserve">
+    <value>Inštalácia bola zrušená.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Neočakávaná chyba: {error}</value>
+  </data>
+  <data name="Shortcut_Description" xml:space="preserve">
+    <value>Správa Hyper-V, Windows Sandbox a obrazov systému</value>
+  </data>
+  <data name="Shortcut_NoWScriptShell" xml:space="preserve">
+    <value>Odkazy sa nedajú vytvoriť, pretože chýba Windows Script Host.</value>
+  </data>
+  <data name="Uninstall_Title" xml:space="preserve">
+    <value>Odinštalovanie aplikácie Isolarium</value>
+  </data>
+  <data name="Uninstall_ConfirmText" xml:space="preserve">
+    <value>Aplikácia Isolarium {version} sa odstráni z priečinka {folder} spolu s odkazmi a položkou v zozname „Aplikácie“.</value>
+  </data>
+  <data name="Uninstall_NotFound" xml:space="preserve">
+    <value>Nenašla sa žiadna inštalácia Isolarium.</value>
+  </data>
+  <data name="Uninstall_KeepsVms" xml:space="preserve">
+    <value>Virtuálne počítače, disky (VHDX), kontrolné body, prepínače a obrazy systému zostanú nezmenené – inštalačný program nikdy nepristupuje k Hyper-V.</value>
+  </data>
+  <data name="Uninstall_GroupKept" xml:space="preserve">
+    <value>Členstvo v skupine „Správcovia technológie Hyper-V“ zostane zachované.</value>
+  </data>
+  <data name="Uninstall_DeleteData" xml:space="preserve">
+    <value>Odstrániť aj údaje Isolarium ({folder})</value>
+  </data>
+  <data name="Uninstall_DeleteDataHint" xml:space="preserve">
+    <value>Profily sandboxu, zoznam obrazov, nastavenia a denníky. Virtuálne disky a súbory virtuálnych počítačov v tomto priečinku sa nikdy neodstraňujú.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteTitle" xml:space="preserve">
+    <value>Naozaj odstrániť údaje?</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
+    <value>Profily sandboxu, zoznam obrazov a nastavenia v priečinku {folder} sa natrvalo odstránia. Samotné obrazy (VHDX) zostanú zachované.</value>
+  </data>
+  <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
+    <value>Áno, odstrániť a odinštalovať</value>
+  </data>
+  <data name="Uninstall_ProgressTitle" xml:space="preserve">
+    <value>Odinštalovanie</value>
+  </data>
+  <data name="Uninstall_FinishedTitle" xml:space="preserve">
+    <value>Aplikácia Isolarium bola odinštalovaná</value>
+  </data>
+  <data name="Uninstall_FinishedKeepData" xml:space="preserve">
+    <value>Vaše údaje zostávajú v priečinku {folder}. Po novej inštalácii budú opäť k dispozícii.</value>
+  </data>
+  <data name="Uninstall_FinishedWithData" xml:space="preserve">
+    <value>Údaje Isolarium boli odstránené.</value>
+  </data>
+  <data name="Uninstall_KeptDisksTitle" xml:space="preserve">
+    <value>Tieto súbory sa zámerne neodstránili:</value>
+  </data>
+  <data name="License_Title" xml:space="preserve">
+    <value>Licencia</value>
+  </data>
+</root>
