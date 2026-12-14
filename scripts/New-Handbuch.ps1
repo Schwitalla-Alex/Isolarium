@@ -60,6 +60,8 @@ $work = Join-Path ([IO.Path]::GetTempPath()) 'Isolarium-Handbuchbau'
 if (Test-Path $work) { Remove-Item $work -Recurse -Force }
 New-Item -ItemType Directory $work | Out-Null
 New-Item -ItemType Directory -Force $OutputDirectory | Out-Null
+# LibreOffice speichert nur unter absoluten Pfaden (file:-URL); „artifacts“ aus dem Workflow ist relativ.
+$OutputDirectory = (Resolve-Path -LiteralPath $OutputDirectory).ProviderPath
 $utf8 = [Text.UTF8Encoding]::new($false)
 
 try {
