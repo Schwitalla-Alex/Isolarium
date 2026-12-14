@@ -155,13 +155,20 @@ internal sealed class SetupServices
         }
 #endif
 
+        ISystemProbe probe = new WindowsSystemProbe();
+#if DEBUG
+        // Oberflächenprüfung der Systemprüfung mit vier Hinweisen (Pro ohne Hyper-V, Sandbox und Gruppenmitgliedschaft)
+        if (!string.IsNullOrWhiteSpace(sandbox) && Environment.GetEnvironmentVariable("ISOLARIUM_SETUP_WARNINGS") == "1")
+            probe = new WarningProbe();
+#endif
+
         var processes = new ProcessService();
         return new SetupServices
         {
             Paths = paths,
             Payload = payload,
             Processes = processes,
-            Probe = new WindowsSystemProbe(),
+            Probe = probe,
             Elevation = elevation,
             InstallService = new InstallService(paths, payload, shortcuts, processes, entry, new DeferredDeleter()),
         };
@@ -174,6 +181,19 @@ internal sealed class SetupServices
         public string UserDataDirectory { get; } = Path.Combine(root, "Daten", "Isolarium");
         public string AppExecutableName => WindowsPathProvider.AppExe;
         public string UninstallerExecutableName => WindowsPathProvider.UninstallerExe;
+    }
+
+    private sealed class WarningProbe : ISystemProbe
+    {
+        public string? EditionId => "Professional";
+        public bool IsServer => false;
+        public ServiceState HyperVService => ServiceState.Missing;
+        public bool SandboxInstalled => false;
+        public bool WsbAvailable => false;
+        public bool HyperVGroupExists => true;
+        public bool IsGroupMemberInToken => false;
+        public bool IsGroupMemberInAccount => false;
+        public string? UserSid => "S-1-5-21-1000000000-1000000000-1000000000-1001";
     }
 
     private sealed class NoElevation : IElevationService

@@ -1,4 +1,4 @@
-<Window x:Class="Isolarium.Setup.SetupWindow"
+﻿<Window x:Class="Isolarium.Setup.SetupWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -9,7 +9,7 @@
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance vm:SetupWizardViewModel}"
         Title="{x:Static res:SetupStrings.Window_SetupTitle}"
-        Width="780" Height="620" MinWidth="640" MinHeight="520"
+        Width="800" Height="740" MinWidth="640" MinHeight="520"
         WindowStartupLocation="CenterScreen">
     <Grid>
         <Grid.RowDefinitions>
@@ -75,14 +75,14 @@
                     </Border>
                 </StackPanel>
 
-                <!-- 2 Systemprüfung -->
+                <!-- 2 SystemprÃ¼fung -->
                 <StackPanel x:Name="CheckPage" Visibility="{Binding CurrentStep, Converter={StaticResource StepVisibility}, ConverterParameter=SystemCheck}">
                     <TextBlock Text="{x:Static res:SetupStrings.Check_PageTitle}" Style="{StaticResource TitleText}" />
-                    <TextBlock Text="{x:Static res:SetupStrings.Check_PageLead}" Style="{StaticResource SecondaryText}" Margin="0,0,0,14" />
+                    <TextBlock Text="{x:Static res:SetupStrings.Check_PageLead}" Style="{StaticResource SecondaryText}" Margin="0,0,0,10" />
                     <ItemsControl ItemsSource="{Binding CheckResult.Items}" Focusable="False" />
                     <Border Style="{StaticResource Card}" Visibility="{Binding CanJoinGroup, Converter={StaticResource BoolToVisibility}}">
                         <StackPanel>
-                            <CheckBox x:Name="JoinGroupBox" IsChecked="{Binding JoinHyperVGroup}">
+                            <CheckBox x:Name="JoinGroupBox" AutomationProperties.Name="{x:Static res:SetupStrings.Check_JoinGroup}" IsChecked="{Binding JoinHyperVGroup}">
                                 <TextBlock Text="{x:Static res:SetupStrings.Check_JoinGroup}" TextWrapping="Wrap" />
                             </CheckBox>
                             <TextBlock Text="{x:Static res:SetupStrings.Check_JoinGroupHint}" Style="{StaticResource SecondaryText}" Margin="28,4,0,0" />
@@ -169,7 +169,7 @@
             </Grid>
         </ScrollViewer>
 
-        <!-- Fuß: Lizenz links, Navigation rechts -->
+        <!-- FuÃŸ: Lizenz links, Navigation rechts -->
         <Border Grid.Row="2" BorderThickness="0,1,0,0" BorderBrush="{DynamicResource DividerStrokeColorDefaultBrush}" Padding="28,14">
             <DockPanel LastChildFill="False">
                 <Button DockPanel.Dock="Left" Content="{x:Static res:SetupStrings.Button_License}" Command="{Binding ShowLicenseCommand}" Padding="14,6" />

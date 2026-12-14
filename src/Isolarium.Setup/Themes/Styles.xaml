@@ -167,7 +167,7 @@
     </Style>
 
     <DataTemplate DataType="{x:Type core:SystemCheckItem}">
-        <DockPanel Margin="0,0,0,12">
+        <DockPanel Margin="0,0,0,9">
             <TextBlock DockPanel.Dock="Left" Text="{Binding State, Converter={StaticResource CheckGlyphText}}"
                        Style="{StaticResource CheckGlyph}"
                        AutomationProperties.Name="{Binding State, Converter={StaticResource CheckStateName}}" />
