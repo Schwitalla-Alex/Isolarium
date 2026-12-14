@@ -66,34 +66,7 @@ jobs:
 
       - name: Release-Text aus dem CHANGELOG
         shell: pwsh
-        run: |
-          $version = '${{ steps.check.outputs.version }}'
-          $name = "Isolarium-$version-win-x64.zip"
-          $hash = (Get-Content "artifacts/$name.sha256" -Raw).Split(' ')[0]
-          $setup = "Isolarium-$version-Setup.exe"
-          $setupHash = (Get-Content "artifacts/$setup.sha256" -Raw).Split(' ')[0]
-          $notes = ./scripts/Get-ChangelogSection.ps1 -Version $version
-          $download = @(
-            '',
-            '---',
-            '',
-            '### Download',
-            '',
-            "- **$setup** (recommended) – installs Isolarium for your user account (no administrator rights), with Start menu entry and uninstall via Settings › Apps. Updates keep your settings. The same file is also available as **Isolarium-Setup.exe**.",
-            "- **$name** – portable, self-contained for Windows 11 x64 (no .NET installation needed). Extract the ZIP and run ``Isolarium.exe``.",
-            '- Requirements: Windows 11 Pro, Enterprise or Education with Hyper-V and/or Windows Sandbox enabled.',
-            '- The executable is not code-signed; Windows SmartScreen may warn on first start (“More info” → “Run anyway”).',
-            '',
-            "SHA-256 ${setup}: ``$setupHash``",
-            '',
-            "SHA-256 ${name}: ``$hash``",
-            '',
-            '```powershell',
-            "(Get-FileHash .\$setup -Algorithm SHA256).Hash -eq '$setupHash'   # True = file unchanged",
-            "(Get-FileHash .\$name -Algorithm SHA256).Hash -eq '$hash'   # True = file unchanged",
-            '```'
-          ) -join "`n"
-          [System.IO.File]::WriteAllText("$PWD/artifacts/release-notes.md", $notes + "`n" + $download + "`n", (New-Object System.Text.UTF8Encoding($false)))
+        run: ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.check.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles
 
       - name: Paket hochladen
         uses: actions/upload-artifact@v7

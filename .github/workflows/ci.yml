@@ -1,4 +1,5 @@
-# CI: Release-Build ohne Warnungen und alle Unit-Tests bei jedem Push und Pull Request auf main.
+# CI: Release-Build ohne Warnungen und alle Unit-Tests bei jedem Push und Pull Request auf main, daneben ein Trockenlauf
+# der Release-Schritte (Paket, Paketprüfungen, Release-Text) ohne Veröffentlichung.
 # Die Tests greifen nie auf echtes Hyper-V, die Windows Sandbox oder echte Laufwerke zu (Attrappen) und laufen deshalb
 # auch auf dem GitHub-Server ohne Hyper-V, Sandbox, qemu-img und Disk2vhd.
 name: CI
@@ -50,3 +51,42 @@ jobs:
           path: TestResults/*.trx
           retention-days: 14
           if-no-files-found: ignore
+
+  # Trockenlauf der Release-Schritte bei jedem Push: dasselbe Paket (ZIP und Setup), dieselben Paketprüfungen und derselbe
+  # Release-Text wie im Workflow „Release“ – damit Fehler darin nicht erst beim Tag auffallen. Veröffentlicht wird nichts;
+  # nur der Release-Text wird zum Ansehen hochgeladen. Läuft neben „Build und Tests“.
+  release-dry-run:
+    name: Release-Trockenlauf
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: .NET-SDK aus global.json
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Version und CHANGELOG-Abschnitt
+        id: version
+        shell: pwsh
+        run: |
+          [xml]$props = Get-Content -Raw -Encoding UTF8 Directory.Build.props
+          $version = $props.SelectSingleNode("/Project/PropertyGroup/Version").InnerText
+          ./scripts/Get-ChangelogSection.ps1 -Version $version | Out-Null
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Paket bauen und prüfen
+        shell: pwsh
+        run: ./scripts/Publish-Release.ps1 -OutputDirectory artifacts
+
+      - name: Release-Text aus dem CHANGELOG
+        shell: pwsh
+        run: ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.version.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles
+
+      - name: Release-Text hochladen (zum Ansehen)
+        uses: actions/upload-artifact@v7
+        with:
+          name: release-text-trockenlauf
+          path: artifacts/release-notes.md
+          retention-days: 7
+          if-no-files-found: error

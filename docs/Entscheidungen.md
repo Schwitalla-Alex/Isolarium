@@ -1158,3 +1158,17 @@ direkt nach einer Variablen in einer Zeichenkette braucht `${setup}:`. Die Zeile
 vor dem Tag nie. Build, Tests und Paket waren grün; der Entwurf entstand nicht. Den Schritt vor einem Release lokal
 ausführen (Text zwischen `run: |` und dem nächsten Schritt herauslösen, Version einsetzen, mit den `.sha256` des lokalen
 Pakets laufen lassen) – ein Workflow ohne `workflow_dispatch` lässt sich nur über einen neuen Tag erneut starten.
+
+**Trockenlauf der Release-Schritte in der CI (nach 0.2.0):** Damit Fehler in den Release-Schritten nicht erst beim Tag
+auffallen, hat `ci.yml` neben „Build und Tests“ den Job „Release-Trockenlauf“: Er baut bei jedem Push mit
+`scripts\Publish-Release.ps1` dasselbe Paket wie das Release (ZIP und Setup samt aller Paketprüfungen) und schreibt mit
+`scripts\New-ReleaseNotes.ps1 -VerifyFiles` den Release-Text (Version aus `Directory.Build.props`, ihr CHANGELOG-Abschnitt
+muss existieren). Hochgeladen wird nur `release-notes.md` zum Ansehen (7 Tage); veröffentlicht wird nichts, der Job hat
+nur Leserechte. Der Release-Text steht nicht mehr im Workflow selbst, sondern in `New-ReleaseNotes.ps1`, das beide
+Workflows nutzen; es prüft zusätzlich, dass alle Dateien vorhanden sind, ihre Prüfsummen stimmen und
+`Isolarium-Setup.exe` dieselbe Datei wie das Setup mit Versionsnummer ist. Gegenprobe: Für die Dateien des Entwurfs
+v0.2.0 erzeugt das Skript zeichengleich den Text des Entwurfs. `ReleaseDryRunTests` führt das Skript mit kleinen
+Testdateien unter Windows PowerShell 5.1 aus (auch Fehlerfälle) und prüft, dass beide Workflows die Skripte nutzen.
+Stolperfalle: Tests, die das eingebettete PowerShell 7 öffnen, ändern `PSModulePath` des Testprozesses; ein daraus
+gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B. `Get-FileHash` nicht – beim Start
+`PSModulePath` aus der Umgebung des Kindprozesses entfernen (einzeln lief der Test, im Gesamtlauf nicht).
