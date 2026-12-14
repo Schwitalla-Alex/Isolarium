@@ -1011,7 +1011,7 @@ liegen jetzt in ZIP und Paket (Apache 2.0, Abschnitt 4 – fehlte bis 0.1.0).
 **Stolperfallen:**
 - PowerShell-Variablen unterscheiden keine Groß-/Kleinschreibung: Ein Parameter `$Version` neben `$version` aus
   `Directory.Build.props` ist **dieselbe** Variable (deshalb `-ProbeVersion`).
-- `%TEMP%` kommt hier als 8.3-Kurzpfad (`SCHWIT~1.GES`), `Get-ChildItem` liefert aber lange Namen – relative Pfade per
+- `%TEMP%` kommt hier als 8.3-Kurzpfad (`ABCDEF~1.XYZ`), `Get-ChildItem` liefert aber lange Namen – relative Pfade per
   `Substring` waren dadurch falsch. Lösung: `[IO.Directory]::EnumerateFiles`, das die Schreibweise des Startordners behält.
 - `UiLanguage.ApplyDefaults` reicht im WPF-`OnStartup` nicht (der Ausführungskontext trägt schon eine feste Kultur) –
   das Setup setzt die Sprache wie die App mit `UiLanguage.Apply`.
