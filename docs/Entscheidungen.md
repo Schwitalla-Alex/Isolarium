@@ -172,17 +172,36 @@ die Volumes in Disk2vhd selbst; die App zeigt vorher, welche anzuhaken sind – 
 
 **Ablauf mit erhöhten Rechten:**
 
-- Die App läuft ohne Administratorrechte. Nur ein Hilfsprozess – die eigene
-  `Isolarium.exe --systemabbild-helfer <Laufordner> <disk2vhd> <Ziel>` – wird per
-  `runas` (UAC) erhöht gestartet. Er öffnet die Disk2vhd-Programmdatei mit Freigabe „nur
-  lesen“ (kein Austausch zwischen Prüfung und Start), prüft die **Authenticode-Signatur**
-  (WinVerifyTrust, Signierer „O=Microsoft Corporation“, Kette endet bei einer
-  Microsoft-Stammzertifizierungsstelle) und startet Disk2vhd nur, wenn sie gültig ist.
-- Austausch über `%LOCALAPPDATA%\Isolarium\Systemabbild\<Lauf>\`: `status.json`
-  schreibt der Hilfsprozess, die Datei `abbrechen` legt die App an. Ein Prozess ohne
-  Administratorrechte kann einen erhöhten Prozess nicht beenden – daher die Datei. Beim
-  Abbruch beendet der Hilfsprozess Disk2vhd und löscht die in diesem Lauf entstandene,
-  unvollständige VHDX.
+- Die App läuft ohne Administratorrechte. Erhöht (per `runas`, UAC) läuft seit Dezember 2026 **nur die Windows
+  PowerShell aus `System32`** mit einem festen Skript (`ElevatedHelperScript`) – nicht mehr `Isolarium.exe` und keine
+  Datei aus dem Programmordner (bis dahin: `Isolarium.exe --systemabbild-helfer`, der Schalter ist entfernt).
+  - Übergabe nur in der Befehlszeile: `-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -EncodedCommand <Base64>`.
+    Das Skript liegt **nie als Datei** vor (auch nicht in `%TEMP%`), kann also zwischen Schreiben und Start nicht
+    ausgetauscht werden. Laufordner, Disk2vhd und Ziel stehen als Zeichenkettenliterale in einfachen
+    Anführungszeichen darin (`'`, `‘ ’ ‚ ‛` verdoppelt), nie als Code.
+  - Das Skript setzt zuerst `$env:PSModulePath` auf `System32\WindowsPowerShell\v1.0\Modules` (kein Modul aus dem
+    beschreibbaren Benutzerprofil) und ruft `Microsoft.PowerShell.Security\Get-AuthenticodeSignature` voll qualifiziert.
+  - Es öffnet die Disk2vhd-Programmdatei mit Freigabe „nur lesen“ (kein Austausch zwischen Prüfung und Start), prüft die
+    **Authenticode-Signatur** wie `AuthenticodeVerifier`: gültig, **eingebettet** (nur per Katalog signiert reicht
+    nicht), Signierer „O=Microsoft Corporation“, Kette endet bei einer Microsoft-Stammzertifizierungsstelle.
+  - Für die Befehlszeile wird das Skript gekürzt (`Compact`: ohne Einrückung und Kommentarzeilen) – UTF-16 in Base64
+    braucht fast das Dreifache. Mit drei Pfaden von je 1 000 Zeichen bleibt es unter der Grenze; wird sie doch
+    überschritten (32 000 Zeichen), meldet der Starter einen Fehler statt ein abgeschnittenes Skript zu starten.
+- Austausch über `%LOCALAPPDATA%\Isolarium\Systemabbild\<Lauf>\`: `status.json` schreibt das Skript (Zustand, **Grund**
+  und Angaben, z. B. `SignatureInvalid`/`NotSigned` – die Meldung bildet die App in ihrer Sprache, `HelperStatus.Describe`),
+  die Datei `abbrechen` legt die App an. Ein Prozess ohne Administratorrechte kann einen erhöhten Prozess nicht
+  beenden – daher die Datei. Beim Abbruch beendet das Skript Disk2vhd samt Unterprozessen (`taskkill /T /F`) und löscht
+  die in diesem Lauf entstandene, unvollständige VHDX; scheitert das Löschen, meldet es den Grund
+  (`CancelledDeleteFailed`).
+- **Fehler beim Melden werden nie verschluckt:** Lässt sich `status.json` auch nach 20 Versuchen nicht schreiben, schreibt
+  das Skript den Grund nach `fehler.log` im Laufordner (und auf stderr) und endet mit Exitcode 5. Scheitert schon die
+  erste Meldung, startet es Disk2vhd gar nicht. Die App wertet Exitcode 5 aus: Sie zeigt die letzte Zeile des
+  Protokolls, die Zieldatei und den Pfad von `fehler.log`; ein fertiges Abbild bleibt fertig (Hinweis zusätzlich), sonst
+  gilt der Lauf als fehlgeschlagen. Durch einen umgeleiteten Laufordner (Verzeichnisverbindung) schreibt das Skript
+  nichts.
+- Getestet wird das echte Skript ohne Administratorrechte und ohne Disk2vhd: unsignierte Datei, `cmd.exe` (nur
+  Katalogsignatur), fehlende Datei, Pfad mit Anführungszeichen, nicht schreibbare Statusdatei (ein Ordner namens
+  `status.json`) und `dotnet.exe` (eingebettet von Microsoft signiert, endet sofort) für Ende und Abbruch.
 - Der Fortschritt ist eine Schätzung: Größe der wachsenden VHDX im Verhältnis zum belegten
   Platz der angehakten Volumes (höchstens 99 %, bis Disk2vhd beendet ist).
 - Kein `-accepteula`: Die Lizenzbedingungen bestätigt der Benutzer selbst.
@@ -538,10 +557,11 @@ Bildschirmleser-Hilfetext beider Knöpfe beginnt mit „Allgemeiner Knopf“.
   „eigener Befehl“ zeigen; Log-Texte, Datei- und Ordnernamen; Beschriftungen von Disk2vhd („Use Vhdx“ …).
 - `DisplayFormat` formatiert nach `CultureInfo.CurrentCulture` (vorher fest de-DE). Die Tests setzen deshalb auch
   `CurrentCulture` auf de-DE (`TestCulture`).
-- Der erhöhte Hilfsprozess des Systemabbilds schreibt Meldungen in `status.json`, die die App anzeigt. Er ruft deshalb
-  zuerst `UiLanguageService.CreateForApp()` auf und läuft in der gewählten App-Sprache. Grenzfall: Gibt ein
-  Standardbenutzer die Anmeldedaten eines anderen Administrators ein, liest der Hilfsprozess dessen
-  `%LOCALAPPDATA%` und meldet in der Windows-Sprache.
+- Der erhöhte Teil des Systemabbilds (seit Dezember 2026 ein PowerShell-Skript, siehe „Systemabbild mit Disk2vhd“)
+  schreibt keine Texte, sondern Gründe und Angaben in `status.json`; die Meldung bildet die App in ihrer Sprache. Das
+  löst nebenbei den früheren Grenzfall, dass ein mit fremden Administrator-Anmeldedaten erhöhter Hilfsprozess in der
+  Windows-Sprache meldete. Die Zeilen in `fehler.log` sind sprachneutral (Datei, Zustand, Meldung von Windows), weil
+  die App die letzte davon anzeigt.
 - Werte, die im Modell entstehen und angezeigt werden (Prüfergebnisse, Hinweise zu Snapshots), werden bei jeder
   Prüfung neu gebildet; die Dialoge sind modal, ein Sprachwechsel währenddessen ist nicht möglich.
 - Englisch ohne Apostroph-Kurzformen in Texten mit Platzhaltern („cannot“), damit das ICU-Quoting nichts verändert.
@@ -999,9 +1019,9 @@ liegen jetzt in ZIP und Paket (Apache 2.0, Abschnitt 4 – fehlte bis 0.1.0).
   die gerade darüber lagen.
 
 **Sicherheitsrisiko (bewusst in Kauf genommen):** Der Programmordner unter `%LOCALAPPDATA%` ist für jeden Prozess des
-Benutzers **ohne** Adminrechte beschreibbar, die App startet aber Teile von sich **mit** Adminrechten: den
+Benutzers **ohne** Adminrechte beschreibbar, die App startete aber Teile von sich **mit** Adminrechten: den
 Systemabbild-Helfer (`Isolarium.exe --systemabbild-helfer`, `UacElevatedLauncher`) und „Als Administrator neu starten“
-(`WindowsPrivilegeService.TryRestartElevated`). Schadsoftware unter demselben Konto könnte Dateien im Programmordner
+(`WindowsPrivilegeService.TryRestartElevated`). Stand Dezember 2026 siehe „Umgesetzt“ unten. Schadsoftware unter demselben Konto könnte Dateien im Programmordner
 austauschen und so beim nächsten bestätigten UAC-Dialog erhöht laufen. Dasselbe gilt schon für die ZIP in einem
 Benutzerordner. Festgehalten auch in `SECURITY.md`. **Möglicher späterer Punkt:** Option „Für alle Benutzer
 installieren“ nach `C:\Program Files\Isolarium` (Setup dann mit UAC, Eintrag unter HKLM, Verknüpfungen für alle;
@@ -1018,13 +1038,13 @@ nur Administratoren können den Ordner ändern).
 - *Code-Signatur (Authenticode) für Isolarium.exe und das Setup:* sinnvoll, wenn es einmal ein Zertifikat gibt – der
   UAC-Dialog zeigt dann „Verifizierter Herausgeber“, eine ausgetauschte Datei fiele als „Unbekannter Herausgeber“ auf.
   Kostet ein Zertifikat; schützt nur, wenn der Benutzer darauf achtet.
-- *Systemabbild-Helfer ohne eigenen Code erhöht starten* (**Vorschlag, mittlerer Aufwand**): Statt `Isolarium.exe`
+- *Systemabbild-Helfer ohne eigenen Code erhöht starten* (**umgesetzt Dezember 2026**, siehe unten): Statt `Isolarium.exe`
   wird die Windows PowerShell aus `System32` erhöht gestartet (nur Administratoren können sie ändern); sie prüft die
   Signatur von Disk2vhd (`Get-AuthenticodeSignature`, Microsoft-Zertifikat), startet es, schreibt `status.json` und
   beachtet die Abbruch-Datei – dieselbe Aufgabe wie `Disk2VhdHelper`, aber als festes Skript, das die App beim Start
   übergibt (`-EncodedCommand`). Erhöht läuft dann nichts mehr aus dem beschreibbaren Ordner. Nachteil: Logik doppelt
   (C# und PowerShell) und schwerer zu testen.
-- *„Als Administrator neu starten“:* startet die ganze App erhöht – hier hilft nur der Ordner unter `C:\Program Files`.
+- *„Als Administrator neu starten“:* (**kleiner Schritt umgesetzt**, siehe unten) startet die ganze App erhöht – hier hilft nur der Ordner unter `C:\Program Files`.
   Kleiner Schritt jetzt möglich: Die App erkennt, dass ihr Ordner für Nicht-Administratoren beschreibbar ist (ACL
   prüfen), und empfiehlt im Rechte-Fenster zuerst die Gruppe „Hyper-V-Administratoren“ (braucht danach nie wieder
   Adminrechte) statt des Neustarts.
@@ -1043,6 +1063,69 @@ nicht), Ergebnisse in einen beschreibbaren Ausgabeordner. Geprüft und bestanden
 5. Deinstallation mit Datenlöschung und Sicherheitsabfrage: Einstellungen und Profil gelöscht, eine TEST-`.vhdx` im
    Datenordner bleibt und wird angezeigt; kein Lösch-Skript bleibt in `%TEMP%` zurück.
 Systemprüfung in der Sandbox: Edition ✓, Hyper-V und Sandbox als Hinweis „nicht aktiviert“, Gruppe vorhanden, Konto
-kein Mitglied → Häkchen angeboten (nicht gesetzt). Offen/klein: Sind alle vier Punkte Warnungen, muss man auf der
-Prüfseite scrollen, um den Hinweis zur Gruppe ganz zu sehen. Die Aufnahme in die Gruppe selbst (UAC) ist nur in den
-Unit-Tests mit Attrappen geprüft, nicht echt.
+kein Mitglied → Häkchen angeboten (nicht gesetzt). Damals offen/klein: Sind alle vier Punkte Warnungen, musste man
+auf der Prüfseite scrollen, um den Hinweis zur Gruppe ganz zu sehen (behoben, siehe unten). Die Aufnahme in die Gruppe
+selbst (UAC) ist nur in den Unit-Tests mit Attrappen geprüft, nicht echt.
+
+### Nacharbeiten nach dem Echttest (Dezember 2026)
+
+**Prüfseite ohne Scrollen:** Fenster 800 × 740 (vorher kleiner), Abstände der Prüfpunkte 9 statt 12. Geprüft mit vier
+Hinweisen (Testmodus `ISOLARIUM_SETUP_WARNINGS=1`, nur in DEBUG-Builds) per UI Automation auf Deutsch, Englisch,
+Arabisch, Griechisch (längste Texte), Polnisch, Finnisch und Französisch: kein Bildlauf, das Kästchen
+„Mein Konto in die Gruppe aufnehmen“ ganz sichtbar.
+
+**Pfade in arabischen Texten:** Steht ein Pfad am Satzende, sprang der Punkt in WPF vor den Pfad (die Richtung eines
+Satzzeichens zwischen LTR-Pfad und RTL-Text bestimmt der Absatz, und Marken allein reichen in WPF nicht – siehe Welle 3).
+Lösung in zwei Teilen:
+- In allen arabischen Setup-Texten stehen `{folder}`, `{path}`, `{file}` und `{example}` in «…»; das schließende »
+  ist ein starkes Satzzeichen, der Punkt folgt ihm. Zwei Texte wurden so umgestellt, dass der Pfad nicht mehr am Ende
+  steht. Ein Test (`SetupRightToLeftTextTests`) prüft für alle Pfad-Platzhalter die « » und dass kein Satzzeichen
+  direkt auf einen Pfad folgt.
+- `DisplayPath.Format` setzt vor jeden `\` ein WORD JOINER (kein Umbruch vor dem Trenner) und dahinter LRM + ZWSP
+  (Umbruch erlaubt, Abschnitte bleiben in Leserichtung links nach rechts). `RemoveMarks` entfernt die Zeichen wieder,
+  z. B. vor dem Kopieren. Verwendet an allen Pfad-Platzhaltern des Setups.
+
+**Umgesetzt: erhöht läuft nichts mehr aus dem beschreibbaren Ordner (Systemabbild).** Der Vorschlag „Systemabbild-
+Helfer ohne eigenen Code“ ist umgesetzt, Einzelheiten im Abschnitt „Systemabbild mit Disk2vhd“. Ehrliche Grenze: Wer die
+Dateien von Isolarium ändern kann, kann auch die Isolarium.exe ändern, die das Skript zusammensetzt und übergibt – die
+geänderte App könnte ein anderes Skript erhöht starten. Der UAC-Dialog zeigt dabei immer „Windows PowerShell“ von
+Microsoft. Gewonnen ist: Kein Austausch von Dateien **nach** dem Start der App und keine nachgeladene DLL aus dem
+Programmordner läuft mehr erhöht; das Skript liegt nie als Datei vor. Vollständigen Schutz bietet erst eine Installation
+unter `C:\Program Files`. So auch in `SECURITY.md`.
+
+**Umgesetzt: Rechte-Fenster empfiehlt zuerst die Gruppe.** `IPrivilegeService.IsProgramFolderWritableByUser` liest die
+Zugriffsregeln des Programmordners (`ProgramFolderAccess.IsWritableBy`): Jede erlaubende Regel mit Schreib-, Lösch- oder
+Rechteänderungsrechten (auch `GENERIC_WRITE`/`GENERIC_ALL` in vererbten Regeln) für das Konto oder eine seiner Gruppen
+zählt; Administratoren, SYSTEM, TrustedInstaller und Ersteller-Besitzer zählen nicht (wirken ohne Erhöhung nicht bzw.
+sind nicht der Benutzer). Sind die Regeln nicht lesbar, gilt der Ordner als beschreibbar (lieber zur Gruppe raten).
+Ist er beschreibbar, zeigt das Rechte-Fenster einen Hinweis mit Begründung und dem Weg über das Setup; „Als
+Administrator neu starten“ bleibt möglich, ist aber nicht mehr hervorgehoben und nicht mehr der Standardknopf.
+Stolperfalle: `new FileSystemAccessRule(…)` lehnt generische Rechte ab (`ArgumentOutOfRangeException`), vom Datenträger
+gelesene Regeln enthalten sie aber – Tests bauen solche Regeln deshalb über SDDL (`SetSecurityDescriptorSddlForm`).
+
+**Übernahme fremder VMs – nicht löschbare Zieldateien:** Beim Abbruch oder Fehler löscht die Übernahme die schon
+erzeugten Zieldateien. Scheiterte das Löschen (Datei gesperrt), hieß es trotzdem „gelöscht“. Jetzt liefert
+`DeleteAllAsync` die übrig gebliebenen Dateien mit Grund (`LeftoverFile`, auch über `Exception.Data` bei Fehlern), und
+die Meldung nennt sie.
+
+**Lösch-Skript der Deinstallation:** Bleiben Dateien übrig, schreibt das Skript sie nach
+`%TEMP%\Isolarium-Deinstallation.log` und zeigt eine Meldung (bei Arabisch von rechts nach links). Es bleibt eine
+**Datei** in `%TEMP%` (nicht `-EncodedCommand`): Bei rund 860 Pfaden passt es nicht in eine Befehlszeile, und es läuft
+ohne Adminrechte – ein Austausch brächte keine Rechteerhöhung.
+
+**Andere Wiederholungsschleifen geprüft** (kein stilles Verschlucken): `SupportWindow.TryCopy` (meldet Misserfolg),
+`PowerShellHyperVService.TryGetEventsAsync` (Ereignisse sind nur Zusatzinformation), `Remove-VM` in `HyperVScripts`
+(meldet `Failed`).
+
+**Stolperfallen der Windows PowerShell 5.1 (erhöhtes Skript):**
+- `$null` an einen .NET-Parameter vom Typ `string` kommt als `""` an – `[IO.File]::Replace($tmp, $file, $null)` schlug
+  deshalb immer fehl, und die Statusdatei blieb auf „Checking“. Richtig: `[NullString]::Value`.
+- Ein nativer Befehl mit `2>&1` unter `$ErrorActionPreference = 'Stop'` bricht ab, sobald er etwas auf stderr schreibt
+  (`taskkill` für einen schon beendeten Prozess). `taskkill` deshalb über `ProcessStartInfo` und nur, wenn der Prozess
+  noch läuft.
+- Typografische Apostrophe `‘ ’ ‚ ‛` beenden in PowerShell ebenfalls eine Zeichenkette in einfachen Anführungszeichen –
+  beim Einsetzen von Pfaden mit verdoppeln (`ElevatedHelperScript.Quote`, ebenso `DeferredDeleter.Quote`).
+- Die Befehlszeile ist auf 32 767 Zeichen begrenzt; `-EncodedCommand` (UTF-16 → Base64) braucht etwa das 2,7-Fache des
+  Skripts.
+- Windows PowerShell liest Dateien ohne BOM als ANSI: Wer `.xaml`/`.cs` damit bearbeitet, verstümmelt Umlaute.
+  `.resx`-Dateien mit BOM behalten ihn nur, wenn man ihn beim Schreiben ausdrücklich angibt.

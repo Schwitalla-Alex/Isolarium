@@ -133,7 +133,9 @@ Installer and ZIP use the same data folder, so you can switch between them.
 - **Readable errors** – messages explain the cause; "show details" adds the technical text and
   matching Hyper-V event log entries, "copy" puts everything on the clipboard.
 - **Privilege check at startup** – without administrator rights or membership in
-  "Hyper-V Administrators" the app offers to restart elevated.
+  "Hyper-V Administrators" the app offers to restart elevated. If its program folder is
+  writable without administrator rights (per-user install, portable ZIP), it recommends
+  joining "Hyper-V Administrators" instead (see [SECURITY.md](SECURITY.md)).
 - Light and dark Windows theme (WPF Fluent).
 - **Language** – German, English and 23 machine-translated languages, including Arabic with a
   right-to-left layout, Chinese (Simplified) and Japanese; the language button in the status bar switches immediately, "As system" follows Windows
