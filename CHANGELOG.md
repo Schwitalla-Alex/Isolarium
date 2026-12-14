@@ -9,6 +9,15 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Installationsprogramm** `Isolarium-<Version>-Setup.exe` (auch als `Isolarium-Setup.exe`) zusätzlich zur ZIP: installiert ohne Administratorrechte für das eigene Benutzerkonto nach `%LOCALAPPDATA%\Programs\Isolarium`, mit Verknüpfungen und Eintrag unter „Einstellungen“ › „Apps“. In 25 Sprachen, vorbelegt nach der Windows-Sprache; die gewählte Sprache übernimmt die App bei einer Neuinstallation.
+- **Systemprüfung im Setup:** Windows-Edition, Hyper-V, Windows Sandbox mit `wsb.exe` und Mitgliedschaft in „Hyper-V-Administratoren“ – nur Hinweise, die Installation ist immer möglich. Auf Wunsch nimmt das Setup das eigene Konto in die Gruppe auf (eine UAC-Abfrage).
+- **Update** über die installierte Version; Einstellungen und Sandbox-Profile bleiben.
+- **Deinstallation** über „Apps“: Daten unter `%LOCALAPPDATA%\Isolarium` nur nach Häkchen und Rückfrage löschen; virtuelle Festplatten und VM-Dateien werden nie gelöscht, Hyper-V wird nie angefasst.
+
+### Geändert
+- ZIP und Setup enthalten jetzt LICENSE, NOTICE und THIRD-PARTY-NOTICES.md.
+
 ## [0.1.0] – 2026-12-11
 
 Erste öffentliche Fassung: Hyper-V-VMs, Windows Sandbox, Systemabbilder und die Übernahme aus VirtualBox/VMware in einer Oberfläche – in 25 Sprachen.

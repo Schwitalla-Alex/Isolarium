@@ -31,29 +31,63 @@ import VMs from VirtualBox/VMware, and turn the running Windows into a VHDX syst
 
 ## Download & installation
 
-1. **Requirements**
-   - Windows 11 **Pro, Enterprise or Education** (64-bit, x64). Hyper-V and Windows Sandbox are not
-     available in Windows 11 Home.
-   - **Hyper-V** enabled for virtual machines and/or **Windows Sandbox** enabled for sandboxes
-     (*Settings › System › Optional features › More Windows features*, or `scripts\Test-HyperV.ps1`).
-   - Administrator rights or membership in "Hyper-V Administrators" (see [Requirements](#requirements)).
-   - **No .NET installation needed** – the download contains the .NET 10 runtime.
-2. **Download** `Isolarium-<version>-win-x64.zip` from the
-   [latest release](https://github.com/Schwitalla-Alex/Isolarium/releases/latest).
-3. **Check the checksum** (optional, recommended). The release page and the file
-   `Isolarium-<version>-win-x64.zip.sha256` show the SHA-256 value; compare it in PowerShell:
+**Requirements**
+- Windows 11 **Pro, Enterprise or Education** (64-bit, x64). Hyper-V and Windows Sandbox are not
+  available in Windows 11 Home.
+- **Hyper-V** enabled for virtual machines and/or **Windows Sandbox** enabled for sandboxes
+  (*Settings › System › Optional features › More Windows features*, or `scripts\Test-HyperV.ps1`).
+- Administrator rights or membership in "Hyper-V Administrators" (see [Requirements](#requirements)).
+- **No .NET installation needed** – both downloads contain the .NET 10 runtime.
+
+Both downloads are on the [latest release](https://github.com/Schwitalla-Alex/Isolarium/releases/latest) page:
+
+| Download | What it is |
+|---|---|
+| `Isolarium-<version>-Setup.exe` (also as `Isolarium-Setup.exe`) | **Installer (recommended).** One file, installs for your user account. |
+| `Isolarium-<version>-win-x64.zip` | **Portable.** Extract and run, no installation. |
+
+### Installer (recommended)
+
+1. **Download** `Isolarium-<version>-Setup.exe` and **check the checksum** (optional, recommended) –
+   the release page and `Isolarium-<version>-Setup.exe.sha256` show the SHA-256 value:
 
    ```powershell
-   Get-FileHash .\Isolarium-0.1.0-win-x64.zip -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.0-Setup.exe -Algorithm SHA256
    ```
 
-4. **Extract** the ZIP to a folder of your choice (e.g. `C:\Tools\Isolarium`) – right-click ›
-   *Extract All…*. Do not start the app from inside the ZIP.
-5. **Start** `Isolarium.exe`. There is no installer; to remove Isolarium delete the folder (and
-   `%LOCALAPPDATA%\Isolarium`, see [Data folder](#data-folder)).
+2. **Run** it. The setup speaks the 25 languages of the app (preset to your Windows language) and walks
+   you through:
+   - a **system check** – Windows edition, Hyper-V, Windows Sandbox with `wsb.exe` and membership in
+     “Hyper-V Administrators”. It only reports; installing is always possible. If you are not a member of
+     the group, a check box offers to add your account (one UAC prompt, only if you tick it; takes effect
+     after signing out and in again);
+   - the **folder** – default `%LOCALAPPDATA%\Programs\Isolarium`;
+   - **shortcuts** in the Start menu and on the desktop.
+3. The setup needs **no administrator rights**: Isolarium is installed **for your user account only**
+   and appears under *Settings › Apps › Installed apps*.
 
-> **SmartScreen:** `Isolarium.exe` is not code-signed. On the first start Windows SmartScreen may
-> show “Windows protected your PC”. Click **More info** › **Run anyway** – only if the checksum
+**Update:** run the setup of the newer version. It finds the installed version, replaces the program
+files and keeps your settings and sandbox profiles. Close Isolarium first – the setup asks you to.
+
+**Uninstall:** *Settings › Apps › Installed apps › Isolarium › Uninstall*. Your data in
+`%LOCALAPPDATA%\Isolarium` is kept unless you tick “Also delete Isolarium data” and confirm a second
+time. Even then, virtual hard disks and VM files (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) are never
+deleted, and the uninstaller never touches Hyper-V – your VMs, checkpoints, switches and system images
+stay as they are. Membership in “Hyper-V Administrators” is kept.
+
+### Portable ZIP
+
+1. **Download** `Isolarium-<version>-win-x64.zip` and check its checksum the same way
+   (`Isolarium-<version>-win-x64.zip.sha256`).
+2. **Extract** the ZIP to a folder of your choice (e.g. `C:\Tools\Isolarium`) – right-click ›
+   *Extract All…*. Do not start the app from inside the ZIP.
+3. **Start** `Isolarium.exe`. To remove Isolarium delete the folder (and `%LOCALAPPDATA%\Isolarium`,
+   see [Data folder](#data-folder)).
+
+Installer and ZIP use the same data folder, so you can switch between them.
+
+> **SmartScreen:** Isolarium and its setup are not code-signed. On the first start Windows SmartScreen
+> may show “Windows protected your PC”. Click **More info** › **Run anyway** – only if the checksum
 > matches the one on the release page.
 
 ## Features
@@ -189,6 +223,8 @@ All app data lives in `%LOCALAPPDATA%\Isolarium`: sandbox profiles (`Sandbox\Pro
 `Sandbox\laufend.json`, the app settings `einstellungen.json` (language), the image list `systemabbilder.json`, the settings `systemabbild.json`
 and `uebernahme.json`, the system image run folders and the error logs (`Logs`). Temporary
 files go to `%TEMP%\Isolarium`. Delete the folder to reset the app.
+The program files of the installer live separately in `%LOCALAPPDATA%\Programs\Isolarium`
+(with `install.json`, the list of installed files); updates and uninstalling change only that folder.
 
 ## Project structure
 
@@ -199,6 +235,8 @@ src\Isolarium.HyperV       Hyper-V access through the Hyper-V cmdlets in an embe
 src\Isolarium.Sandbox      Windows Sandbox via wsb.exe (configuration, profiles, checks, start, status)
 src\Isolarium.SystemImage  System image with Disk2vhd: checks, volume selection, signature, helper process
 src\Isolarium.Migration    VM import (.vbox/.vmx/.ovf/.ova readers, disk headers, checklist, conversion)
+src\Isolarium.Setup.Core   Installer logic: install, update, uninstall, system check, Hyper-V group – no WPF
+src\Isolarium.Setup        Installer windows (WPF); built as one file by scripts\Publish-Release.ps1
 tests\Isolarium.Tests      xUnit tests with fakes – never touch the real Hyper-V
 docs\                      Design decisions and pitfalls (German)
 ```

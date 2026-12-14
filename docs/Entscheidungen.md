@@ -922,3 +922,109 @@ allein kein Abbruchgrund, aber zusammen mit `ErrorActionPreference = Stop` in de
 die UIA-Texte; die Meldung steht in einer schreibgeschützten TextBox (Wert über `ValuePattern`, nicht `Name`); das
 Sprachmenü ist ein eigenes Popup-Fenster; die gewählte Sprache bleibt in `%LOCALAPPDATA%\Isolarium` der Sandbox gespeichert.
 Bereits angezeigte Fehlermeldungen bleiben nach dem Sprachwechsel in der alten Sprache (wie bisher gewollt).
+
+## Installationsprogramm (Setup, Dezember 2026)
+
+**Entscheidung:** Zusätzlich zur ZIP gibt es `Isolarium-<Version>-Setup.exe` (dieselbe Datei auch als
+`Isolarium-Setup.exe` für einen festen Link auf „latest“), nach dem Vorbild von StudyScope, aber mit **WPF** statt
+Photino (gleiches Fluent-Design wie die App, keine zweite Oberflächentechnik). Zwei Projekte:
+- `src\Isolarium.Setup.Core`: Logik ohne WPF – `InstallService` (Installation, Update, Deinstallation, Rückbau),
+  `UserDataCleaner`, `SystemChecker`, `HyperVAdminGroup`, `SetupLanguage`, ViewModels, Texte `SetupStrings.*.resx`
+  (25 Sprachen). Alles hinter Interfaces (`IPathProvider`, `IPayloadProvider`, `IShortcutService`, `IUninstallEntry`,
+  `IProcessService`, `IDeferredDeleter`, `IElevationService`, `ISystemProbe` …); Tests unter `tests\…\Setup` mit Attrappen.
+- `src\Isolarium.Setup`: WPF-Fenster (Assistent, Deinstallation, Lizenz), Start mit `--uninstall` bzw.
+  `--hyperv-gruppe <SID>`.
+
+**Installation nur für den eigenen Benutzer** (Wunsch des Benutzers): Ziel `%LOCALAPPDATA%\Programs\Isolarium`,
+Eintrag unter `HKCU\Software\Microsoft\Windows\CurrentVersion\Uninstall\Isolarium`, Verknüpfungen im eigenen Startmenü
+und auf dem eigenen Desktop, Liste der installierten Dateien in `install.json`. Manifest `asInvoker` – keine UAC-Abfrage
+für die Installation (ohne Manifest hielte Windows ein Programm namens „Setup“ für ein altes Installationsprogramm und
+verlangte Adminrechte).
+
+**Ablauf des Assistenten:** Willkommen (Sprache, vorbelegt nach Windows; Hinweis bei Update/Downgrade) → Systemprüfung
+→ Ordner → Optionen mit Zusammenfassung → Fortschritt → Fertig („Isolarium jetzt starten“).
+- **Systemprüfung** wie `scripts\Test-HyperV.ps1`, nur lesend: Edition (Home/Server/Pro …), Hyper-V (Dienst `vmms`),
+  Windows Sandbox (`WindowsSandbox.exe`) mit `wsb.exe` (Store-Alias, System32, PATH), Gruppe „Hyper-V-Administratoren“
+  (SID `S-1-5-32-578`, Token und Kontomitgliedschaft getrennt → Hinweis „nach Ab- und Anmelden wirksam“). Die
+  Installation ist **immer** möglich; fehlende Teile sind Hinweise, keine Sperre.
+- **Aufnahme in die Gruppe** nur auf ausdrücklichen Wunsch (Häkchen, Standard aus) und erst **nach** erfolgreicher
+  Installation: `Isolarium.Setup.exe --hyperv-gruppe <SID>` per `runas` (eine UAC-Abfrage), `NetLocalGroupAddMembers`
+  per P/Invoke (Gruppenname sprachunabhängig über die SID). Der Helfer nimmt nur genau den Schalter und eine SID eines
+  Benutzerkontos (`S-1-5-21-…`, zusätzlich `IsAccountSid`) an; Exitcodes 0 = aufgenommen, 1 = Fehler, 2 = ungültige
+  Argumente, 3 = Gruppe fehlt; Fehler 1378 gilt als „schon Mitglied“. Abbruch der UAC-Abfrage = kein Fehler.
+- **Sprache:** 25 Sprachen wie die App (`SetupLanguage.Cultures`, Test gegen `SatelliteResourceLanguages`). Vorhanden ist
+  eine Sprache, wenn sich die Satellitenassembly laden lässt (auch im Einzeldatei-Bündel). Die gewählte Sprache wird
+  **nur bei einer Neuinstallation** und nur, wenn sie von der vorbelegten abweicht und es noch keine `einstellungen.json`
+  gibt, an die App weitergegeben. Die Deinstallation spricht die Sprache aus `einstellungen.json`.
+- Sprachwechsel im Assistenten baut das Fenster mit demselben ViewModel neu auf (wie die App); Arabisch von rechts nach
+  links, Pfade und Fortschrittszeile immer links nach rechts.
+
+**Update** über die alte Version: Der Assistent erkennt die Installation (Eintrag unter „Apps“, sonst `install.json` im
+Standardordner) und installiert in **denselben** Ordner (Ordnerwahl gesperrt). Dateien der alten Version, die im neuen
+Paket fehlen, werden entfernt (laut `install.json`), Daten unter `%LOCALAPPDATA%\Isolarium` nie angefasst. Läuft
+Isolarium (Prozess aus dem Installationsordner), bittet der Assistent, es zu schließen. Downgrade nur mit Hinweis.
+Schlägt eine Neuinstallation fehl, wird zurückgebaut; ein fehlgeschlagenes Update meldet „Setup erneut ausführen“.
+
+**Deinstallation** (`Isolarium.Setup.exe --uninstall` im Installationsordner, Aufruf über „Apps“): entfernt Programm-
+dateien laut `install.json`, Verknüpfungen und Eintrag. Die Daten unter `%LOCALAPPDATA%\Isolarium` bleiben, außer bei
+Häkchen **und** zweiter Sicherheitsabfrage. Auch dann löscht `UserDataCleaner` nur bekannte Dateien und Ordner der App
+(Einstellungen, Sandbox-Profile, Abbild-Liste, Protokolle, Laufordner) und **nie** `.vhd(x)`, `.avhd(x)`, `.vmcx`,
+`.vmrs`, `.vmgs`, `.vsv`, `.bin`, `.iso` – solche Dateien werden am Ende aufgelistet. Verknüpfungen/Junctions werden
+nicht verfolgt. Hyper-V wird nie angesprochen; die Gruppenmitgliedschaft bleibt. Die eigene, gesperrte Exe und die
+übrigen gesperrten Dateien löscht nach dem Ende ein verstecktes Skript in `%TEMP%` (Windows PowerShell 5.1 aus
+System32, wartet per `Wait-Process` auf die PID, löscht nur die genannten Dateien und leere Ordner, dann sich selbst).
+
+**Paket und Größe:** Das Deinstallationsprogramm liegt **im Paket** und nutzt die Laufzeit der App:
+`Publish-Release.ps1` veröffentlicht das Setup zusätzlich als Ordner (self-contained) und kopiert es in den App-Ordner;
+Dateien, die beide mitbringen (Laufzeit, `Isolarium.Core.dll`, Pakete), müssen **byte-gleich** sein, sonst bricht das
+Skript ab. Daraus wird `payload.zip` (ohne Wurzelordner) und per `-p:PayloadZip=` als Ressource in die Einzeldatei
+(`PublishSingleFile`, `IncludeNativeLibrariesForSelfExtract`, `EnableCompressionInSingleFile`, self-contained)
+eingebettet. Probelauf 0.1.0: ZIP 76,5 MB, Setup **137,6 MB** (eigene WPF-Laufzeit rund 61 MB + Paket rund 77 MB;
+die Laufzeit steckt also zweimal drin – ein kleinerer Weg wäre ein Setup, das die Laufzeit aus dem Paket benutzt, was
+eine native Startdatei bräuchte; für ein internes Werkzeug nicht lohnend). LICENSE, NOTICE und THIRD-PARTY-NOTICES.md
+liegen jetzt in ZIP und Paket (Apache 2.0, Abschnitt 4 – fehlte bis 0.1.0).
+- Testmodus nur im Debug-Build: `ISOLARIUM_SETUP_SANDBOX=<ordner>` lenkt Installationsort, Datenordner, Verknüpfungen
+  und den Eintrag (`HKCU\Software\Isolarium.Sandbox\Uninstall\Isolarium`) um und schaltet die Gruppenaufnahme ab;
+  `ISOLARIUM_SETUP_PAYLOAD=<zip>` liefert das Paket als Datei. Im Release-Build gibt es beides nicht.
+- `-ProbeVersion x.y.z` im Publish-Skript nur für Probe-Builds (Update-Test), nie für Releases.
+
+**Stolperfallen:**
+- PowerShell-Variablen unterscheiden keine Groß-/Kleinschreibung: Ein Parameter `$Version` neben `$version` aus
+  `Directory.Build.props` ist **dieselbe** Variable (deshalb `-ProbeVersion`).
+- `%TEMP%` kommt hier als 8.3-Kurzpfad (`SCHWIT~1.GES`), `Get-ChildItem` liefert aber lange Namen – relative Pfade per
+  `Substring` waren dadurch falsch. Lösung: `[IO.Directory]::EnumerateFiles`, das die Schreibweise des Startordners behält.
+- `UiLanguage.ApplyDefaults` reicht im WPF-`OnStartup` nicht (der Ausführungskontext trägt schon eine feste Kultur) –
+  das Setup setzt die Sprache wie die App mit `UiLanguage.Apply`.
+- Bildschirmfotos für Prüfungen nur per `PrintWindow` vom eigenen Fenster: `CopyFromScreen` nahm fremde Fenster auf,
+  die gerade darüber lagen.
+
+**Sicherheitsrisiko (bewusst in Kauf genommen):** Der Programmordner unter `%LOCALAPPDATA%` ist für jeden Prozess des
+Benutzers **ohne** Adminrechte beschreibbar, die App startet aber Teile von sich **mit** Adminrechten: den
+Systemabbild-Helfer (`Isolarium.exe --systemabbild-helfer`, `UacElevatedLauncher`) und „Als Administrator neu starten“
+(`WindowsPrivilegeService.TryRestartElevated`). Schadsoftware unter demselben Konto könnte Dateien im Programmordner
+austauschen und so beim nächsten bestätigten UAC-Dialog erhöht laufen. Dasselbe gilt schon für die ZIP in einem
+Benutzerordner. Festgehalten auch in `SECURITY.md`. **Möglicher späterer Punkt:** Option „Für alle Benutzer
+installieren“ nach `C:\Program Files\Isolarium` (Setup dann mit UAC, Eintrag unter HKLM, Verknüpfungen für alle;
+nur Administratoren können den Ordner ändern).
+
+**Geprüft, nicht umgesetzt – lässt sich das Risiko schon jetzt verkleinern?**
+- *Der erhöhte Prozess prüft seine eigene Prüfsumme oder Signatur:* **wirkt nicht.** Wer den Ordner ändern kann,
+  tauscht die prüfende Exe (oder `Isolarium.dll`, `coreclr.dll`, `hostfxr.dll` – self-contained lädt die Laufzeit aus
+  dem Programmordner, bevor eigener Code läuft) gleich mit aus. Eine Selbstprüfung prüft nur, was der Angreifer
+  ohnehin ersetzt hat.
+- *Die nicht erhöhte App prüft vor dem Start das Ziel:* hilft wenig. Sie müsste **alle** geladenen Dateien prüfen (nicht
+  nur die Exe), die Referenz-Prüfsummen lägen im selben beschreibbaren Ordner, und zwischen Prüfung und Start bleibt
+  ein Zeitfenster. Ohne Code-Signatur gibt es keine Referenz außerhalb des Ordners.
+- *Code-Signatur (Authenticode) für Isolarium.exe und das Setup:* sinnvoll, wenn es einmal ein Zertifikat gibt – der
+  UAC-Dialog zeigt dann „Verifizierter Herausgeber“, eine ausgetauschte Datei fiele als „Unbekannter Herausgeber“ auf.
+  Kostet ein Zertifikat; schützt nur, wenn der Benutzer darauf achtet.
+- *Systemabbild-Helfer ohne eigenen Code erhöht starten* (**Vorschlag, mittlerer Aufwand**): Statt `Isolarium.exe`
+  wird die Windows PowerShell aus `System32` erhöht gestartet (nur Administratoren können sie ändern); sie prüft die
+  Signatur von Disk2vhd (`Get-AuthenticodeSignature`, Microsoft-Zertifikat), startet es, schreibt `status.json` und
+  beachtet die Abbruch-Datei – dieselbe Aufgabe wie `Disk2VhdHelper`, aber als festes Skript, das die App beim Start
+  übergibt (`-EncodedCommand`). Erhöht läuft dann nichts mehr aus dem beschreibbaren Ordner. Nachteil: Logik doppelt
+  (C# und PowerShell) und schwerer zu testen.
+- *„Als Administrator neu starten“:* startet die ganze App erhöht – hier hilft nur der Ordner unter `C:\Program Files`.
+  Kleiner Schritt jetzt möglich: Die App erkennt, dass ihr Ordner für Nicht-Administratoren beschreibbar ist (ACL
+  prüfen), und empfiehlt im Rechte-Fenster zuerst die Gruppe „Hyper-V-Administratoren“ (braucht danach nie wieder
+  Adminrechte) statt des Neustarts.
