@@ -1129,3 +1129,25 @@ ohne Adminrechte – ein Austausch brächte keine Rechteerhöhung.
   Skripts.
 - Windows PowerShell liest Dateien ohne BOM als ANSI: Wer `.xaml`/`.cs` damit bearbeitet, verstümmelt Umlaute.
   `.resx`-Dateien mit BOM behalten ihn nur, wenn man ihn beim Schreiben ausdrücklich angibt.
+
+## Release 0.2.0 (Dezember 2026)
+
+**Prüfung des Pakets in der Windows Sandbox** (frisch, Windows Enterprise, Deutsch, ohne .NET, ohne Hyper-V, ohne
+Netzwerk; Ablauf als `LogonCommand`, Bedienung per UI Automation):
+- Frische Installation 0.2.0 auf Deutsch → App startet aus dem Installationsordner (`0.2.0+<Commit>`, 861 Dateien,
+  186 MB), Eintrag, Verknüpfungen, LICENSE/NOTICE/THIRD-PARTY-NOTICES.md vorhanden → Deinstallation mit Daten
+  entfernt alles, kein Lösch-Skript und kein Lösch-Protokoll bleibt.
+- Wechsel von der echten 0.1.0-ZIP (vom GitHub-Release, Prüfsumme geprüft): 0.1.0 läuft mit Einstellung Englisch und
+  einem Sandbox-Profil. Liegt die entpackte ZIP im Standardordner, lehnt das Setup ihn ab („nicht leer, keine
+  Installation“, Weiter gesperrt) – ein Update im eigentlichen Sinn gibt es von der ZIP nicht. Setup 0.2.0 (Französisch)
+  installiert daneben; die App startet auf Englisch mit dem Profil aus 0.1.0, die Einstellung wird nicht überschrieben,
+  der ZIP-Ordner bleibt unberührt; Deinstallation ohne Daten lässt Daten und ZIP stehen.
+- Ohne Administratorrechte (`runas /trustlevel:0x20000`) erscheint das Rechte-Fenster mit der Empfehlung der Gruppe
+  (Ordner beschreibbar), „Als Administrator neu starten“ nicht hervorgehoben.
+
+**Stolperfallen der Prüfung:**
+- Das Konto der Windows Sandbox läuft **erhöht** – das Rechte-Fenster erscheint dort nie. Mit
+  `runas /trustlevel:0x20000 "<exe>"` startet die App mit eingeschränktem Token wie bei einem Standardbenutzer.
+- `ISOLARIUM_UI_CULTURE` (Sprache für Prüfungen) gilt für den ganzen Prozess und wird an Kindprozesse vererbt – auch an
+  die App, die das Setup über „Isolarium jetzt starten“ öffnet, und dort hat sie Vorrang vor `einstellungen.json`.
+  Für Prüfungen der Spracheinstellung die Variable vor dem Start der App entfernen.
