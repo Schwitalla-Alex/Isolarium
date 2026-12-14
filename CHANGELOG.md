@@ -9,6 +9,12 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+## [0.2.0] – 2026-12-14
+
+Installationsprogramm mit Systemprüfung, Update und Deinstallation; mit Administratorrechten läuft beim Systemabbild nichts mehr aus dem Programmordner; Übernahme meldet nicht löschbare Dateien.
+
+*English summary:* **Installer and security improvements.** New `Isolarium-0.2.0-Setup.exe` (also as `Isolarium-Setup.exe`): installs Isolarium for your user account without administrator rights, checks Windows edition, Hyper-V, Windows Sandbox and membership in “Hyper-V Administrators” (and can add your account to that group), supports updates that keep your settings and uninstalls via Settings › Apps – in 25 languages. The system image no longer runs Isolarium's own files elevated: only Windows PowerShell from System32 runs with a fixed script that verifies and starts Disk2vhd. If Isolarium is in a folder writable without administrator rights, the startup dialog recommends joining “Hyper-V Administrators” instead of restarting as administrator. Fixed: the VirtualBox/VMware import no longer reports leftover files it could not delete as deleted. The portable ZIP is still available.
+
 ### Neu
 - **Installationsprogramm** `Isolarium-<Version>-Setup.exe` (auch als `Isolarium-Setup.exe`) zusätzlich zur ZIP: installiert ohne Administratorrechte für das eigene Benutzerkonto nach `%LOCALAPPDATA%\Programs\Isolarium`, mit Verknüpfungen und Eintrag unter „Einstellungen“ › „Apps“. In 25 Sprachen, vorbelegt nach der Windows-Sprache; die gewählte Sprache übernimmt die App bei einer Neuinstallation.
 - **Systemprüfung im Setup:** Windows-Edition, Hyper-V, Windows Sandbox mit `wsb.exe` und Mitgliedschaft in „Hyper-V-Administratoren“ – nur Hinweise, die Installation ist immer möglich. Auf Wunsch nimmt das Setup das eigene Konto in die Gruppe auf (eine UAC-Abfrage).
