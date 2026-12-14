@@ -33,4 +33,22 @@ public sealed class ReleaseLanguagesTests
         Assert.Contains("qps-ploc", script);
         Assert.Contains("--self-contained true", script);
     }
+
+    /// <summary>Das Setup gehört zu jedem Release: Einzeldatei mit eingebettetem Paket, zwei Namen, Prüfsummen, im Release-Text.</summary>
+    [Fact]
+    public void Release_EnthaeltDasSetupMitPruefsummen()
+    {
+        var script = File.ReadAllText(Path.Combine(RepositoryRoot.Path, "scripts", "Publish-Release.ps1"));
+        Assert.Contains("-p:PublishSingleFile=true", script);
+        Assert.Contains("-p:PayloadZip=", script);
+        Assert.Contains("Isolarium-$version-Setup.exe", script);
+        Assert.Contains("'Isolarium-Setup.exe'", script);
+        Assert.Contains(".sha256", script);
+        Assert.Contains("LICENSE", script);
+
+        var workflow = File.ReadAllText(Path.Combine(RepositoryRoot.Path, ".github", "workflows", "release.yml"));
+        foreach (var file in new[] { "Isolarium-$VERSION-Setup.exe", "Isolarium-$VERSION-Setup.exe.sha256", "Isolarium-Setup.exe\"", "Isolarium-Setup.exe.sha256", "Isolarium-$VERSION-win-x64.zip" })
+            Assert.Contains(file, workflow);
+        Assert.Contains("artifacts/*.exe", workflow);
+    }
 }

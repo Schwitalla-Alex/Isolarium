@@ -1,5 +1,6 @@
 # Release: startet bei einem Tag v<Version> (z. B. v0.1.0), baut und testet, erzeugt das self-contained Paket
-# Isolarium-<Version>-win-x64.zip mit SHA-256-Prüfsumme und legt ein GitHub-Release mit dem Text des passenden
+# Isolarium-<Version>-win-x64.zip und das Installationsprogramm Isolarium-<Version>-Setup.exe (plus Kopie
+# Isolarium-Setup.exe ohne Versionsnummer), jeweils mit SHA-256-Prüfsumme, und legt ein GitHub-Release mit dem Text des passenden
 # CHANGELOG-Abschnitts an.
 name: Release
 
@@ -69,6 +70,8 @@ jobs:
           $version = '${{ steps.check.outputs.version }}'
           $name = "Isolarium-$version-win-x64.zip"
           $hash = (Get-Content "artifacts/$name.sha256" -Raw).Split(' ')[0]
+          $setup = "Isolarium-$version-Setup.exe"
+          $setupHash = (Get-Content "artifacts/$setup.sha256" -Raw).Split(' ')[0]
           $notes = ./scripts/Get-ChangelogSection.ps1 -Version $version
           $download = @(
             '',
@@ -76,14 +79,18 @@ jobs:
             '',
             '### Download',
             '',
-            "- **$name** – self-contained for Windows 11 x64 (no .NET installation needed). Extract the ZIP and run ``Isolarium.exe``.",
+            "- **$setup** (recommended) – installs Isolarium for your user account (no administrator rights), with Start menu entry and uninstall via Settings › Apps. Updates keep your settings. The same file is also available as **Isolarium-Setup.exe**.",
+            "- **$name** – portable, self-contained for Windows 11 x64 (no .NET installation needed). Extract the ZIP and run ``Isolarium.exe``.",
             '- Requirements: Windows 11 Pro, Enterprise or Education with Hyper-V and/or Windows Sandbox enabled.',
             '- The executable is not code-signed; Windows SmartScreen may warn on first start (“More info” → “Run anyway”).',
             '',
-            "SHA-256: ``$hash``",
+            "SHA-256 $setup: ``$setupHash``",
+            '',
+            "SHA-256 $name: ``$hash``",
             '',
             '```powershell',
-            "(Get-FileHash .\$name -Algorithm SHA256).Hash -eq '$hash'   # True = Datei unverändert",
+            "(Get-FileHash .\$setup -Algorithm SHA256).Hash -eq '$setupHash'   # True = file unchanged",
+            "(Get-FileHash .\$name -Algorithm SHA256).Hash -eq '$hash'   # True = file unchanged",
             '```'
           ) -join "`n"
           [System.IO.File]::WriteAllText("$PWD/artifacts/release-notes.md", $notes + "`n" + $download + "`n", (New-Object System.Text.UTF8Encoding($false)))
@@ -95,6 +102,8 @@ jobs:
           path: |
             artifacts/*.zip
             artifacts/*.zip.sha256
+            artifacts/*.exe
+            artifacts/*.exe.sha256
             artifacts/release-notes.md
           retention-days: 7
           if-no-files-found: error
@@ -128,6 +137,10 @@ jobs:
           gh release create "$TAG" \
             "release/Isolarium-$VERSION-win-x64.zip" \
             "release/Isolarium-$VERSION-win-x64.zip.sha256" \
+            "release/Isolarium-$VERSION-Setup.exe" \
+            "release/Isolarium-$VERSION-Setup.exe.sha256" \
+            "release/Isolarium-Setup.exe" \
+            "release/Isolarium-Setup.exe.sha256" \
             --title "Isolarium $VERSION" \
             --notes-file release/release-notes.md \
             --verify-tag \
