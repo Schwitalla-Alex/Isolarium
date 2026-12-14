@@ -76,7 +76,7 @@ public sealed class InstallService(
             return SetupStrings.Folder_InvalidChars;
 
         if (!Path.IsPathFullyQualified(dir))
-            return Loc.Format(SetupStrings.Folder_NotFullyQualified, ("example", paths.DefaultInstallDirectory));
+            return Loc.Format(SetupStrings.Folder_NotFullyQualified, ("example", DisplayPath.Format(paths.DefaultInstallDirectory)));
 
         string full;
         try { full = Path.TrimEndingDirectorySeparator(Path.GetFullPath(dir)); }
@@ -95,7 +95,7 @@ public sealed class InstallService(
 
         var userData = Path.TrimEndingDirectorySeparator(Path.GetFullPath(paths.UserDataDirectory));
         if (IsSameOrInside(full, userData) || IsSameOrInside(userData, full))
-            return Loc.Format(SetupStrings.Folder_OverlapsUserData, ("path", userData));
+            return Loc.Format(SetupStrings.Folder_OverlapsUserData, ("path", DisplayPath.Format(userData)));
 
         if (File.Exists(full))
             return SetupStrings.Folder_IsFile;
@@ -171,7 +171,7 @@ public sealed class InstallService(
             {
                 if (SafeCombine(dir, entry.FullName) == null
                     || string.Equals(NormalizeRelative(entry.FullName), ManifestFileName, PathComparison))
-                    throw new InstallException(Loc.Format(SetupStrings.Install_InvalidPackagePath, ("path", entry.FullName)));
+                    throw new InstallException(Loc.Format(SetupStrings.Install_InvalidPackagePath, ("path", DisplayPath.Format(entry.FullName))));
             }
             if (!entries.Any(e => string.Equals(NormalizeRelative(e.FullName), paths.AppExecutableName, PathComparison)))
                 throw new InstallException(SetupStrings.Error_PackageCorrupt);
@@ -191,7 +191,7 @@ public sealed class InstallService(
 
                 files.Add(NormalizeRelative(entry.FullName));
                 progress?.Report(new InstallProgress(5 + (int)(75.0 * (i + 1) / entries.Count),
-                    Loc.Format(SetupStrings.Progress_Copying, ("file", entry.FullName))));
+                    Loc.Format(SetupStrings.Progress_Copying, ("file", DisplayPath.Format(entry.FullName)))));
             }
 
             // Update: Dateien der alten Version entfernen, die es nicht mehr gibt (nur aus dem alten Manifest)
@@ -321,7 +321,7 @@ public sealed class InstallService(
                 locked.Add(file);
 
             progress?.Report(new InstallProgress(10 + (int)(70.0 * (i + 1) / Math.Max(1, manifest.Files.Count)),
-                Loc.Format(SetupStrings.Progress_Removing, ("file", manifest.Files[i]))));
+                Loc.Format(SetupStrings.Progress_Removing, ("file", DisplayPath.Format(manifest.Files[i])))));
         }
 
         TryDeleteFile(Path.Combine(dir, ManifestFileName));

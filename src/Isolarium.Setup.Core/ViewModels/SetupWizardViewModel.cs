@@ -111,7 +111,7 @@ public sealed partial class SetupWizardViewModel : ObservableObject
 
     public string UpdateText => IsUpdate
         ? Loc.Format(IsDowngrade ? SetupStrings.Welcome_DowngradeText : SetupStrings.Welcome_UpdateText,
-            ("installed", InstalledVersion), ("version", Version), ("folder", ExistingInstallation!.InstallDirectory))
+            ("installed", InstalledVersion), ("version", Version), ("folder", DisplayPath.Format(ExistingInstallation!.InstallDirectory)))
         : string.Empty;
 
     [ObservableProperty]
@@ -167,7 +167,7 @@ public sealed partial class SetupWizardViewModel : ObservableObject
         ? Loc.Format(SetupStrings.Options_ActionUpdate, ("from", InstalledVersion), ("to", Version))
         : Loc.Format(SetupStrings.Options_ActionNew, ("version", Version));
 
-    public string UserDataKeptText => Loc.Format(SetupStrings.Options_UserDataKept, ("folder", UserDataDirectory));
+    public string UserDataKeptText => Loc.Format(SetupStrings.Options_UserDataKept, ("folder", DisplayPath.Format(UserDataDirectory)));
 
     public string GroupSummary => JoinHyperVGroup && CanJoinGroup ? SetupStrings.Options_GroupYes : SetupStrings.Options_GroupNo;
 
@@ -203,8 +203,8 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     };
 
     public string FinishedText => IsUpdate
-        ? Loc.Format(SetupStrings.Finish_UpdateText, ("version", Version), ("folder", InstallDirectory))
-        : Loc.Format(SetupStrings.Finish_InstallText, ("version", Version), ("folder", InstallDirectory));
+        ? Loc.Format(SetupStrings.Finish_UpdateText, ("version", Version), ("folder", DisplayPath.Format(InstallDirectory)))
+        : Loc.Format(SetupStrings.Finish_InstallText, ("version", Version), ("folder", DisplayPath.Format(InstallDirectory)));
 
     // ------------------------------------------------------------------ Ablauf
 

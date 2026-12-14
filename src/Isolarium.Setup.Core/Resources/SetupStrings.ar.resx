@@ -73,10 +73,10 @@
     <value>تطبيق Isolarium مثبّت بالفعل</value>
   </data>
   <data name="Welcome_UpdateText" xml:space="preserve">
-    <value>الإصدار {installed} مثبّت في {folder}. سيتم استبداله بالإصدار {version}، مع الاحتفاظ بالإعدادات وملفات تعريف البيئة المعزولة.</value>
+    <value>الإصدار {installed} مثبّت في «{folder}». سيتم استبداله بالإصدار {version}، مع الاحتفاظ بالإعدادات وملفات تعريف البيئة المعزولة.</value>
   </data>
   <data name="Welcome_DowngradeText" xml:space="preserve">
-    <value>الإصدار الأحدث {installed} مثبّت في {folder}. عند المتابعة سيتم استبداله بالإصدار الأقدم {version}، مع الاحتفاظ بالإعدادات وملفات تعريف البيئة المعزولة.</value>
+    <value>الإصدار الأحدث {installed} مثبّت في «{folder}». عند المتابعة سيتم استبداله بالإصدار الأقدم {version}، مع الاحتفاظ بالإعدادات وملفات تعريف البيئة المعزولة.</value>
   </data>
   <data name="Welcome_NoPayloadTitle" xml:space="preserve">
     <value>حزمة التثبيت مفقودة</value>
@@ -190,7 +190,7 @@
     <value>يحتوي اسم المجلد على أحرف غير صالحة.</value>
   </data>
   <data name="Folder_NotFullyQualified" xml:space="preserve">
-    <value>يرجى إدخال مسار كامل، مثل {example}.</value>
+    <value>يرجى إدخال مسار كامل، مثل «{example}».</value>
   </data>
   <data name="Folder_Invalid" xml:space="preserve">
     <value>هذا المسار غير صالح.</value>
@@ -202,7 +202,7 @@
     <value>يرجى عدم التثبيت مباشرة في مجلد المستخدم، بل في مجلد فرعي.</value>
   </data>
   <data name="Folder_OverlapsUserData" xml:space="preserve">
-    <value>يتداخل المجلد مع مجلد بيانات Isolarium ({path}). يرجى اختيار مجلد آخر.</value>
+    <value>يتداخل المجلد مع مجلد بيانات Isolarium «{path}». يرجى اختيار مجلد آخر.</value>
   </data>
   <data name="Folder_IsFile" xml:space="preserve">
     <value>يوجد ملف بالفعل في هذا الموقع.</value>
@@ -238,7 +238,7 @@
     <value>البيانات</value>
   </data>
   <data name="Options_UserDataKept" xml:space="preserve">
-    <value>{folder} – لن يتم تغييره.</value>
+    <value>«{folder}» – لن يتم تغييره.</value>
   </data>
   <data name="Options_Group" xml:space="preserve">
     <value>مجموعة «Hyper‑V Administrators»</value>
@@ -259,7 +259,7 @@
     <value>جارٍ تحضير التثبيت …</value>
   </data>
   <data name="Progress_Copying" xml:space="preserve">
-    <value>جارٍ نسخ {file}</value>
+    <value>جارٍ نسخ «{file}»</value>
   </data>
   <data name="Progress_RemovingObsolete" xml:space="preserve">
     <value>جارٍ إزالة ملفات الإصدار القديم …</value>
@@ -283,7 +283,7 @@
     <value>جارٍ إزالة الاختصارات …</value>
   </data>
   <data name="Progress_Removing" xml:space="preserve">
-    <value>جارٍ إزالة {file}</value>
+    <value>جارٍ إزالة «{file}»</value>
   </data>
   <data name="Progress_RemovingUserData" xml:space="preserve">
     <value>جارٍ حذف بيانات Isolarium …</value>
@@ -295,10 +295,10 @@
     <value>تم</value>
   </data>
   <data name="Finish_InstallText" xml:space="preserve">
-    <value>تم تثبيت Isolarium {version} في {folder}.</value>
+    <value>تم تثبيت Isolarium {version} في «{folder}».</value>
   </data>
   <data name="Finish_UpdateText" xml:space="preserve">
-    <value>تم تحديث Isolarium إلى الإصدار {version} ({folder}).</value>
+    <value>تم تحديث Isolarium إلى الإصدار {version} في «{folder}».</value>
   </data>
   <data name="Finish_Launch" xml:space="preserve">
     <value>تشغيل Isolarium الآن</value>
@@ -319,7 +319,7 @@
     <value>لا يزال تطبيق Isolarium قيد التشغيل. يرجى إغلاقه والمحاولة مرة أخرى.</value>
   </data>
   <data name="Install_InvalidPackagePath" xml:space="preserve">
-    <value>تحتوي حزمة التثبيت على مسار غير صالح ({path}) ولن يتم استخدامها.</value>
+    <value>تحتوي حزمة التثبيت على مسار غير صالح «{path}» ولن يتم استخدامها.</value>
   </data>
   <data name="Error_NoWriteAccess" xml:space="preserve">
     <value>لا يوجد إذن الكتابة في هذا المجلد. يرجى اختيار مجلد آخر.</value>
@@ -352,7 +352,7 @@
     <value>إلغاء تثبيت Isolarium</value>
   </data>
   <data name="Uninstall_ConfirmText" xml:space="preserve">
-    <value>ستتم إزالة Isolarium {version} من {folder}، مع اختصاراته وإدخاله في «التطبيقات».</value>
+    <value>ستتم إزالة Isolarium {version} من «{folder}»، مع اختصاراته وإدخاله في «التطبيقات».</value>
   </data>
   <data name="Uninstall_NotFound" xml:space="preserve">
     <value>لم يتم العثور على أي تثبيت لتطبيق Isolarium.</value>
@@ -364,7 +364,7 @@
     <value>تبقى العضوية في مجموعة «Hyper‑V Administrators» كما هي.</value>
   </data>
   <data name="Uninstall_DeleteData" xml:space="preserve">
-    <value>حذف بيانات Isolarium أيضًا ({folder})</value>
+    <value>حذف بيانات Isolarium في «{folder}» أيضًا</value>
   </data>
   <data name="Uninstall_DeleteDataHint" xml:space="preserve">
     <value>ملفات تعريف البيئة المعزولة وقائمة الصور والإعدادات والسجلات. لا يتم أبدًا حذف الأقراص الظاهرية وملفات الأجهزة الظاهرية الموجودة في هذا المجلد.</value>
@@ -373,7 +373,7 @@
     <value>حذف البيانات بالفعل؟</value>
   </data>
   <data name="Uninstall_ConfirmDeleteText" xml:space="preserve">
-    <value>سيتم حذف ملفات تعريف البيئة المعزولة وقائمة الصور والإعدادات في {folder} نهائيًا. أما الصور نفسها (VHDX) فيتم الاحتفاظ بها.</value>
+    <value>سيتم حذف ملفات تعريف البيئة المعزولة وقائمة الصور والإعدادات في «{folder}» نهائيًا. أما الصور نفسها (VHDX) فيتم الاحتفاظ بها.</value>
   </data>
   <data name="Uninstall_ConfirmDeleteButton" xml:space="preserve">
     <value>نعم، حذف وإلغاء التثبيت</value>
@@ -385,7 +385,7 @@
     <value>تم إلغاء تثبيت Isolarium</value>
   </data>
   <data name="Uninstall_FinishedKeepData" xml:space="preserve">
-    <value>تبقى بياناتك في {folder}، وستكون متاحة مرة أخرى بعد تثبيت جديد.</value>
+    <value>تبقى بياناتك في «{folder}»، وستكون متاحة مرة أخرى بعد تثبيت جديد.</value>
   </data>
   <data name="Uninstall_FinishedWithData" xml:space="preserve">
     <value>تم حذف بيانات Isolarium.</value>

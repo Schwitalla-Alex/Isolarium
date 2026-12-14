@@ -38,12 +38,12 @@ public sealed partial class UninstallViewModel(InstallService installService, IP
     public string UserDataDirectory => paths.UserDataDirectory;
 
     public string ConfirmText => ExistingInstallation is { } e
-        ? Loc.Format(SetupStrings.Uninstall_ConfirmText, ("version", e.Manifest.Version), ("folder", e.InstallDirectory))
+        ? Loc.Format(SetupStrings.Uninstall_ConfirmText, ("version", e.Manifest.Version), ("folder", DisplayPath.Format(e.InstallDirectory)))
         : SetupStrings.Uninstall_NotFound;
 
-    public string DeleteDataText => Loc.Format(SetupStrings.Uninstall_DeleteData, ("folder", UserDataDirectory));
+    public string DeleteDataText => Loc.Format(SetupStrings.Uninstall_DeleteData, ("folder", DisplayPath.Format(UserDataDirectory)));
 
-    public string ConfirmDeleteText => Loc.Format(SetupStrings.Uninstall_ConfirmDeleteText, ("folder", UserDataDirectory));
+    public string ConfirmDeleteText => Loc.Format(SetupStrings.Uninstall_ConfirmDeleteText, ("folder", DisplayPath.Format(UserDataDirectory)));
 
     /// <summary>Sandbox-Profile, Abbild-Liste und Einstellungen mitlöschen – standardmäßig aus.</summary>
     [ObservableProperty]
@@ -72,7 +72,7 @@ public sealed partial class UninstallViewModel(InstallService installService, IP
 
     public string FinishedText => Result?.UserDataDeleted == true
         ? SetupStrings.Uninstall_FinishedWithData
-        : Loc.Format(SetupStrings.Uninstall_FinishedKeepData, ("folder", UserDataDirectory));
+        : Loc.Format(SetupStrings.Uninstall_FinishedKeepData, ("folder", DisplayPath.Format(UserDataDirectory)));
 
     public IReadOnlyList<string> KeptDiskFiles => Result?.KeptDiskFiles ?? [];
     public bool HasKeptDiskFiles => KeptDiskFiles.Count > 0;
