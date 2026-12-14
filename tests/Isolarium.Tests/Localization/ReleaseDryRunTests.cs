@@ -169,7 +169,17 @@ public sealed class ReleaseDryRunTests : IDisposable
         Assert.DoesNotContain("SHA-256 $", release);   // Release-Text nicht mehr im Workflow selbst
         Assert.Contains("./scripts/New-Handbuch.ps1", release);   // Handbuch hängt am Release
         Assert.Contains("$handbook.Handbook = $true", release);   // nur wenn das Handbuch gebaut wurde
-        Assert.Contains("-VerifyFiles -Handbook", ci);
+        Assert.Contains("steps.handbuch.outputs.bauen == 'true'", ci);   // Handbuch nur bei Änderungen daran
+        Assert.Contains("--latest", release);                                  // neue Releases ausdrücklich als Latest
+        foreach (var workflow in new[] { release, ci })
+        {
+            Assert.Contains("./scripts/Install-HandbuchWerkzeuge.ps1", workflow);
+            Assert.DoesNotContain("choco install", workflow);   // Versionen stehen nur im Skript
+        }
+        var install = File.ReadAllText(Path.Combine(RepositoryRoot.Path, "scripts", "Install-HandbuchWerkzeuge.ps1"));
+        Assert.Matches(@"PandocVersion = '\d+\.\d+\.\d+'", install);       // feste Versionen
+        Assert.Matches(@"LibreOfficeVersion = '\d+\.\d+\.\d+'", install);
+        Assert.Contains("--version", install);
         Assert.Contains("manual=\"release/Isolarium-Handbuch-$VERSION-de\"", release);
         Assert.Contains("continue-on-error: true", release);   // Handbuch darf das Release nicht verhindern
         Assert.DoesNotContain("continue-on-error", ci);        // im Trockenlauf dagegen streng

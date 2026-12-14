@@ -60,11 +60,33 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0   # für den Vergleich, ob sich Handbuch-Dateien geändert haben
 
       - name: .NET-SDK aus global.json
         uses: actions/setup-dotnet@v6
         with:
           global-json-file: global.json
+
+      # Das Handbuch (pandoc + LibreOffice, mehrere Minuten) nur bauen, wenn sich seine Quellen, seine Skripte oder die
+      # Workflows geändert haben – oder bei manuellem Start bzw. unbekanntem Vergleichsstand. Beim Tag baut „Release“ immer.
+      - name: Handbuch betroffen?
+        id: handbuch
+        shell: pwsh
+        run: |
+          $base = if ('${{ github.event_name }}' -eq 'pull_request') { '${{ github.event.pull_request.base.sha }}' } else { '${{ github.event.before }}' }
+          $bauen = $true
+          if ('${{ github.event_name }}' -ne 'workflow_dispatch' -and $base -and $base -notmatch '^0+$') {
+            git cat-file -e "$base^{commit}" 2>$null
+            if ($LASTEXITCODE -eq 0) {
+              $changed = @(git diff --name-only $base HEAD -- docs/handbuch scripts/New-Handbuch.ps1 scripts/Handbuch-Export.py `
+                scripts/Install-HandbuchWerkzeuge.ps1 scripts/New-HandbuchBilder.ps1 scripts/HandbuchBilder-Sandbox.ps1 scripts/PngTool .github/workflows)
+              $bauen = $changed.Count -gt 0
+              if ($bauen) { "Geändert: $($changed -join ', ')" }
+            }
+          }
+          "Handbuch bauen: $bauen"
+          "bauen=$($bauen.ToString().ToLower())" >> $env:GITHUB_OUTPUT
 
       - name: Version und CHANGELOG-Abschnitt
         id: version
@@ -81,24 +103,23 @@ jobs:
 
       # Hier streng (anders als im Release): Scheitert das Handbuch, wird der Trockenlauf rot – vor dem Tag.
       - name: pandoc und LibreOffice für das Handbuch
+        if: steps.handbuch.outputs.bauen == 'true'
         timeout-minutes: 20
         shell: pwsh
-        run: |
-          foreach ($try in 1..3) {
-            choco install pandoc libreoffice-fresh --no-progress -y
-            if ($LASTEXITCODE -eq 0) { exit 0 }
-            Start-Sleep -Seconds 30
-          }
-          exit 1
+        run: ./scripts/Install-HandbuchWerkzeuge.ps1
 
       - name: Benutzerhandbuch (docx, odt, pdf)
+        if: steps.handbuch.outputs.bauen == 'true'
         timeout-minutes: 15
         shell: pwsh
         run: ./scripts/New-Handbuch.ps1 -OutputDirectory artifacts
 
       - name: Release-Text aus dem CHANGELOG
         shell: pwsh
-        run: ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.version.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles -Handbook
+        run: |
+          $handbook = @{}
+          if ('${{ steps.handbuch.outputs.bauen }}' -eq 'true') { $handbook.Handbook = $true }   # dann müssen alle drei Dateien da sein
+          ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.version.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles @handbook
 
       - name: Release-Text hochladen (zum Ansehen)
         uses: actions/upload-artifact@v7

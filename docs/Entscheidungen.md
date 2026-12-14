@@ -1223,8 +1223,17 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
 - **Schriften:** nur Arial und Courier New (unter Windows vorhanden, LibreOffice ersetzt sie metrisch gleich durch
   Liberation Sans/Mono), für Chinesisch/Japanisch in der Sprachtabelle Microsoft YaHei.
 - **Dateien** gehören nicht ins Repository, sondern ans Release (`Isolarium-Handbuch-<Version>-de.pdf/.docx/.odt`).
-  `release.yml` und der CI-Trockenlauf installieren pandoc und LibreOffice per choco; `New-ReleaseNotes.ps1
-  -Handbook` nennt das Handbuch im Release-Text und bricht ab, wenn eine der drei Dateien fehlt.
+  Der Runner hat weder pandoc noch LibreOffice: `scripts\Install-HandbuchWerkzeuge.ps1` installiert beide per choco in
+  **fester Version** (pandoc 3.14.0, libreoffice-fresh 26.8.3 – lokal geprüft mit pandoc 3.14 und LibreOffice 26.8),
+  damit das Handbuch beim Tag so aussieht wie im letzten Trockenlauf. Versionen nur dort anheben.
+  `New-ReleaseNotes.ps1 -Handbook` nennt das Handbuch im Release-Text und bricht ab, wenn eine der drei Dateien fehlt.
+- **Release:** baut das Handbuch immer, darf aber nicht daran scheitern (`continue-on-error`): ohne Handbuch entsteht
+  das Release trotzdem, mit Warnung; nachreichen per `scripts\New-Handbuch.ps1` und `gh release upload`. Neue Releases
+  werden mit `--latest` angelegt; ein Entwurf (`RELEASE_DRAFT`) kann nicht „Latest“ sein, also beim Veröffentlichen
+  anhaken oder `gh release edit <Tag> --draft=false --latest`.
+- **CI-Trockenlauf:** streng (Fehler → rot), baut das Handbuch aber nur, wenn sich `docs\handbuch`, die
+  Handbuch-Skripte oder `.github\workflows` seit dem letzten Stand (`github.event.before` bzw. Basis des Pull
+  Requests) geändert haben; bei manuellem Start oder unbekanntem Vergleichsstand immer. Dafür `fetch-depth: 0`.
 - **Bilder:** `scripts\New-HandbuchBilder.ps1` baut App und Setup, legt TEST-Einträge an (VM mit Checkpoint,
   Sandbox-Profile, Abbild-Eintrag), startet die App mit `--screenshot` und `ISOLARIUM_THEME=Light`, nimmt die Fenster
   per `PrintWindow` auf, zeichnet rote Markierungen, prüft alle Texte per UI Automation auf persönliche Begriffe,
