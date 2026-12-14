@@ -1,0 +1,679 @@
+﻿<#
+.SYNOPSIS
+    Erzeugt die Bildschirmfotos des Benutzerhandbuchs (docs\handbuch\images).
+
+.DESCRIPTION
+    Ablauf:
+      1. Testeinträge anlegen – nur mit Präfix TEST- und nur in %TEMP%\Isolarium-Handbuch:
+         VM „TEST-Windows11“ ohne Festplatte (mit einem Checkpoint und einem Export), Sandbox-Profile, ein 1-GB-Abbild
+         (dynamisch, wenige MB) und eine winzige VMware-VM für die Übernahme (qemu-img, 64 MB).
+      2. App im Debug-Build mit --screenshot (Platzhalter statt Rechner-/Benutzername), ISOLARIUM_THEME=Light und
+         Deutsch starten, per UI Automation bedienen, Fenster per PrintWindow aufnehmen (Menüs werden als eigene
+         Popup-Fenster dazugesetzt), wichtige Knöpfe rot markieren.
+      3. Jedes Bild prüfen: Alle Texte der aufgenommenen Fenster dürfen weder Benutzer-, Rechner-, Domänen- noch
+         Servernamen enthalten, und jede VM in der Liste muss mit TEST- beginnen. Sonst wird das Bild verworfen.
+      4. Setup, Rechte-Fenster und Deinstallation in der Windows Sandbox (frisches Windows, ohne Hyper-V).
+      5. Alle PNGs verlustfrei verkleinern (scripts\PngTool), Testeinträge und Testdaten wieder entfernen.
+
+    Sicherheit: Vorhandene Daten unter %LOCALAPPDATA%\Isolarium werden vorher beiseitegelegt und danach
+    zurückgelegt. Das Skript bricht ab, wenn es schon eine VM „TEST-Windows11“ gibt. Andere VMs, Switches, Platten
+    und Laufwerke werden nie verändert. Braucht Hyper-V-Rechte (Gruppe „Hyper-V-Administratoren“).
+
+    Bilder danach ansehen (Namen, Pfade) – die automatische Prüfung kennt nur die Namen dieses Rechners.
+
+.PARAMETER OutputDirectory
+    Zielordner der Bilder (Standard: docs\handbuch\images).
+
+.PARAMETER SkipApp
+    Keine Bilder der App (nur Sandbox-Teil).
+
+.PARAMETER SkipSandbox
+    Keine Bilder aus der Windows Sandbox (Setup, Rechte-Fenster, Deinstallation).
+
+.PARAMETER SetupExe
+    Fertiges Setup (Isolarium-<Version>-Setup.exe) für den Sandbox-Teil. Ohne Angabe baut
+    scripts\Publish-Release.ps1 eines in %TEMP%.
+
+.EXAMPLE
+    .\scripts\New-HandbuchBilder.ps1
+#>
+param(
+    [string]$OutputDirectory,
+    [switch]$SkipApp,
+    [switch]$SkipSandbox,
+    [string]$SetupExe,
+    [string]$RejectedDirectory
+)
+
+$ErrorActionPreference = 'Stop'
+$repo = Split-Path $PSScriptRoot
+if (-not $OutputDirectory) { $OutputDirectory = Join-Path $repo 'docs\handbuch\images' }
+$dataDir = Join-Path $env:LOCALAPPDATA 'Isolarium'
+$dataBackup = "$dataDir.handbuch-sicherung"
+$vmName = 'TEST-Windows11'
+$appExe = Join-Path $repo 'src\Isolarium.App\bin\Debug\net10.0-windows\Isolarium.exe'
+$script:problems = New-Object System.Collections.Generic.List[string]
+$script:started = New-Object System.Collections.Generic.List[int]
+
+Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing, System.Windows.Forms
+Add-Type @'
+using System;
+using System.Collections.Generic;
+using System.Runtime.InteropServices;
+public static class HbNative {
+  public delegate bool EnumProc(IntPtr h, IntPtr l);
+  [DllImport("user32.dll")] public static extern bool EnumWindows(EnumProc p, IntPtr l);
+  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint pid);
+  [DllImport("user32.dll")] public static extern bool IsWindowVisible(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
+  [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern bool SetWindowPos(IntPtr h, IntPtr a, int x, int y, int cx, int cy, uint f);
+  [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int i);
+  [DllImport("user32.dll")] public static extern bool SetProcessDpiAwarenessContext(IntPtr v);
+  [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern uint GetLongPathName(string s, System.Text.StringBuilder l, uint n);
+  [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern uint GetShortPathName(string s, System.Text.StringBuilder l, uint n);
+  public static string LongPath(string p) { var b = new System.Text.StringBuilder(1024); return GetLongPathName(p, b, 1024) > 0 ? b.ToString() : p; }
+  public static string ShortPath(string p) { var b = new System.Text.StringBuilder(1024); return GetShortPathName(p, b, 1024) > 0 ? b.ToString() : p; }
+  [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int a, out RECT r, int s);
+  [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
+  public static List<IntPtr> WindowsOf(int pid) {
+    var list = new List<IntPtr>();
+    EnumWindows(delegate(IntPtr h, IntPtr l) {
+      uint id; GetWindowThreadProcessId(h, out id);
+      if (id == (uint)pid && IsWindowVisible(h)) list.Add(h);
+      return true; }, IntPtr.Zero);
+    return list;
+  }
+}
+'@
+[HbNative]::SetProcessDpiAwarenessContext([IntPtr]-4) | Out-Null   # Koordinaten in echten Pixeln
+
+# TEMP in langer Form: Die kurze 8.3-Form (z. B. „C:\Users\ABCDEF~1\…“) enthält einen Teil des Profilnamens, und
+# --screenshot maskiert nur die lange Form. Die App bekommt dieselbe Form (die Testauswahl gilt nur unter TEMP).
+$tempLong = [HbNative]::LongPath([IO.Path]::GetTempPath().TrimEnd('\'))
+$work = Join-Path $tempLong 'Isolarium-Handbuch'
+
+$AE = [System.Windows.Automation.AutomationElement]
+$TS = [System.Windows.Automation.TreeScope]
+$CT = [System.Windows.Automation.ControlType]
+
+# ------------------------------------------------------------------ Hilfen: UI Automation
+
+function New-Cond($property, $value) { New-Object System.Windows.Automation.PropertyCondition($property, $value) }
+
+function Get-ProcWindows([int]$procId) {
+    foreach ($h in [HbNative]::WindowsOf($procId)) {
+        try { $AE::FromHandle($h) } catch { }
+    }
+}
+
+function Find-Element([int]$procId, [string]$name, [string]$id, [System.Windows.Automation.ControlType]$type, [int]$timeout = 20) {
+    $conds = @()
+    if ($name) { $conds += New-Cond $AE::NameProperty $name }
+    if ($id) { $conds += New-Cond $AE::AutomationIdProperty $id }
+    if ($type) { $conds += New-Cond $AE::ControlTypeProperty $type }
+    $cond = if ($conds.Count -eq 1) { $conds[0] } else { New-Object System.Windows.Automation.AndCondition([System.Windows.Automation.Condition[]]$conds) }
+    $deadline = (Get-Date).AddSeconds($timeout)
+    do {
+        foreach ($w in Get-ProcWindows $procId) {
+            $found = $w.FindAll($TS::Descendants, $cond) | Where-Object { -not $_.Current.IsOffscreen -or $type -eq $CT::DataItem } | Select-Object -First 1
+            if ($found) { return $found }
+        }
+        Start-Sleep -Milliseconds 300
+    } while ((Get-Date) -lt $deadline)
+    throw "Element nicht gefunden: $name $id"
+}
+
+function Invoke-Element($el) {
+    $patterns = $el.GetSupportedPatterns()
+    if ($patterns -contains [System.Windows.Automation.InvokePattern]::Pattern) {
+        $el.GetCurrentPattern([System.Windows.Automation.InvokePattern]::Pattern).Invoke()
+    } elseif ($patterns -contains [System.Windows.Automation.ExpandCollapsePattern]::Pattern) {
+        $el.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+    } elseif ($patterns -contains [System.Windows.Automation.SelectionItemPattern]::Pattern) {
+        $el.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    } else { throw "Element lässt sich nicht auslösen: $($el.Current.Name)" }
+    Start-Sleep -Milliseconds 900
+}
+
+function Wait-Window([int]$procId, [string]$title, [int]$timeout = 30) {
+    $deadline = (Get-Date).AddSeconds($timeout)
+    do {
+        $w = Get-ProcWindows $procId | Where-Object { $_.Current.Name -eq $title -and $_.Current.ClassName -ne 'Popup' } | Select-Object -First 1
+        if ($w) { Start-Sleep -Seconds 2; return $w }
+        Start-Sleep -Milliseconds 400
+    } while ((Get-Date) -lt $deadline)
+    throw "Fenster nicht gefunden: $title"
+}
+
+function Close-Window($w) {
+    try { $w.GetCurrentPattern([System.Windows.Automation.WindowPattern]::Pattern).Close() } catch { }
+    Start-Sleep -Seconds 1
+}
+
+function Close-Popups([IntPtr]$main) {
+    [HbNative]::SetForegroundWindow($main) | Out-Null
+    for ($i = 0; $i -lt 3; $i++) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 300 }
+}
+
+function Select-Row([int]$procId, [string]$text) {
+    Find-Element $procId -name $text -type $CT::Text | Out-Null   # wartet, bis die Liste geladen ist
+    $walker = [System.Windows.Automation.TreeWalker]::ControlViewWalker
+    $row = $null
+    foreach ($w in Get-ProcWindows $procId) {
+        foreach ($cell in $w.FindAll($TS::Descendants, (New-Object System.Windows.Automation.AndCondition((New-Cond $AE::NameProperty $text), (New-Cond $AE::ControlTypeProperty $CT::Text))))) {
+            $e = $cell
+            while ($e -and $e.Current.ControlType -ne $CT::DataItem) { $e = $walker.GetParent($e) }
+            if ($e) { $row = $e; break }   # die Zelle in der Liste, nicht der Name im Detailbereich
+        }
+        if ($row) { break }
+    }
+    if (-not $row) { throw "Zeile nicht gefunden: $text" }
+    $row.GetCurrentPattern([System.Windows.Automation.SelectionItemPattern]::Pattern).Select()
+    Start-Sleep -Seconds 2
+}
+
+# Alle Texte eines Fensters (Namen und Werte) – für die Prüfung auf persönliche Angaben
+function Get-WindowTexts($w) {
+    $texts = New-Object System.Collections.Generic.List[string]
+    $texts.Add($w.Current.Name)
+    foreach ($e in $w.FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition)) {
+        $kind = $e.Current.ControlType.ProgrammaticName -replace '^ControlType\.', ''
+        # Listeneinträge (DataItem) heißen in UI Automation wie das Datenobjekt (ToString) – das ist nicht der gezeichnete
+        # Text; den prüfen ihre Zellen (Text).
+        if ($e.Current.Name -and $kind -ne 'DataItem') { $texts.Add("[$kind] " + $e.Current.Name) }
+        try {
+            if ($e.GetSupportedPatterns() -contains [System.Windows.Automation.ValuePattern]::Pattern) {
+                $v = $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value
+                if ($v) { $texts.Add("[$kind-Wert] " + $v) }
+            }
+        } catch { }
+    }
+    $texts
+}
+
+# ------------------------------------------------------------------ Hilfen: Prüfung auf persönliche Angaben
+
+function Get-ForbiddenTerms {
+    $terms = New-Object System.Collections.Generic.List[string]
+    $profileShort = Split-Path ([HbNative]::ShortPath($env:USERPROFILE)) -Leaf   # 8.3-Name des Profilordners
+    foreach ($v in $env:USERNAME, $env:COMPUTERNAME, $env:USERDOMAIN, $env:USERDNSDOMAIN, (Split-Path $env:USERPROFILE -Leaf), $profileShort) {
+        if ($v) { $terms.Add($v); foreach ($part in $v -split '[.\-_ ]') { if ($part.Length -ge 3) { $terms.Add($part) } } }
+    }
+    # Server und Freigaben verbundener Netzlaufwerke
+    try {
+        foreach ($m in Get-CimInstance Win32_LogicalDisk -Filter 'DriveType=4') {
+            if ($m.ProviderName -match '^\\\\([^\\]+)\\([^\\]+)') { $terms.Add($Matches[1]); $terms.Add($Matches[2]) }
+        }
+    } catch { }
+    # Allgemeine Teile nicht prüfen („local“ aus „firma.local“ träfe jedes „AppData\Local“)
+    $generic = @('Benutzer', 'PC01', 'SERVER', 'DOMAIN', 'User', 'Users', 'Admin', 'Administrator', 'local', 'lan',
+                 'intern', 'internal', 'corp', 'home', 'com', 'net', 'org', 'de', 'workgroup', 'gruppe', 'group', 'firma',
+                 'company', 'office', 'büro', 'buero', 'admin', 'admins', 'user', 'users', 'benutzer', 'windows', 'hyper')
+    $terms | Where-Object { $_ -and $_ -notin $generic } | Sort-Object -Unique
+}
+$script:forbidden = @(Get-ForbiddenTerms)
+
+function Test-Texts([string]$image, [string[]]$texts) {
+    $bad = @()
+    foreach ($t in $texts) {
+        foreach ($f in $script:forbidden) {
+            # als ganzes Wort (Buchstaben und Ziffern grenzen ab), sonst träfe „GES“ jedes „gespeichert“
+            if ($t -match ('(?i)(?<![\p{L}\p{N}])' + [regex]::Escape($f) + '(?![\p{L}\p{N}])')) { $bad += '"' + $f + '" in "' + $t + '"' }
+        }
+    }
+    if ($bad) {
+        $list = @($bad | Select-Object -Unique)
+        throw "Persönliche Angabe im Bild $image ($($list.Count)×) – " + (($list | Select-Object -First 4) -join '; ')
+    }
+}
+
+# ------------------------------------------------------------------ Hilfen: Aufnahme und Markierung
+
+function Get-Rect([IntPtr]$h) { $r = New-Object HbNative+RECT; [HbNative]::GetWindowRect($h, [ref]$r) | Out-Null; $r }
+
+function Get-FrameRect([IntPtr]$h) {
+    $r = New-Object HbNative+RECT
+    if ([HbNative]::DwmGetWindowAttribute($h, 9, [ref]$r, 16) -ne 0) { $r = Get-Rect $h }
+    $r
+}
+
+function Get-WindowBitmap([IntPtr]$h) {
+    $r = Get-Rect $h
+    $bmp = New-Object System.Drawing.Bitmap ($r.Right - $r.Left), ($r.Bottom - $r.Top)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $hdc = $g.GetHdc(); [HbNative]::PrintWindow($h, $hdc, 2) | Out-Null; $g.ReleaseHdc($hdc); $g.Dispose()
+    # Rechts-nach-links-Fenster (WS_EX_LAYOUTRTL) liefert PrintWindow seitenverkehrt
+    if (([HbNative]::GetWindowLong($h, -20) -band 0x400000) -ne 0) { $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
+    $bmp
+}
+
+<#
+  Nimmt ein Fenster auf (ohne unsichtbaren Rand), setzt offene Menüs des Prozesses dazu, zeichnet Markierungen und
+  prüft die Texte. $Markers: Liste von @{ Rect = [System.Windows.Rect] (Bildschirm); N = Nummer }.
+#>
+function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch]$WithPopups) {
+    $h = [IntPtr]$window.Current.NativeWindowHandle
+    [HbNative]::SetForegroundWindow($h) | Out-Null
+    Start-Sleep -Milliseconds 600
+    $outer = Get-Rect $h; $frame = Get-FrameRect $h
+    $full = Get-WindowBitmap $h
+    $cropRect = New-Object System.Drawing.Rectangle ($frame.Left - $outer.Left), ($frame.Top - $outer.Top), ($frame.Right - $frame.Left), ($frame.Bottom - $frame.Top)
+    $main = $full.Clone($cropRect, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb); $full.Dispose()
+    $texts = @(Get-WindowTexts $window)
+    # Popups (Menüs) einsammeln: Bild und Lage auf dem Bildschirm
+    $pieces = @()
+    if ($WithPopups) {
+        foreach ($p in Get-ProcWindows $procId | Where-Object { $_.Current.ClassName -eq 'Popup' }) {
+            $ph = [IntPtr]$p.Current.NativeWindowHandle
+            $pr = Get-Rect $ph
+            $pb = Get-WindowBitmap $ph
+            # Das Popup-Fenster ist größer als das Menü (Platz für den Schatten); PrintWindow liefert diesen durchsichtigen
+            # Rand schwarz. Deshalb nur den Bereich des Inhalts übernehmen und reines Schwarz (Ecken) durchsichtig machen –
+            # Text der Oberfläche ist nie reines Schwarz.
+            # Inhalt = alle Menüeinträge zusammen, plus Rand für den Rahmen des Menüs
+            $src = New-Object System.Drawing.Rectangle 0, 0, $pb.Width, $pb.Height
+            $items = @($p.FindAll($TS::Children, [System.Windows.Automation.Condition]::TrueCondition) |
+                ForEach-Object { $_.Current.BoundingRectangle } | Where-Object { -not $_.IsEmpty -and $_.Width -gt 0 })
+            if ($items) {
+                $l = ($items | ForEach-Object Left | Measure-Object -Minimum).Minimum - 8
+                $tp = ($items | ForEach-Object Top | Measure-Object -Minimum).Minimum - 8
+                $r = ($items | ForEach-Object Right | Measure-Object -Maximum).Maximum + 8
+                $b = ($items | ForEach-Object Bottom | Measure-Object -Maximum).Maximum + 8
+                $content = New-Object System.Drawing.Rectangle ([int]$l - $pr.Left), ([int]$tp - $pr.Top), ([int]($r - $l)), ([int]($b - $tp))
+                $src = [System.Drawing.Rectangle]::Intersect($src, $content)
+            }
+            $piece = $pb.Clone($src, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb); $pb.Dispose()
+            $piece.MakeTransparent([System.Drawing.Color]::FromArgb(0, 0, 0))
+            $pieces += [pscustomobject]@{ Bitmap = $piece; X = $pr.Left + $src.Left; Y = $pr.Top + $src.Top }
+            $texts += @(Get-WindowTexts $p)
+        }
+    }
+    # Leinwand: Fenster plus herausragende Menüs (z. B. das hohe Sprachmenü über dem Fensterrand), Rest durchsichtig
+    $left = $frame.Left; $top = $frame.Top; $right = $frame.Right; $bottom = $frame.Bottom
+    foreach ($pc in $pieces) {
+        $left = [Math]::Min($left, $pc.X); $top = [Math]::Min($top, $pc.Y)
+        $right = [Math]::Max($right, $pc.X + $pc.Bitmap.Width); $bottom = [Math]::Max($bottom, $pc.Y + $pc.Bitmap.Height)
+    }
+    $bmp = New-Object System.Drawing.Bitmap ([int]($right - $left)), ([int]($bottom - $top)), ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
+    $g = [System.Drawing.Graphics]::FromImage($bmp)
+    $g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'AntiAliasGridFit'
+    $g.DrawImage($main, ($frame.Left - $left), ($frame.Top - $top), $main.Width, $main.Height); $main.Dispose()
+    foreach ($pc in $pieces) { $g.DrawImage($pc.Bitmap, ($pc.X - $left), ($pc.Y - $top), $pc.Bitmap.Width, $pc.Bitmap.Height); $pc.Bitmap.Dispose() }
+    # Markierungen: roter Rahmen, Nummer im roten Kreis links oben
+    $red = [System.Drawing.Color]::FromArgb(220, 38, 38)
+    $pen = New-Object System.Drawing.Pen $red, 3
+    $font = New-Object System.Drawing.Font 'Segoe UI', 11, ([System.Drawing.FontStyle]::Bold), ([System.Drawing.GraphicsUnit]::Pixel)
+    foreach ($m in $markers) {
+        $x = [int]($m.Rect.Left - $left) - 4; $y = [int]($m.Rect.Top - $top) - 4
+        $w = [int]$m.Rect.Width + 8; $hh = [int]$m.Rect.Height + 8
+        $g.DrawRectangle($pen, $x, $y, $w, $hh)
+        $d = 24; $cx = [Math]::Max(0, $x - $d / 2); $cy = [Math]::Max(0, $y - $d / 2)
+        $g.FillEllipse((New-Object System.Drawing.SolidBrush $red), $cx, $cy, $d, $d)
+        $g.DrawEllipse((New-Object System.Drawing.Pen ([System.Drawing.Color]::White), 2), $cx, $cy, $d, $d)
+        $sf = New-Object System.Drawing.StringFormat; $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
+        $g.DrawString([string]$m.N, $font, [System.Drawing.Brushes]::White, (New-Object System.Drawing.RectangleF $cx, ($cy + 0.5), $d, $d), $sf)
+    }
+    $g.Dispose()
+    $file = Join-Path $OutputDirectory "$name.png"
+    $bmp.Save($file, [System.Drawing.Imaging.ImageFormat]::Png); $bmp.Dispose()
+    try { Test-Texts $name $texts }
+    catch {
+        # Verworfene Bilder nur auf Wunsch zum Ansehen aufheben (nie im Ausgabeordner)
+        if ($RejectedDirectory) { New-Item -ItemType Directory -Force $RejectedDirectory | Out-Null; Move-Item $file (Join-Path $RejectedDirectory "$name.png") -Force }
+        throw
+    }
+    Write-Host "  Bild: $name.png"
+}
+
+function Get-ElRect($el) { $el.Current.BoundingRectangle }
+function Join-Rect($a, $b) {
+    $l = [Math]::Min($a.Left, $b.Left); $t = [Math]::Min($a.Top, $b.Top)
+    New-Object System.Windows.Rect $l, $t, ([Math]::Max($a.Right, $b.Right) - $l), ([Math]::Max($a.Bottom, $b.Bottom) - $t)
+}
+function Marker($rect, [int]$n) { @{ Rect = $rect; N = $n } }
+
+# Ein Bild; Fehler werden gesammelt, die übrigen Bilder entstehen trotzdem
+function Step([string]$name, [scriptblock]$body) {
+    try { & $body }
+    catch {
+        $script:problems.Add("$name – $($_.Exception.Message)")
+        Write-Warning "$name – $($_.Exception.Message)"
+        $f = Join-Path $OutputDirectory "$name.png"
+        if (Test-Path $f) { Remove-Item $f }
+    }
+}
+
+# ------------------------------------------------------------------ App starten
+
+function Start-App([string]$culture = 'de', [string]$pickFile = '', [string]$pickFolder = '') {
+    $env:ISOLARIUM_THEME = 'Light'
+    $env:ISOLARIUM_UI_CULTURE = $culture
+    $env:ISOLARIUM_TEST_PICK_FILE = $pickFile
+    $env:ISOLARIUM_TEST_PICK_FOLDER = $pickFolder
+    $oldTemp = $env:TEMP; $oldTmp = $env:TMP
+    $env:TEMP = $tempLong; $env:TMP = $tempLong
+    try { $p = Start-Process $appExe -ArgumentList '--screenshot' -PassThru }
+    finally {
+        $env:TEMP = $oldTemp; $env:TMP = $oldTmp
+        Remove-Item Env:ISOLARIUM_THEME, Env:ISOLARIUM_UI_CULTURE, Env:ISOLARIUM_TEST_PICK_FILE, Env:ISOLARIUM_TEST_PICK_FOLDER -ErrorAction SilentlyContinue
+    }
+    $script:started.Add($p.Id)
+    $deadline = (Get-Date).AddSeconds(60)
+    do {
+        Start-Sleep -Milliseconds 500
+        $w = Get-ProcWindows $p.Id | Where-Object { $_.Current.ClassName -ne 'Popup' } | Select-Object -First 1
+    } while (-not $w -and (Get-Date) -lt $deadline)
+    if (-not $w) { throw 'Hauptfenster der App erscheint nicht.' }
+    if ($w.Current.Name -ne 'Isolarium') { throw ("Statt der Übersicht erscheint '{0}' (fehlen Hyper-V-Rechte?)." -f $w.Current.Name) }
+    $h = [IntPtr]$w.Current.NativeWindowHandle
+    # Einheitliche Größe (wie die Bilder der README): 1600 × 1000 Pixel einschließlich unsichtbarem Rand
+    [HbNative]::SetWindowPos($h, [IntPtr]::Zero, 40, 40, 1600, 1000, 0x14) | Out-Null
+    Find-Element $p.Id -name $vmName -type $CT::Text -timeout 60 | Out-Null   # Übersicht geladen
+    Start-Sleep -Seconds 2
+    @{ Process = $p; Window = $w; Handle = $h }
+}
+
+function Stop-App($app) {
+    if ($app -and -not $app.Process.HasExited) { Stop-Process -Id $app.Process.Id -Force; Start-Sleep -Seconds 2 }
+}
+
+# ------------------------------------------------------------------ Testeinträge
+
+function New-TestData {
+    if (Get-VM -Name $vmName -ErrorAction SilentlyContinue) { throw "Es gibt schon eine VM '$vmName' – bitte erst prüfen und von Hand entfernen." }
+    if (Test-Path $work) { Remove-Item $work -Recurse -Force }
+    New-Item -ItemType Directory -Force $work, "$work\Freigaben\TEST-Projekte", "$work\Freigaben\TEST-Ablage", "$work\Abbilder", "$work\Export", "$work\Uebernahme\TEST-Linux" | Out-Null
+
+    if (Test-Path $dataDir) {
+        if (Test-Path $dataBackup) { throw "Sicherung $dataBackup gibt es schon – bitte erst prüfen." }
+        Rename-Item $dataDir $dataBackup
+        Write-Host "Vorhandene Daten beiseitegelegt: $dataBackup"
+    }
+    New-Item -ItemType Directory -Force "$dataDir\Sandbox\Profile" | Out-Null
+
+    Write-Host 'Testeinträge anlegen …'
+    New-VM -Name $vmName -Generation 2 -MemoryStartupBytes 4GB -NoVHD | Out-Null
+    Set-VMProcessor -VMName $vmName -Count 2
+    Checkpoint-VM -Name $vmName -SnapshotName 'TEST-Vor dem Update'
+    Export-VM -Name $vmName -Path "$work\Export"
+    New-VHD -Path "$work\Abbilder\TEST-Systemabbild-PC01.vhdx" -SizeBytes 1GB -Dynamic | Out-Null
+    $images = @(@{ Path = "$work\Abbilder\TEST-Systemabbild-PC01.vhdx"; AddedAt = (Get-Date).ToString('o') })
+    [IO.File]::WriteAllText("$dataDir\systemabbilder.json", (ConvertTo-Json @($images)))
+
+    $wsb = @"
+<Configuration>
+  <Networking>Enable</Networking>
+  <MemoryInMB>4096</MemoryInMB>
+  <MappedFolders>
+    <MappedFolder><HostFolder>$work\Freigaben\TEST-Projekte</HostFolder><ReadOnly>true</ReadOnly></MappedFolder>
+    <MappedFolder><HostFolder>$work\Freigaben\TEST-Ablage</HostFolder><ReadOnly>false</ReadOnly></MappedFolder>
+  </MappedFolders>
+</Configuration>
+"@
+    [IO.File]::WriteAllText("$dataDir\Sandbox\Profile\TEST-Browser.wsb", $wsb)
+    [IO.File]::WriteAllText("$work\TEST-Office.wsb", "<Configuration>`r`n  <Networking>Disable</Networking>`r`n  <ClipboardRedirection>Disable</ClipboardRedirection>`r`n</Configuration>")
+
+    $qemu = @((Get-Command qemu-img -ErrorAction SilentlyContinue).Source, "$env:ProgramFiles\qemu\qemu-img.exe") | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+    if ($qemu) {
+        & $qemu create -q -f vmdk "$work\Uebernahme\TEST-Linux\TEST-Linux.vmdk" 64M
+        [IO.File]::WriteAllText("$work\Uebernahme\TEST-Linux\TEST-Linux.vmx", @"
+.encoding = "UTF-8"
+config.version = "8"
+virtualHW.version = "19"
+displayName = "TEST-Linux"
+guestOS = "ubuntu-64"
+firmware = "efi"
+memsize = "2048"
+numvcpus = "2"
+scsi0.present = "TRUE"
+scsi0.virtualDev = "lsisas1068"
+scsi0:0.present = "TRUE"
+scsi0:0.fileName = "TEST-Linux.vmdk"
+ethernet0.present = "TRUE"
+"@)
+    } else { $script:problems.Add('qemu-img nicht gefunden – Bild der Übernahme fehlt.') }
+}
+
+function Remove-TestData {
+    Write-Host 'Testeinträge entfernen …'
+    foreach ($procId in $script:started) { Stop-Process -Id $procId -Force -ErrorAction SilentlyContinue }
+    Start-Sleep -Seconds 2
+    if (Get-VM -Name $vmName -ErrorAction SilentlyContinue) {
+        Stop-VM -Name $vmName -TurnOff -Force -ErrorAction SilentlyContinue
+        Remove-VM -Name $vmName -Force
+    }
+    if (Test-Path $work) { Remove-Item $work -Recurse -Force }
+    if (Test-Path $dataDir) { Remove-Item $dataDir -Recurse -Force }
+    if (Test-Path $dataBackup) { Rename-Item $dataBackup $dataDir; Write-Host 'Vorhandene Daten zurückgelegt.' }
+}
+
+# ------------------------------------------------------------------ Bilder der App
+
+function New-AppImages {
+    $pickVmx = "$work\Uebernahme\TEST-Linux\TEST-Linux.vmx"
+    $pickExport = Join-Path "$work\Export" $vmName
+    $app = Start-App 'de' $pickVmx $pickExport
+    $procId = $app.Process.Id
+    try {
+        Step '01-uebersicht' {
+            Select-Row $procId $vmName
+            $grid = Find-Element $procId -id 'EntryGrid'
+            $checkpointHeading = Find-Element $procId -name 'Checkpoints' -type $CT::Text
+            $gr = Get-ElRect $grid; $cr = Get-ElRect $checkpointHeading; $fr = Get-FrameRect $app.Handle
+            $details = New-Object System.Windows.Rect ($gr.Right + 18), $gr.Top, ($fr.Right - 26 - $gr.Right - 18), ($cr.Top - 22 - $gr.Top)
+            $checkpoints = New-Object System.Windows.Rect ($gr.Right + 18), ($cr.Top - 12), ($fr.Right - 26 - $gr.Right - 18), ($gr.Bottom - $cr.Top + 12)
+            $actions = Join-Rect (Get-ElRect (Find-Element $procId -name 'Starten' -type $CT::Button)) (Get-ElRect (Find-Element $procId -name 'Aktualisieren' -type $CT::Button))
+            $filter = Join-Rect (Get-ElRect (Find-Element $procId -name 'Anzeigen:' -type $CT::Text)) (Get-ElRect (Find-Element $procId -name 'Abbilder' -type $CT::RadioButton))
+            Save-Shot '01-uebersicht' $app.Window $procId @(
+                (Marker (Get-ElRect (Find-Element $procId -id 'NewButton')) 1),
+                (Marker (Get-ElRect (Find-Element $procId -id 'HelpButton')) 2),
+                (Marker $actions 3), (Marker $filter 4), (Marker $gr 5), (Marker $details 6), (Marker $checkpoints 7),
+                (Marker (Get-ElRect (Find-Element $procId -id 'LanguageButton')) 8))
+        }
+        Step '02-menue-neu' {
+            Invoke-Element (Find-Element $procId -id 'NewButton')
+            Invoke-Element (Find-Element $procId -name 'Virtuelle Maschine' -type $CT::MenuItem)
+            Save-Shot '02-menue-neu' $app.Window $procId -WithPopups
+            Close-Popups $app.Handle
+        }
+        Step '03-menue-hilfe' {
+            Invoke-Element (Find-Element $procId -id 'HelpButton')
+            Save-Shot '03-menue-hilfe' $app.Window $procId -WithPopups
+            Close-Popups $app.Handle
+        }
+        Step '04-neue-vm' {
+            Invoke-Element (Find-Element $procId -id 'NewButton')
+            Invoke-Element (Find-Element $procId -name 'Virtuelle Maschine' -type $CT::MenuItem)
+            Invoke-Element (Find-Element $procId -name 'Neue VM erstellen' -type $CT::MenuItem)
+            $dlg = Wait-Window $procId 'Neue virtuelle Maschine'
+            $preset = Find-Element $procId -name 'Vorgaben für Windows 11' -type $CT::Button
+            Invoke-Element $preset
+            $nameBox = $dlg.FindFirst($TS::Descendants, (New-Cond $AE::ControlTypeProperty $CT::Edit))
+            $nameBox.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).SetValue('TEST-Windows11-Neu')
+            Start-Sleep -Seconds 1
+            Save-Shot '04-neue-vm' $dlg $procId @(
+                (Marker (Get-ElRect $nameBox) 1), (Marker (Get-ElRect $preset) 2),
+                (Marker (Get-ElRect (Find-Element $procId -name 'VM erstellen' -type $CT::Button)) 3))
+            Invoke-Element (Find-Element $procId -name 'Abbrechen' -type $CT::Button)
+            Close-Window $dlg
+        }
+        Step '05-vm-loeschen' {
+            Select-Row $procId $vmName
+            $delete = Find-Element $procId -name 'Löschen' -type $CT::Button
+            if ((Get-ElRect $delete).Top -gt (Get-FrameRect $app.Handle).Top + 200) { throw 'Knopf „Löschen“ der Aktionsleiste nicht eindeutig.' }
+            Invoke-Element $delete
+            $dlg = Wait-Window $procId 'VM löschen'
+            Save-Shot '05-vm-loeschen' $dlg $procId
+            Close-Window $dlg   # nie „Löschen“ im Dialog
+        }
+        Step '06-sandbox-details' {
+            Select-Row $procId 'TEST-Browser'
+            Save-Shot '06-sandbox-details' $app.Window $procId @(
+                (Marker (Get-ElRect (Find-Element $procId -name 'Starten' -type $CT::Button)) 1),
+                (Marker (Get-ElRect (Find-Element $procId -name 'Bearbeiten' -type $CT::Button)) 2))
+        }
+        Step '07-sandbox-profil' {
+            Select-Row $procId 'TEST-Browser'
+            Invoke-Element (Find-Element $procId -name 'Bearbeiten' -type $CT::Button)
+            $dlg = Wait-Window $procId 'Sandbox-Profil „TEST-Browser“ bearbeiten'
+            Start-Sleep -Seconds 3   # Prüfungen laufen
+            $write = $dlg.FindAll($TS::Descendants, (New-Cond $AE::ControlTypeProperty $CT::CheckBox)) | Select-Object -First 2
+            $markers = @((Marker (Get-ElRect (Find-Element $procId -name 'Ordner hinzufügen …' -type $CT::Button)) 1),
+                         (Marker (Get-ElRect (Find-Element $procId -name 'Laufwerk hinzufügen …' -type $CT::Button)) 2))
+            if ($write) { $markers += Marker (Join-Rect (Get-ElRect $write[0]) (Get-ElRect $write[-1])) 3 }
+            Save-Shot '07-sandbox-profil' $dlg $procId $markers
+            $adv = Find-Element $procId -name 'Erweitert'
+            if ($adv.GetSupportedPatterns() -contains [System.Windows.Automation.ExpandCollapsePattern]::Pattern) {
+                $adv.GetCurrentPattern([System.Windows.Automation.ExpandCollapsePattern]::Pattern).Expand()
+            }
+            $sv = $dlg.FindAll($TS::Descendants, (New-Cond $AE::IsScrollPatternAvailableProperty $true)) | Select-Object -First 1
+            if ($sv) { $sv.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern).SetScrollPercent(-1, 100) }
+            Start-Sleep -Seconds 1
+            $adv = Find-Element $procId -name 'Erweitert'
+            Save-Shot '08-sandbox-erweitert' $dlg $procId @(
+                (Marker (Get-ElRect $adv) 1),
+                (Marker (Get-ElRect (Find-Element $procId -name 'Erneut prüfen' -type $CT::Button)) 2))
+            Invoke-Element (Find-Element $procId -name 'Abbrechen' -type $CT::Button)
+            Close-Window $dlg
+        }
+        Step '10-systemabbild' {
+            Invoke-Element (Find-Element $procId -id 'NewButton')
+            Invoke-Element (Find-Element $procId -name 'Systemabbild' -type $CT::MenuItem)
+            Invoke-Element (Find-Element $procId -name 'Neues Systemabbild erstellen' -type $CT::MenuItem)
+            $dlg = Wait-Window $procId 'Systemabbild erstellen'
+            # Zielordner bewusst leer: Mit Ziel zeigten die Prüfungen freien und belegten Platz dieses Rechners.
+            $browse = Find-Element $procId -name 'Durchsuchen …' -type $CT::Button
+            Start-Sleep -Seconds 4   # Prüfungen und Laufwerke
+            Save-Shot '10-systemabbild' $dlg $procId @(
+                (Marker (Get-ElRect $browse) 1),
+                (Marker (Get-ElRect (Find-Element $procId -name 'Erneut prüfen' -type $CT::Button)) 2))
+            Close-Window $dlg
+        }
+        Step '11-hyperv-import' {
+            Invoke-Element (Find-Element $procId -id 'NewButton')
+            Invoke-Element (Find-Element $procId -name 'Virtuelle Maschine' -type $CT::MenuItem)
+            Invoke-Element (Find-Element $procId -name 'Hyper-V-Export importieren' -type $CT::MenuItem)
+            $dlg = Wait-Window $procId 'Hyper-V-Export importieren'
+            Start-Sleep -Seconds 4
+            Save-Shot '11-hyperv-import' $dlg $procId
+            Close-Window $dlg
+        }
+        if (Test-Path $pickVmx) {
+            Step '12-uebernahme' {
+                Invoke-Element (Find-Element $procId -id 'NewButton')
+                Invoke-Element (Find-Element $procId -name 'Virtuelle Maschine' -type $CT::MenuItem)
+                Invoke-Element (Find-Element $procId -name 'VM von VirtualBox oder VMware übernehmen' -type $CT::MenuItem)
+                $dlg = Wait-Window $procId 'VM von VirtualBox oder VMware übernehmen'
+                Start-Sleep -Seconds 4
+                Save-Shot '12-uebernahme' $dlg $procId
+                Close-Window $dlg
+            }
+        }
+        Step '13-sprachmenue' {
+            $button = Find-Element $procId -id 'LanguageButton'
+            Invoke-Element $button
+            Start-Sleep -Seconds 1
+            # Ist der Bildschirm niedriger als das Menü, rollt WPF es – an den Anfang („Wie System“) rollen
+            foreach ($p in Get-ProcWindows $procId | Where-Object { $_.Current.ClassName -eq 'Popup' }) {
+                foreach ($s in $p.FindAll($TS::Subtree, [System.Windows.Automation.Condition]::TrueCondition)) {
+                    if ($s.GetSupportedPatterns() -contains [System.Windows.Automation.ScrollPattern]::Pattern) {
+                        $sp = $s.GetCurrentPattern([System.Windows.Automation.ScrollPattern]::Pattern)
+                        if ($sp.Current.VerticallyScrollable) { $sp.SetScrollPercent(-1, 0) }
+                    }
+                }
+            }
+            Start-Sleep -Milliseconds 500
+            Find-Element $procId -name 'Wie System (Deutsch)' -type $CT::MenuItem -timeout 3 | Out-Null
+            Save-Shot '13-sprachmenue' $app.Window $procId @((Marker (Get-ElRect $button) 1)) -WithPopups
+            Close-Popups $app.Handle
+        }
+    } finally { Stop-App $app }
+
+    # Eigener Start: Die Dateiauswahl ist für einen Lauf fest (vorhandenes .wsb-Profil)
+    $app = Start-App 'de' "$work\TEST-Office.wsb"
+    $procId = $app.Process.Id
+    try {
+        Step '09-sandbox-hinzufuegen' {
+            Invoke-Element (Find-Element $procId -id 'NewButton')
+            Invoke-Element (Find-Element $procId -name 'Sandbox' -type $CT::MenuItem)
+            Invoke-Element (Find-Element $procId -name 'Vorhandenes Sandbox-Profil hinzufügen' -type $CT::MenuItem)
+            $dlg = Wait-Window $procId 'Vorhandenes Sandbox-Profil hinzufügen'
+            Save-Shot '09-sandbox-hinzufuegen' $dlg $procId
+            Close-Window $dlg
+        }
+    } finally { Stop-App $app }
+
+    # Arabisch (rechts nach links)
+    $app = Start-App 'ar'
+    $procId = $app.Process.Id
+    try {
+        Step '19-uebersicht-arabisch' {
+            Select-Row $procId $vmName
+            Save-Shot '19-uebersicht-arabisch' $app.Window $procId
+        }
+    } finally { Stop-App $app }
+}
+
+# ------------------------------------------------------------------ Bilder aus der Windows Sandbox
+
+function New-SandboxImages {
+    if (-not (Get-Command wsb -ErrorAction SilentlyContinue)) { $script:problems.Add('Windows Sandbox (wsb.exe) fehlt – Setup-Bilder fehlen.'); return }
+    if (-not $SetupExe) {
+        Write-Host 'Setup bauen (scripts\Publish-Release.ps1) …'
+        & (Join-Path $PSScriptRoot 'Publish-Release.ps1') -OutputDirectory "$work\Paket" | Out-Host
+        $SetupExe = Get-ChildItem "$work\Paket" -Filter 'Isolarium-*-Setup.exe' | Select-Object -First 1 -ExpandProperty FullName
+    }
+    $in = Join-Path $work 'Sandbox\in'; $out = Join-Path $work 'Sandbox\out'
+    New-Item -ItemType Directory -Force $in, $out | Out-Null
+    Copy-Item $SetupExe (Join-Path $in 'Isolarium-Setup.exe')
+    Copy-Item (Join-Path $PSScriptRoot 'HandbuchBilder-Sandbox.ps1') $in
+    $wsbFile = Join-Path $work 'Sandbox\Handbuch.wsb'
+    [IO.File]::WriteAllText($wsbFile, @"
+<Configuration>
+  <Networking>Disable</Networking>
+  <ClipboardRedirection>Disable</ClipboardRedirection>
+  <MappedFolders>
+    <MappedFolder><HostFolder>$in</HostFolder><SandboxFolder>C:\Handbuch\in</SandboxFolder><ReadOnly>true</ReadOnly></MappedFolder>
+    <MappedFolder><HostFolder>$out</HostFolder><SandboxFolder>C:\Handbuch\out</SandboxFolder><ReadOnly>false</ReadOnly></MappedFolder>
+  </MappedFolders>
+  <LogonCommand><Command>powershell.exe -NoProfile -ExecutionPolicy Bypass -WindowStyle Minimized -File C:\Handbuch\in\HandbuchBilder-Sandbox.ps1</Command></LogonCommand>
+</Configuration>
+"@)
+    $before = @(wsb list 2>$null)
+    Write-Host 'Windows Sandbox starten (bis zu 10 Minuten) …'
+    Start-Process $wsbFile
+    $deadline = (Get-Date).AddMinutes(10)
+    while (-not (Test-Path "$out\fertig.txt") -and (Get-Date) -lt $deadline) { Start-Sleep -Seconds 5 }
+    foreach ($id in @(wsb list 2>$null) | Where-Object { $_ -match '^[0-9a-f-]{36}$' -and $_ -notin $before }) { wsb stop --id $id | Out-Null }
+    if (-not (Test-Path "$out\fertig.txt")) { $script:problems.Add('Sandbox-Teil ist nicht fertig geworden.') }
+    if (Test-Path "$out\protokoll.txt") { Get-Content "$out\protokoll.txt" | Select-String 'FEHL|Bild:' | ForEach-Object { Write-Host "  Sandbox: $_" } }
+    foreach ($f in Get-ChildItem $out -Filter '*.png') {
+        $texts = if (Test-Path "$out\$($f.BaseName).txt") { Get-Content "$out\$($f.BaseName).txt" -Encoding UTF8 } else { @() }
+        try { Test-Texts $f.Name $texts; Copy-Item $f.FullName $OutputDirectory -Force; Write-Host "  Bild: $($f.Name)" }
+        catch { $script:problems.Add($_.Exception.Message) }
+    }
+}
+
+# ------------------------------------------------------------------ Ablauf
+
+New-Item -ItemType Directory -Force $OutputDirectory | Out-Null
+Write-Host 'App und Werkzeug bauen …'
+dotnet build (Join-Path $repo 'src\Isolarium.App') -c Debug -nologo -v q | Out-Host
+dotnet build (Join-Path $repo 'scripts\PngTool') -nologo -v q -o (Join-Path $env:TEMP 'Isolarium-PngTool') | Out-Host
+try {
+    New-TestData
+    if (-not $SkipApp) { New-AppImages }
+    if (-not $SkipSandbox) { New-SandboxImages }
+} finally {
+    Remove-TestData
+}
+& (Join-Path $env:TEMP 'Isolarium-PngTool\PngTool.exe') shrink $OutputDirectory
+Remove-Item (Join-Path $env:TEMP 'Isolarium-PngTool') -Recurse -Force -ErrorAction SilentlyContinue
+
+if ($script:problems.Count) {
+    Write-Warning "Nicht alles hat geklappt:`n - $($script:problems -join "`n - ")"
+    exit 1
+}
+Write-Host "Fertig: $OutputDirectory – Bilder bitte noch ansehen (Namen, Pfade)."

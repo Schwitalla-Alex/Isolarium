@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Verkleinert PNG-Dateien verlustfrei (Bilder des Handbuchs, nicht Teil der Solution, nicht im Release):
+    Palette bei höchstens 256 Farben, ohne Alphakanal bei deckenden Bildern, Zeilenfilter je Zeile, stärkste
+    zlib-Kompression. Jede neue Datei wird wieder eingelesen und Pixel für Pixel mit dem Original verglichen; sie
+    ersetzt das Original nur, wenn sie gleich und kleiner ist. Aufruf über scripts\New-HandbuchBilder.ps1.
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+</Project>

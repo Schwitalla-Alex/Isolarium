@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<!-- Fußzeile aller Seiten außer dem Titelblatt: Titel links, Seitenzahl rechts. {{TITEL}} setzt das Skript ein. -->
+<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
+  <w:p>
+    <w:pPr>
+      <w:pStyle w:val="Footer" />
+      <w:pBdr>
+        <w:top w:val="single" w:sz="4" w:space="4" w:color="BFBFBF" />
+      </w:pBdr>
+    </w:pPr>
+    <w:r>
+      <w:t xml:space="preserve">{{TITEL}}</w:t>
+    </w:r>
+    <w:r>
+      <w:tab />
+    </w:r>
+    <w:r>
+      <w:t xml:space="preserve">Seite </w:t>
+    </w:r>
+    <w:r>
+      <w:fldChar w:fldCharType="begin" />
+    </w:r>
+    <w:r>
+      <w:instrText xml:space="preserve"> PAGE </w:instrText>
+    </w:r>
+    <w:r>
+      <w:fldChar w:fldCharType="separate" />
+    </w:r>
+    <w:r>
+      <w:t>1</w:t>
+    </w:r>
+    <w:r>
+      <w:fldChar w:fldCharType="end" />
+    </w:r>
+  </w:p>
+</w:ftr>
