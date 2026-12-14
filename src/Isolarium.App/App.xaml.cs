@@ -27,6 +27,10 @@ public partial class App : Application
         TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
         _errorLog.DeleteOld();
 
+        // Entwickler-Schalter ISOLARIUM_THEME (Light/Dark) für einheitliche Bildschirmfotos; sonst wie Windows
+        if (ThemeFor(UiTheme.FromEnvironment()) is { } theme)
+            ThemeMode = theme;
+
         // Sprache vor allen Texten festlegen; jedes Fenster bekommt Schreibrichtung und Sprache der Oberfläche.
         var language = UiLanguageService.CreateForApp();
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
@@ -59,6 +63,14 @@ public partial class App : Application
 
         language.LanguageChanged += (_, _) => Dispatcher.BeginInvoke(RebuildMainWindow);
     }
+
+    /// <summary>WPF-Design zum Schalter ISOLARIUM_THEME; <c>null</c> = wie in App.xaml (ThemeMode="System").</summary>
+    internal static ThemeMode? ThemeFor(UiThemeChoice choice) => choice switch
+    {
+        UiThemeChoice.Light => ThemeMode.Light,
+        UiThemeChoice.Dark => ThemeMode.Dark,
+        _ => null,
+    };
 
     /// <summary>Jedes Fenster: Schreibrichtung (Arabisch rechts nach links) und Sprache der aktuellen Oberfläche.</summary>
     private static void OnWindowLoaded(object sender, RoutedEventArgs e)

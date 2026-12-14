@@ -50,7 +50,8 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
   Löschen von Branches.
 - Keine Pull Requests, Releases, Issues oder Kommentare auf GitHub ohne Freigabe.
 - Nichts committen, was persönliche Daten enthält (Rechner-, Benutzer-, Server- oder
-  Firmennamen, private Pfade, E-Mail-Adressen). Screenshots mit `--screenshot` aufnehmen.
+  Firmennamen, private Pfade, E-Mail-Adressen). Screenshots mit `--screenshot` aufnehmen; Design
+  erzwingt die Umgebungsvariable `ISOLARIUM_THEME=Light` bzw. `Dark` (App und Setup, ohne Eintrag in der Oberfläche).
 - **Einzige Ausnahme:** Name, IBAN, Verwendungszweck, Ko-fi-Name, Ort und Kontakt-E-Mail des
   Entwicklers (wie in StudyScope) nur in `src\Isolarium.Core\Support\donation.json`,
   `.github\FUNDING.yml`, dem Abschnitt „Support Isolarium“ der README und

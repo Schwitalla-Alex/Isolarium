@@ -2,6 +2,7 @@ using System.Globalization;
 using System.IO;
 using System.Reflection;
 using System.Windows;
+using Isolarium.Core;
 using Isolarium.Core.Localization;
 using Isolarium.Core.Settings;
 using Isolarium.Setup.Core;
@@ -45,6 +46,13 @@ public partial class App : Application
         // Ausdrücklich setzen: Unter WPF trägt der Ausführungskontext schon vor OnStartup eine feste Kultur, eine bloße
         // Vorgabe (ApplyDefaults) wirkte nie (wie in der App, siehe UiLanguageService.CreateForApp).
         UiLanguage.Apply(culture);
+
+        // Entwickler-Schalter ISOLARIUM_THEME (Light/Dark) wie in der App; sonst wie Windows
+        switch (UiTheme.FromEnvironment())
+        {
+            case UiThemeChoice.Light: ThemeMode = ThemeMode.Light; break;
+            case UiThemeChoice.Dark: ThemeMode = ThemeMode.Dark; break;
+        }
 
         if (uninstall)
         {
