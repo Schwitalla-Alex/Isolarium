@@ -1947,4 +1947,7 @@ To se ne može poništiti.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Ove odredišne datoteke nije bilo moguće izbrisati i treba ih ručno ukloniti: {files}. Izvor je nepromijenjen.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Preporuka: grupa umjesto administratorskih prava.&lt;/b&gt; Isolarium se nalazi u mapi koju programi bez administratorskih prava mogu mijenjati. Pokrenuta kao administrator, datoteka promijenjena ondje izvodila bi se s punim pravima. Sigurnija je grupa „Hyper-V administratori“: ponovno pokrenite instalacijski program za Isolarium i ondje odaberite pridruživanje grupi; zatim se jednom odjavite iz sustava Windows i ponovno prijavite.</value>
+  </data>
 </root>

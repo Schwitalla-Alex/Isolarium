@@ -15,10 +15,20 @@ public partial class PrivilegeWindow : Window
 
     private Choice _choice = Choice.Exit;
 
-    private PrivilegeWindow()
+    private PrivilegeWindow(bool programFolderWritable)
     {
         InitializeComponent();
         SetBoldMarkup(ExplanationText, AppStrings.Privilege_Text);
+
+        // Ist der Programmordner für normale Benutzer beschreibbar, liefe beim Neustart als Administrator jede dort
+        // veränderte Datei mit vollen Rechten: zuerst die Gruppe empfehlen, den Neustart nicht als Standard anbieten.
+        if (programFolderWritable)
+        {
+            SetBoldMarkup(FolderWarningText, AppStrings.Privilege_FolderWritable);
+            FolderWarning.Visibility = Visibility.Visible;
+            RestartButton.ClearValue(StyleProperty);
+            RestartButton.IsDefault = false;
+        }
     }
 
     /// <summary>Setzt einen Text, in dem <c>&lt;b&gt;…&lt;/b&gt;</c> fett erscheint (Übersetzungen behalten so die Hervorhebung).</summary>
@@ -46,9 +56,10 @@ public partial class PrivilegeWindow : Window
         if (privileges.GetStatus().CanManageHyperV)
             return true;
 
+        var programFolderWritable = privileges.IsProgramFolderWritableByUser();
         while (true)
         {
-            var window = new PrivilegeWindow();
+            var window = new PrivilegeWindow(programFolderWritable);
             window.ShowDialog();
 
             switch (window._choice)

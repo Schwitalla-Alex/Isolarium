@@ -1947,4 +1947,7 @@
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} 次の変換先ファイルを削除できなかったため、手動で削除してください: {files}。変換元は変更されていません。</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;推奨: 管理者権限ではなくグループを使用してください。&lt;/b&gt; Isolarium は、管理者権限のないプログラムでも変更できるフォルダーにあります。管理者として起動すると、そこで変更されたファイルが完全な権限で実行されます。「Hyper-V Administrators」 グループのほうが安全です。Isolarium のセットアップをもう一度実行してグループへの追加を選択し、その後 Windows から一度サインアウトして再度サインインしてください。</value>
+  </data>
 </root>

@@ -1947,4 +1947,7 @@
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} 无法删除以下目标文件，请手动删除：{files}。源未更改。</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;建议：使用组而不是管理员权限。&lt;/b&gt;Isolarium 位于无需管理员权限的程序也能更改的文件夹中。以管理员身份启动时，在那里被更改的文件将以完全权限运行。“Hyper-V Administrators” 组更安全：请再次运行 Isolarium 安装程序并在其中选择加入该组；然后注销 Windows 一次并重新登录。</value>
+  </data>
 </root>

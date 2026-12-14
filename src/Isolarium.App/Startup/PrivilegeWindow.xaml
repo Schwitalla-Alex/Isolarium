@@ -16,11 +16,16 @@
 
         <!-- Text mit Fettschrift (<b>…</b>), wird im Code-Behind aufgebaut -->
         <TextBlock x:Name="ExplanationText" TextWrapping="Wrap" Margin="0,0,0,12" />
+        <!-- Nur, wenn der Programmordner für normale Benutzer beschreibbar ist: zuerst die Gruppe empfehlen -->
+        <Border x:Name="FolderWarning" Visibility="Collapsed" Margin="0,0,0,12" Padding="12" CornerRadius="6"
+                Background="{DynamicResource SystemFillColorCautionBackgroundBrush}">
+            <TextBlock x:Name="FolderWarningText" TextWrapping="Wrap" />
+        </Border>
         <TextBlock Text="{x:Static res:AppStrings.Privilege_RestartHint}" TextWrapping="Wrap" Margin="0,0,0,12" />
         <TextBlock Text="{x:Static res:AppStrings.Privilege_Tip}" TextWrapping="Wrap" Style="{StaticResource SecondaryText}" Margin="0,0,0,20" />
 
         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-            <Button Content="{x:Static res:AppStrings.Privilege_Restart}" Style="{StaticResource AccentButton}"
+            <Button x:Name="RestartButton" Content="{x:Static res:AppStrings.Privilege_Restart}" Style="{StaticResource AccentButton}"
                     Click="OnRestartClick" IsDefault="True" Margin="0,0,8,0" />
             <Button Content="{x:Static res:AppStrings.Privilege_Continue}" Click="OnContinueClick" Margin="0,0,8,0" />
             <Button Content="{x:Static res:AppStrings.Privilege_Exit}" Click="OnExitClick" IsCancel="True" />

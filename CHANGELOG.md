@@ -18,6 +18,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 ### Geändert
 - ZIP und Setup enthalten jetzt LICENSE, NOTICE und THIRD-PARTY-NOTICES.md.
 - **Systemabbild sicherer:** Mit Administratorrechten läuft nur noch die Windows PowerShell aus System32 mit einem festen Skript (Signaturprüfung, Start und Abbruch von Disk2vhd) – nicht mehr `Isolarium.exe` und keine Datei aus dem Programmordner. Kann der Hilfsprozess seinen Zustand nicht melden, zeigt die App das an und nennt das Protokoll.
+- **Fehlende Hyper-V-Rechte beim Start:** Liegt Isolarium in einem Ordner, den Programme ohne Administratorrechte ändern können (z. B. Installation für das eigene Konto), empfiehlt der Hinweis zuerst die Gruppe „Hyper-V-Administratoren“ und bietet „Als Administrator neu starten“ nicht mehr als Standard an.
 
 ### Behoben
 - Übernahme aus VirtualBox/VMware: Ließen sich unvollständige Zieldateien nach Abbruch oder Fehler nicht löschen, meldete die App sie trotzdem als gelöscht. Jetzt nennt sie die Dateien, die von Hand entfernt werden müssen.

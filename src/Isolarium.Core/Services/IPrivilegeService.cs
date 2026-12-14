@@ -12,4 +12,11 @@ public interface IPrivilegeService
     /// Gibt false zurück, wenn der Benutzer die Abfrage abbricht.
     /// </summary>
     bool TryRestartElevated();
+
+    /// <summary>
+    /// True, wenn Programme ohne Administratorrechte den Programmordner von Isolarium ändern können (z. B. bei der
+    /// Installation für das eigene Benutzerkonto). Ein Neustart als Administrator führte dann Dateien aus diesem Ordner
+    /// mit vollen Rechten aus – die Gruppe „Hyper-V-Administratoren“ ist dann die bessere Wahl.
+    /// </summary>
+    bool IsProgramFolderWritableByUser();
 }

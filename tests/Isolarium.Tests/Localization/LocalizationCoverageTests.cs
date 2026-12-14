@@ -249,6 +249,7 @@ public class LocalizationCoverageTests
     {
         public PrivilegeStatus GetStatus() => new(false, true);
         public bool TryRestartElevated() => false;
+        public bool IsProgramFolderWritableByUser() => false;
     }
 
     [Fact]

@@ -1947,4 +1947,7 @@
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} تعذّر حذف ملفات الوجهة التالية ويجب إزالتها يدويًا: «{files}». المصدر لم يتغير.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;يُنصح بالمجموعة بدلًا من حقوق المسؤول.&lt;/b&gt; يوجد Isolarium في مجلد يمكن للبرامج تغييره دون حقوق المسؤول. عند التشغيل كمسؤول، سيعمل أي ملف تم تغييره هناك بحقوق كاملة. المجموعة «Hyper‑V Administrators» أكثر أمانًا: شغّل برنامج إعداد Isolarium مرة أخرى واختر الانضمام إلى المجموعة، ثم سجّل الخروج من Windows مرة واحدة وسجّل الدخول مجددًا.</value>
+  </data>
 </root>

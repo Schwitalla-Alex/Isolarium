@@ -1947,4 +1947,7 @@ Túto akciu nemožno vrátiť späť.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Tieto cieľové súbory sa nepodarilo odstrániť a treba ich odstrániť ručne: {files}. Zdroj zostal nezmenený.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Odporúčanie: skupina namiesto práv správcu.&lt;/b&gt; Isolarium je v priečinku, ktorý môžu meniť programy bez práv správcu. Pri spustení ako správca by sa súbor zmenený v tomto priečinku spustil s plnými právami. Bezpečnejšia je skupina „Správcovia technológie Hyper-V“: znova spustite inštalačný program Isolarium a zvoľte v ňom pridanie do skupiny; potom sa raz odhláste z Windows a znova sa prihláste.</value>
+  </data>
 </root>

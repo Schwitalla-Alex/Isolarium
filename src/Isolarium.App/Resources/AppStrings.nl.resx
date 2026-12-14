@@ -1947,4 +1947,7 @@ Dit kan niet ongedaan worden gemaakt.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Deze doelbestanden konden niet worden verwijderd en moeten handmatig worden verwijderd: {files}. De bron is ongewijzigd.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Aanbevolen: de groep in plaats van beheerdersrechten.&lt;/b&gt; Isolarium staat in een map die programma&apos;s zonder beheerdersrechten kunnen wijzigen. Als beheerder gestart, zou een daar gewijzigd bestand met volledige rechten worden uitgevoerd. De groep “Hyper-V-administrators” is veiliger: voer de installatie van Isolarium opnieuw uit en kies daar voor toevoegen aan de groep; meld u daarna één keer af bij Windows en weer aan.</value>
+  </data>
 </root>

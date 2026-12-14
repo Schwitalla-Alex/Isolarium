@@ -1,5 +1,6 @@
 using System.ComponentModel;
 using System.Diagnostics;
+using System.Security.AccessControl;
 using System.Security.Principal;
 using Isolarium.Core;
 using Isolarium.Core.Localization;
@@ -28,6 +29,23 @@ public sealed class WindowsPrivilegeService : IPrivilegeService
         var isHyperVAdmin = principal.IsInRole(new SecurityIdentifier(HyperVAdministratorsSid));
 
         return new PrivilegeStatus(isElevated, isHyperVAdmin);
+    }
+
+    public bool IsProgramFolderWritableByUser()
+    {
+        try
+        {
+            using var identity = WindowsIdentity.GetCurrent();
+            var rules = new DirectoryInfo(AppContext.BaseDirectory).GetAccessControl()
+                .GetAccessRules(includeExplicit: true, includeInherited: true, typeof(SecurityIdentifier));
+            return ProgramFolderAccess.IsWritableBy(rules.Cast<FileSystemAccessRule>(), ProgramFolderAccess.SidsOf(identity));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or InvalidOperationException
+                                       or System.Security.SecurityException)
+        {
+            // Rechte nicht lesbar: lieber zur Gruppe raten als zum Neustart als Administrator.
+            return true;
+        }
     }
 
     public bool TryRestartElevated()

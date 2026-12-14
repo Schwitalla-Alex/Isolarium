@@ -1947,4 +1947,7 @@ Det går inte att ångra.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Dessa målfiler kunde inte tas bort och måste tas bort manuellt: {files}. Källan är oförändrad.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Rekommendation: gruppen i stället för administratörsbehörighet.&lt;/b&gt; Isolarium ligger i en mapp som program utan administratörsbehörighet kan ändra. Startat som administratör skulle en fil som ändrats där köras med fullständig behörighet. Gruppen ”Hyper-V-administratörer” är säkrare: kör installationsprogrammet för Isolarium igen och välj där att gå med i gruppen; logga sedan ut från Windows en gång och logga in igen.</value>
+  </data>
 </root>

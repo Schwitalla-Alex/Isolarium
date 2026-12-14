@@ -1947,4 +1947,7 @@ L’operazione non può essere annullata.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Questi file di destinazione non sono stati eliminati e devono essere rimossi manualmente: {files}. L&apos;origine è invariata.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Consiglio: il gruppo invece dei diritti di amministratore.&lt;/b&gt; Isolarium si trova in una cartella che i programmi senza diritti di amministratore possono modificare. Avviato come amministratore, un file modificato in quella cartella verrebbe eseguito con tutti i diritti. È più sicuro il gruppo “Amministratori Hyper-V”: eseguire di nuovo l&apos;installazione di Isolarium e scegliere l&apos;aggiunta al gruppo; quindi disconnettersi una volta da Windows e accedere di nuovo.</value>
+  </data>
 </root>

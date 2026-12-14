@@ -1947,4 +1947,7 @@ Tuto akci nelze vrátit zpět.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Tyto cílové soubory se nepodařilo odstranit a je nutné je odebrat ručně: {files}. Zdroj zůstal beze změny.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Doporučení: skupina místo práv správce.&lt;/b&gt; Isolarium je ve složce, kterou mohou měnit programy bez práv správce. Při spuštění jako správce by se soubor změněný v této složce spustil s plnými právy. Bezpečnější je skupina „Správci technologie Hyper-V“: znovu spusťte instalační program Isolarium a zvolte v něm přidání do skupiny; potom se jednou odhlaste z Windows a znovu přihlaste.</value>
+  </data>
 </root>

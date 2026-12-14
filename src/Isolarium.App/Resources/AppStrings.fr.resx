@@ -1947,4 +1947,7 @@ Cette action est irréversible.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Ces fichiers de destination n&apos;ont pas pu être supprimés et doivent être retirés manuellement : {files}. La source est inchangée.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Recommandation : le groupe plutôt que les droits d&apos;administrateur.&lt;/b&gt; Isolarium se trouve dans un dossier que des programmes sans droits d&apos;administrateur peuvent modifier. Lancé en tant qu&apos;administrateur, un fichier modifié à cet endroit s&apos;exécuterait avec tous les droits. Le groupe « Administrateurs Hyper-V » est plus sûr : relancez le programme d&apos;installation d&apos;Isolarium et choisissez d&apos;y rejoindre le groupe, puis déconnectez-vous une fois de Windows et reconnectez-vous.</value>
+  </data>
 </root>

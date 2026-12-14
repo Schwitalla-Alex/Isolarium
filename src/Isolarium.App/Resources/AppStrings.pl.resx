@@ -1947,4 +1947,7 @@ Tej operacji nie można cofnąć.</value>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
     <value>{message} Nie można usunąć tych plików docelowych – trzeba je usunąć ręcznie: {files}. Źródło pozostało bez zmian.</value>
   </data>
+  <data name="Privilege_FolderWritable" xml:space="preserve">
+    <value>&lt;b&gt;Zalecenie: grupa zamiast uprawnień administratora.&lt;/b&gt; Isolarium znajduje się w folderze, który mogą zmieniać programy bez uprawnień administratora. Po uruchomieniu jako administrator zmieniony tam plik działałby z pełnymi uprawnieniami. Bezpieczniejsza jest grupa „Administratorzy funkcji Hyper-V”: uruchom ponownie instalator Isolarium i wybierz w nim dodanie do grupy; następnie wyloguj się raz z systemu Windows i zaloguj ponownie.</value>
+  </data>
 </root>
