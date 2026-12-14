@@ -1,7 +1,7 @@
 # Release: startet bei einem Tag v<Version> (z. B. v0.1.0), baut und testet, erzeugt das self-contained Paket
 # Isolarium-<Version>-win-x64.zip und das Installationsprogramm Isolarium-<Version>-Setup.exe (plus Kopie
-# Isolarium-Setup.exe ohne Versionsnummer), jeweils mit SHA-256-Prüfsumme, und legt ein GitHub-Release mit dem Text des passenden
-# CHANGELOG-Abschnitts an.
+# Isolarium-Setup.exe ohne Versionsnummer), jeweils mit SHA-256-Prüfsumme, dazu das Benutzerhandbuch (.pdf, .docx, .odt), und legt
+# ein GitHub-Release mit dem Text des passenden CHANGELOG-Abschnitts an.
 name: Release
 
 on:
@@ -64,9 +64,41 @@ jobs:
         shell: pwsh
         run: ./scripts/Publish-Release.ps1 -OutputDirectory artifacts
 
+      # Handbuch: Der Runner hat weder pandoc noch LibreOffice, beide kommen per choco. Scheitert das (Download,
+      # Paketquelle), entsteht das Release trotzdem – ohne Handbuch, mit Warnung. Die Dateien lassen sich dann lokal
+      # mit scripts\New-Handbuch.ps1 erzeugen und per „gh release upload“ an den Entwurf hängen. Der CI-Trockenlauf
+      # baut das Handbuch bei jedem Push streng, damit ein Fehler schon vor dem Tag auffällt.
+      - name: pandoc und LibreOffice für das Handbuch
+        id: werkzeuge
+        continue-on-error: true
+        timeout-minutes: 20
+        shell: pwsh
+        run: |
+          foreach ($try in 1..3) {
+            choco install pandoc libreoffice-fresh --no-progress -y
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            Start-Sleep -Seconds 30
+          }
+          exit 1
+
+      - name: Benutzerhandbuch (docx, odt, pdf)
+        id: handbuch
+        if: steps.werkzeuge.outcome == 'success'
+        continue-on-error: true
+        timeout-minutes: 15
+        shell: pwsh
+        run: ./scripts/New-Handbuch.ps1 -OutputDirectory artifacts
+
       - name: Release-Text aus dem CHANGELOG
         shell: pwsh
-        run: ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.check.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles
+        run: |
+          $handbook = @{}
+          if ('${{ steps.handbuch.outcome }}' -eq 'success') { $handbook.Handbook = $true }
+          else {
+            Remove-Item artifacts/Isolarium-Handbuch-* -ErrorAction SilentlyContinue
+            "::warning::Benutzerhandbuch nicht erzeugt – das Release entsteht ohne Handbuch. Nachreichen: scripts\New-Handbuch.ps1 lokal, dann gh release upload."
+          }
+          ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.check.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles @handbook
 
       - name: Paket hochladen
         uses: actions/upload-artifact@v7
@@ -77,6 +109,7 @@ jobs:
             artifacts/*.zip.sha256
             artifacts/*.exe
             artifacts/*.exe.sha256
+            artifacts/Isolarium-Handbuch-*
             artifacts/release-notes.md
           retention-days: 7
           if-no-files-found: error
@@ -107,13 +140,22 @@ jobs:
           fi
           draft=()
           if [ "$RELEASE_DRAFT" = "true" ]; then draft=(--draft); fi
-          gh release create "$TAG" \
-            "release/Isolarium-$VERSION-win-x64.zip" \
-            "release/Isolarium-$VERSION-win-x64.zip.sha256" \
-            "release/Isolarium-$VERSION-Setup.exe" \
-            "release/Isolarium-$VERSION-Setup.exe.sha256" \
-            "release/Isolarium-Setup.exe" \
-            "release/Isolarium-Setup.exe.sha256" \
+          files=(
+            "release/Isolarium-$VERSION-win-x64.zip"
+            "release/Isolarium-$VERSION-win-x64.zip.sha256"
+            "release/Isolarium-$VERSION-Setup.exe"
+            "release/Isolarium-$VERSION-Setup.exe.sha256"
+            "release/Isolarium-Setup.exe"
+            "release/Isolarium-Setup.exe.sha256"
+          )
+          # Handbuch nur, wenn es gebaut wurde (alle drei Dateien, sonst keine – siehe Build-Job)
+          manual="release/Isolarium-Handbuch-$VERSION-de"
+          if [ -f "$manual.pdf" ] && [ -f "$manual.docx" ] && [ -f "$manual.odt" ]; then
+            files+=("$manual.pdf" "$manual.docx" "$manual.odt")
+          else
+            echo "::warning::Release ohne Benutzerhandbuch."
+          fi
+          gh release create "$TAG" "${files[@]}" \
             --title "Isolarium $VERSION" \
             --notes-file release/release-notes.md \
             --verify-tag \

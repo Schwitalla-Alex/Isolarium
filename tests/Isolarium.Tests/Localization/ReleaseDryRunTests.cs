@@ -1,4 +1,4 @@
-using System.Diagnostics;
+﻿using System.Diagnostics;
 using System.IO;
 using System.Security.Cryptography;
 using System.Text;
@@ -40,7 +40,7 @@ public sealed class ReleaseDryRunTests : IDisposable
         return hash;
     }
 
-    private (int ExitCode, string Error) Run()
+    private (int ExitCode, string Error) Run(params string[] extra)
     {
         var script = Path.Combine(RepositoryRoot.Path, "scripts", "New-ReleaseNotes.ps1");
         var powershell = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.System), "WindowsPowerShell", "v1.0", "powershell.exe");
@@ -54,8 +54,8 @@ public sealed class ReleaseDryRunTests : IDisposable
         // Das eingebettete PowerShell 7 anderer Tests ändert PSModulePath dieses Prozesses; geerbt lädt Windows
         // PowerShell sonst Module von PowerShell 7 und kennt z. B. Get-FileHash nicht.
         info.Environment.Remove("PSModulePath");
-        foreach (var argument in new[] { "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", script,
-                     "-Version", Version, "-ArtifactsDirectory", _dir, "-ChangelogPath", _changelog, "-VerifyFiles" })
+        foreach (var argument in (string[])["-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", script,
+                     "-Version", Version, "-ArtifactsDirectory", _dir, "-ChangelogPath", _changelog, "-VerifyFiles", ..extra])
             info.ArgumentList.Add(argument);
         using var process = Process.Start(info)!;
         var output = process.StandardOutput.ReadToEndAsync();
@@ -84,6 +84,36 @@ public sealed class ReleaseDryRunTests : IDisposable
         Assert.Contains($"SHA-256 Isolarium-{Version}-win-x64.zip: `{zip}`", notes);
         Assert.Contains($"(Get-FileHash .\\Isolarium-{Version}-Setup.exe -Algorithm SHA256).Hash -eq '{setup}'", notes);
         Assert.Contains("“More info” → “Run anyway”", notes);
+        Assert.DoesNotContain("Handbuch", notes);   // nur mit -Handbook
+    }
+
+    [Fact]
+    public void MitHandbuch_NenntDasHandbuch()
+    {
+        AddFile($"Isolarium-{Version}-win-x64.zip", [1, 2, 3]);
+        AddFile($"Isolarium-{Version}-Setup.exe", [4, 5, 6]);
+        AddFile("Isolarium-Setup.exe", [4, 5, 6]);
+        foreach (var ext in new[] { "pdf", "docx", "odt" })
+            AddFile($"Isolarium-Handbuch-{Version}-de.{ext}", [1], writeHash: false);
+
+        var (code, error) = Run("-Handbook");
+
+        Assert.True(code == 0, error);
+        Assert.Contains($"- **Isolarium-Handbuch-{Version}-de.pdf** – user manual (German), also as `.docx`", Notes);
+    }
+
+    [Fact]
+    public void MitHandbuch_FehlendeDatei_BrichtAb()
+    {
+        AddFile($"Isolarium-{Version}-win-x64.zip", [1, 2, 3]);
+        AddFile($"Isolarium-{Version}-Setup.exe", [4, 5, 6]);
+        AddFile("Isolarium-Setup.exe", [4, 5, 6]);
+        AddFile($"Isolarium-Handbuch-{Version}-de.pdf", [1], writeHash: false);
+
+        var (code, error) = Run("-Handbook");
+
+        Assert.NotEqual(0, code);
+        Assert.True(error.Contains($"Isolarium-Handbuch-{Version}-de.docx"), error);
     }
 
     [Fact]
@@ -137,10 +167,17 @@ public sealed class ReleaseDryRunTests : IDisposable
         Assert.Contains("./scripts/New-ReleaseNotes.ps1", release);
         Assert.Contains("-VerifyFiles", release);
         Assert.DoesNotContain("SHA-256 $", release);   // Release-Text nicht mehr im Workflow selbst
+        Assert.Contains("./scripts/New-Handbuch.ps1", release);   // Handbuch hängt am Release
+        Assert.Contains("$handbook.Handbook = $true", release);   // nur wenn das Handbuch gebaut wurde
+        Assert.Contains("-VerifyFiles -Handbook", ci);
+        Assert.Contains("manual=\"release/Isolarium-Handbuch-$VERSION-de\"", release);
+        Assert.Contains("continue-on-error: true", release);   // Handbuch darf das Release nicht verhindern
+        Assert.DoesNotContain("continue-on-error", ci);        // im Trockenlauf dagegen streng
 
         Assert.Contains("release-dry-run:", ci);
         Assert.Contains("./scripts/Publish-Release.ps1", ci);
         Assert.Contains("./scripts/New-ReleaseNotes.ps1", ci);
+        Assert.Contains("./scripts/New-Handbuch.ps1", ci);
         Assert.DoesNotContain("gh release", ci);           // Trockenlauf veröffentlicht nichts
         Assert.DoesNotContain("contents: write", ci);
     }

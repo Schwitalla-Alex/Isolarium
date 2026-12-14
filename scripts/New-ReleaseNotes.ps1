@@ -5,7 +5,8 @@
 .DESCRIPTION
     Liest die Prüfsummen aus den .sha256-Dateien im Paketordner (von Publish-Release.ps1). Mit -VerifyFiles prüft es
     zusätzlich, dass alle Dateien des Releases vorhanden sind, ihre Prüfsummen stimmen und Isolarium-Setup.exe dieselbe
-    Datei wie Isolarium-<Version>-Setup.exe ist.
+    Datei wie Isolarium-<Version>-Setup.exe ist. Mit -Handbook nennt der Text das Benutzerhandbuch
+    (Isolarium-Handbuch-<Version>-de.pdf/.docx/.odt von scripts\New-Handbuch.ps1); die drei Dateien müssen dann vorliegen.
     Genutzt vom Workflow „Release“ (echtes Release) und von der CI (Trockenlauf bei jedem Push, ohne Veröffentlichung).
     Läuft mit Windows PowerShell 5.1 und PowerShell 7.
 
@@ -18,7 +19,8 @@ param(
     [Parameter(Mandatory)][string]$ArtifactsDirectory,
     [string]$OutFile,
     [string]$ChangelogPath,
-    [switch]$VerifyFiles
+    [switch]$VerifyFiles,
+    [switch]$Handbook
 )
 
 $ErrorActionPreference = 'Stop'
@@ -49,6 +51,13 @@ function Read-Hash([string]$file) {
 $hash = Read-Hash $name
 $setupHash = Read-Hash $setup
 $latestHash = Read-Hash $setupLatest
+$manual = "Isolarium-Handbuch-$Version-de"
+if ($Handbook) {
+    foreach ($ext in 'pdf', 'docx', 'odt') {
+        $file = Join-Path $ArtifactsDirectory "$manual.$ext"
+        if (-not (Test-Path -LiteralPath $file) -or (Get-Item -LiteralPath $file).Length -eq 0) { throw "Datei des Releases fehlt: $manual.$ext" }
+    }
+}
 if ($latestHash -ne $setupHash) { throw "$setupLatest ist nicht dieselbe Datei wie $setup." }
 
 $changelogArgs = @{ Version = $Version }
@@ -64,6 +73,7 @@ $download = @(
     '',
     "- **$setup** (recommended) – installs Isolarium for your user account (no administrator rights), with Start menu entry and uninstall via Settings › Apps. Updates keep your settings. The same file is also available as **$setupLatest**.",
     "- **$name** – portable, self-contained for Windows 11 x64 (no .NET installation needed). Extract the ZIP and run ``Isolarium.exe``.",
+    $(if ($Handbook) { "- **$manual.pdf** – user manual (German), also as ``.docx`` for Word and ``.odt`` for LibreOffice." }),
     '- Requirements: Windows 11 Pro, Enterprise or Education with Hyper-V and/or Windows Sandbox enabled.',
     '- The executable is not code-signed; Windows SmartScreen may warn on first start (“More info” → “Run anyway”).',
     '',
@@ -75,7 +85,8 @@ $download = @(
     "(Get-FileHash .\$setup -Algorithm SHA256).Hash -eq '$setupHash'   # True = file unchanged",
     "(Get-FileHash .\$name -Algorithm SHA256).Hash -eq '$hash'   # True = file unchanged",
     '```'
-) -join "`n"
+) | Where-Object { $null -ne $_ }   # ohne -Handbook fällt die Zeile zum Handbuch weg
+$download = $download -join "`n"
 
 [System.IO.File]::WriteAllText($OutFile, ($notes -join "`n") + "`n" + $download + "`n", (New-Object System.Text.UTF8Encoding($false)))
 Write-Host "Release-Text: $OutFile"

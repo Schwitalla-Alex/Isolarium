@@ -9,8 +9,19 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+## [0.2.1] – 2026-12-14
+
+Eigenes App-Symbol und ein deutsches Benutzerhandbuch mit Bildern; der Screenshot-Modus maskiert jetzt auch nachträglich erscheinende Listeneinträge.
+
+*English summary:* **App icon and user manual.** Isolarium has its own icon (a cube with a shield) for the app, the setup, shortcuts and Settings › Apps. New German user manual with screenshots, attached to the release as `Isolarium-Handbuch-0.2.1-de.pdf` (also as `.docx` for Word and `.odt` for LibreOffice): installation, first start and permissions, virtual machines, checkpoints, Windows Sandbox, system image, VirtualBox/VMware import, languages, uninstalling, troubleshooting, FAQ and glossary. Fixed: screenshot mode (`--screenshot`) now also masks list entries that appear after a window has loaded (e.g. sandbox shares in the details pane) and names for screen readers; buttons with an icon and text (“Check again”, “Windows 11 defaults”, the checkpoint buttons …) now have names for screen readers.
+
 ### Neu
 - **App-Symbol:** Isolarium hat ein eigenes Symbol (Würfel mit Schild) – für App und Setup, in allen Fenstern, in der Taskleiste, in den Verknüpfungen und unter „Einstellungen“ › „Apps“. Die Datei enthält alle Größen von 16 bis 256 Pixel, die kleinen nachgeschärft.
+- **Benutzerhandbuch** (Deutsch) am Release als `Isolarium-Handbuch-<Version>-de.pdf`, `.docx` und `.odt`: Installation, erster Start und Rechte, VMs und Checkpoints, Windows Sandbox, Systemabbild, Übernahme aus VirtualBox/VMware, Sprachen, Deinstallation, Fehlerbehebung, häufige Fragen und Glossar – mit Bildern der Oberfläche.
+
+### Behoben
+- **Screenshot-Modus:** Listeneinträge, die erst nach dem Laden eines Fensters erscheinen (z. B. die Freigaben im Detailbereich einer Sandbox), zeigten den echten Profilpfad. Jetzt werden sie maskiert, ebenso die Namen für Bildschirmleser.
+- **Bildschirmleser:** Knöpfe mit Symbol und Text – „Erneut prüfen“ (Systemabbild, Übernahme), „Vorgaben für Windows 11“, „Importieren“, die Checkpoint-Knöpfe u. a. – hatten keinen Namen.
 
 ## [0.2.0] – 2026-12-14
 

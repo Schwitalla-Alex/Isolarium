@@ -49,6 +49,7 @@ Both downloads are on the [latest release](https://github.com/Schwitalla-Alex/Is
 |---|---|
 | `Isolarium-<version>-Setup.exe` (also as `Isolarium-Setup.exe`) | **Installer (recommended).** One file, installs for your user account. |
 | `Isolarium-<version>-win-x64.zip` | **Portable.** Extract and run, no installation. |
+| `Isolarium-Handbuch-<version>-de.pdf` (also `.docx`, `.odt`) | **User manual** (German, with screenshots): installation, VMs, checkpoints, sandbox, system image, import, languages, troubleshooting, FAQ. Since 0.2.1. |
 
 ### Installer (recommended)
 
@@ -222,6 +223,13 @@ paths in the user profile become `C:\Users\User\…` ("Benutzer" in German), the
 becomes "PC01", the domain "DOMAIN" and server names in network paths "SERVER". Paths you type
 or pick are still used with their real location. Only "About Isolarium" and "Support Isolarium"
 keep the developer's public contact details.
+
+### User manual
+
+The German manual is written in Markdown in [docs/handbuch](docs/handbuch/README.md).
+`scripts\New-HandbuchBilder.ps1` creates the screenshots with TEST entries (and removes them again),
+`scripts\New-Handbuch.ps1` builds the `.docx`, `.odt` and `.pdf` with pandoc and LibreOffice. The release
+workflow attaches all three files.
 
 ## Data folder
 

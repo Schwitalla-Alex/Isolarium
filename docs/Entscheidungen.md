@@ -1208,3 +1208,48 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
   zeigt einen dunklen, gepunkteten Saum, den das Symbol gar nicht hat. Mit `Icon.FromHandle(h).ToBitmap()` zeichnen.
 - Eine Bildschirmaufnahme der echten Taskleiste (`CopyFromScreen`) kam aus der Sitzung des Agenten nur schwarz;
   geprüft wurde deshalb mit den Symbolen aus der fertigen Exe auf nachgebildeter Titel- und Taskleiste.
+
+## Benutzerhandbuch (Dezember 2026)
+
+- **Quellen** in `docs\handbuch\de\*.md` (ein Kapitel je Datei, in Dateinamen-Reihenfolge), Bilder in
+  `docs\handbuch\images\`, Word-Vorlage aus `docs\handbuch\vorlage\styles.xml` und `footer.xml`. Ablauf in
+  `docs\handbuch\README.md`.
+- **Erzeugung:** `scripts\New-Handbuch.ps1` baut die Vorlage aus pandocs `reference.docx` (eigene `styles.xml`,
+  Fußzeile, A4, Titelseite ohne Fußzeile), setzt Titelblatt und Inhaltsverzeichnis (Feld `TOC`) davor und ruft pandoc
+  (`--number-sections`, `--fail-if-warnings`). Danach öffnet `scripts\Handbuch-Export.py` – mit dem Python von
+  LibreOffice, nicht `python3` – das Dokument unsichtbar, aktualisiert Verzeichnis und Felder (zweimal, sonst stimmen
+  die Seitenzahlen nicht) und speichert `.odt`, `.docx` und `.pdf`. So haben auch `.docx` und `.odt` schon ein
+  fertiges Inhaltsverzeichnis, nicht nur ein Feld, das Word erst beim Öffnen füllen würde.
+- **Schriften:** nur Arial und Courier New (unter Windows vorhanden, LibreOffice ersetzt sie metrisch gleich durch
+  Liberation Sans/Mono), für Chinesisch/Japanisch in der Sprachtabelle Microsoft YaHei.
+- **Dateien** gehören nicht ins Repository, sondern ans Release (`Isolarium-Handbuch-<Version>-de.pdf/.docx/.odt`).
+  `release.yml` und der CI-Trockenlauf installieren pandoc und LibreOffice per choco; `New-ReleaseNotes.ps1
+  -Handbook` nennt das Handbuch im Release-Text und bricht ab, wenn eine der drei Dateien fehlt.
+- **Bilder:** `scripts\New-HandbuchBilder.ps1` baut App und Setup, legt TEST-Einträge an (VM mit Checkpoint,
+  Sandbox-Profile, Abbild-Eintrag), startet die App mit `--screenshot` und `ISOLARIUM_THEME=Light`, nimmt die Fenster
+  per `PrintWindow` auf, zeichnet rote Markierungen, prüft alle Texte per UI Automation auf persönliche Begriffe,
+  verkleinert die PNGs verlustfrei (`scripts\PngTool`) und räumt alles wieder ab. Setup, Rechte-Fenster und
+  Deinstallation entstehen in einer Windows Sandbox (`HandbuchBilder-Sandbox.ps1`); deren Konto
+  `WDAGUtilityAccount` ist kein persönlicher Name.
+- Kein Bild von „Über Isolarium“ und „Unterstützen“ (Kontaktdaten); Kapitel 16 nennt nur GitHub.
+
+**Stolperfallen:**
+- **8.3-Kurzpfad:** `%TEMP%` kann als Kurzpfad (`C:\Users\ABCDEF~1.XYZ\…`) kommen. Den maskiert `--screenshot` nicht.
+  Das Skript setzt deshalb TEMP/TMP für die App auf den langen Pfad (`GetLongPathName`) und prüft zusätzlich auf den
+  kurzen Profilnamen.
+- **Maskierung später erzeugter Elemente:** Ein `Loaded`-Klassenhandler erreicht nicht jedes Element, das erst nach
+  dem Laden entsteht (Einträge einer `ItemsControl`, z. B. die Sandbox-Freigaben im Detailbereich). Sie zeigten den
+  echten Pfad. `ScreenshotMasking` durchläuft deshalb bei `LayoutUpdated` des Fensters die Elemente erneut und
+  maskiert auch `AutomationProperties.Name` (sonst stand der Pfad im Namen für Bildschirmleser).
+- **Knöpfe ohne Namen:** Ein `Button` mit einem `StackPanel` (Symbol + Text) als Inhalt hat für UI Automation und
+  Bildschirmleser keinen Namen. Alle haben jetzt `AutomationProperties.Name`; `AccessibleButtonNameTests` prüft das
+  für alle XAML-Dateien.
+- **Menüs aufnehmen:** Aufklappmenüs sind eigene Fenster (UIA-Klasse `Popup`) mit schwarzem, nicht gezeichnetem Rand.
+  Sie werden einzeln aufgenommen, auf die Menüeinträge zugeschnitten und über das Fenster gelegt; das Bild umfasst
+  beide. Fenster mit Schreibrichtung rechts nach links kommen von `PrintWindow` gespiegelt.
+- **Prüfung auf persönliche Begriffe:** nur ganze Wörter vergleichen (sonst trifft „GES“ in „gespeichert“) und
+  allgemeine Wörter wie „local“, „Gruppe“ oder „Benutzer“ auslassen, die Teil von Domänen- oder Kontonamen sein können.
+- **Systemabbild-Bild ohne Zielordner:** Mit gewähltem Ziel zeigen die Prüfungen freien und belegten Platz des echten
+  Rechners; das Bild zeigt deshalb den Dialog vor der Wahl des Ziels.
+- `.ps1`-Dateien mit Umlauten brauchen ein UTF-8-BOM, sonst liest Windows PowerShell 5.1 sie als ANSI. Typografische
+  Anführungszeichen („“) beenden in PowerShell 5.1 eine Zeichenkette mit doppelten Anführungszeichen.
