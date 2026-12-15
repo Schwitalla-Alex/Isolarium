@@ -181,7 +181,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     private void SetLastRefresh(DateTime time)
     {
         _lastRefreshTime = time;
-        LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", time.ToString("T", UiLanguage.FormatCulture)));
+        LastRefreshText = Loc.Format(AppStrings.Overview_LastRefresh, ("time", ScreenshotValues.Time(time).ToString("T", UiLanguage.FormatCulture)));
     }
 
     /// <summary>Nach einem Sprachwechsel: Uhrzeit der letzten Aktualisierung im Format der neuen Sprache. Auswahl und Filter bleiben.</summary>

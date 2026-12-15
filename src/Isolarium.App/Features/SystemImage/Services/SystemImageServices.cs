@@ -62,7 +62,7 @@ public sealed class SystemImageDialogService(
 {
     public string? ShowDialog()
     {
-        var viewModel = new SystemImageViewModel(checker, locator, runner, filePicker, dialogs, shell, DateTime.Today, registry);
+        var viewModel = new SystemImageViewModel(checker, locator, runner, filePicker, dialogs, shell, ScreenshotValues.Time(DateTime.Today), registry);
         var window = new SystemImageWindow(viewModel) { Owner = DialogService.Owner };
         window.ShowDialog();
         return viewModel.VmFromImagePath;

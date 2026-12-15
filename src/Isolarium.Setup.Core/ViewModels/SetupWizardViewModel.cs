@@ -1,6 +1,7 @@
 using System.Globalization;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Isolarium.Core;
 using Isolarium.Core.Localization;
 using Isolarium.Setup.Core.Resources;
 
@@ -92,6 +93,10 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     // ------------------------------------------------------------------ Zustand
 
     public string Version => _payload.Version;
+
+    /// <summary>Version in Texten (für Handbuch-Bilder fest, siehe <see cref="ScreenshotValues"/>).</summary>
+    private string ShownVersion => ScreenshotValues.Version(Version);
+
     public bool IsPayloadAvailable => _payload.IsAvailable;
     public string UserDataDirectory => _paths.UserDataDirectory;
 
@@ -107,11 +112,11 @@ public sealed partial class SetupWizardViewModel : ObservableObject
         InstalledVersion != null && System.Version.TryParse(InstalledVersion, out var installed)
         && System.Version.TryParse(Version, out var offered) && installed > offered;
 
-    public string WelcomeLead => Loc.Format(SetupStrings.Welcome_Lead, ("version", Version));
+    public string WelcomeLead => Loc.Format(SetupStrings.Welcome_Lead, ("version", ShownVersion));
 
     public string UpdateText => IsUpdate
         ? Loc.Format(IsDowngrade ? SetupStrings.Welcome_DowngradeText : SetupStrings.Welcome_UpdateText,
-            ("installed", InstalledVersion), ("version", Version), ("folder", DisplayPath.Format(ExistingInstallation!.InstallDirectory)))
+            ("installed", ScreenshotValues.Version(InstalledVersion)), ("version", ShownVersion), ("folder", DisplayPath.Format(ExistingInstallation!.InstallDirectory)))
         : string.Empty;
 
     [ObservableProperty]
@@ -164,8 +169,8 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     [ObservableProperty] private bool _launchAfterFinish = true;
 
     public string ActionText => IsUpdate
-        ? Loc.Format(SetupStrings.Options_ActionUpdate, ("from", InstalledVersion), ("to", Version))
-        : Loc.Format(SetupStrings.Options_ActionNew, ("version", Version));
+        ? Loc.Format(SetupStrings.Options_ActionUpdate, ("from", ScreenshotValues.Version(InstalledVersion)), ("to", ShownVersion))
+        : Loc.Format(SetupStrings.Options_ActionNew, ("version", ShownVersion));
 
     public string UserDataKeptText => Loc.Format(SetupStrings.Options_UserDataKept, ("folder", DisplayPath.Format(UserDataDirectory)));
 
@@ -203,8 +208,8 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     };
 
     public string FinishedText => IsUpdate
-        ? Loc.Format(SetupStrings.Finish_UpdateText, ("version", Version), ("folder", DisplayPath.Format(InstallDirectory)))
-        : Loc.Format(SetupStrings.Finish_InstallText, ("version", Version), ("folder", DisplayPath.Format(InstallDirectory)));
+        ? Loc.Format(SetupStrings.Finish_UpdateText, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory)))
+        : Loc.Format(SetupStrings.Finish_InstallText, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory)));
 
     // ------------------------------------------------------------------ Ablauf
 

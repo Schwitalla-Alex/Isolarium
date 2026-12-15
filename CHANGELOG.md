@@ -9,6 +9,9 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Geändert
+- **Screenshot-Modus** (`--screenshot`): Uhrzeit, Datum und Versionsnummer sind fest (2. März 2026, 9:30 Uhr, Version „x.y.z“), damit die Bilder des Handbuchs von Version zu Version gleich bleiben, wenn sich die Oberfläche nicht ändert. Setup und Deinstallation zeigen das mit der Umgebungsvariablen `ISOLARIUM_SCREENSHOT=1`.
+
 ### Behoben
 - **Englische Oberfläche:** einheitlich US-Schreibung „canceled“ statt teils „cancelled“ (Systemabbild, Übernahme, Setup).
 

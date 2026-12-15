@@ -43,10 +43,10 @@ public static class DisplayFormat
     }
 
     /// <summary>Datum und Uhrzeit mit Sekunden, z. B. "09.12.2026 10:35:00" (deutsch) oder "12/9/2026 10:35:00 AM" (englisch).</summary>
-    public static string DateTime(DateTime value) => value.ToString("G", UiLanguage.FormatCulture);
+    public static string DateTime(DateTime value) => ScreenshotValues.Time(value).ToString("G", UiLanguage.FormatCulture);
 
     /// <summary>Kurzes Datum, z. B. "11.12.2026" (deutsch) oder "11/12/2026" mit Richtungsmarken (arabisch).</summary>
-    public static string Date(DateTime value) => value.ToString("d", UiLanguage.FormatCulture);
+    public static string Date(DateTime value) => ScreenshotValues.Time(value).ToString("d", UiLanguage.FormatCulture);
 
     /// <summary>
     /// Verbindet Angaben mit <see cref="Separator"/>, z. B. Größe und Datum. In einer rechts-nach-links-Oberfläche wird

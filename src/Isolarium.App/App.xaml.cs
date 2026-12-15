@@ -43,6 +43,8 @@ public partial class App : Application
         var builder = Host.CreateApplicationBuilder(e.Args.Where(a => !DisplayIdentity.IsScreenshotSwitch(a)).ToArray());
         builder.Services.AddSingleton(identity);
         ScreenshotMasking.Enable(identity);
+        if (identity.UsePlaceholders)
+            ScreenshotValues.Enable();   // feste Uhrzeit, Datum und Version für die Handbuch-Bilder
         builder.Services.AddSingleton<IUiLanguageService>(language);
         builder.Services.AddIsolarium();
         _host = builder.Build();

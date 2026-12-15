@@ -1,5 +1,6 @@
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Isolarium.Core;
 using Isolarium.Core.Localization;
 using Isolarium.Setup.Core.Resources;
 
@@ -38,7 +39,7 @@ public sealed partial class UninstallViewModel(InstallService installService, IP
     public string UserDataDirectory => paths.UserDataDirectory;
 
     public string ConfirmText => ExistingInstallation is { } e
-        ? Loc.Format(SetupStrings.Uninstall_ConfirmText, ("version", e.Manifest.Version), ("folder", DisplayPath.Format(e.InstallDirectory)))
+        ? Loc.Format(SetupStrings.Uninstall_ConfirmText, ("version", ScreenshotValues.Version(e.Manifest.Version)), ("folder", DisplayPath.Format(e.InstallDirectory)))
         : SetupStrings.Uninstall_NotFound;
 
     public string DeleteDataText => Loc.Format(SetupStrings.Uninstall_DeleteData, ("folder", DisplayPath.Format(UserDataDirectory)));
