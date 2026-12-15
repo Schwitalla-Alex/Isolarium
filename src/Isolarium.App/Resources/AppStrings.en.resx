@@ -1857,13 +1857,13 @@ Then choose “Check again” here.</value>
     <value>No image was created.</value>
   </data>
   <data name="SystemImage_Cancelled" xml:space="preserve">
-    <value>Cancelled.</value>
+    <value>Canceled.</value>
   </data>
   <data name="SystemImage_Done" xml:space="preserve">
     <value>Disk2vhd has finished. The image is at “{path}” ({size}). It is complete if Disk2vhd last reported “Completed”.</value>
   </data>
   <data name="SystemImage_NoFile" xml:space="preserve">
-    <value>Disk2vhd was closed, but there is no file at “{path}”. Was a different path entered in Disk2vhd, or was it cancelled there? You can specify a different VHDX with “Choose VHDX …”.</value>
+    <value>Disk2vhd was closed, but there is no file at “{path}”. Was a different path entered in Disk2vhd, or was it canceled there? You can specify a different VHDX with “Choose VHDX …”.</value>
   </data>
   <data name="SystemImage_CancelTitle" xml:space="preserve">
     <value>Cancel image</value>

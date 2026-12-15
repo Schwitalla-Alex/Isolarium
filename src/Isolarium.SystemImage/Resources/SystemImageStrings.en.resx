@@ -232,10 +232,10 @@
     <value>Disk2vhd could not be started: {error}</value>
   </data>
   <data name="Helper_CancelledDeleted" xml:space="preserve">
-    <value>Cancelled. The incomplete file was deleted.</value>
+    <value>Canceled. The incomplete file was deleted.</value>
   </data>
   <data name="Helper_Cancelled" xml:space="preserve">
-    <value>Cancelled.</value>
+    <value>Canceled.</value>
   </data>
   <data name="Runner_HelperExited" xml:space="preserve">
     <value>The helper process ended unexpectedly (exit code {code}).</value>
@@ -262,6 +262,6 @@
     <value>The helper process with administrator rights could not reliably report its status: {details} Please check whether Disk2vhd is still running and whether the file {target} is complete. Log: {log}</value>
   </data>
   <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
-    <value>Cancelled. The incomplete file could not be deleted: {error}</value>
+    <value>Canceled. The incomplete file could not be deleted: {error}</value>
   </data>
 </root>

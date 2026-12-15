@@ -9,6 +9,9 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Behoben
+- **Englische Oberfläche:** einheitlich US-Schreibung „canceled“ statt teils „cancelled“ (Systemabbild, Übernahme, Setup).
+
 ## [0.2.1] – 2026-12-14
 
 Eigenes App-Symbol und ein deutsches Benutzerhandbuch mit Bildern; der Screenshot-Modus maskiert jetzt auch nachträglich erscheinende Listeneinträge.

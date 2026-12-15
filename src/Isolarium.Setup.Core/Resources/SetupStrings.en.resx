@@ -307,7 +307,7 @@
     <value>Your account is now a member of the “Hyper-V Administrators” group. Sign out and sign in again once so that Windows applies it.</value>
   </data>
   <data name="Finish_GroupCancelled" xml:space="preserve">
-    <value>Adding your account to the “Hyper-V Administrators” group was cancelled. Isolarium asks for administrator rights when needed.</value>
+    <value>Adding your account to the “Hyper-V Administrators” group was canceled. Isolarium asks for administrator rights when needed.</value>
   </data>
   <data name="Finish_GroupFailed" xml:space="preserve">
     <value>Your account could not be added to the “Hyper-V Administrators” group. Isolarium asks for administrator rights when needed.</value>
@@ -337,7 +337,7 @@
     <value>The installation package is damaged. Please download the setup again.</value>
   </data>
   <data name="Error_Cancelled" xml:space="preserve">
-    <value>The installation was cancelled.</value>
+    <value>The installation was canceled.</value>
   </data>
   <data name="Error_Unexpected" xml:space="preserve">
     <value>Unexpected error: {error}</value>
