@@ -108,9 +108,9 @@ jobs:
         shell: pwsh
         run: ./scripts/Install-HandbuchWerkzeuge.ps1
 
-      - name: Benutzerhandbuch (docx, odt, pdf)
+      - name: Benutzerhandbuch (pdf je Sprache, docx/odt im ZIP)
         if: steps.handbuch.outputs.bauen == 'true'
-        timeout-minutes: 15
+        timeout-minutes: 25   # je Sprache einige Minuten
         shell: pwsh
         run: ./scripts/New-Handbuch.ps1 -OutputDirectory artifacts
 
@@ -118,7 +118,7 @@ jobs:
         shell: pwsh
         run: |
           $handbook = @{}
-          if ('${{ steps.handbuch.outputs.bauen }}' -eq 'true') { $handbook.Handbook = $true }   # dann müssen alle drei Dateien da sein
+          if ('${{ steps.handbuch.outputs.bauen }}' -eq 'true') { $handbook.Handbook = $true }   # dann müssen alle PDFs und das ZIP da sein
           ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.version.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles @handbook
 
       - name: Release-Text hochladen (zum Ansehen)
@@ -127,6 +127,6 @@ jobs:
           name: release-text-trockenlauf
           path: |
             artifacts/release-notes.md
-            artifacts/Isolarium-Handbuch-*.pdf
+            artifacts/Isolarium-Manual-*.pdf
           retention-days: 7
           if-no-files-found: error

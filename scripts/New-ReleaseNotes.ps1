@@ -5,8 +5,10 @@
 .DESCRIPTION
     Liest die Prüfsummen aus den .sha256-Dateien im Paketordner (von Publish-Release.ps1). Mit -VerifyFiles prüft es
     zusätzlich, dass alle Dateien des Releases vorhanden sind, ihre Prüfsummen stimmen und Isolarium-Setup.exe dieselbe
-    Datei wie Isolarium-<Version>-Setup.exe ist. Mit -Handbook nennt der Text das Benutzerhandbuch
-    (Isolarium-Handbuch-<Version>-de.pdf/.docx/.odt von scripts\New-Handbuch.ps1); die drei Dateien müssen dann vorliegen.
+    Datei wie Isolarium-<Version>-Setup.exe ist. Mit -Handbook nennt der Text das Benutzerhandbuch von
+    scripts\New-Handbuch.ps1: je Sprache Isolarium-Manual-<Sprache>.pdf und alle .docx/.odt in
+    Isolarium-Manual-<Version>-docx-odt.zip. Die Sprachen sind die Ordner mit sprache.json unter docs\handbuch (oder
+    -ManualLanguages); alle diese Dateien müssen dann vorliegen.
     Genutzt vom Workflow „Release“ (echtes Release) und von der CI (Trockenlauf bei jedem Push, ohne Veröffentlichung).
     Läuft mit Windows PowerShell 5.1 und PowerShell 7.
 
@@ -20,7 +22,8 @@ param(
     [string]$OutFile,
     [string]$ChangelogPath,
     [switch]$VerifyFiles,
-    [switch]$Handbook
+    [switch]$Handbook,
+    [string[]]$ManualLanguages
 )
 
 $ErrorActionPreference = 'Stop'
@@ -51,12 +54,25 @@ function Read-Hash([string]$file) {
 $hash = Read-Hash $name
 $setupHash = Read-Hash $setup
 $latestHash = Read-Hash $setupLatest
-$manual = "Isolarium-Handbuch-$Version-de"
+$manualZip = "Isolarium-Manual-$Version-docx-odt.zip"
+$manualLine = $null
 if ($Handbook) {
-    foreach ($ext in 'pdf', 'docx', 'odt') {
-        $file = Join-Path $ArtifactsDirectory "$manual.$ext"
-        if (-not (Test-Path -LiteralPath $file) -or (Get-Item -LiteralPath $file).Length -eq 0) { throw "Datei des Releases fehlt: $manual.$ext" }
+    if (-not $ManualLanguages) {
+        $book = Join-Path $PSScriptRoot '..\docs\handbuch'
+        $ManualLanguages = @(Get-ChildItem $book -Directory | Where-Object { Test-Path (Join-Path $_.FullName 'sprache.json') } |
+            ForEach-Object Name)
     }
+    # „de,en“ (über -File kommt eine Liste als eine Zeichenkette an). Englisch zuerst (Sprache des Release-Texts), dann
+    # Deutsch (Original), dann die übrigen.
+    $ManualLanguages = @($ManualLanguages -split ',' | ForEach-Object { $_.Trim() } | Where-Object { $_ } | Sort-Object { switch ($_) { 'en' { 0 } 'de' { 1 } default { 2 } } }, { $_ })
+    foreach ($file in @($ManualLanguages | ForEach-Object { "Isolarium-Manual-$_.pdf" }) + $manualZip) {
+        $path = Join-Path $ArtifactsDirectory $file
+        if (-not (Test-Path -LiteralPath $path) -or (Get-Item -LiteralPath $path).Length -eq 0) { throw "Datei des Releases fehlt: $file" }
+    }
+    $pdfs = $ManualLanguages | ForEach-Object {
+        '{0} (**Isolarium-Manual-{1}.pdf**)' -f [System.Globalization.CultureInfo]::GetCultureInfo($_).EnglishName, $_
+    }
+    $manualLine = "- **User manual** (PDF): $($pdfs -join ', '). Editable ``.docx`` (Word) and ``.odt`` (LibreOffice) files of all languages: **$manualZip**."
 }
 if ($latestHash -ne $setupHash) { throw "$setupLatest ist nicht dieselbe Datei wie $setup." }
 
@@ -73,7 +89,7 @@ $download = @(
     '',
     "- **$setup** (recommended) – installs Isolarium for your user account (no administrator rights), with Start menu entry and uninstall via Settings › Apps. Updates keep your settings. The same file is also available as **$setupLatest**.",
     "- **$name** – portable, self-contained for Windows 11 x64 (no .NET installation needed). Extract the ZIP and run ``Isolarium.exe``.",
-    $(if ($Handbook) { "- **$manual.pdf** – user manual (German), also as ``.docx`` for Word and ``.odt`` for LibreOffice." }),
+    $manualLine,
     '- Requirements: Windows 11 Pro, Enterprise or Education with Hyper-V and/or Windows Sandbox enabled.',
     '- The executable is not code-signed; Windows SmartScreen may warn on first start (“More info” → “Run anyway”).',
     '',

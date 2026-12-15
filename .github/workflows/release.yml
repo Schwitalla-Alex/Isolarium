@@ -1,6 +1,6 @@
 # Release: startet bei einem Tag v<Version> (z. B. v0.1.0), baut und testet, erzeugt das self-contained Paket
 # Isolarium-<Version>-win-x64.zip und das Installationsprogramm Isolarium-<Version>-Setup.exe (plus Kopie
-# Isolarium-Setup.exe ohne Versionsnummer), jeweils mit SHA-256-Prüfsumme, dazu das Benutzerhandbuch (.pdf, .docx, .odt), und legt
+# Isolarium-Setup.exe ohne Versionsnummer), jeweils mit SHA-256-Prüfsumme, dazu das Benutzerhandbuch (Isolarium-Manual-<Sprache>.pdf je Sprache, .docx/.odt im ZIP), und legt
 # ein GitHub-Release mit dem Text des passenden CHANGELOG-Abschnitts an.
 name: Release
 
@@ -75,11 +75,11 @@ jobs:
         shell: pwsh
         run: ./scripts/Install-HandbuchWerkzeuge.ps1
 
-      - name: Benutzerhandbuch (docx, odt, pdf)
+      - name: Benutzerhandbuch (pdf je Sprache, docx/odt im ZIP)
         id: handbuch
         if: steps.werkzeuge.outcome == 'success'
         continue-on-error: true
-        timeout-minutes: 15
+        timeout-minutes: 25   # je Sprache einige Minuten
         shell: pwsh
         run: ./scripts/New-Handbuch.ps1 -OutputDirectory artifacts
 
@@ -89,7 +89,7 @@ jobs:
           $handbook = @{}
           if ('${{ steps.handbuch.outcome }}' -eq 'success') { $handbook.Handbook = $true }
           else {
-            Remove-Item artifacts/Isolarium-Handbuch-* -ErrorAction SilentlyContinue
+            Remove-Item artifacts/Isolarium-Manual-* -ErrorAction SilentlyContinue
             "::warning::Benutzerhandbuch nicht erzeugt – das Release entsteht ohne Handbuch. Nachreichen: scripts\New-Handbuch.ps1 lokal, dann gh release upload."
           }
           ./scripts/New-ReleaseNotes.ps1 -Version '${{ steps.check.outputs.version }}' -ArtifactsDirectory artifacts -VerifyFiles @handbook
@@ -103,7 +103,7 @@ jobs:
             artifacts/*.zip.sha256
             artifacts/*.exe
             artifacts/*.exe.sha256
-            artifacts/Isolarium-Handbuch-*
+            artifacts/Isolarium-Manual-*
             artifacts/release-notes.md
           retention-days: 7
           if-no-files-found: error
@@ -148,10 +148,13 @@ jobs:
             "release/Isolarium-Setup.exe"
             "release/Isolarium-Setup.exe.sha256"
           )
-          # Handbuch nur, wenn es gebaut wurde (alle drei Dateien, sonst keine – siehe Build-Job)
-          manual="release/Isolarium-Handbuch-$VERSION-de"
-          if [ -f "$manual.pdf" ] && [ -f "$manual.docx" ] && [ -f "$manual.odt" ]; then
-            files+=("$manual.pdf" "$manual.docx" "$manual.odt")
+          # Handbuch nur, wenn es gebaut wurde (PDF je Sprache ohne Version im Namen – feste Links über
+          # releases/latest/download – und ein ZIP mit allen .docx/.odt; sonst nichts, siehe Build-Job)
+          shopt -s nullglob
+          manuals=(release/Isolarium-Manual-*.pdf)
+          manualZip="release/Isolarium-Manual-$VERSION-docx-odt.zip"
+          if [ ${#manuals[@]} -gt 0 ] && [ -f "$manualZip" ]; then
+            files+=("${manuals[@]}" "$manualZip")
           else
             echo "::warning::Release ohne Benutzerhandbuch."
           fi

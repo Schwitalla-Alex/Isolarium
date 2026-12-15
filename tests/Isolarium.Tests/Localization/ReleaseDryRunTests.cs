@@ -93,13 +93,34 @@ public sealed class ReleaseDryRunTests : IDisposable
         AddFile($"Isolarium-{Version}-win-x64.zip", [1, 2, 3]);
         AddFile($"Isolarium-{Version}-Setup.exe", [4, 5, 6]);
         AddFile("Isolarium-Setup.exe", [4, 5, 6]);
-        foreach (var ext in new[] { "pdf", "docx", "odt" })
-            AddFile($"Isolarium-Handbuch-{Version}-de.{ext}", [1], writeHash: false);
+        foreach (var lang in new[] { "de", "en" })
+            AddFile($"Isolarium-Manual-{lang}.pdf", [1], writeHash: false);
+        AddFile($"Isolarium-Manual-{Version}-docx-odt.zip", [1], writeHash: false);
+
+        var (code, error) = Run("-Handbook", "-ManualLanguages", "de,en");
+
+        Assert.True(code == 0, error);
+        Assert.Contains("- **User manual** (PDF): English (**Isolarium-Manual-en.pdf**), German (**Isolarium-Manual-de.pdf**). "
+                        + $"Editable `.docx` (Word) and `.odt` (LibreOffice) files of all languages: **Isolarium-Manual-{Version}-docx-odt.zip**.", Notes);
+    }
+
+    [Fact]
+    public void MitHandbuch_OhneSprachangabe_NimmtDieSprachenDesRepositorys()
+    {
+        AddFile($"Isolarium-{Version}-win-x64.zip", [1, 2, 3]);
+        AddFile($"Isolarium-{Version}-Setup.exe", [4, 5, 6]);
+        AddFile("Isolarium-Setup.exe", [4, 5, 6]);
+        var languages = Directory.GetDirectories(Path.Combine(RepositoryRoot.Path, "docs", "handbuch"))
+            .Where(d => File.Exists(Path.Combine(d, "sprache.json"))).Select(Path.GetFileName).ToList();
+        foreach (var lang in languages)
+            AddFile($"Isolarium-Manual-{lang}.pdf", [1], writeHash: false);
+        AddFile($"Isolarium-Manual-{Version}-docx-odt.zip", [1], writeHash: false);
 
         var (code, error) = Run("-Handbook");
 
         Assert.True(code == 0, error);
-        Assert.Contains($"- **Isolarium-Handbuch-{Version}-de.pdf** – user manual (German), also as `.docx`", Notes);
+        foreach (var lang in languages)
+            Assert.Contains($"(**Isolarium-Manual-{lang}.pdf**)", Notes);
     }
 
     [Fact]
@@ -108,12 +129,13 @@ public sealed class ReleaseDryRunTests : IDisposable
         AddFile($"Isolarium-{Version}-win-x64.zip", [1, 2, 3]);
         AddFile($"Isolarium-{Version}-Setup.exe", [4, 5, 6]);
         AddFile("Isolarium-Setup.exe", [4, 5, 6]);
-        AddFile($"Isolarium-Handbuch-{Version}-de.pdf", [1], writeHash: false);
+        AddFile("Isolarium-Manual-de.pdf", [1], writeHash: false);
+        AddFile($"Isolarium-Manual-{Version}-docx-odt.zip", [1], writeHash: false);
 
-        var (code, error) = Run("-Handbook");
+        var (code, error) = Run("-Handbook", "-ManualLanguages", "de,en");
 
         Assert.NotEqual(0, code);
-        Assert.True(error.Contains($"Isolarium-Handbuch-{Version}-de.docx"), error);
+        Assert.True(error.Contains("Isolarium-Manual-en.pdf"), error);
     }
 
     [Fact]
@@ -180,7 +202,10 @@ public sealed class ReleaseDryRunTests : IDisposable
         Assert.Matches(@"PandocVersion = '\d+\.\d+\.\d+'", install);       // feste Versionen
         Assert.Matches(@"LibreOfficeVersion = '\d+\.\d+\.\d+'", install);
         Assert.Contains("--version", install);
-        Assert.Contains("manual=\"release/Isolarium-Handbuch-$VERSION-de\"", release);
+        Assert.Contains("manuals=(release/Isolarium-Manual-*.pdf)", release);
+        Assert.Contains("release/Isolarium-Manual-$VERSION-docx-odt.zip", release);
+        Assert.Contains("artifacts/Isolarium-Manual-*", ci);
+        Assert.DoesNotContain("Isolarium-Handbuch-", release + ci);   // alter Dateiname
         Assert.Contains("continue-on-error: true", release);   // Handbuch darf das Release nicht verhindern
         Assert.DoesNotContain("continue-on-error", ci);        // im Trockenlauf dagegen streng
 
