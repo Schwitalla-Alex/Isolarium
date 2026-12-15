@@ -7,7 +7,7 @@ Haben Sie Isolarium mit dem Setup installiert, entfernen Sie es wie jedes andere
 1. Öffnen Sie **Einstellungen** › **Apps** › **Installierte Apps**.
 2. Klicken Sie bei **Isolarium** auf die drei Punkte und wählen Sie **Deinstallieren**.
 
-![Die Deinstallation fragt, ob auch die Daten von Isolarium gelöscht werden sollen.](../images/18-deinstallation.png){width=13cm}
+![Die Deinstallation fragt, ob auch die Daten von Isolarium gelöscht werden sollen.](../images/de/18-deinstallation.png){width=13cm}
 
 Ihre Daten im Datenordner bleiben erhalten, es sei denn, Sie setzen das Häkchen **Auch die Daten von Isolarium löschen** und bestätigen ein zweites Mal.
 

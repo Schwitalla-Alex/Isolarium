@@ -6,6 +6,7 @@
   Bilder: Setup (Willkommen, Systemprüfung), Rechte-Fenster der App (ohne Administratorrechte gestartet, die Sandbox hat
   kein Hyper-V), Deinstallation (nur das erste Fenster, es wird nichts deinstalliert).
 #>
+param([string]$Language = 'de')
 $ErrorActionPreference = 'Continue'
 $in = $PSScriptRoot
 $out = Join-Path (Split-Path $in) 'out'
@@ -14,7 +15,10 @@ Start-Transcript (Join-Path $out 'protokoll.txt') -Force | Out-Null
 
 $env:ISOLARIUM_THEME = 'Light'
 [Environment]::SetEnvironmentVariable('ISOLARIUM_THEME', 'Light', 'User')
-$env:ISOLARIUM_UI_CULTURE = 'de'
+$env:ISOLARIUM_UI_CULTURE = $Language
+# Feste Version in Setup und Deinstallation (ScreenshotValues), auch für Prozesse, die runas startet
+$env:ISOLARIUM_SCREENSHOT = '1'
+[Environment]::SetEnvironmentVariable('ISOLARIUM_SCREENSHOT', '1', 'User')
 $installDir = Join-Path $env:LOCALAPPDATA 'Programs\Isolarium'
 
 Add-Type -AssemblyName UIAutomationClient, UIAutomationTypes, System.Drawing
@@ -90,10 +94,10 @@ if ($w) {
 }
 if (-not $setup.WaitForExit(30000)) { Stop-Process -Id $setup.Id -Force }
 
-# 2. Rechte-Fenster: App ohne Administratorrechte (das Konto der Sandbox läuft sonst erhöht), Sprache Deutsch
+# 2. Rechte-Fenster: App ohne Administratorrechte (das Konto der Sandbox läuft sonst erhöht), Sprache des Handbuchs
 $data = Join-Path $env:LOCALAPPDATA 'Isolarium'
 New-Item -ItemType Directory -Force $data | Out-Null
-[IO.File]::WriteAllText((Join-Path $data 'einstellungen.json'), "{`r`n  `"Language`": `"de`"`r`n}")
+[IO.File]::WriteAllText((Join-Path $data 'einstellungen.json'), "{`r`n  `"Language`": `"$Language`"`r`n}")
 $exe = Join-Path $installDir 'Isolarium.exe'
 if (Test-Path $exe) {
     Start-Process runas.exe -ArgumentList "/trustlevel:0x20000 `"$exe --screenshot`""

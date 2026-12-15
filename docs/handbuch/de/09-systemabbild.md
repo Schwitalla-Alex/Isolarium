@@ -15,7 +15,7 @@ Isolarium nutzt dafür das kostenlose Programm **Disk2vhd** von Microsoft (Sysin
 
 Wählen Sie **Neu** › **Systemabbild** › **Neu erstellen …**.
 
-![Der Dialog „Systemabbild erstellen“ mit den Prüfungen vor dem Start.](../images/10-systemabbild.png){width=13cm}
+![Der Dialog „Systemabbild erstellen“ mit den Prüfungen vor dem Start.](../images/de/10-systemabbild.png){width=13cm}
 
 1. **Zielordner** – wählen Sie mit **Durchsuchen …** einen Ordner mit genügend freiem Platz, am besten auf einem anderen Laufwerk oder einer externen Festplatte. **Dateiname** ist mit Rechnername und Datum vorbelegt.
 2. **Prüfungen vor dem Start** – Isolarium prüft, ob Disk2vhd vorhanden und echt signiert ist, welche Volumes ins Abbild gehören, ob BitLocker aktiv ist, ob der Zielordner taugt (Dateisystem, freier Platz) und welche Rechte nötig sind. Mit **Erneut prüfen** wiederholen Sie die Prüfung, zum Beispiel nachdem Sie Disk2vhd installiert haben.

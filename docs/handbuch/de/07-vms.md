@@ -6,7 +6,7 @@ Eine virtuelle Maschine (VM) ist ein vollständiger Computer, der als Programm a
 
 Wählen Sie **Neu** › **Virtuelle Maschine** › **Neu erstellen …**. Es öffnet sich der Dialog **Neue virtuelle Maschine**.
 
-![Der Dialog „Neue virtuelle Maschine“ nach Klick auf „Vorgaben für Windows 11“.](../images/04-neue-vm.png){width=13cm}
+![Der Dialog „Neue virtuelle Maschine“ nach Klick auf „Vorgaben für Windows 11“.](../images/de/04-neue-vm.png){width=13cm}
 
 1. **Name** – ein Name für die VM, zum Beispiel „Windows 11 Test“. Er erscheint in der Übersicht und im Hyper-V-Manager.
 2. **Vorgaben für Windows 11** – setzt mit einem Klick alle Werte, die Windows 11 als Gast braucht: Generation 2, 4 GB Arbeitsspeicher, 2 Prozessoren, 64 GB Festplatte, Secure Boot und virtuelles TPM. Das Netzwerk bleibt bewusst aus, damit die VM nicht unbeabsichtigt ins Netzwerk gelangt.
@@ -59,7 +59,7 @@ Die Checkpoints der ausgewählten VM erscheinen rechts unter **Checkpoints** als
 
 Wählen Sie die VM aus und klicken Sie in der Aktionsleiste auf **Löschen**.
 
-![Vor dem Löschen fragt Isolarium nach; die Festplatten bleiben ohne Häkchen erhalten.](../images/05-vm-loeschen.png){width=11cm}
+![Vor dem Löschen fragt Isolarium nach; die Festplatten bleiben ohne Häkchen erhalten.](../images/de/05-vm-loeschen.png){width=11cm}
 
 Isolarium entfernt die VM und ihre Checkpoints aus Hyper-V. Die **virtuellen Festplatten bleiben erhalten**, es sei denn, Sie setzen ausdrücklich das Häkchen **Virtuelle Festplatten ebenfalls endgültig löschen**. Der Dialog zeigt dann genau, welche Dateien gelöscht werden – endgültig, nicht in den Papierkorb. Läuft die VM noch, wird sie vor dem Löschen ausgeschaltet.
 
@@ -67,7 +67,7 @@ Isolarium entfernt die VM und ihre Checkpoints aus Hyper-V. Die **virtuellen Fes
 
 Eine VM, die mit **Exportieren** im Hyper-V-Manager gesichert wurde (zum Beispiel auf einem anderen Rechner), holen Sie mit **Neu** › **Virtuelle Maschine** › **Hyper-V-Export importieren …** zurück. Wählen Sie zuerst den Ordner des Exports.
 
-![Import eines Hyper-V-Exports mit Kopie, neuem Namen und Netzwerkwahl.](../images/11-hyperv-import.png){width=13cm}
+![Import eines Hyper-V-Exports mit Kopie, neuem Namen und Netzwerkwahl.](../images/de/11-hyperv-import.png){width=13cm}
 
 - **Kopieren mit neuer ID (empfohlen)** – die Dateien werden in die Standardordner von Hyper-V kopiert. Der Export bleibt unverändert und lässt sich noch einmal importieren.
 - **An Ort und Stelle registrieren** – nichts wird kopiert; die VM läuft direkt aus dem Exportordner. Das geht schnell und spart Platz, aber der Ordner darf danach nicht verschoben oder gelöscht werden.

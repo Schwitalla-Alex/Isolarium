@@ -4,7 +4,7 @@ Die Windows Sandbox ist ein frisches, leeres Windows in einem Fenster. Alles, wa
 
 In Isolarium legen Sie dafür **Sandbox-Profile** an. Ein Profil legt fest, welche Ordner Ihres Rechners die Sandbox sehen darf, ob sie ins Internet darf und wie viel Arbeitsspeicher sie bekommt. Profile werden als `.wsb`-Datei gespeichert und lassen sich auch per Doppelklick im Explorer starten.
 
-![Ein ausgewähltes Sandbox-Profil in der Übersicht mit seinen Details.](../images/06-sandbox-details.png)
+![Ein ausgewähltes Sandbox-Profil in der Übersicht mit seinen Details.](../images/de/06-sandbox-details.png)
 
 1. **Starten** – prüft das Profil und startet die Sandbox.
 2. **Bearbeiten** – öffnet das Profil zum Ändern (ebenso ein Doppelklick auf das Profil).
@@ -15,7 +15,7 @@ Die Details rechts zeigen die Freigaben, den Internetzugang, den Arbeitsspeicher
 
 Wählen Sie **Neu** › **Sandbox** › **Neues Profil …** oder wählen Sie ein vorhandenes Profil und klicken Sie auf **Bearbeiten**.
 
-![Ein Sandbox-Profil mit zwei freigegebenen Ordnern.](../images/07-sandbox-profil.png){width=13cm}
+![Ein Sandbox-Profil mit zwei freigegebenen Ordnern.](../images/de/07-sandbox-profil.png){width=13cm}
 
 **Profilname** – unter diesem Namen erscheint das Profil in der Übersicht.
 
@@ -31,7 +31,7 @@ Mit dem Papierkorb-Symbol entfernen Sie eine Freigabe. Die Dateien auf Ihrem Rec
 
 **Erweitert** – klappt weitere Einstellungen auf:
 
-![Die erweiterten Einstellungen eines Sandbox-Profils.](../images/08-sandbox-erweitert.png){width=13cm}
+![Die erweiterten Einstellungen eines Sandbox-Profils.](../images/de/08-sandbox-erweitert.png){width=13cm}
 
 | Einstellung | Bedeutung | Vorgabe |
 |---|---|---|
@@ -60,7 +60,7 @@ Es kann immer nur **eine** Sandbox gleichzeitig laufen. Die Statusleiste von Iso
 
 Haben Sie schon eine `.wsb`-Datei (zum Beispiel von einem Kollegen), übernehmen Sie sie mit **Neu** › **Sandbox** › **Vorhandenes Profil hinzufügen (.wsb) …**.
 
-![Eine vorhandene .wsb-Datei wird vor der Übernahme geprüft.](../images/09-sandbox-hinzufuegen.png){width=12cm}
+![Eine vorhandene .wsb-Datei wird vor der Übernahme geprüft.](../images/de/09-sandbox-hinzufuegen.png){width=12cm}
 
 Isolarium prüft die Datei vorher: Format, unbekannte Einträge, Freigaben und Startbefehl. Achten Sie besonders auf Freigaben mit Schreibzugriff und auf einen Startbefehl – beides sollte aus einer vertrauenswürdigen Quelle stammen. Mit **Hinzufügen** wird die Datei unverändert in den Profilordner von Isolarium kopiert; das Original bleibt, wie es ist.
 

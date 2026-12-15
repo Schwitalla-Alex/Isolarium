@@ -13,7 +13,7 @@ Die Gruppe ist der empfohlene Weg. Am einfachsten nehmen Sie Ihr Konto im Setup 
 
 Fehlen beim Start die Rechte, zeigt Isolarium diesen Hinweis:
 
-![Ohne Rechte für Hyper-V erklärt Isolarium beim Start, was zu tun ist.](../images/17-rechte-fenster.png){width=12cm}
+![Ohne Rechte für Hyper-V erklärt Isolarium beim Start, was zu tun ist.](../images/de/17-rechte-fenster.png){width=12cm}
 
 Sie haben drei Möglichkeiten:
 

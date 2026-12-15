@@ -2,7 +2,7 @@
 
 Nach dem Start zeigt Isolarium die **Übersicht**: eine Liste mit allen virtuellen Maschinen, Sandbox-Profilen und Systemabbildern auf diesem Rechner.
 
-![Die Übersicht mit einer VM, einem Sandbox-Profil und einem Systemabbild.](../images/01-uebersicht.png)
+![Die Übersicht mit einer VM, einem Sandbox-Profil und einem Systemabbild.](../images/de/01-uebersicht.png)
 
 Die Nummern im Bild bedeuten:
 
@@ -19,7 +19,7 @@ Rechts oben steht der Name des Rechners und die Uhrzeit der letzten Aktualisieru
 
 ## Das Menü „Neu“
 
-![Das Menü „Neu“ mit den Untermenüs für VMs, Sandboxen und Systemabbilder.](../images/02-menue-neu.png)
+![Das Menü „Neu“ mit den Untermenüs für VMs, Sandboxen und Systemabbilder.](../images/de/02-menue-neu.png)
 
 | Menü | Einträge |
 |---|---|
@@ -29,6 +29,6 @@ Rechts oben steht der Name des Rechners und die Uhrzeit der letzten Aktualisieru
 
 ## Das Menü „Hilfe“
 
-![Das Menü „Hilfe“.](../images/03-menue-hilfe.png)
+![Das Menü „Hilfe“.](../images/de/03-menue-hilfe.png)
 
 Was die Einträge bewirken, beschreibt das Kapitel [Hilfe und Unterstützung](#hilfe-und-unterstützung).

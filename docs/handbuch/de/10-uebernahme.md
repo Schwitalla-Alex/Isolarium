@@ -6,7 +6,7 @@ Unterstützt werden die Dateien `.vbox` (VirtualBox), `.vmx` (VMware), `.ovf` un
 
 Wählen Sie **Neu** › **Virtuelle Maschine** › **Von VirtualBox/VMware übernehmen …** und anschließend die Datei der VM.
 
-![Übernahme einer VMware-VM: gelesene Werte, neue VM und Prüfungen.](../images/12-uebernahme.png){width=13cm}
+![Übernahme einer VMware-VM: gelesene Werte, neue VM und Prüfungen.](../images/de/12-uebernahme.png){width=13cm}
 
 **Quelle** – Isolarium zeigt, was es aus der Datei gelesen hat: Arbeitsspeicher, Prozessoren, Firmware (BIOS oder UEFI), Gastsystem und Festplatten.
 

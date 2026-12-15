@@ -29,12 +29,12 @@ Neben jeder Datei liegt auf der Release-Seite eine *Prüfsumme* (SHA-256). Damit
 
 Das Setup braucht **keine Administratorrechte**: Isolarium wird nur für Ihr Benutzerkonto installiert. Es ändert keine virtuellen Maschinen, Festplatten, Checkpoints oder Switches.
 
-![Das Setup beginnt mit der Begrüßung und der Wahl der Sprache.](../images/15-setup-willkommen.png){width=13cm}
+![Das Setup beginnt mit der Begrüßung und der Wahl der Sprache.](../images/de/15-setup-willkommen.png){width=13cm}
 
 1. **Willkommen:** Starten Sie `Isolarium-<Version>-Setup.exe`. Das Setup spricht die Sprache Ihres Windows. Unter **Sprache** können Sie eine andere wählen; sie gilt bei einer Neuinstallation auch für Isolarium. Klicken Sie auf **Weiter**.
 2. **Systemprüfung:** Das Setup zeigt, was auf Ihrem Rechner bereitsteht: Windows-Edition, Hyper-V, Windows Sandbox und die Mitgliedschaft in der Gruppe „Hyper-V-Administratoren“. Die Prüfung ändert nichts, und die Installation ist in jedem Fall möglich.
 
-   ![Die Systemprüfung zeigt, ob Hyper-V und die Windows Sandbox bereitstehen.](../images/16-setup-systempruefung.png){width=13cm}
+   ![Die Systemprüfung zeigt, ob Hyper-V und die Windows Sandbox bereitstehen.](../images/de/16-setup-systempruefung.png){width=13cm}
 
    Ist Ihr Konto noch nicht Mitglied der Gruppe, bietet das Setup das Häkchen **Mein Konto in die Gruppe „Hyper-V-Administratoren“ aufnehmen** an. Setzen Sie es, fragt die Benutzerkontensteuerung nach der Installation einmal nach. Die Mitgliedschaft wirkt erst, wenn Sie sich bei Windows ab- und wieder angemeldet haben.
 3. **Installationsordner:** Vorgegeben ist `%LOCALAPPDATA%\Programs\Isolarium` (ein Ordner in Ihrem Benutzerprofil). Übernehmen Sie ihn am besten.

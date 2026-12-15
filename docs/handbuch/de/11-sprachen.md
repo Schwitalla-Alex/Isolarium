@@ -38,7 +38,7 @@ Beim ersten Start richtet sich Isolarium nach der Anzeigesprache von Windows. F�
 
 Rechts unten in der Statusleiste steht der Knopf mit der Weltkugel und der aktuellen Sprache. Ein Klick öffnet die Liste aller Sprachen, jeweils in ihrem Eigennamen.
 
-![Die Sprachauswahl rechts unten in der Statusleiste.](../images/13-sprachmenue.png)
+![Die Sprachauswahl rechts unten in der Statusleiste.](../images/de/13-sprachmenue.png)
 
 Die Oberfläche wechselt **sofort**, ohne Neustart. Der erste Eintrag **Wie System** folgt wieder der Sprache von Windows. Ihre Wahl speichert Isolarium in der Datei `einstellungen.json` im Datenordner `%LOCALAPPDATA%\Isolarium`.
 
@@ -46,7 +46,7 @@ Die Oberfläche wechselt **sofort**, ohne Neustart. Der erste Eintrag **Wie Syst
 
 Auf Arabisch ist das ganze Fenster gespiegelt: Menüs, Knöpfe und Liste beginnen rechts. Pfade, Befehle, Dateinamen, Größen und Zahlen behalten dagegen ihre Reihenfolge von links nach rechts und lateinische Ziffern.
 
-![Die Übersicht auf Arabisch – das Fenster ist gespiegelt.](../images/19-uebersicht-arabisch.png)
+![Die Übersicht auf Arabisch – das Fenster ist gespiegelt.](../images/alle/19-uebersicht-arabisch.png)
 
 ## Sprache des Setups
 
