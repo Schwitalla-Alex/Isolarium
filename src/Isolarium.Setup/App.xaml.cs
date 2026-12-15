@@ -54,6 +54,11 @@ public partial class App : Application
             case UiThemeChoice.Dark: ThemeMode = ThemeMode.Dark; break;
         }
 
+        // Screenshot-Modus (ISOLARIUM_SCREENSHOT=1): fester Hintergrund statt Mica, wie in der App
+        if (ScreenshotValues.IsActive)
+            EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent,
+                new RoutedEventHandler((sender, _) => { if (sender is Window w) ScreenshotBackground.Apply(w); }));
+
         if (uninstall)
         {
             var vm = new UninstallViewModel(services.InstallService, services.Paths);

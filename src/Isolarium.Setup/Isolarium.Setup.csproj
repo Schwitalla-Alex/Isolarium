@@ -23,6 +23,11 @@
     <ProjectReference Include="..\Isolarium.Setup.Core\Isolarium.Setup.Core.csproj" />
   </ItemGroup>
 
+  <!-- Screenshot-Modus: fester Hintergrund statt Mica wie in der App (eine Quelle für beide, ohne eigene WPF-Bibliothek) -->
+  <ItemGroup>
+    <Compile Include="..\Isolarium.App\ScreenshotBackground.cs" Link="ScreenshotBackground.cs" />
+  </ItemGroup>
+
   <!-- Lizenztext für „Lizenz (Apache 2.0)“ – offline lesbar -->
   <ItemGroup>
     <EmbeddedResource Include="..\..\LICENSE" LogicalName="LICENSE.txt" WithCulture="false" />

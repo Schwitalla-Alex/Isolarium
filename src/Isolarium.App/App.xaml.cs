@@ -86,6 +86,8 @@ public partial class App : Application
         // der Bidi-Algorithmus nach Unicode, auf den BidiText und die LRM-Marken der Übersetzungen ausgelegt sind.
         window.Language = UiXmlLanguage(culture);
         UseEuropeanDigits(window, e);
+        if (ScreenshotValues.IsActive)
+            ScreenshotBackground.Apply(window);   // gleiche Bilder unabhängig vom Hintergrundbild des Desktops
     }
 
     /// <summary>
