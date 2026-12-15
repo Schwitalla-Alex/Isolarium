@@ -435,6 +435,19 @@ Fremdpaket ein modernes Aussehen, das dem hellen oder dunklen Windows-Design fol
   dort stehen absichtlich die öffentlichen Angaben des Entwicklers. Tests:
   `ScreenshotMaskingTests` (Regeln, Rückweg, WPF auf eigenem STA-Thread, Einbindung).
 
+## Tests: WPF-Application nie mit OnLastWindowClose (Dezember 2026)
+
+**Fehlerbild:** `ScreenshotMaskingTests.SpaeterErzeugteListeneintraege_WerdenMaskiert` scheiterte in etwa jedem
+zweiten Gesamtlauf (`ArgumentNullException` in `VisualTreeHelper.GetChild`), einzeln nie. Längeres Warten half nicht.
+
+**Ursache:** `ViewLoadTests` legte eine `Application` mit der Vorgabe `ShutdownMode.OnLastWindowClose` an und schloss
+danach sein Fenster. Damit begann das Beenden der Application, deren STA-Thread gleich danach endete – das Beenden wurde
+nie fertig, und WPF zeigt in einem Prozess, dessen Application sich beendet, kein Fenster mehr an (`Window.Show` tut
+nichts, `IsVisible` bleibt `false`, Listen erzeugen keine Einträge). Lief `ViewLoadTests` zuerst, scheiterte jeder
+spätere Test, der ein Fenster zeigt.
+
+**Regel:** Eine `Application` in Tests immer mit `ShutdownMode.OnExplicitShutdown` anlegen.
+
 ## Tests: keine knappen Zeitlimits
 
 **Fehlerbild:** Ein Testlauf direkt nach einem Build war einmal rot, alle Wiederholungen grün.
@@ -1211,9 +1224,28 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
 
 ## Benutzerhandbuch (Dezember 2026)
 
-- **Quellen** in `docs\handbuch\de\*.md` (ein Kapitel je Datei, in Dateinamen-Reihenfolge), Bilder in
-  `docs\handbuch\images\`, Word-Vorlage aus `docs\handbuch\vorlage\styles.xml` und `footer.xml`. Ablauf in
-  `docs\handbuch\README.md`.
+- **Quellen** in `docs\handbuch\<Sprache>\*.md` (ein Kapitel je Datei, in Dateinamen-Reihenfolge, in allen Sprachen
+  dieselben Dateinamen), Bilder in `docs\handbuch\images\<Sprache>\` bzw. `images\alle\` (arabische Übersicht),
+  Word-Vorlage aus `docs\handbuch\vorlage\styles.xml` und `footer.xml`. Ablauf in `docs\handbuch\README.md`.
+- **Sprachen (seit 0.2.2):** Deutsch ist die Ausgangsfassung, Englisch von Hand übersetzt (Qualität wie die englische
+  Oberfläche). Alles Sprachabhängige der Vorlage (Titel, „Inhalt“, „Seite“, „Abbildung“, Datumsformat, Sprachkennung
+  für Silbentrennung und Rechtschreibprüfung, Schreibrichtung) steht in `<Sprache>\sprache.json`; `styles.xml` und
+  `footer.xml` haben dafür Platzhalter (`{{SPRACHE}}`, `{{SEITE}}`). Geplant für weitere Sprachen: eigene Bilder nur
+  für de/en/ar/zh/ja, die übrigen Sprachen nehmen die englischen Bilder; maschinell übersetzte Fassungen bekommen
+  `machineTranslated: true` und einen Hinweis.
+- **Dateinamen:** `Isolarium-Manual-<Sprache>.pdf` ohne Version (feste Links
+  `releases/latest/download/Isolarium-Manual-en.pdf` in README und Release-Text), dazu ein
+  `Isolarium-Manual-<Version>-docx-odt.zip` mit allen bearbeitbaren Dateien – 25 Sprachen × 3 Formate wären zu viele
+  Anhänge. Bis 0.2.1 hieß es `Isolarium-Handbuch-<Version>-de.*`.
+- **Bildunterschriften** sind nummeriert („Abbildung 3:“ / „Figure 3:“): `vorlage\abbildungen.lua` setzt vor jede
+  Bildunterschrift das Wort aus `sprache.json` und ein Word-Feld `SEQ Figure`, das LibreOffice beim Export füllt.
+- **Prüfungen:** `New-Handbuch.ps1` und `HandbookTests` prüfen je Sprache dieselben Kapitel und Bildnamen wie Deutsch,
+  vorhandene Bilder und Ziele aller Kapitelverweise (Kennungen wie pandocs `auto_identifiers`, je Sprache aus der
+  übersetzten Überschrift). `Sprache_NenntMenueKnopfUndFeldGenauWieDieOberflaeche` nimmt jeden fetten deutschen
+  Begriff, der genau ein Text der neutralen `.resx` ist, und verlangt im Kapitel der Zielsprache fett die Übersetzung
+  desselben Schlüssels (ohne Zugriffstaste, Groß-/Kleinschreibung egal). Eine feste Liste aller Begriffe wäre bei
+  jeder Textänderung veraltet; so prüft der Test genau das, was die Oberfläche anzeigt. Ausnahmen: Glossar-Stichwörter
+  und reine Hervorhebungen („keine“).
 - **Erzeugung:** `scripts\New-Handbuch.ps1` baut die Vorlage aus pandocs `reference.docx` (eigene `styles.xml`,
   Fußzeile, A4, Titelseite ohne Fußzeile), setzt Titelblatt und Inhaltsverzeichnis (Feld `TOC`) davor und ruft pandoc
   (`--number-sections`, `--fail-if-warnings`). Danach öffnet `scripts\Handbuch-Export.py` – mit dem Python von
@@ -1222,11 +1254,12 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
   fertiges Inhaltsverzeichnis, nicht nur ein Feld, das Word erst beim Öffnen füllen würde.
 - **Schriften:** nur Arial und Courier New (unter Windows vorhanden, LibreOffice ersetzt sie metrisch gleich durch
   Liberation Sans/Mono), für Chinesisch/Japanisch in der Sprachtabelle Microsoft YaHei.
-- **Dateien** gehören nicht ins Repository, sondern ans Release (`Isolarium-Handbuch-<Version>-de.pdf/.docx/.odt`).
+- **Dateien** gehören nicht ins Repository, sondern ans Release (siehe Dateinamen oben).
   Der Runner hat weder pandoc noch LibreOffice: `scripts\Install-HandbuchWerkzeuge.ps1` installiert beide per choco in
   **fester Version** (pandoc 3.14.0, libreoffice-fresh 26.8.3 – lokal geprüft mit pandoc 3.14 und LibreOffice 26.8),
   damit das Handbuch beim Tag so aussieht wie im letzten Trockenlauf. Versionen nur dort anheben.
-  `New-ReleaseNotes.ps1 -Handbook` nennt das Handbuch im Release-Text und bricht ab, wenn eine der drei Dateien fehlt.
+  `New-ReleaseNotes.ps1 -Handbook` nennt das Handbuch im Release-Text (PDF je Sprache, Englisch zuerst, plus ZIP) und
+  bricht ab, wenn eine Datei fehlt; die Sprachen liest es aus den Ordnern mit `sprache.json`.
 - **Release:** baut das Handbuch immer, darf aber nicht daran scheitern (`continue-on-error`): ohne Handbuch entsteht
   das Release trotzdem, mit Warnung; nachreichen per `scripts\New-Handbuch.ps1` und `gh release upload`. Neue Releases
   werden mit `--latest` angelegt; ein Entwurf (`RELEASE_DRAFT`) kann nicht „Latest“ sein, also beim Veröffentlichen
@@ -1239,7 +1272,15 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
   per `PrintWindow` auf, zeichnet rote Markierungen, prüft alle Texte per UI Automation auf persönliche Begriffe,
   verkleinert die PNGs verlustfrei (`scripts\PngTool`) und räumt alles wieder ab. Setup, Rechte-Fenster und
   Deinstallation entstehen in einer Windows Sandbox (`HandbuchBilder-Sandbox.ps1`); deren Konto
-  `WDAGUtilityAccount` ist kein persönlicher Name.
+  `WDAGUtilityAccount` ist kein persönlicher Name. `-Language <Sprache>` nimmt die Bilder einer Sprache auf; Menüs,
+  Knöpfe und Fenstertitel sucht das Skript über die Texte der `.resx` (`T 'Schlüssel'`, Rückfall Sprache → Englisch →
+  neutral), Namen der Testeinträge passen zur Sprache.
+- **Gleiche Bilder bei gleicher Oberfläche:** Das Skript vergleicht jedes neue Bild Pixel für Pixel mit dem
+  vorhandenen und ersetzt nur geänderte, damit unveränderte Bilder im Git-Verlauf nicht bei jedem Lauf neu entstehen.
+  Dafür zeigt der Screenshot-Modus feste Werte (`ScreenshotValues`): Uhrzeit und Datum 2. März 2026, 9:30 Uhr
+  („Aktualisiert um“, Checkpoint, Abbild-Datum, vorgeschlagener Dateiname), Version „x.y.z“ in Setup und
+  Deinstallation (dort über `ISOLARIUM_SCREENSHOT=1`), und einen festen Hintergrund statt Mica
+  (`ScreenshotBackground`). Das Hauptfenster hat immer 1440 × 900 DIP.
 - Kein Bild von „Über Isolarium“ und „Unterstützen“ (Kontaktdaten); Kapitel 16 nennt nur GitHub.
 
 **Stolperfallen:**
@@ -1262,3 +1303,29 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
   Rechners; das Bild zeigt deshalb den Dialog vor der Wahl des Ziels.
 - `.ps1`-Dateien mit Umlauten brauchen ein UTF-8-BOM, sonst liest Windows PowerShell 5.1 sie als ANSI. Typografische
   Anführungszeichen („“) beenden in PowerShell 5.1 eine Zeichenkette mit doppelten Anführungszeichen.
+- **Mica:** Mit dem Fluent-Design scheint das Hintergrundbild des Desktops leicht durch jedes Fenster. Dadurch galten
+  im Pixelvergleich fast alle App-Bilder als geändert, obwohl sich nichts geändert hatte. Im Screenshot-Modus schaltet
+  `ScreenshotBackground` Mica ab (`DWMWA_SYSTEMBACKDROP_TYPE` = keiner) und malt
+  `SolidBackgroundFillColorBaseBrush`, die deckende Grundfarbe des Designs.
+- **Fenstergröße und Skalierung:** WPF rechnet das Fenster nach dem ersten `SetWindowPos` noch einmal auf seine
+  Skalierung um – aus 1600 × 1000 Pixeln wurden 2000 × 1250, breiter als ein Bildschirm mit 1920 Pixeln. Am Rand zum
+  Nachbarbildschirm (andere Skalierung) wechselte dann die Skalierung oder Windows maximierte das Fenster; ein Lauf
+  ergab Bilder in drei Größen. `Set-MainWindowSize` setzt die Größe deshalb in DIP, wiederholt, bis Größe und
+  Skalierung stimmen, stellt ein maximiertes Fenster wieder her und meldet eine Skalierung, die sich im Lauf ändert.
+- **Offene Menüs schließen sich leicht:** Ein WPF-Menü (Popup) geht zu, wenn das Hauptfenster erst danach aktiviert
+  wird (`SetForegroundWindow`), wenn es `WM_NCACTIVATE` bekommt oder wenn sich der Mauszeiger bewegt; ein Zeiger über
+  dem Menü öffnet außerdem ein anderes Untermenü. Darum holt `Step` das Fenster vor dem Schritt nach vorn und setzt den
+  Zeiger beiseite (links oben); bei Bildern mit Menü (`-WithPopups`) rührt `Save-Shot` weder Fenster noch Zeiger an und
+  meldet ein inzwischen geschlossenes Menü als Fehler – `Step` versucht es dann ein zweites Mal.
+- **Gleiche Bilder bei Dialogen:** Ohne Fokus zeichnet Windows die Titelleiste blass. `Save-Shot` schickt deshalb
+  `WM_NCACTIVATE` (Titelleiste aktiv) und setzt den Zeiger für die Aufnahme beiseite (kein Hover-Effekt).
+- **Tastaturhinweise nach ESC:** `Close-Popups` schließt Menüs mit ESC; danach zeigt WPF unterstrichene Zugriffstasten
+  und Fokusrahmen, auch in späteren Bildern. Ein Mausklick auf eine freie Stelle (Höhe der Seitenüberschrift) blendet
+  sie wieder aus.
+- **Gemeinsame Bilder nur im deutschen Lauf:** Die TEST-Einträge heißen je nach Sprache des Laufs anders. Das Bild in
+  `images\alle` (Arabisch) nimmt deshalb nur der Lauf mit `-Language de` auf, sonst wechselte es mit jeder Sprache.
+- **Restliche Schwankungen:** Zwischen zwei Läufen ändern sich gelegentlich wenige Pixel (Teiler zwischen Liste und
+  Details, Hover-Zustand eines Kontrollkästchens im Setup). Solche kleinen Abweichungen sind kein Fehler; vor dem Commit
+  die gemeldeten Bereiche kurz ansehen.
+- **Englische Schreibweise:** In den `.en.resx` gilt US-Englisch (z. B. „canceled“, nicht „cancelled“); das Handbuch
+  folgt der Oberfläche.

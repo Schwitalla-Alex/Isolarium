@@ -49,7 +49,7 @@ Both downloads are on the [latest release](https://github.com/Schwitalla-Alex/Is
 |---|---|
 | `Isolarium-<version>-Setup.exe` (also as `Isolarium-Setup.exe`) | **Installer (recommended).** One file, installs for your user account. |
 | `Isolarium-<version>-win-x64.zip` | **Portable.** Extract and run, no installation. |
-| `Isolarium-Handbuch-<version>-de.pdf` (also `.docx`, `.odt`) | **User manual** (German, with screenshots): installation, VMs, checkpoints, sandbox, system image, import, languages, troubleshooting, FAQ. Since 0.2.1. |
+| `Isolarium-Manual-en.pdf`, `Isolarium-Manual-de.pdf` | **User manual** (with screenshots) in English and German: installation, VMs, checkpoints, sandbox, system image, import, languages, troubleshooting, FAQ. Editable `.docx`/`.odt` files are in `Isolarium-Manual-<version>-docx-odt.zip`. Direct links to the latest version: [English](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-en.pdf), [German](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-de.pdf). Since 0.2.2 (0.2.1: German only, as `Isolarium-Handbuch-0.2.1-de.pdf`). |
 
 ### Installer (recommended)
 
@@ -222,14 +222,21 @@ error messages, window titles and path fields – so screenshots can be publishe
 paths in the user profile become `C:\Users\User\…` ("Benutzer" in German), the computer name
 becomes "PC01", the domain "DOMAIN" and server names in network paths "SERVER". Paths you type
 or pick are still used with their real location. Only "About Isolarium" and "Support Isolarium"
-keep the developer's public contact details.
+keep the developer's public contact details. So that pictures stay identical from version to version,
+the screenshot mode also shows a fixed time, date and version (March 2, 2026, 9:30, version "x.y.z")
+and a solid window background instead of Mica (which lets the desktop wallpaper shine through). Setup
+and uninstaller show the fixed values with the environment variable `ISOLARIUM_SCREENSHOT=1`.
 
 ### User manual
 
-The German manual is written in Markdown in [docs/handbuch](docs/handbuch/README.md).
-`scripts\New-HandbuchBilder.ps1` creates the screenshots with TEST entries (and removes them again),
-`scripts\New-Handbuch.ps1` builds the `.docx`, `.odt` and `.pdf` with pandoc and LibreOffice. The release
-workflow attaches all three files.
+The manual is written in Markdown in [docs/handbuch](docs/handbuch/README.md): German (`de`, the
+original) and English (`en`, translated by hand), with the same chapters and the same picture names.
+`scripts\New-HandbuchBilder.ps1 -Language <code>` creates the screenshots of one language with TEST entries
+(and removes them again); it takes all names in the interface from the `.resx` files and only replaces pictures
+that really changed (pixel comparison). `scripts\New-Handbuch.ps1` builds `Isolarium-Manual-<language>.pdf`
+per language and a ZIP with all `.docx` and `.odt` files using pandoc and LibreOffice; the release workflow
+attaches them. Tests check that every language has the same chapters and pictures as German and names
+menus, buttons and fields exactly as its interface does.
 
 ## Data folder
 

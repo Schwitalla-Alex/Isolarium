@@ -9,8 +9,13 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Englisches Benutzerhandbuch:** dasselbe Handbuch wie auf Deutsch, von Hand übersetzt, mit eigenen Bildern der englischen Oberfläche (auch Setup und Rechte-Hinweis). Menüs, Knöpfe und Felder heißen genau wie in der englischen Oberfläche; ein Test vergleicht das mit den Texten der App.
+
 ### Geändert
-- **Screenshot-Modus** (`--screenshot`): Uhrzeit, Datum und Versionsnummer sind fest (2. März 2026, 9:30 Uhr, Version „x.y.z“), damit die Bilder des Handbuchs von Version zu Version gleich bleiben, wenn sich die Oberfläche nicht ändert. Setup und Deinstallation zeigen das mit der Umgebungsvariablen `ISOLARIUM_SCREENSHOT=1`.
+- **Dateinamen des Handbuchs:** je Sprache `Isolarium-Manual-<Sprache>.pdf` ohne Versionsnummer – der Link `releases/latest/download/Isolarium-Manual-en.pdf` (bzw. `-de.pdf`) zeigt so immer auf die neueste Fassung. Die bearbeitbaren Fassungen (`.docx` für Word, `.odt` für LibreOffice) aller Sprachen liegen zusammen in `Isolarium-Manual-<Version>-docx-odt.zip`.
+- **Handbuch:** Bildunterschriften sind nummeriert („Abbildung 3:“ bzw. „Figure 3:“); Titelblatt, Datum, Inhaltsverzeichnis, Seitenzahlen sowie Silbentrennung und Rechtschreibprüfung richten sich nach der Sprache des Handbuchs.
+- **Screenshot-Modus** (`--screenshot`): Uhrzeit, Datum und Versionsnummer sind fest (2. März 2026, 9:30 Uhr, Version „x.y.z“), und die Fenster haben einen festen Hintergrund statt Mica, durch den das Hintergrundbild des Desktops schien. So bleiben die Bilder des Handbuchs von Version zu Version gleich, wenn sich die Oberfläche nicht ändert. Setup und Deinstallation zeigen die festen Werte mit der Umgebungsvariablen `ISOLARIUM_SCREENSHOT=1`.
 
 ### Behoben
 - **Englische Oberfläche:** einheitlich US-Schreibung „canceled“ statt teils „cancelled“ (Systemabbild, Übernahme, Setup).

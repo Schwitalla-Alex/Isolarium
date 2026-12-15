@@ -1,61 +1,87 @@
 # Benutzerhandbuch
 
-Das deutsche Benutzerhandbuch von Isolarium entsteht aus Markdown und wird als `.docx`, `.odt` und `.pdf` an das
-GitHub-Release angehängt (`Isolarium-Handbuch-<Version>-de.*`). Die fertigen Dokumente liegen nicht im Repository.
+Das Benutzerhandbuch von Isolarium entsteht aus Markdown und wird an das GitHub-Release angehängt: je Sprache
+`Isolarium-Manual-<Sprache>.pdf` (ohne Version im Namen, damit `releases/latest/download/…` immer auf die neueste
+Fassung zeigt) und `Isolarium-Manual-<Version>-docx-odt.zip` mit allen `.docx`- und `.odt`-Dateien. Die fertigen
+Dokumente liegen nicht im Repository.
 
 | Ordner | Inhalt |
 |---|---|
-| `de\` | Text, ein Kapitel je Datei, in der Reihenfolge der Dateinamen. Anrede „Sie“, ohne PowerShell-Kenntnisse verständlich. |
-| `images\` | Bildschirmfotos, erzeugt mit `scripts\New-HandbuchBilder.ps1` – nicht von Hand bearbeiten |
-| `vorlage\` | Formatvorlagen (`styles.xml`) und Fußzeile (`footer.xml`) für Word und LibreOffice |
+| `de\` | deutsche Ausgangsfassung: ein Kapitel je Datei, in der Reihenfolge der Dateinamen. Anrede „Sie“, ohne PowerShell-Kenntnisse verständlich. |
+| `en\` | englische Fassung (von Hand übersetzt), dieselben Dateinamen wie `de\` |
+| `<Sprache>\sprache.json` | Texte und Formate der Sprache für Titelblatt, Inhaltsverzeichnis, Fußzeile („Seite“) und Bildunterschriften („Abbildung“), Sprachkennung (`de-DE`, `en-US`) und Schreibrichtung |
+| `images\<Sprache>\` | Bildschirmfotos der Sprache, erzeugt mit `scripts\New-HandbuchBilder.ps1 -Language <Sprache>` – nicht von Hand bearbeiten |
+| `images\alle\` | Bilder für alle Sprachen gleich (die arabische Übersicht) |
+| `vorlage\` | Formatvorlagen (`styles.xml`), Fußzeile (`footer.xml`) und `abbildungen.lua` (nummerierte Bildunterschriften) |
+
+Eine neue Sprache ist ein neuer Ordner mit denselben Kapiteldateien und einer `sprache.json`; `New-Handbuch.ps1` und
+die Tests (`HandbookTests`) finden sie von selbst.
 
 ## Bilder neu aufnehmen
 
-Bei jeder Version, deren Oberfläche sich geändert hat:
+Bei jeder Version, deren Oberfläche sich geändert hat, je Sprache mit eigenen Bildern:
 
 ```powershell
-.\scripts\New-HandbuchBilder.ps1
+.\scripts\New-HandbuchBilder.ps1 -Language de
+.\scripts\New-HandbuchBilder.ps1 -Language en
 ```
 
 Das Skript (Windows PowerShell, Mitglied der „Hyper-V-Administratoren“ oder Administrator)
 
 1. baut App und Setup,
 2. legt nur Testeinträge an: VM `TEST-Windows11` ohne Festplatte (mit Checkpoint und Export), Sandbox-Profile,
-   ein 1-GB-Systemabbild und eine VMware-Test-VM – alles unter `%TEMP%\Isolarium-Handbuch`. Ein vorhandener Datenordner
-   `%LOCALAPPDATA%\Isolarium` wird vorher zur Seite gelegt und danach zurückgeholt,
-3. startet die App im Screenshot-Modus (`--screenshot`) im hellen Design (`ISOLARIUM_THEME=Light`), nimmt die Fenster
-   auf und setzt rote Markierungen (Rahmen mit Nummer),
-4. nimmt Setup, Rechte-Hinweis und Deinstallation in der Windows Sandbox auf,
+   ein kleines Systemabbild und eine VMware-Test-VM – alles unter `%TEMP%\Isolarium-Handbuch`. Ordner und Dateinamen
+   der Testeinträge passen zur Sprache. Ein vorhandener Datenordner `%LOCALAPPDATA%\Isolarium` wird vorher zur Seite
+   gelegt und danach zurückgeholt,
+3. startet die App in der Sprache (`ISOLARIUM_UI_CULTURE`) im Screenshot-Modus (`--screenshot`: Platzhalter für
+   Namen, feste Uhrzeit, festes Datum, Version „x.y.z“, fester Hintergrund statt Mica) im hellen Design
+   (`ISOLARIUM_THEME=Light`), bringt das Hauptfenster auf 1440 × 900 DIP, nimmt die Fenster auf und setzt rote
+   Markierungen (Rahmen mit Nummer). Menüs, Knöpfe und Fenstertitel findet es über die Texte aus den `.resx`,
+4. nimmt Setup, Rechte-Hinweis und Deinstallation in der Windows Sandbox auf (Setup mit `ISOLARIUM_SCREENSHOT=1`),
 5. prüft jedes Bild: Benutzer-, Rechner-, Domänen- und Servernamen dürfen in keinem angezeigten Text vorkommen –
    sonst wird das Bild verworfen und das Skript endet mit Fehler,
-6. entfernt alle Testeinträge und verkleinert die PNGs verlustfrei (`scripts\PngTool`).
+6. entfernt alle Testeinträge und verkleinert die PNGs verlustfrei (`scripts\PngTool`),
+7. vergleicht jedes neue Bild Pixel für Pixel mit dem vorhandenen und ersetzt nur geänderte (Ausgabe „neu“,
+   „unverändert“ oder „geändert“ mit dem geänderten Bereich). So bleiben unveränderte Bilder auch im Git-Verlauf gleich.
 
-Andere VMs, Switches, Platten und Laufwerke werden nie verändert. Danach die Bilder trotzdem ansehen (Namen, Pfade,
-Markierungen). Mit `-SkipSandbox` bzw. `-SkipApp` lässt sich ein Teil überspringen, mit `-SetupExe` ein fertiges Setup
-verwenden.
+Andere VMs, Switches, Platten und Laufwerke werden nie verändert. Danach die geänderten Bilder trotzdem ansehen (Namen,
+Pfade, Markierungen). Mit `-SkipSandbox` bzw. `-SkipApp` lässt sich ein Teil überspringen, mit `-SetupExe` ein
+fertiges Setup verwenden.
 
 ## Dokumente erzeugen
 
 Braucht [pandoc](https://pandoc.org) (`winget install JohnMacFarlane.Pandoc`) und LibreOffice.
 
 ```powershell
-.\scripts\New-Handbuch.ps1
+.\scripts\New-Handbuch.ps1                 # alle Sprachen
+.\scripts\New-Handbuch.ps1 -Language en    # nur Englisch
+.\scripts\New-Handbuch.ps1 -CheckOnly      # nur Struktur prüfen, nichts bauen
 ```
 
-Ergebnis in `artifacts\handbuch\`: `Isolarium-Handbuch-<Version>-de.docx`, `.odt` und `.pdf`. Die Version stammt aus
-`Directory.Build.props`, das Datum auf dem Titelblatt ist der Tag der Erzeugung (`-Date` ändert es).
+Ergebnis in `artifacts\handbuch\`: `Isolarium-Manual-<Sprache>.pdf`, `Isolarium-Manual-<Version>-docx-odt.zip` und
+die bearbeitbaren Dateien einzeln unter `bearbeitbar\`. Die Version stammt aus `Directory.Build.props`, das Datum auf
+dem Titelblatt ist der Tag der Erzeugung (`-Date` ändert es), geschrieben im Format der Sprache.
+
+Vor dem Bauen prüft das Skript jede Sprache: dieselben Kapiteldateien und Bildnamen wie Deutsch, alle Bilder
+vorhanden, jeder Verweis auf ein Kapitel hat ein Ziel.
 
 Ablauf: pandoc setzt Titelblatt, Feld für das Inhaltsverzeichnis und alle Kapitel mit der Vorlage zu einer `.docx`
-zusammen; LibreOffice füllt unsichtbar (eigenes Profil, mit seinem eigenen Python über `scripts\Handbuch-Export.py`)
-Inhaltsverzeichnis und Seitenzahlen und speichert die drei Formate. Schriften: nur Arial und Courier New – sie sehen in
-Word und LibreOffice gleich aus.
+zusammen (Dokumentsprache für Silbentrennung und Rechtschreibprüfung aus `sprache.json`, Bildunterschriften als
+„Abbildung n:“ bzw. „Figure n:“ mit Feld `SEQ Figure`); LibreOffice füllt unsichtbar (eigenes Profil, mit seinem
+eigenen Python über `scripts\Handbuch-Export.py`) Inhaltsverzeichnis, Abbildungsnummern und Seitenzahlen und
+speichert die drei Formate. Schriften: nur Arial und Courier New – sie sehen in Word und LibreOffice gleich aus.
 
 ## Schreibregeln
 
-- Knöpfe, Menüs und Felder **fett** und genau wie in der Oberfläche, Menüwege mit „›“.
-- Bilder mit Beschriftung: `![Beschriftung.](../images/NN-name.png){width=13cm}`; Dialoge 11–13 cm, Hauptfenster
-  ohne Breitenangabe (volle Breite).
-- Querverweise auf Kapitel: `[Kapitelname](#kennung)`; die Kennung ist die Überschrift in Kleinbuchstaben mit
-  Bindestrichen.
-- Hinweise als Zitat: `> **Hinweis:** …` bzw. `> **Tipp:** …`.
+- Knöpfe, Menüs und Felder **fett** und genau wie in der Oberfläche der Sprache (Text aus der `.resx`, ohne
+  Zugriffstaste), Menüwege mit „›“. Der Test `Sprache_NenntMenueKnopfUndFeldGenauWieDieOberflaeche` vergleicht jeden
+  fetten deutschen Begriff, der ein Text der Oberfläche ist, mit der Übersetzung desselben Schlüssels.
+- Fett nur für Namen der Oberfläche und wenige Hervorhebungen; eine Hervorhebung, die zufällig wie ein Text der
+  Oberfläche lautet (z. B. **keine**), steht in der Ausnahmeliste des Tests.
+- Bilder mit Beschriftung: `![Beschriftung.](../images/<Sprache>/NN-name.png){width=13cm}` bzw.
+  `../images/alle/…`; Dialoge 11–13 cm, Hauptfenster ohne Breitenangabe (volle Breite). Die Nummer („Abbildung 3:“)
+  setzt die Vorlage, nicht der Text.
+- Querverweise auf Kapitel: `[Kapitelname](#kennung)`; die Kennung ist die Überschrift der jeweiligen Sprache in
+  Kleinbuchstaben mit Bindestrichen (`#first-start-and-permissions`).
+- Hinweise als Zitat: `> **Hinweis:** …` bzw. `> **Note:** …`, `> **Tipp:** …` bzw. `> **Tip:** …`.
 - Keine persönlichen Daten: keine Namen, Adressen oder Spendenangaben – Kontakt nur über die GitHub-Issues.
