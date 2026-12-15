@@ -2,7 +2,8 @@
 <!--
   Formatvorlagen des Handbuchs (ersetzt word/styles.xml der Standardvorlage von pandoc, siehe scripts\New-Handbuch.ps1).
   Nur Schriften, die in Word unter Windows und in LibreOffice gleich aussehen: Arial (Text) und Courier New (Code);
-  für Chinesisch/Japanisch Microsoft YaHei. Farbe der Überschriften: Violett wie die Auswahl in der App.
+  für Chinesisch/Japanisch Microsoft YaHei. Die Sprache ({{SPRACHE}}, für Silbentrennung und Rechtschreibprüfung) setzt
+  das Skript aus sprache.json der jeweiligen Sprache ein. Farbe der Überschriften: Violett wie die Auswahl in der App.
 -->
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:docDefaults>
@@ -11,7 +12,7 @@
         <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Microsoft YaHei" w:cs="Arial" />
         <w:sz w:val="21" />
         <w:szCs w:val="21" />
-        <w:lang w:val="de-DE" w:eastAsia="zh-CN" w:bidi="ar-SA" />
+        <w:lang w:val="{{SPRACHE}}" w:eastAsia="zh-CN" w:bidi="ar-SA" />
       </w:rPr>
     </w:rPrDefault>
     <w:pPrDefault>

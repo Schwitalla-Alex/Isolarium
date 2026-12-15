@@ -1,8 +1,9 @@
 # Teil von scripts\New-Handbuch.ps1 – läuft mit dem Python, das LibreOffice mitbringt (program\python.exe), nicht mit
 # einem eigenen Python. Öffnet die von pandoc erzeugte .docx unsichtbar in LibreOffice, füllt Inhaltsverzeichnis und
-# Felder (Seitenzahlen) und speichert .docx, .odt und .pdf.
+# Felder (Seitenzahlen, Nummern der Abbildungen) und speichert .docx, .odt und .pdf.
 #
-# Aufruf: python.exe Handbuch-Export.py <soffice.exe> <Profilordner> <Quelle.docx> <Ziel ohne Endung> <Titel>
+# Aufruf: python.exe Handbuch-Export.py <soffice.exe> <Profilordner> <Quelle.docx> <Ziel ohne Endung> <Titel> <Sprache>
+#        (Sprache als BCP-47-Kennung wie in sprache.json, z. B. de-DE oder en-US)
 
 import os
 import subprocess
@@ -22,7 +23,7 @@ def prop(name, value):
 
 
 def main():
-    soffice, profile, source, target, title = sys.argv[1:6]
+    soffice, profile, source, target, title, language = sys.argv[1:7]
     pipe = "isolarium_handbuch_%d" % os.getpid()
     # Eigenes Profil: berührt die LibreOffice-Einstellungen des Benutzers nicht und stört kein offenes LibreOffice.
     office = subprocess.Popen([
@@ -61,7 +62,8 @@ def main():
 
         props = doc.getDocumentProperties()
         props.Title = title
-        props.Language = uno.createUnoStruct("com.sun.star.lang.Locale", "de", "DE", "")
+        parts = language.split("-")
+        props.Language = uno.createUnoStruct("com.sun.star.lang.Locale", parts[0], parts[1] if len(parts) > 1 else "", "")
 
         doc.storeToURL(uno.systemPathToFileUrl(target + ".odt"), (prop("FilterName", "writer8"),))
         doc.storeToURL(uno.systemPathToFileUrl(target + ".docx"), (prop("FilterName", "MS Word 2007 XML"),))

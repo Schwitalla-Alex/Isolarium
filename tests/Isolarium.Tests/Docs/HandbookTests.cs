@@ -1,0 +1,186 @@
+using System.IO;
+using System.Text.Json;
+using System.Text.RegularExpressions;
+using System.Xml.Linq;
+
+namespace Isolarium.Tests.Docs;
+
+/// <summary>
+/// Benutzerhandbuch (docs/handbuch): Jede Sprachfassung hat dieselben Kapitel und Bilder wie die deutsche
+/// Ausgangsfassung, jeder Verweis auf ein Kapitel hat ein Ziel, und Namen von Menüs, Knöpfen und Feldern stehen
+/// genau so im Handbuch wie in der Oberfläche der Sprache. Dieselbe Strukturprüfung macht scripts\New-Handbuch.ps1
+/// vor dem Bauen.
+/// </summary>
+public class HandbookTests
+{
+    private static readonly string Book = Path.Combine(RepositoryRoot.Path, "docs", "handbuch");
+
+    /// <summary>Alle Sprachfassungen (Ordner mit sprache.json).</summary>
+    public static TheoryData<string> Languages()
+    {
+        var data = new TheoryData<string>();
+        foreach (var dir in Directory.GetDirectories(Book).Where(d => File.Exists(Path.Combine(d, "sprache.json"))).Order())
+            data.Add(Path.GetFileName(dir));
+        return data;
+    }
+
+    private static string[] ChapterNames(string lang) =>
+        Directory.GetFiles(Path.Combine(Book, lang), "*.md").Select(Path.GetFileName).Order().ToArray()!;
+
+    private static string ReadChapter(string lang, string name) => File.ReadAllText(Path.Combine(Book, lang, name));
+
+    /// <summary>Zeilen außerhalb von Codeblöcken.</summary>
+    private static IEnumerable<string> ProseLines(string text)
+    {
+        var inCode = false;
+        foreach (var line in text.Split('\n'))
+        {
+            if (Regex.IsMatch(line, @"^\s*(```|~~~)")) { inCode = !inCode; continue; }
+            if (!inCode) yield return line.TrimEnd('\r');
+        }
+    }
+
+    private static readonly Regex ImageLink = new(@"!\[[^\]]*\]\(([^)\s]+)");
+
+    [Fact]
+    public void Deutsch_IstVorhanden() =>
+        Assert.True(File.Exists(Path.Combine(Book, "de", "sprache.json")), "docs/handbuch/de/sprache.json fehlt.");
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_HatDieselbenKapitelWieDeutsch(string lang) =>
+        Assert.Equal(ChapterNames("de"), ChapterNames(lang));
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_HatDieselbenBildnamenWieDeutsch_UndAlleBilderSindVorhanden(string lang)
+    {
+        HashSet<string> Names(string l) => ChapterNames(l)
+            .SelectMany(n => ImageLink.Matches(ReadChapter(l, n)).Select(m => Path.GetFileName(m.Groups[1].Value)))
+            .ToHashSet();
+
+        Assert.Equal(Names("de").Order(), Names(lang).Order());
+        foreach (var name in ChapterNames(lang))
+            foreach (Match m in ImageLink.Matches(ReadChapter(lang, name)))
+                Assert.True(File.Exists(Path.Combine(Book, lang, m.Groups[1].Value)), $"{lang}/{name}: Bild {m.Groups[1].Value} fehlt.");
+    }
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_VerweiseAufKapitelHabenEinZiel(string lang)
+    {
+        var anchors = new HashSet<string>();
+        var links = new List<string>();
+        foreach (var name in ChapterNames(lang))
+            foreach (var line in ProseLines(ReadChapter(lang, name)))
+            {
+                var heading = Regex.Match(line, @"^#{1,6}\s+(.+?)\s*$");
+                if (heading.Success)
+                {
+                    var explicitId = Regex.Match(heading.Groups[1].Value, @"\{#([^}\s]+)");
+                    if (explicitId.Success) anchors.Add(explicitId.Groups[1].Value);
+                    anchors.Add(HeadingId(heading.Groups[1].Value));
+                }
+                links.AddRange(Regex.Matches(line, @"\]\(#([^)\s]+)\)").Select(m => m.Groups[1].Value));
+            }
+        var missing = links.Distinct().Where(l => !anchors.Contains(l)).ToList();
+        Assert.True(missing.Count == 0, $"{lang}: Verweise ohne Ziel: {string.Join(", ", missing)}");
+    }
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_HatAlleAngabenInSpracheJson(string lang)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Book, lang, "sprache.json")));
+        foreach (var key in new[] { "language", "direction", "subtitle", "title", "versionLine", "dateLine", "dateFormat",
+                     "coverImageAlt", "contents", "contentsPlaceholder", "page", "figure" })
+            Assert.True(json.RootElement.TryGetProperty(key, out var v) && v.GetString() is { Length: > 0 }, $"{lang}/sprache.json: '{key}' fehlt.");
+        Assert.StartsWith(lang, json.RootElement.GetProperty("language").GetString());
+    }
+
+    /// <summary>
+    /// Namen der Oberfläche: Jeder fett gesetzte Begriff des deutschen Kapitels, der ein Text der Oberfläche ist
+    /// (Wert in einer neutralen .resx), muss im Kapitel der anderen Sprache fett und genau wie in deren .resx stehen
+    /// (derselbe Schlüssel; Zugriffstaste, Anführungszeichen, „:“ und „…“ am Ende und Groß-/Kleinschreibung zählen
+    /// nicht – im englischen Fließtext steht „a **system image**“). Andere fette Wörter (Hervorhebungen, Namen aus
+    /// Windows) prüft der Test nicht, ebenso wenig die Stichwörter des Glossars und die Hervorhebungen aus
+    /// <see cref="Emphasis"/>, die zufällig wie ein Text der Oberfläche lauten.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_NenntMenueKnopfUndFeldGenauWieDieOberflaeche(string lang)
+    {
+        if (lang == "de")
+            return;
+        var german = ReadResx("");
+        var target = ReadResx("." + lang);
+        var missing = new List<string>();
+        foreach (var name in ChapterNames("de").Where(n => !n.EndsWith("-glossar.md")))
+        {
+            var targetBold = BoldTerms(ReadChapter(lang, name)).Select(Normalize).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            foreach (var term in BoldTerms(ReadChapter("de", name)).Select(Normalize).Distinct().Where(t => !Emphasis.Contains(t)))
+            {
+                var keys = german.Where(kv => Normalize(kv.Value) == term).Select(kv => kv.Key).ToList();
+                if (keys.Count == 0)
+                    continue;   // keine Beschriftung der App
+                var expected = keys.Where(target.ContainsKey).Select(k => Normalize(target[k])).Distinct().ToList();
+                if (expected.Count > 0 && !expected.Any(targetBold.Contains))
+                    missing.Add($"{name}: „{term}“ → {string.Join(" / ", expected)}");
+            }
+        }
+        Assert.True(missing.Count == 0, $"{lang}: Begriffe der Oberfläche fehlen oder weichen ab:\n" + string.Join("\n", missing));
+    }
+
+    /// <summary>Deutsche Hervorhebungen, die keine Beschriftung meinen (z. B. „sammelt **keine** Nutzungsdaten“).</summary>
+    private static readonly HashSet<string> Emphasis = ["keine"];
+
+    private static IEnumerable<string> BoldTerms(string text) =>
+        ProseLines(text).SelectMany(line => Regex.Matches(line, @"\*\*([^*]+)\*\*").Select(m => m.Groups[1].Value));
+
+    private static string Normalize(string s)
+    {
+        var t = Regex.Replace(s.Replace("__", "\u0001"), @"_(?=\S)", "").Replace("\u0001", "_");
+        t = t.Trim().Trim('„', '“', '”', '"', '«', '»', ' ');
+        t = Regex.Replace(t, @"[\s:…]+$", "");
+        return t.Trim();
+    }
+
+    /// <summary>Alle Texte der Oberfläche einer Sprache (Suffix "" = neutral/Deutsch, ".en" …), Schlüssel → Wert.</summary>
+    private static Dictionary<string, string> ReadResx(string suffix)
+    {
+        var result = new Dictionary<string, string>();
+        var neutral = Directory.GetFiles(Path.Combine(RepositoryRoot.Path, "src"), "*Strings.resx", SearchOption.AllDirectories)
+            .Where(f => f.Contains($"{Path.DirectorySeparatorChar}Resources{Path.DirectorySeparatorChar}")
+                        && !f.Contains($"{Path.DirectorySeparatorChar}bin{Path.DirectorySeparatorChar}")
+                        && !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
+            .OrderBy(f => Path.GetFileName(f).StartsWith("AppStrings") ? 0 : 1);
+        foreach (var file in neutral)
+        {
+            var path = Path.Combine(Path.GetDirectoryName(file)!, Path.GetFileNameWithoutExtension(file) + suffix + ".resx");
+            if (!File.Exists(path))
+                continue;
+            foreach (var data in XDocument.Load(path).Root!.Elements("data"))
+                if (data.Element("value")?.Value is { Length: > 0 } value)
+                    result.TryAdd((string)data.Attribute("name")!, value);
+        }
+        return result;
+    }
+
+    /// <summary>Kennung einer Überschrift wie bei pandoc (auto_identifiers).</summary>
+    internal static string HeadingId(string heading)
+    {
+        var t = Regex.Replace(heading, @"\s*\{[^}]*\}\s*$", "");
+        t = Regex.Replace(t, @"!?\[([^\]]*)\]\([^)]*\)", "$1");
+        t = t.Replace("*", "").Replace("`", "");
+        t = new string(t.Where(c => char.IsLetterOrDigit(c) || c is '_' or '-' or '.' or ' ').ToArray());
+        t = Regex.Replace(t.Trim(), @"\s+", "-").ToLowerInvariant();
+        return Regex.Replace(t, @"^[^\p{L}]+", "");
+    }
+
+    [Theory]
+    [InlineData("Erster Start und Rechte", "erster-start-und-rechte")]
+    [InlineData("Hilfe und Unterstützung", "hilfe-und-unterstützung")]
+    [InlineData("Lizenz, Datenschutz und Kontakt", "lizenz-datenschutz-und-kontakt")]
+    [InlineData("3 Steps to **your** first VM", "steps-to-your-first-vm")]
+    public void HeadingId_WieBeiPandoc(string heading, string id) => Assert.Equal(id, HeadingId(heading));
+}

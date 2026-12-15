@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
-<!-- Fußzeile aller Seiten außer dem Titelblatt: Titel links, Seitenzahl rechts. {{TITEL}} setzt das Skript ein. -->
+<!-- Fußzeile aller Seiten außer dem Titelblatt: Titel links, Seitenzahl rechts. {{TITEL}} und {{SEITE}} setzt das Skript je Sprache ein (sprache.json). -->
 <w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:p>
     <w:pPr>
@@ -15,7 +15,7 @@
       <w:tab />
     </w:r>
     <w:r>
-      <w:t xml:space="preserve">Seite </w:t>
+      <w:t xml:space="preserve">{{SEITE}}</w:t>
     </w:r>
     <w:r>
       <w:fldChar w:fldCharType="begin" />

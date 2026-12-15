@@ -1,0 +1,15 @@
+{
+  "language": "de-DE",
+  "direction": "ltr",
+  "machineTranslated": false,
+  "subtitle": "Benutzerhandbuch",
+  "title": "Isolarium {version} – Benutzerhandbuch",
+  "versionLine": "Version {version}",
+  "dateLine": "Stand: {date}",
+  "dateFormat": "d. MMMM yyyy",
+  "coverImageAlt": "Symbol von Isolarium",
+  "contents": "Inhalt",
+  "contentsPlaceholder": "Das Inhaltsverzeichnis wird beim Erzeugen gefüllt.",
+  "page": "Seite ",
+  "figure": "Abbildung"
+}
