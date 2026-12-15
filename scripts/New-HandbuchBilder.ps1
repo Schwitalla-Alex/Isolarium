@@ -136,6 +136,7 @@ public static class HbNative {
   [DllImport("user32.dll")] public static extern IntPtr SendMessage(IntPtr h, uint m, IntPtr w, IntPtr l);
   [DllImport("user32.dll")] public static extern bool GetCursorPos(out POINT p);
   [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] public static extern void mouse_event(uint f, int x, int y, uint d, IntPtr e);
   [StructLayout(LayoutKind.Sequential)] public struct POINT { public int X, Y; }
   [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern uint GetLongPathName(string s, System.Text.StringBuilder l, uint n);
   [DllImport("kernel32.dll", CharSet = CharSet.Unicode)] public static extern uint GetShortPathName(string s, System.Text.StringBuilder l, uint n);
@@ -238,16 +239,25 @@ function Close-Window($w) {
 function Close-Popups([IntPtr]$main) {
     [HbNative]::SetForegroundWindow($main) | Out-Null
     for ($i = 0; $i -lt 3; $i++) { [System.Windows.Forms.SendKeys]::SendWait('{ESC}'); Start-Sleep -Milliseconds 300 }
+    # ESC schaltet in WPF die Tastaturhinweise ein (unterstrichene Zugriffstasten, Fokusrahmen) – ein Mausklick auf eine
+    # freie Stelle (Höhe der Seitenüberschrift) blendet sie wieder aus.
+    $r = Get-Rect $main
+    $cursor = New-Object HbNative+POINT; [HbNative]::GetCursorPos([ref]$cursor) | Out-Null
+    [HbNative]::SetCursorPos($r.Left + [int](($r.Right - $r.Left) / 2), $r.Top + [int](70 * [HbNative]::GetDpiForWindow($main) / 96)) | Out-Null
+    [HbNative]::mouse_event(2, 0, 0, 0, [IntPtr]::Zero); [HbNative]::mouse_event(4, 0, 0, 0, [IntPtr]::Zero)
+    Start-Sleep -Milliseconds 300
+    [HbNative]::SetCursorPos($cursor.X, $cursor.Y) | Out-Null
 }
 
 # Neu › Untermenü › Eintrag. Ein Untermenü geht über UI Automation gelegentlich nicht auf (es blieb zu, wenn es im
 # vorigen Schritt schon offen war) – dann alle Menüs schließen und noch einmal.
+# Ohne $itemKey bleibt das Untermenü offen (Bild des Menüs).
 function Invoke-NewMenu([int]$procId, [IntPtr]$main, [string]$subKey, [string]$itemKey) {
     for ($try = 1; ; $try++) {
         try {
             Invoke-Element (Find-Element $procId -id 'NewButton')
             Invoke-Element (Find-Element $procId -name (T $subKey) -type $CT::MenuItem -timeout 8)
-            Invoke-Element (Find-Element $procId -name (T $itemKey) -type $CT::MenuItem -timeout 8)
+            if ($itemKey) { Invoke-Element (Find-Element $procId -name (T $itemKey) -type $CT::MenuItem -timeout 8) }
             return
         } catch {
             if ($try -ge 3) { throw }
@@ -380,7 +390,7 @@ function Get-WindowBitmap([IntPtr]$h) {
 function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch]$WithPopups) {
     $h = [IntPtr]$window.Current.NativeWindowHandle
     if ($window.Current.Name -eq 'Isolarium' -and -not $WithPopups) { Set-MainWindowSize $h }   # Popups schlössen sich
-    [HbNative]::SetForegroundWindow($h) | Out-Null
+    if (-not $WithPopups) { [HbNative]::SetForegroundWindow($h) | Out-Null }   # bei offenem Menü schon vorn (Step)
     # Gleiche Bilder unabhängig davon, wer gerade den Vordergrund hat und wo die Maus steht: Titelleiste immer aktiv
     # zeichnen (WM_NCACTIVATE) und den Mauszeiger für die Aufnahme in die linke obere Ecke setzen (kein Hover-Effekt).
     # Beides nicht bei offenem Menü: Es schlösse sich.
@@ -522,6 +532,11 @@ function Step([string]$name, [scriptblock]$body) {
     # Vor jedem Schritt das Hauptfenster auf die feste Größe bringen – auch für Bilder mit geöffnetem Menü
     $main = Get-Variable app -ValueOnly -ErrorAction SilentlyContinue
     if ($main -and $main.Handle) { Set-MainWindowSize $main.Handle }
+    # Fenster vor dem Schritt nach vorn: Wird es erst bei offenem Menü aktiviert, schließt WPF das Menü
+    if ($main -and $main.Handle) { [HbNative]::SetForegroundWindow($main.Handle) | Out-Null; Start-Sleep -Milliseconds 200 }
+    # Mauszeiger beiseite, bevor ein Menü aufgeht: Ein Zeiger über dem Menü öffnet sonst ein anderes Untermenü oder
+    # schließt es (nach dem Öffnen darf er nicht mehr bewegt werden – das schlösse das Menü).
+    [HbNative]::SetCursorPos(0, 0) | Out-Null
     # Ein zweiter Versuch, wenn etwas dazwischenkam (z. B. ein Menü, das sich durch ein anderes Fenster geschlossen hat)
     for ($try = 1; ; $try++) {
         try { & $body; return }
@@ -667,8 +682,8 @@ function New-AppImages {
                 (Marker (Get-ElRect (Find-Element $procId -id 'LanguageButton')) 8))
         }
         Step '02-menue-neu' {
-            Invoke-Element (Find-Element $procId -id 'NewButton')
-            Invoke-Element (Find-Element $procId -name (T 'Overview_New_Vm_Name') -type $CT::MenuItem)
+            Invoke-NewMenu $procId $app.Handle 'Overview_New_Vm_Name'
+            Start-Sleep -Milliseconds 500
             Save-Shot '02-menue-neu' $app.Window $procId -WithPopups
             Close-Popups $app.Handle
         }
@@ -794,15 +809,18 @@ function New-AppImages {
         }
     } finally { Stop-App $app }
 
-    # Arabisch (rechts nach links)
-    $app = Start-App 'ar'
-    $procId = $app.Process.Id
-    try {
-        Step '19-uebersicht-arabisch' {
-            Select-Row $procId $vmName
-            Save-Shot '19-uebersicht-arabisch' $app.Window $procId
-        }
-    } finally { Stop-App $app }
+    # Arabisch (rechts nach links) – ein gemeinsames Bild für alle Handbücher. Nur im deutschen Lauf: Die TEST-Einträge
+    # heißen je nach Sprache des Laufs anders, das Bild wechselte sonst mit jedem Lauf.
+    if ($Language -eq 'de') {
+        $app = Start-App 'ar'
+        $procId = $app.Process.Id
+        try {
+            Step '19-uebersicht-arabisch' {
+                Select-Row $procId $vmName
+                Save-Shot '19-uebersicht-arabisch' $app.Window $procId
+            }
+        } finally { Stop-App $app }
+    }
 }
 
 # ------------------------------------------------------------------ Bilder aus der Windows Sandbox
@@ -853,11 +871,14 @@ Write-Host "Sprache: $Language → $imageDirectory"
 Write-Host 'App und Werkzeug bauen …'
 dotnet build (Join-Path $repo 'src\Isolarium.App') -c Debug -nologo -v q | Out-Host
 dotnet build (Join-Path $repo 'scripts\PngTool') -nologo -v q -o (Join-Path $env:TEMP 'Isolarium-PngTool') | Out-Host
+# Mauszeiger merken: Die Schritte setzen ihn beiseite, am Ende kommt er zurück
+$script:userCursor = New-Object HbNative+POINT; [HbNative]::GetCursorPos([ref]$script:userCursor) | Out-Null
 try {
     New-TestData
     if (-not $SkipApp) { New-AppImages }
     if (-not $SkipSandbox) { New-SandboxImages }
 } finally {
+    [HbNative]::SetCursorPos($script:userCursor.X, $script:userCursor.Y) | Out-Null
     Remove-TestData
 }
 foreach ($d in Get-ChildItem $stage -Directory -ErrorAction SilentlyContinue) { & (Join-Path $env:TEMP 'Isolarium-PngTool\PngTool.exe') shrink $d.FullName }
