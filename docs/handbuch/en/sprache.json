@@ -1,0 +1,15 @@
+{
+  "language": "en-US",
+  "direction": "ltr",
+  "machineTranslated": false,
+  "subtitle": "User manual",
+  "title": "Isolarium {version} – User manual",
+  "versionLine": "Version {version}",
+  "dateLine": "As of {date}",
+  "dateFormat": "MMMM d, yyyy",
+  "coverImageAlt": "Isolarium icon",
+  "contents": "Contents",
+  "contentsPlaceholder": "The table of contents is filled in when the manual is built.",
+  "page": "Page ",
+  "figure": "Figure"
+}
