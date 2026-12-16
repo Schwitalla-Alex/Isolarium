@@ -476,7 +476,8 @@ gebauten DLLs, parallele Testklassen) reicht das Limit nicht mehr, und ein vorha
 - Hängende Attrappen in `finally` freigeben (`Release()`), sonst blockiert ein fehlgeschlagener
   Test einen Pool-Thread bis zu 10 s und bremst andere Tests aus.
 - Fehlschläge mit `--logger "trx;LogFileName=…"` festhalten; die Konsolenausgabe allein nennt
-  den Test bei normaler Ausführlichkeit nicht zuverlässig.
+  den Test bei normaler Ausführlichkeit nicht zuverlässig. Seit Dezember 2026 geschieht das immer (siehe
+  „Testprotokolle (trx)“ weiter unten).
 - Erste Läufe auf GitHub (Windows-Runner, Dezember 2026): Der Checkout hat **CRLF** – reguläre Ausdrücke mit `$`
   im Multiline-Modus brauchen `\r?$`. WPF-Tests, die nach einer Änderung (z. B. `Visibility`) Bindungen oder Loaded
   prüfen, arbeiten vorher die Warteschlange ab (`Dispatcher.Invoke(…, DispatcherPriority.ContextIdle)`) – auf dem
@@ -1406,3 +1407,26 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   (`SwitchOption { DisplayName = … }`), daher Suche mit `-like`. Der Dialog „Neue VM“ schließt erst einige Sekunden
   nach `New-VM` (weitere Einstellungen) – darauf warten. Typografische Anführungszeichen („ “) beenden in Windows
   PowerShell 5.1 einen String in doppelten Anführungszeichen; in Code-Strings nur gerade Anführungszeichen.
+
+## Testprotokolle (trx) (Dezember 2026)
+
+- Anlass: Ein Test war lokal einmal rot und bei vier weiteren Läufen grün; welcher es war, ließ sich nicht mehr
+  feststellen (Ausgabe abgeschnitten, kein Protokoll). **Regel (CLAUDE.md):** Bei einem roten Test zuerst Name und
+  Fehlermeldung aus dem Protokoll festhalten, dann erst neu starten.
+- **Lokal:** `tests\Isolarium.Tests\Isolarium.Tests.runsettings` (über `RunSettingsFilePath` im Testprojekt) schaltet
+  den trx-Logger für jeden `dotnet test`-Lauf ein, auch ohne Parameter; `VSTestResultsDirectory` legt die Dateien in
+  `TestResults\` im Repository ab (über `[Tt]est[Rr]esult*/` ignoriert). Name `tests_net10.0_<Zeitstempel>.trx` – je
+  Lauf eine Datei, ältere bleiben zum Vergleich liegen; der Ordner darf jederzeit geleert werden.
+- **CI:** `ci.yml` übergibt `--logger "trx;LogFileName=tests.trx" --results-directory TestResults`; ein Logger auf der
+  Kommandozeile ersetzt den gleichnamigen aus der runsettings (keine doppelte Datei). Das Protokoll wird immer als
+  Artefakt `testergebnisse` hochgeladen (14 Tage), also auch bei Fehlschlag; `release.yml` lädt es nur bei Fehlschlag
+  hoch.
+- In einem XML-Kommentar der runsettings darf kein `--` stehen (sonst „Einstellungsdatei entspricht nicht dem
+  erforderlichen Format“ und kein Test läuft).
+- Rote Tests aus dem neuesten Protokoll lesen:
+
+  ```powershell
+  $trx = Get-ChildItem TestResults\*.trx | Sort-Object LastWriteTime | Select-Object -Last 1
+  ([xml](Get-Content $trx.FullName -Raw -Encoding UTF8)).TestRun.Results.UnitTestResult |
+      Where-Object outcome -ne 'Passed' | ForEach-Object { $_.testName; $_.Output.ErrorInfo.Message }
+  ```

@@ -200,6 +200,8 @@ dotnet run --project src\Isolarium.App
 
 In Visual Studio open `Isolarium.slnx`, set `Isolarium.App` as startup project and press F5.
 The executable is `src\Isolarium.App\bin\Debug\net10.0-windows\Isolarium.exe`.
+Every `dotnet test` run writes a trx log to `TestResults\` (ignored by git); in CI it is uploaded as the
+artifact `testergebnisse`.
 
 The unit tests replace Hyper-V with fakes. `scripts\Test-Smoke.ps1` is a short real test against Hyper-V: it
 drives the app via UI Automation, creates a VM `TEST-Smoke` without disk or network adapter, starts, turns off

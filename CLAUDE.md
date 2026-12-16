@@ -53,6 +53,9 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
   ausdrücklicher Freigabe des Benutzers. Konfiguration in `.github/dependabot.yml`.
 - Bei Updates von `Microsoft.PowerShell.SDK` oder anderen .NET-Paketen vor dem Merge den Smoke-Test
   `scripts\Test-Smoke.ps1` mit dem Branch-Build ausführen (echte TEST-VM, räumt selbst auf).
+- Bei einem roten Test immer zuerst Name und Fehlermeldung aus dem Protokoll festhalten, bevor neu gestartet
+  wird: lokal `TestResults\tests_*.trx` (jeder `dotnet test`-Lauf schreibt eines), in der CI das Artefakt
+  `testergebnisse`.
 - Nichts committen, was persönliche Daten enthält (Rechner-, Benutzer-, Server- oder
   Firmennamen, private Pfade, E-Mail-Adressen). Screenshots mit `--screenshot` aufnehmen; Design
   erzwingt die Umgebungsvariable `ISOLARIUM_THEME=Light` bzw. `Dark` (App und Setup, ohne Eintrag in der Oberfläche).

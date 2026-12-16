@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Jeder Testlauf (dotnet test, auch ohne Parameter) schreibt ein trx-Protokoll mit Name, Meldung und Stapel jedes
+     roten Tests – ein einmal roter Test lässt sich so nachträglich zuordnen. Ablage: TestResults\ im Repository
+     (ignoriert, siehe .gitignore; Ordner über VSTestResultsDirectory im Testprojekt). Ein Logger-Parameter auf der
+     Kommandozeile (wie in der CI) ersetzt diese Einstellung. -->
+<RunSettings>
+  <LoggerRunSettings>
+    <Loggers>
+      <Logger friendlyName="trx">
+        <Configuration>
+          <!-- ergibt tests_net10.0_<Zeitstempel>.trx: ein Protokoll je Lauf, ältere bleiben zum Vergleich liegen -->
+          <LogFilePrefix>tests</LogFilePrefix>
+        </Configuration>
+      </Logger>
+    </Loggers>
+  </LoggerRunSettings>
+</RunSettings>

@@ -3,6 +3,9 @@
   <PropertyGroup>
     <IsPackable>false</IsPackable>
     <UseWPF>true</UseWPF>
+    <!-- Jeder Lauf schreibt ein trx-Protokoll nach TestResults\ im Repository (ignoriert); siehe .runsettings -->
+    <RunSettingsFilePath>$(MSBuildThisFileDirectory)Isolarium.Tests.runsettings</RunSettingsFilePath>
+    <VSTestResultsDirectory>$(MSBuildThisFileDirectory)..\..\TestResults</VSTestResultsDirectory>
   </PropertyGroup>
 
   <ItemGroup>
