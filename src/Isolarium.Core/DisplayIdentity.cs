@@ -40,16 +40,38 @@ public sealed class DisplayIdentity(bool usePlaceholders, IdentityFacts? facts =
         get
         {
             var placeholder = PlaceholderUserName;
-            if (_masker is null || _maskerPlaceholder != placeholder)
+            if (_masker is null || _maskerPlaceholder != placeholder || _maskerFolders != _folders.Count)
             {
-                _masker = new IdentityMasker(facts ?? IdentityFacts.Current(), placeholder);
+                _masker = new IdentityMasker(facts ?? IdentityFacts.Current(), placeholder, [.. _folders]);
                 _maskerPlaceholder = placeholder;
+                _maskerFolders = _folders.Count;
             }
             return _masker;
         }
     }
 
     private string? _maskerPlaceholder;
+    private int _maskerFolders;
+    private readonly List<(string Real, string Shown)> _folders = [];
+
+    /// <summary>Neutraler Standardordner von Hyper-V für virtuelle Festplatten (wie Windows ihn benennt, in jeder Sprache gleich).</summary>
+    public const string PlaceholderDiskFolder = @"C:\Hyper-V\Virtual Hard Disks";
+    /// <summary>Neutraler Standardordner von Hyper-V für VMs.</summary>
+    public const string PlaceholderVmFolder = @"C:\Hyper-V\Virtual Machines";
+
+    /// <summary>
+    /// Im Screenshot-Modus die Standardordner dieses Rechners (Get-VMHost) neutral zeigen – ein selbst gewählter Ordner
+    /// wie „C:\Hyper-V\Festplatten“ verrät die Einrichtung und passt nicht zur Sprache der Bilder. Eingabefelder bekommen
+    /// über <see cref="UnmaskPath"/> wieder den echten Ordner. Ohne Screenshot-Modus geschieht nichts.
+    /// </summary>
+    public void UseHostFolders(string? vmFolder, string? diskFolder)
+    {
+        if (!UsePlaceholders)
+            return;
+        foreach (var (real, shown) in new[] { (diskFolder, PlaceholderDiskFolder), (vmFolder, PlaceholderVmFolder) })
+            if (!string.IsNullOrWhiteSpace(real) && !_folders.Any(f => string.Equals(f.Real, real, StringComparison.OrdinalIgnoreCase)))
+                _folders.Add((real, shown));
+    }
 
     public static bool IsScreenshotSwitch(string argument) =>
         string.Equals(argument, ScreenshotSwitch, StringComparison.OrdinalIgnoreCase);

@@ -1,4 +1,5 @@
 using Isolarium.Core;
+using Isolarium.Tests.Localization;
 using Isolarium.Tests.ViewModels;
 
 namespace Isolarium.Tests.Core;
@@ -41,5 +42,29 @@ public sealed class DisplayIdentityTests
 
         Assert.Equal("TESTHOST", normal.Vm.HostDisplayName);
         Assert.Equal("PC01", screenshot.Vm.HostDisplayName);
+    }
+
+    /// <summary>Screenshot-Modus: Standardordner von Hyper-V neutral, auch verschachtelt; Eingabefelder bekommen den echten.</summary>
+    [Fact]
+    public void ScreenshotModus_StandardordnerNeutral_UndZurueck()
+    {
+        using var scope = new CultureScope("de-DE");
+        var identity = new DisplayIdentity(true);
+        identity.UseHostFolders(@"C:\Hyper-V", @"C:\Hyper-V\Festplatten");
+
+        Assert.Equal(@"C:\Hyper-V\Virtual Hard Disks\TEST-Windows11.vhdx", identity.Mask(@"C:\Hyper-V\Festplatten\TEST-Windows11.vhdx"));
+        Assert.Equal(@"Ordner „C:\Hyper-V\Virtual Machines“.", identity.Mask(@"Ordner „C:\Hyper-V“."));
+        Assert.Equal(@"C:\Hyper-V-Alt", identity.Mask(@"C:\Hyper-V-Alt"));
+        Assert.Equal(@"C:\Hyper-V\Festplatten\x", identity.UnmaskPath(@"C:\Hyper-V\Virtual Hard Disks\x"));
+        Assert.Equal(@"C:\Hyper-V", identity.UnmaskPath(@"C:\Hyper-V\Virtual Machines"));
+    }
+
+    [Fact]
+    public void Normalfall_StandardordnerUnveraendert()
+    {
+        var identity = new DisplayIdentity(false);
+        identity.UseHostFolders(@"C:\Hyper-V", @"C:\Hyper-V\Festplatten");
+
+        Assert.Equal(@"C:\Hyper-V\Festplatten\a.vhdx", identity.Mask(@"C:\Hyper-V\Festplatten\a.vhdx"));
     }
 }

@@ -86,6 +86,9 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     [NotifyPropertyChangedFor(nameof(HostDisplayName))]
     public partial HostInfo? Host { get; private set; }
 
+    // Screenshot-Modus: Standardordner des Rechners neutral anzeigen (siehe DisplayIdentity.UseHostFolders)
+    partial void OnHostChanged(HostInfo? value) => _identity.UseHostFolders(value?.VirtualMachinePath, value?.VirtualHardDiskPath);
+
     private readonly DisplayIdentity _identity;
     private readonly IHelpService? _help;
 

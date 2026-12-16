@@ -34,10 +34,24 @@ public sealed class IdentityMasker
     private readonly string _realProfile;
     private readonly string _maskedProfile;
     private readonly string _placeholderUser;
+    private readonly List<(string Real, string Shown)> _folders = [];
+    private readonly Regex? _folderPattern;
 
-    public IdentityMasker(IdentityFacts facts, string placeholderUser)
+    /// <param name="folders">Weitere Ordner, die neutral erscheinen sollen (echt → angezeigt), z. B. die Standardordner von
+    /// Hyper-V; sie werden vor allen anderen Regeln ersetzt und von <see cref="UnmaskPath"/> zurückverwandelt.</param>
+    public IdentityMasker(IdentityFacts facts, string placeholderUser, IReadOnlyList<(string Real, string Shown)>? folders = null)
     {
         _placeholderUser = placeholderUser;
+        foreach (var (real, shown) in (folders ?? []).Where(f => f.Real.TrimEnd('\\').Length > 3).OrderByDescending(f => f.Real.Length))
+        {
+            var from = real.TrimEnd('\\', '/');
+            var to = shown.TrimEnd('\\', '/');
+            _folders.Add((from, to));
+        }
+        // Ein Durchgang für alle Ordner: Sonst träfe „C:\Hyper-V“ noch einmal das schon ersetzte „C:\Hyper-V\Virtual Hard Disks“.
+        if (_folders.Count > 0)
+            _folderPattern = new Regex(string.Join("|", _folders.Select(f => "(?:" + FolderPattern(f.Real) + ")")),
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
         _realProfile = facts.ProfilePath.TrimEnd('\\', '/');
         var profileFolder = Path.GetFileName(_realProfile);
         var profileParent = Path.GetDirectoryName(_realProfile);
@@ -45,7 +59,7 @@ public sealed class IdentityMasker
 
         // Reihenfolge: zuerst die längsten, zusammengesetzten Formen, dann einzelne Namen.
         if (_realProfile.Length > 3 && profileParent is not null)
-            Add(Regex.Escape(_realProfile) + @"(?=$|[\\/\s""'“”„»«)\],;:.])", _maskedProfile, wholeWord: false);
+            Add(FolderPattern(_realProfile), _maskedProfile, wholeWord: false);
         foreach (var domain in Names(facts.DomainName, facts.DnsDomain))
             Add(Regex.Escape(domain) + @"\\" + Regex.Escape(facts.UserName), placeholderUser);
         Add(@"(?<=\\\\)(?!localhost\b|\?\\|\.\\|wsl(\.localhost|\$)\\)[A-Za-z0-9][\w.-]*(?=\\)", PlaceholderServer, wholeWord: false);
@@ -67,6 +81,8 @@ public sealed class IdentityMasker
     {
         if (string.IsNullOrEmpty(text))
             return text ?? "";
+        if (_folderPattern is not null)
+            text = _folderPattern.Replace(text, m => _folders.First(f => string.Equals(f.Real, m.Value, StringComparison.OrdinalIgnoreCase)).Shown);
         foreach (var (pattern, replacement) in _rules)
             text = pattern.Replace(text, replacement.Replace("$", "$$"));
         return text;
@@ -78,10 +94,19 @@ public sealed class IdentityMasker
     /// </summary>
     public string UnmaskPath(string? text)
     {
-        if (string.IsNullOrEmpty(text) || _maskedProfile.Length == 0)
+        if (string.IsNullOrEmpty(text))
             return text ?? "";
+        foreach (var (real, shown) in _folders.OrderByDescending(f => f.Shown.Length))
+            if (Regex.IsMatch(text, "^" + Regex.Escape(shown) + @"(?=$|[\\/])", RegexOptions.IgnoreCase))
+                return real + text[shown.Length..];
+        if (_maskedProfile.Length == 0)
+            return text;
         return Regex.Replace(text, Regex.Escape(_maskedProfile) + @"(?=$|[\\/])", _realProfile.Replace("$", "$$"), RegexOptions.IgnoreCase);
     }
+
+    /// <summary>Ein Ordner als Ganzes: danach Ende, Trennzeichen, Leerraum oder ein Satz-/Anführungszeichen.</summary>
+    private static string FolderPattern(string folder) =>
+        Regex.Escape(folder) + @"(?=$|[\\/\s""'“”„»«)\],;:.])";
 
     private void Add(string pattern, string replacement, bool wholeWord = true)
     {
