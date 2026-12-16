@@ -87,6 +87,24 @@ public class HandbookTests
         Assert.True(missing.Count == 0, $"{lang}: Verweise ohne Ziel: {string.Join(", ", missing)}");
     }
 
+    /// <summary>
+    /// Zahlen wie „25 Sprachen“ / „25 languages“ stimmen mit den Sprachen der App überein (Satellitenordner + Deutsch).
+    /// Eine Angabe wie „und 23 weitere“ war missverständlich – das Handbuch nennt immer die Gesamtzahl.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_NenntDieRichtigeZahlDerSprachen(string lang)
+    {
+        var count = Isolarium.Core.Localization.UiLanguage.AvailableCultures(AppContext.BaseDirectory, "Isolarium").Count;
+        var wrong = ChapterNames(lang)
+            .SelectMany(n => Regex.Matches(ReadChapter(lang, n), @"(\d+)\s+(?:weitere\w*\s+)?(?:Sprachen|languages|more)\b")
+                .Select(m => (Chapter: n, Text: m.Value, Number: int.Parse(m.Groups[1].Value))))
+            .Where(x => x.Number != count || x.Text.Contains("weitere") || x.Text.EndsWith("more"))
+            .Select(x => $"{x.Chapter}: „{x.Text}“")
+            .ToList();
+        Assert.True(wrong.Count == 0, $"Erwartet {count} Sprachen: " + string.Join(", ", wrong));
+    }
+
     [Theory]
     [MemberData(nameof(Languages))]
     public void Sprache_HatAlleAngabenInSpracheJson(string lang)

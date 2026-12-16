@@ -34,4 +34,4 @@ Die portable Fassung (ZIP) läuft ohne Installation. Die Einstellungen liegen ab
 Nein. Isolarium enthält keine Telemetrie. Ins Internet geht es nur, wenn Sie selbst etwas anstoßen – zum Beispiel **Übersetzungsfehler melden** (öffnet den Browser) oder die Installation von Disk2vhd bzw. qemu-img mit winget.
 
 **Gibt es Isolarium auch auf Englisch?**
-Ja, und in 23 weiteren Sprachen. Umschalten können Sie rechts unten in der Statusleiste (siehe Kapitel [Sprachen](#sprachen)).
+Ja – Isolarium gibt es in 25 Sprachen, darunter Englisch (von Hand geprüft). Umschalten können Sie rechts unten in der Statusleiste (siehe Kapitel [Sprachen](#sprachen)).

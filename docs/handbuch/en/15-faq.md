@@ -34,4 +34,4 @@ The portable version (ZIP) runs without installation. The settings, however, are
 No. Isolarium contains no telemetry. It only goes online when you start something yourself – for example **Report a translation error** (opens the browser) or installing Disk2vhd or qemu-img with winget.
 
 **Is Isolarium also available in German?**
-Yes – German is its original language, and there are 23 more. You can switch at the bottom right of the status bar (see chapter [Languages](#languages)).
+Yes – German is its original language, and Isolarium is available in 25 languages. You can switch at the bottom right of the status bar (see chapter [Languages](#languages)).
