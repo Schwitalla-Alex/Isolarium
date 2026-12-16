@@ -20,6 +20,13 @@ namespace Isolarium.Setup;
 /// </summary>
 public partial class App : Application
 {
+    // Vor InitializeComponent (ThemeMode aus App.xaml): im Screenshot-Modus kein Mica, siehe ScreenshotBackground
+    static App()
+    {
+        if (ScreenshotBackground.Requested())
+            ScreenshotBackground.DisableBackdrop();
+    }
+
     private SetupWindow? _setupWindow;
 
     protected override void OnStartup(StartupEventArgs e)

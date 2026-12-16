@@ -21,6 +21,19 @@ internal static class ScreenshotBackground
     [DllImport("dwmapi.dll")]
     private static extern int DwmSetWindowAttribute(IntPtr hwnd, int attribute, ref int value, int size);
 
+    /// <summary>
+    /// Schaltet den Fluent-Hintergrund (Mica) für alle Fenster ab – muss vor dem ersten Fenster und vor dem ersten
+    /// <c>ThemeMode</c> laufen (statischer Konstruktor von <c>App</c>). Nur <see cref="Apply"/> reichte nicht: WPF setzte
+    /// Mica bei manchen Fenstern später erneut (Dialoge, Rechte-Fenster), die Titelleiste war dann leicht eingefärbt.
+    /// </summary>
+    public static void DisableBackdrop() =>
+        AppContext.SetSwitch("Switch.System.Windows.Appearance.DisableFluentThemeWindowBackdrop", true);
+
+    /// <summary>Screenshot-Modus angefordert: Schalter <c>--screenshot</c> (App) oder <c>ISOLARIUM_SCREENSHOT=1</c>.</summary>
+    public static bool Requested() =>
+        Isolarium.Core.ScreenshotValues.IsActive
+        || Environment.GetCommandLineArgs().Skip(1).Any(Isolarium.Core.DisplayIdentity.IsScreenshotSwitch);
+
     public static void Apply(Window window)
     {
         var handle = new WindowInteropHelper(window).Handle;

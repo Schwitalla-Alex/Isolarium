@@ -13,6 +13,13 @@ namespace Isolarium.App;
 
 public partial class App : Application
 {
+    // Vor InitializeComponent (ThemeMode aus App.xaml): im Screenshot-Modus kein Mica, siehe ScreenshotBackground
+    static App()
+    {
+        if (ScreenshotBackground.Requested())
+            ScreenshotBackground.DisableBackdrop();
+    }
+
     private IHost? _host;
 
     private readonly ErrorLog _errorLog = new(ErrorLog.DefaultFolder);
@@ -32,7 +39,7 @@ public partial class App : Application
             ThemeMode = theme;
 
         // Sprache vor allen Texten festlegen; jedes Fenster bekommt Schreibrichtung und Sprache der Oberfläche.
-        var language = UiLanguageService.CreateForApp();
+        var language = UiLanguageService.CreateForApp(DisplayIdentity.FromArgs(e.Args).UsePlaceholders);
         EventManager.RegisterClassHandler(typeof(Window), FrameworkElement.LoadedEvent, new RoutedEventHandler(OnWindowLoaded));
         foreach (var type in new[] { typeof(System.Windows.Controls.ContextMenu), typeof(System.Windows.Controls.ToolTip), typeof(System.Windows.Controls.Primitives.Popup) })
             EventManager.RegisterClassHandler(type, FrameworkElement.LoadedEvent, new RoutedEventHandler(OnPopupLoaded));

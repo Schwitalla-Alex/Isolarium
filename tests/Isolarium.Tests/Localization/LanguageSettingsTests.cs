@@ -108,4 +108,18 @@ public sealed class LanguageSettingsTests : IDisposable
         Assert.Equal("system", service.Setting);
         Assert.Equal("de-AT", applied.Last().Name);
     }
+
+    [Theory]
+    [InlineData("en", true, "en")]     // Screenshot-Modus: „As system (English)“ im englischen Handbuch-Bild
+    [InlineData("ar", true, "ar")]
+    [InlineData("en", false, "de-DE")] // ohne Screenshot-Modus immer die echte Windows-Sprache
+    [InlineData(null, true, "de-DE")]  // keine erzwungene Sprache: Windows-Sprache
+    [InlineData("  ", true, "de-DE")]
+    public void SystemLanguage_ImScreenshotModus_IstDieErzwungeneSprache(string? forced, bool screenshot, string expected)
+    {
+        var installed = CultureInfo.GetCultureInfo("de-DE");
+        string[] available = ["ar", "de", "en"];
+
+        Assert.Equal(expected, UiLanguageService.SystemLanguageFor(forced, screenshot, installed, available).Name);
+    }
 }

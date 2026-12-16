@@ -56,16 +56,28 @@ public sealed class UiLanguageService : IUiLanguageService
     }
 
     /// <summary>Dienst für die laufende App; setzt die Sprache, bevor irgendein Text gelesen wird.</summary>
-    public static UiLanguageService CreateForApp()
+    /// <param name="screenshotMode">Screenshot-Modus (<c>--screenshot</c>): „Wie System (…)“ nennt dann die erzwungene
+    /// Sprache statt der echten Windows-Sprache, siehe <see cref="SystemLanguageFor"/>.</param>
+    public static UiLanguageService CreateForApp(bool screenshotMode = false)
     {
-        var service = new UiLanguageService(new AppSettingsStore(AppSettingsStore.DefaultFile),
-            UiLanguage.AvailableCultures(AppContext.BaseDirectory, AppAssemblyName), CultureInfo.InstalledUICulture);
+        var available = UiLanguage.AvailableCultures(AppContext.BaseDirectory, AppAssemblyName);
         var forced = Environment.GetEnvironmentVariable(UiLanguage.OverrideVariable);
+        var installed = SystemLanguageFor(forced, screenshotMode, CultureInfo.InstalledUICulture, available);
+        var service = new UiLanguageService(new AppSettingsStore(AppSettingsStore.DefaultFile), available, installed);
         if (!string.IsNullOrWhiteSpace(forced))
-            service.Current = UiLanguage.Resolve(forced, CultureInfo.InstalledUICulture, service._available);
+            service.Current = UiLanguage.Resolve(forced, installed, available);
         UiLanguage.Apply(service.Current);
         return service;
     }
+
+    /// <summary>
+    /// Systemsprache für „Wie System (…)“. Im Screenshot-Modus mit erzwungener Sprache (<c>ISOLARIUM_UI_CULTURE</c>) gilt
+    /// diese als Systemsprache: Sonst zeigte das englische Handbuch-Bild „As system (Deutsch)“ – die Windows-Sprache des
+    /// Rechners, auf dem die Bilder entstanden. Sonst immer die echte Windows-Sprache.
+    /// </summary>
+    public static CultureInfo SystemLanguageFor(string? forced, bool screenshotMode, CultureInfo installed,
+        IReadOnlyList<string> available) =>
+        screenshotMode && !string.IsNullOrWhiteSpace(forced) ? UiLanguage.Resolve(forced, installed, available) : installed;
 
     public string Setting { get; private set; }
 
