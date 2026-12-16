@@ -35,8 +35,15 @@ internal sealed class FakeSystemInfo : ISystemInfo
 
     public IReadOnlyList<VolumeInfo> GetVolumes() => Volumes;
     public BitLockerState GetBitLockerState(string driveLetter) => BitLocker.GetValueOrDefault(driveLetter, BitLockerState.Unknown);
-    public TargetInfo GetTargetInfo(string folder) =>
-        Targets.GetValueOrDefault(folder.TrimEnd('\\')) ?? new TargetInfo { Root = Path.GetPathRoot(folder) ?? "", Exists = false };
+    /// <summary>Optional: Zielordner → Sperre, auf die die Prüfung dieses Ordners wartet (überlappende Prüfungen).</summary>
+    public Dictionary<string, ManualResetEventSlim> TargetGates { get; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public TargetInfo GetTargetInfo(string folder)
+    {
+        if (TargetGates.TryGetValue(folder.TrimEnd('\\'), out var gate) && !gate.Wait(TimeSpan.FromSeconds(30)))
+            throw new TimeoutException("TEST: Sperre nicht freigegeben");
+        return Targets.GetValueOrDefault(folder.TrimEnd('\\')) ?? new TargetInfo { Root = Path.GetPathRoot(folder) ?? "", Exists = false };
+    }
     public bool FileExists(string path) => Files.Contains(path);
     public ElevationKind GetElevationKind() => Elevation;
 }

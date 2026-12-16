@@ -1423,6 +1423,11 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   hoch.
 - In einem XML-Kommentar der runsettings darf kein `--` stehen (sonst „Einstellungsdatei entspricht nicht dem
   erforderlichen Format“ und kein Test läuft).
+- **Erster Fund (16.12.2026, CI):** `AdoptForeignVmViewModelTests.FirmwareUnbekannt_GenerationMussGewaehltWerden`,
+  `Assert.True(StartCommand.CanExecute)` scheiterte. Ursache im Test: `IsGeneration1 = true` plant eine Prüfung mit
+  1 ms Verzögerung, gleich danach prüfte der Test selbst. In Tests (ohne SynchronizationContext) liefen beide
+  gleichzeitig auf Pool-Threads; begann die verzögerte zuletzt, war sie die neueste, und `IsChecking` stand beim
+  Assert noch. Siehe „Überlappende Prüfungen“ unten.
 - Rote Tests aus dem neuesten Protokoll lesen:
 
   ```powershell
@@ -1430,3 +1435,24 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   ([xml](Get-Content $trx.FullName -Raw -Encoding UTF8)).TestRun.Results.UnitTestResult |
       Where-Object outcome -ne 'Passed' | ForEach-Object { $_.testName; $_.Output.ErrorInfo.Message }
   ```
+
+## Überlappende Prüfungen in Dialogen (Dezember 2026)
+
+Betrifft die beiden Dialoge mit verzögerter Prüfung nach einer Eingabe (`CheckDelay`): „Von VirtualBox/VMware
+übernehmen“ (`AdoptForeignVmViewModel`) und „Systemabbild“ (`SystemImageViewModel`). Das Sandbox-Profil prüft in einer
+Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war nicht betroffen.
+
+- **Regel:** Jede Prüfung bekommt eine Nummer; nur die neueste übernimmt ihr Ergebnis und setzt `IsChecking` zurück
+  (im `finally`, also auch bei einer Ausnahme). Nummer und `IsChecking` ändern sich gemeinsam unter einer Sperre, weil
+  Fortsetzungen in Tests auf verschiedenen Threads laufen. `RefreshChecksAsync` (ausdrücklich, „Erneut prüfen“,
+  Start) bricht eine noch wartende verzögerte Prüfung ab; diese ruft intern `RunChecksAsync`.
+- **Fehler im Systemabbild-Dialog (behoben):** Dort fehlte die Nummer – eine ältere, später fertige Prüfung
+  überschrieb das Ergebnis der neueren und konnte „Starten“ bis zur nächsten Eingabe sperren. Der Test
+  `UeberlappendePruefungen_AeltereUeberschreibtNeuereNicht` war gegen den alten Stand 5 von 5 Mal rot.
+- Der Übernahme-Dialog hatte die Nummer schon; auf dem UI-Thread blieb `IsChecking` nie hängen (die neuen Tests waren
+  gegen den alten Stand grün). Wacklig war nur der Test.
+- **In Tests:** Nach einer Eingabe, die eine verzögerte Prüfung plant, auf genau diese warten (z. B. Zahl der
+  Aufrufe der Attrappe und `!IsChecking`) – oder `CheckDelay` sehr groß wählen und ausdrücklich prüfen (so die Tests
+  des Systemabbilds). Überlappungen gezielt mit Sperren in den Attrappen herstellen (`FakeForeignVmProbe.Gate`,
+  `FakeSystemInfo.TargetGates`), nie mit Wartezeiten.
+- Nachweis: Die Testklassen beider Dialoge (28 Tests) liefen 20-mal hintereinander ohne Fehler.

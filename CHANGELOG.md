@@ -9,6 +9,9 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Behoben
+- **Systemabbild:** Wer den Zielordner änderte, während die Prüfung des vorigen Werts noch lief, konnte das Ergebnis der alten Prüfung sehen – etwa „Zielordner fehlt“ für einen halb eingegebenen Pfad –, und „Starten“ blieb bis zur nächsten Eingabe gesperrt. Jetzt zählt immer nur die neueste Prüfung.
+
 ## [0.2.2] – 2026-12-16
 
 Englisches Benutzerhandbuch, Handbuch-Dateien ohne Versionsnummer, Sprachmenü bleibt im Fenster; Zahl und Einheit brechen nicht mehr um.

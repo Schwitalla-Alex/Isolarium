@@ -22,12 +22,18 @@ internal sealed class FakeForeignVmProbe : IForeignVmProbe
         TargetWritable = true,
     };
 
-    public int Calls { get; private set; }
+    private int _calls;
+    public int Calls => Volatile.Read(ref _calls);
 
-    public Task<ForeignVmEnvironment> ProbeAsync(ForeignVmInfo info, ForeignVmRequest request, CancellationToken cancellationToken = default)
+    /// <summary>Optional: Aufrufnummer (ab 1) → worauf dieser Aufruf wartet, bevor er antwortet (überlappende Prüfungen).</summary>
+    public Func<int, Task>? Gate { get; set; }
+
+    public async Task<ForeignVmEnvironment> ProbeAsync(ForeignVmInfo info, ForeignVmRequest request, CancellationToken cancellationToken = default)
     {
-        Calls++;
-        return Task.FromResult(Environment());
+        var call = Interlocked.Increment(ref _calls);
+        if (Gate is { } gate)
+            await gate(call);
+        return Environment();
     }
 }
 
@@ -139,10 +145,87 @@ public sealed class AdoptForeignVmViewModelTests : IDisposable
         Assert.Contains("unbekannt", vm.GenerationHint);
         Assert.Contains(vm.Report!.Checks, c => c.Title == "Generation" && c.Status == CheckStatus.Warning);
 
+        // Die Auswahl plant eine verzögerte Prüfung – auf genau diese warten statt zusätzlich selbst zu prüfen (zwei
+        // gleichzeitige Prüfungen ließen IsChecking beim Assert sonst gelegentlich noch gesetzt).
+        var calls = _probe.Calls;
         vm.IsGeneration1 = true;
-        await vm.RefreshChecksAsync();
+        await WaitUntil(() => _probe.Calls > calls && !vm.IsChecking);
         Assert.Equal(1, vm.Generation);
+        // Die Prüfung hat die Wahl gesehen (der Hinweis auf die unbekannte Firmware bleibt als Warnung)
+        Assert.Contains(vm.Report!.Checks, c => c.Title == "Generation" && c.Details.Contains("Generation 1"));
         Assert.True(vm.StartCommand.CanExecute(null));
+    }
+
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task UeberlappendePruefungen_NeuesteGibtStartFrei(bool newestFinishesFirst)
+    {
+        using var vm = Create(WriteVbox());
+        await vm.LoadAsync();
+        Assert.True(vm.StartCommand.CanExecute(null));
+
+        var olderGate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var newerGate = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var first = _probe.Calls + 1;
+        _probe.Gate = call => call == first ? olderGate.Task : call == first + 1 ? newerGate.Task : Task.CompletedTask;
+
+        var older = vm.RefreshChecksAsync();
+        var newer = vm.RefreshChecksAsync();
+        Assert.True(vm.IsChecking);
+        Assert.False(vm.StartCommand.CanExecute(null));
+
+        if (newestFinishesFirst)
+        {
+            newerGate.SetResult();
+            await newer;
+            Assert.False(vm.IsChecking);
+            olderGate.SetResult();
+            await older;   // die ältere ändert danach nichts mehr
+        }
+        else
+        {
+            olderGate.SetResult();
+            await older;
+            Assert.True(vm.IsChecking);   // die neueste läuft noch
+            Assert.False(vm.StartCommand.CanExecute(null));
+            newerGate.SetResult();
+            await newer;
+        }
+
+        Assert.False(vm.IsChecking);
+        Assert.True(vm.StartCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task PruefungMitAusnahme_GibtStartWiederFrei()
+    {
+        using var vm = Create(WriteVbox());
+        await vm.LoadAsync();
+        _probe.Gate = _ => Task.FromException(new InvalidOperationException("TEST: Ermittlung fehlgeschlagen"));
+
+        await Assert.ThrowsAsync<InvalidOperationException>(vm.RefreshChecksAsync);
+
+        _probe.Gate = null;
+        Assert.False(vm.IsChecking);
+        Assert.True(vm.StartCommand.CanExecute(null));
+    }
+
+    [Fact]
+    public async Task EingabeUndSofortigePruefung_StartBleibtNieGesperrt()
+    {
+        // Das Muster des einst wackligen Tests, gehäuft: Eine Eingabe plant eine verzögerte Prüfung (1 ms), gleich danach
+        // wird ausdrücklich geprüft. Die ausdrückliche Prüfung ersetzt die wartende; läuft diese schon, ist die
+        // ausdrückliche die neueste. Danach darf IsChecking nie hängen bleiben.
+        using var vm = Create(WriteVbox());
+        await vm.LoadAsync();
+        for (var i = 0; i < 50; i++)
+        {
+            vm.VmName = "TEST-VM-" + i;
+            await vm.RefreshChecksAsync();
+            await WaitUntil(() => !vm.IsChecking);
+            Assert.True(vm.StartCommand.CanExecute(null), $"Durchgang {i}");
+        }
     }
 
     [Fact]

@@ -52,6 +52,10 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
     private CancellationTokenSource? _conversion;
     private CancellationTokenSource? _pendingCheck;
     private int _checkVersion;
+    // Prüfungen können sich überlappen (verzögerte Prüfung nach einer Eingabe, „Erneut prüfen“, Start). Nummer und
+    // IsChecking gemeinsam unter dieser Sperre ändern: Nur die neueste Prüfung setzt IsChecking zurück – das muss auch
+    // gelten, wenn die Fortsetzungen auf verschiedenen Threads laufen (Tests ohne SynchronizationContext).
+    private readonly object _checkGate = new();
 
     public AdoptForeignVmViewModel(ForeignVmAnalyzer analyzer, IForeignVmProbe probe, DiskConversionRunner converter,
         IQemuImgLocator locator, IFilePickerService filePicker, IDialogService dialogs, ISystemImageShell shell,
@@ -308,16 +312,30 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
             return;
         }
 
-        await RefreshChecksAsync();
+        await RunChecksAsync();
     }
 
+    /// <summary>
+    /// Prüft sofort. Eine noch wartende verzögerte Prüfung entfällt – sonst könnte sie nach dieser beginnen, wäre dann
+    /// die neueste und ließe <see cref="IsChecking"/> nach dem Ende dieser Prüfung noch gesetzt.
+    /// </summary>
     [RelayCommand]
-    public async Task RefreshChecksAsync()
+    public Task RefreshChecksAsync()
+    {
+        _pendingCheck?.Cancel();
+        return RunChecksAsync();
+    }
+
+    private async Task RunChecksAsync()
     {
         if (Info is not { } info || !IsPreparing)
             return;
-        var version = ++_checkVersion;
-        IsChecking = true;
+        int version;
+        lock (_checkGate)
+        {
+            version = ++_checkVersion;
+            IsChecking = true;
+        }
         try
         {
             var request = Request;
@@ -344,8 +362,13 @@ public sealed partial class AdoptForeignVmViewModel : ObservableObject, IDisposa
         }
         finally
         {
-            if (version == _checkVersion)
-                IsChecking = false;
+            // Auch bei einer Ausnahme: Die neueste Prüfung gibt den Start wieder frei; ältere lassen IsChecking stehen,
+            // denn die neueste läuft dann noch (und setzt es selbst zurück).
+            lock (_checkGate)
+            {
+                if (version == _checkVersion)
+                    IsChecking = false;
+            }
         }
     }
 

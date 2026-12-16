@@ -43,6 +43,8 @@ public sealed partial class SystemImageViewModel : ObservableObject
     private readonly SystemImageRegistry? _registry;
 
     private CancellationTokenSource? _pendingCheck;
+    private int _checkVersion;
+    private readonly object _checkGate = new();
     private SystemImageCheckReport? _report;
     private ISystemImageRun? _run;
 
@@ -127,34 +129,60 @@ public sealed partial class SystemImageViewModel : ObservableObject
         try
         {
             await Task.Delay(CheckDelay, token);
-            await RefreshChecksAsync();
         }
         catch (OperationCanceledException)
         {
-            // Neue Eingabe – die spätere Prüfung zählt.
+            return; // Neue Eingabe – die spätere Prüfung zählt.
         }
+
+        await RunChecksAsync();
     }
 
-    /// <summary>Führt alle Prüfungen aus (im Hintergrund – WMI und Shell brauchen etwas Zeit).</summary>
+    /// <summary>
+    /// Führt alle Prüfungen sofort aus (im Hintergrund – WMI und Shell brauchen etwas Zeit). Eine noch wartende
+    /// verzögerte Prüfung entfällt.
+    /// </summary>
     [RelayCommand]
-    public async Task RefreshChecksAsync()
+    public Task RefreshChecksAsync()
     {
-        IsChecking = true;
+        _pendingCheck?.Cancel();
+        return RunChecksAsync();
+    }
+
+    // Prüfungen können sich überlappen (Eingabe während einer laufenden Prüfung). Nur die neueste übernimmt ihr
+    // Ergebnis und setzt IsChecking zurück – sonst überschriebe eine ältere, später fertige Prüfung das Ergebnis der
+    // neueren (z. B. „Ordner fehlt“ für einen halb eingegebenen Pfad) und sperrte den Start bis zur nächsten Eingabe.
+    private async Task RunChecksAsync()
+    {
+        int version;
+        lock (_checkGate)
+        {
+            version = ++_checkVersion;
+            IsChecking = true;
+        }
         try
         {
             var request = new SystemImageRequest(TargetFolder ?? "", FileName ?? "");
             var report = await Task.Run(() => _checker.Run(request));
-            ApplyReport(report);
+            if (version == _checkVersion)
+                ApplyReport(report);
         }
         catch (Exception ex) when (ex is System.Management.ManagementException or System.Runtime.InteropServices.COMException or UnauthorizedAccessException or IOException)
         {
-            Checks.Clear();
-            Checks.Add(new CheckItemViewModel(new CheckResult(AppStrings.SystemImage_Checks, CheckStatus.Error, Loc.Format(AppStrings.SystemImage_ChecksFailed, ("error", ex.Message)))));
-            HasCheckErrors = true;
+            if (version == _checkVersion)
+            {
+                Checks.Clear();
+                Checks.Add(new CheckItemViewModel(new CheckResult(AppStrings.SystemImage_Checks, CheckStatus.Error, Loc.Format(AppStrings.SystemImage_ChecksFailed, ("error", ex.Message)))));
+                HasCheckErrors = true;
+            }
         }
         finally
         {
-            IsChecking = false;
+            lock (_checkGate)
+            {
+                if (version == _checkVersion)
+                    IsChecking = false;
+            }
         }
     }
 

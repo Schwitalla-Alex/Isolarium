@@ -100,6 +100,33 @@ public class SystemImageViewModelTests
     }
 
     [Fact]
+    public async Task UeberlappendePruefungen_AeltereUeberschreibtNeuereNicht()
+    {
+        // Ältere Prüfung (halb eingegebener, nicht vorhandener Ordner) endet erst nach der neueren (richtiger Ordner):
+        // Ihr Ergebnis darf das neuere nicht überschreiben und den Start nicht sperren.
+        using var olderGate = new ManualResetEventSlim(false);
+        _system.TargetGates[@"E:\Ab"] = olderGate;
+        var vm = Create();
+
+        vm.TargetFolder = @"E:\Ab";
+        var older = vm.RefreshChecksAsync();
+        vm.TargetFolder = @"E:\Abbilder";
+        await vm.RefreshChecksAsync();
+        // Die ältere läuft noch; maßgeblich ist aber die neuere – sie ist fertig und gibt den Start frei.
+        Assert.False(older.IsCompleted);
+        Assert.False(vm.IsChecking);
+        Assert.False(vm.HasCheckErrors);
+        Assert.True(vm.StartCommand.CanExecute(null));
+
+        olderGate.Set();
+        await older;
+
+        Assert.False(vm.IsChecking);
+        Assert.False(vm.HasCheckErrors);
+        Assert.True(vm.StartCommand.CanExecute(null));
+    }
+
+    [Fact]
     public async Task BitLockerAn_StartenGesperrt()
     {
         _system.BitLocker["C:"] = BitLockerState.On;
