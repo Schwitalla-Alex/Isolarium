@@ -21,6 +21,9 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 ### Behoben
 - **Zahl und Einheit** (z. B. „4,0 GB“) brechen in keiner Sprache mehr um: Zwischen beiden steht ein geschütztes Leerzeichen. Bisher konnte etwa „(Start 4,0“ am Zeilenende und „GB)“ in der nächsten Zeile stehen.
 - **Englische Oberfläche:** einheitlich US-Schreibung „canceled“ statt teils „cancelled“ (Systemabbild, Übernahme, Setup).
+- **Englische Oberfläche:** einheitlich „Migrate“ für die Übernahme aus VirtualBox/VMware – das Menü hieß „Adopt from VirtualBox/VMware …“, das Fenster aber „Migrate a VM …“. Handbuch und Glossar entsprechend.
+- **Screenshot-Modus:** Auch Setup und Deinstallation zeigen Pfade im Benutzerprofil mit dem Platzhalter („C:\Users\User\…“) – in der Windows Sandbox stand dort bisher „WDAGUtilityAccount“. Die Standardordner von Hyper-V erscheinen neutral als „C:\Hyper-V\Virtual Hard Disks“ bzw. „C:\Hyper-V\Virtual Machines“ statt der Ordner des Rechners; Eingabefelder behalten intern den echten Ordner.
+- **Handbuch:** Pfade brechen nur noch nach einem „\“ um (nicht mehr nach „C:“ oder „%LOCALAPPDATA%“), „Hyper-V“ nie am Bindestrich, und nach Tabellen steht Abstand zum nächsten Absatz. Die FAQ nennt die Zahl der Sprachen eindeutig (25 statt „23 weitere“).
 
 ## [0.2.1] – 2026-12-14
 

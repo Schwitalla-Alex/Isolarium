@@ -2,7 +2,7 @@
 
 | Voraussetzung | Erläuterung |
 |---|---|
-| Windows 11 **Pro**, **Enterprise** oder **Education**, 64 Bit | Windows 11 **Home** enthält weder Hyper-V noch die Windows Sandbox. Isolarium lässt sich dort zwar installieren, nützt aber erst nach einem Upgrade. |
+| Windows 11 **Pro**, **Enterprise** oder **Education**, 64 Bit | Windows 11 **Home** enthält weder Hyper-V noch die Windows Sandbox. Isolarium lässt sich dort zwar installieren, nützt aber erst nach einem Upgrade. |
 | **Hyper-V** aktiviert | für virtuelle Maschinen, Checkpoints, Übernahme und Import |
 | **Windows Sandbox** aktiviert | für Sandbox-Profile; am besten die neue Fassung mit dem Befehl `wsb.exe`, die ein aktuelles Windows 11 mitbringt |
 | Administratorrechte **oder** Mitgliedschaft in der Gruppe **„Hyper-V-Administratoren“** | Die Gruppe wird empfohlen: Dann startet Isolarium ohne Rückfrage der Benutzerkontensteuerung (siehe Kapitel [Erster Start und Rechte](#erster-start-und-rechte)). |

@@ -434,6 +434,14 @@ Fremdpaket ein modernes Aussehen, das dem hellen oder dunklen Windows-Design fol
 - Ausgenommen (`ScreenshotMasking.Exclude="True"`) sind nur „Über Isolarium“ und „Unterstützen“ –
   dort stehen absichtlich die öffentlichen Angaben des Entwicklers. Tests:
   `ScreenshotMaskingTests` (Regeln, Rückweg, WPF auf eigenem STA-Thread, Einbindung).
+- **Standardordner von Hyper-V** (Get-VMHost, z. B. ein selbst gewählter „C:\Hyper-V\Festplatten“) verraten die
+  Einrichtung des Rechners und passen nicht zur Sprache der Bilder. Nach dem Laden des Hosts meldet
+  `HyperVAreaViewModel` sie an `DisplayIdentity.UseHostFolders`; der Maskierer zeigt sie als
+  „C:\Hyper-V\Virtual Hard Disks“ bzw. „C:\Hyper-V\Virtual Machines“ (so benennt Windows sie, in jeder Sprache gleich),
+  `UnmaskPath` macht in Eingabefeldern wieder den echten Ordner daraus. Alle Ordner in **einem** Durchgang ersetzen:
+  Sonst träfe „C:\Hyper-V“ (VM-Ordner) das schon ersetzte „C:\Hyper-V\Virtual Hard Disks“ noch einmal.
+- **Setup:** `DisplayPath.Format` maskiert im Screenshot-Modus (`ISOLARIUM_SCREENSHOT=1`) ebenfalls mit
+  `DisplayIdentity` – in der Windows Sandbox stand sonst „C:\Users\WDAGUtilityAccount\…“ im Bild der Deinstallation.
 
 ## Tests: WPF-Application nie mit OnLastWindowClose (Dezember 2026)
 
@@ -1279,7 +1287,7 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   per `PrintWindow` auf, zeichnet rote Markierungen, prüft alle Texte per UI Automation auf persönliche Begriffe,
   verkleinert die PNGs verlustfrei (`scripts\PngTool`) und räumt alles wieder ab. Setup, Rechte-Fenster und
   Deinstallation entstehen in einer Windows Sandbox (`HandbuchBilder-Sandbox.ps1`); deren Konto
-  `WDAGUtilityAccount` ist kein persönlicher Name. `-Language <Sprache>` nimmt die Bilder einer Sprache auf; Menüs,
+  `WDAGUtilityAccount` ist kein persönlicher Name, wird aber wie in der App zu „Benutzer“ / „User“ maskiert (sah fremd aus). `-Language <Sprache>` nimmt die Bilder einer Sprache auf; Menüs,
   Knöpfe und Fenstertitel sucht das Skript über die Texte der `.resx` (`T 'Schlüssel'`, Rückfall Sprache → Englisch →
   neutral), Namen der Testeinträge passen zur Sprache.
 - **Gleiche Bilder bei gleicher Oberfläche:** Das Skript vergleicht jedes neue Bild Pixel für Pixel mit dem
@@ -1341,6 +1349,13 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
 - **Tastaturhinweise nach ESC:** `Close-Popups` schließt Menüs mit ESC; danach zeigt WPF unterstrichene Zugriffstasten
   und Fokusrahmen, auch in späteren Bildern. Ein Mausklick auf eine freie Stelle (Höhe der Seitenüberschrift) blendet
   sie wieder aus.
+- **Umbrüche in der PDF:** LibreOffice bricht `C:\Tools` nach „C:“ und `%LOCALAPPDATA%\…` nach dem „%“ um, aber nicht
+  nach einem „\“ (Unicode-Zeilenumbruch: „\“ ist ein Präfixzeichen). Der Lua-Filter setzt deshalb in Code mit „\“
+  zwischen alle Zeichen einen WORD JOINER und nach jedem „\“ ein ZERO WIDTH SPACE; „Hyper-V“ bekommt WORD JOINER um
+  den Bindestrich. Arial und Courier New haben keinen geschützten Bindestrich (U+2011), der WORD JOINER braucht kein
+  Zeichen in der Schrift. Nach Tabellen fügt der Filter einen 6 pt hohen leeren Absatz ein.
+- **Zahlen im Text:** „und 23 weitere Sprachen“ las sich wie 23 insgesamt. Das Handbuch nennt immer die Gesamtzahl;
+  `HandbookTests.Sprache_NenntDieRichtigeZahlDerSprachen` vergleicht sie mit den Sprachen der App.
 - **Gemeinsame Bilder nur im deutschen Lauf:** Die TEST-Einträge heißen je nach Sprache des Laufs anders. Das Bild in
   `images\alle` (Arabisch) nimmt deshalb nur der Lauf mit `-Language de` auf, sonst wechselte es mit jeder Sprache.
 - **Restliche Schwankungen:** Zwischen zwei Läufen ändern sich gelegentlich wenige Pixel (Teiler zwischen Liste und
