@@ -12,7 +12,7 @@ What Isolarium can do:
 - create, start, shut down, connect to and delete virtual machines,
 - create, apply and delete *checkpoints* (restore points) of a VM,
 - create profiles for Windows Sandbox – with shared folders, internet access and other settings,
-- adopt VMs from **VirtualBox** or **VMware** and import existing **Hyper-V exports**,
+- migrate VMs from **VirtualBox** or **VMware** and import existing **Hyper-V exports**,
 - create a **system image** of the running Windows that can later continue to run as a VM.
 
 > **Note:** Isolarium never changes your VMs, disks or settings unless you explicitly confirm it. Before any step that deletes or overwrites something, the program asks you first.

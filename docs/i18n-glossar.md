@@ -79,7 +79,7 @@ Tastenkürzel im Menü „+ Neu“: oberste Ebene *Virtuelle Maschine / Sandbox 
 | Aktualisieren | refresh | actualiser | actualizar | aggiorna | atualizar | vernieuwen | odśwież |
 | Laufzeit | uptime | durée de fonctionnement | tiempo de actividad | tempo di attività | tempo de atividade | actieve tijd | czas działania |
 | Übersicht | overview | vue d’ensemble | información general | panoramica | descrição geral | overzicht | przegląd |
-| Übernahme (aus VirtualBox/VMware) | adopt | migrer / migration | migrar / migración | migra / migrazione | migrar / migração | overnemen / overname | przenieś / przeniesienie |
+| Übernahme (aus VirtualBox/VMware) | migrate / migration | migrer / migration | migrar / migración | migra / migrazione | migrar / migração | overnemen / overname | przenieś / przeniesienie |
 | Import (Hyper-V-Export) | import | importer | importar | importa | importar | importeren | importuj |
 | Umwandlung | conversion | conversion | conversión | conversione | conversão | conversie | konwersja |
 | Prüfung | check | vérification | comprobación | controllo | verificação | controle | sprawdzenie |

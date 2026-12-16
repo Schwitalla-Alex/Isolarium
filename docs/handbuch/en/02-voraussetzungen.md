@@ -3,7 +3,7 @@
 | Requirement | Details |
 |---|---|
 | Windows 11 **Pro**, **Enterprise** or **Education**, 64-bit | Windows 11 **Home** includes neither Hyper-V nor Windows Sandbox. You can install Isolarium there, but it is only useful after an upgrade. |
-| **Hyper-V** enabled | for virtual machines, checkpoints, adopting and importing VMs |
+| **Hyper-V** enabled | for virtual machines, checkpoints, migrating and importing VMs |
 | **Windows Sandbox** enabled | for sandbox profiles; ideally the new version with the `wsb.exe` command that comes with a current Windows 11 |
 | Administrator rights **or** membership in the **“Hyper-V Administrators”** group | The group is recommended: Isolarium then starts without a User Account Control prompt (see chapter [First start and permissions](#first-start-and-permissions)). |
 | Memory and disk space | Every VM and every sandbox needs its own memory (at least 4 GB for Windows 11 as a guest) and space for its virtual hard disks. |

@@ -33,6 +33,9 @@
 **ISO file**
 : Image of an installation DVD, for example of Windows or Linux. Serves as the installation media of a VM.
 
+**Migration (from VirtualBox or VMware)**
+: Moving a VM from VirtualBox or VMware to Hyper-V: Isolarium converts its disks to VHDX with qemu-img and creates a new VM with the values read. The source is only read.
+
 **Profile (sandbox profile)**
 : The saved settings of a sandbox as a `.wsb` file.
 

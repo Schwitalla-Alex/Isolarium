@@ -484,10 +484,10 @@
     <value>Import Hyper-V export</value>
   </data>
   <data name="Overview_New_Vm_Adopt" xml:space="preserve">
-    <value>Adopt from _VirtualBox/VMware …</value>
+    <value>Migrate from _VirtualBox/VMware …</value>
   </data>
   <data name="Overview_New_Vm_AdoptName" xml:space="preserve">
-    <value>Adopt VM from VirtualBox or VMware</value>
+    <value>Migrate VM from VirtualBox or VMware</value>
   </data>
   <data name="Overview_New_Sandbox" xml:space="preserve">
     <value>_Sandbox</value>

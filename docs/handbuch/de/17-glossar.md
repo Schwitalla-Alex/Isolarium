@@ -57,6 +57,9 @@
 **UAC (Benutzerkontensteuerung)**
 : Die Rückfrage von Windows, bevor ein Programm mit Administratorrechten startet.
 
+**Übernahme (aus VirtualBox oder VMware)**
+: Eine VM aus VirtualBox oder VMware nach Hyper-V holen: Isolarium wandelt ihre Festplatten mit qemu-img in VHDX um und legt eine neue VM mit den gelesenen Werten an. Die Quelle wird nur gelesen.
+
 **VHDX**
 : Dateiformat für virtuelle Festplatten in Hyper-V. Eine *dynamisch wachsende* VHDX belegt nur so viel Platz wie ihr Inhalt.
 

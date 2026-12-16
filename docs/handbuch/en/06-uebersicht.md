@@ -23,7 +23,7 @@ The top right shows the name of the computer and the time of the last refresh. T
 
 | Menu | Items |
 |---|---|
-| **Virtual machine** | **Create new …**, **Import Hyper-V export …**, **Adopt from VirtualBox/VMware …** |
+| **Virtual machine** | **Create new …**, **Import Hyper-V export …**, **Migrate from VirtualBox/VMware …** |
 | **Sandbox** | **New profile …**, **Add existing profile (.wsb) …** |
 | **System image** | **Create new …**, **Add existing image …** |
 

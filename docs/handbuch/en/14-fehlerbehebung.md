@@ -20,7 +20,7 @@ Isolarium also writes unexpected errors to a log file in the folder `%LOCALAPPDA
 | “A sandbox is already running … – stop it first.” | Windows allows only one sandbox at a time. Stop the running one with **Stop** in the status bar. |
 | The sandbox window is closed, but the computer stays slow. | The sandbox keeps running in the background. Stop it with **Stop** in the status bar. |
 | System image: “Disk2vhd available – Error”. | Disk2vhd is not installed. Click **Install Disk2vhd (winget)** and then **Check again**. |
-| Adopting: a `.vdi` or `.vmdk` file cannot be converted. | The qemu-img tool is missing. Isolarium offers to install it; then click **Check again**. |
+| Migrating: a `.vdi` or `.vmdk` file cannot be converted. | The qemu-img tool is missing. Isolarium offers to install it; then click **Check again**. |
 | At startup, Windows shows “Windows protected your PC”. | Isolarium is not digitally signed. See chapter [Installation](#installation), section on the SmartScreen warning. |
 
 ## Reporting a problem
