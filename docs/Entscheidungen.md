@@ -1363,3 +1363,19 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   die gemeldeten Bereiche kurz ansehen.
 - **Englische Schreibweise:** In den `.en.resx` gilt US-Englisch (z. B. „canceled“, nicht „cancelled“); das Handbuch
   folgt der Oberfläche.
+
+## Dependabot und CodeQL (Dezember 2026)
+
+- Auf GitHub aktiv: Dependabot alerts, Dependabot security updates und CodeQL (Default setup, keine eigene
+  Workflow-Datei). Wöchentliche Versions-Updates stehen in `.github/dependabot.yml` (montags, Europe/Berlin).
+- **NuGet** nur für die neun Projekte der Solution (`directories`); `scripts\IconTool` und `scripts\PngTool` sind
+  Hilfswerkzeuge und bleiben außen vor. Gruppen: `tests` (xunit*, coverlet*, Microsoft.NET.Test.Sdk) vor
+  `microsoft` (Microsoft.*, System.*) – Dependabot ordnet ein Paket der ersten passenden Gruppe zu. Die übrigen
+  Pakete (CommunityToolkit.Mvvm, MessageFormat) kommen einzeln.
+- **github-actions** in einer Gruppe; **dotnet-sdk** aktualisiert `global.json`, aber ohne neue Hauptversion: Der
+  Wechsel von .NET 10 (LTS) ist eine eigene Entscheidung.
+- „Höchstens 5 offene PRs“: `open-pull-requests-limit` gilt je Eintrag, deshalb NuGet 3, Actions 1, SDK 1.
+- Commit-Präfixe deutsch wie im übrigen Verlauf: „Abhängigkeiten:“, „Workflows:“, „SDK:“. Die Bezeichnungen
+  (`labels`) setzt Dependabot selbst („dependencies“ plus Ökosystem); eigene Labels müssten erst existieren.
+- `ci.yml` läuft schon bei `pull_request` auf main und braucht keine Secrets – Dependabot-PRs werden also gebaut
+  und getestet. Gemergt wird nie automatisch, nur nach grüner CI und Freigabe (Regel in CLAUDE.md).

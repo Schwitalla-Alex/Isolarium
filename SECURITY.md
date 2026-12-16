@@ -17,6 +17,14 @@ few days.
 
 Only the latest version on the default branch receives fixes.
 
+## Automated checks
+
+- **Dependabot** is enabled: security alerts and security updates, plus weekly version updates
+  for NuGet packages, GitHub Actions and the .NET SDK (`.github/dependabot.yml`). Every update
+  arrives as a pull request that CI builds and tests; it is merged only after review, never
+  automatically.
+- **CodeQL** code scanning (default setup) analyzes the code on pushes and pull requests.
+
 ## Scope notes
 
 - Isolarium runs locally and does not open network ports or send telemetry.

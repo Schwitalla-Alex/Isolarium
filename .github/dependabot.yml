@@ -1,0 +1,65 @@
+# Dependabot: wöchentliche Updates für NuGet-Pakete, GitHub Actions und das .NET SDK (global.json).
+# Jedes Update kommt als Pull Request auf main; die CI (ci.yml) baut und testet ihn. Dependabot-PRs werden nie
+# automatisch gemergt – erst nach grüner CI und Freigabe durch den Maintainer (siehe CLAUDE.md).
+# Höchstens 5 offene Pull Requests gleichzeitig: NuGet 3, Actions 1, SDK 1.
+version: 2
+updates:
+  # NuGet: alle Projekte der Solution (Isolarium.slnx). Die Hilfswerkzeuge in scripts\ gehören nicht dazu.
+  - package-ecosystem: "nuget"
+    directories:
+      - "/src/Isolarium.App"
+      - "/src/Isolarium.Core"
+      - "/src/Isolarium.HyperV"
+      - "/src/Isolarium.Migration"
+      - "/src/Isolarium.Sandbox"
+      - "/src/Isolarium.Setup"
+      - "/src/Isolarium.Setup.Core"
+      - "/src/Isolarium.SystemImage"
+      - "/tests/Isolarium.Tests"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: "Abhängigkeiten"
+    # Ein Paket kommt in die erste passende Gruppe: Testpakete vor Microsoft.*
+    groups:
+      tests:
+        patterns:
+          - "xunit*"
+          - "coverlet*"
+          - "Microsoft.NET.Test.Sdk"
+      microsoft:
+        patterns:
+          - "Microsoft.*"
+          - "System.*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "Workflows"
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # .NET SDK in global.json (Feature- und Patch-Versionen von .NET 10; rollForward bleibt latestFeature)
+  - package-ecosystem: "dotnet-sdk"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 1
+    commit-message:
+      prefix: "SDK"
+    # Keine neue Hauptversion: Isolarium bleibt auf .NET 10 (LTS), ein Wechsel ist eine eigene Entscheidung
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]

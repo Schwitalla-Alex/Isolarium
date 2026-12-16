@@ -286,6 +286,8 @@ and ideas via the [issues](https://github.com/Schwitalla-Alex/Isolarium/issues) 
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
 
+Dependencies are monitored by **Dependabot** (security alerts and weekly update pull requests for NuGet packages, GitHub Actions and the .NET SDK) and the code is scanned with **CodeQL**. Update pull requests are built and tested by CI and merged only after review – never automatically.
+
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE). Disk2vhd (Sysinternals) and qemu-img (QEMU)

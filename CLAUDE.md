@@ -49,6 +49,8 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
   `git reset --hard`, `git clean`, `git rebase`, `git commit --amend`, `git push --force`,
   Löschen von Branches.
 - Keine Pull Requests, Releases, Issues oder Kommentare auf GitHub ohne Freigabe.
+- **Dependabot-PRs nie automatisch mergen** (kein Auto-Merge, kein `gh pr merge`): erst nach grüner CI und
+  ausdrücklicher Freigabe des Benutzers. Konfiguration in `.github/dependabot.yml`.
 - Nichts committen, was persönliche Daten enthält (Rechner-, Benutzer-, Server- oder
   Firmennamen, private Pfade, E-Mail-Adressen). Screenshots mit `--screenshot` aufnehmen; Design
   erzwingt die Umgebungsvariable `ISOLARIUM_THEME=Light` bzw. `Dark` (App und Setup, ohne Eintrag in der Oberfläche).
