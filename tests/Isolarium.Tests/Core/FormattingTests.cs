@@ -7,10 +7,32 @@ public class FormattingTests
 {
     [Theory]
     [InlineData(0, "–")]
-    [InlineData(512L * 1024 * 1024, "512 MB")]
-    [InlineData(4L * 1024 * 1024 * 1024, "4,0 GB")]
-    [InlineData(1536L * 1024 * 1024, "1,5 GB")]
+    [InlineData(512L * 1024 * 1024, "512\u00A0MB")]
+    [InlineData(4L * 1024 * 1024 * 1024, "4,0\u00A0GB")]
+    [InlineData(1536L * 1024 * 1024, "1,5\u00A0GB")]
     public void Bytes(long bytes, string expected) => Assert.Equal(expected, DisplayFormat.Bytes(bytes));
+
+    /// <summary>Zahl und Einheit brechen in keiner Sprache um: dazwischen immer das geschützte Leerzeichen, nie ein normales.</summary>
+    [Theory]
+    [MemberData(nameof(AlleSprachen))]
+    public void Bytes_ZahlUndEinheitMitGeschuetztemLeerzeichen(string culture)
+    {
+        using var _ = new Isolarium.Tests.Localization.CultureScope(culture);
+        foreach (var bytes in new[] { 512L << 20, 4L << 30, 1L << 40 })
+        {
+            var text = DisplayFormat.Bytes(bytes);
+            Assert.DoesNotContain(' ', text);
+            Assert.Matches(@"^\S+\u00A0(MB|GB|TB)$", text);
+        }
+    }
+
+    public static TheoryData<string> AlleSprachen()
+    {
+        var data = new TheoryData<string>();
+        foreach (var c in Isolarium.Core.Localization.UiLanguage.AvailableCultures(AppContext.BaseDirectory, "Isolarium"))
+            data.Add(c);
+        return data;
+    }
 
     [Fact]
     public void Uptime()
@@ -24,7 +46,7 @@ public class FormattingTests
     public void Englisch_FormatUndTexteDerOberflaechensprache()
     {
         using var scope = new Isolarium.Tests.Localization.CultureScope("en-US");
-        Assert.Equal("4.0 GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));
+        Assert.Equal("4.0\u00A0GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));
         Assert.Equal("3 d 02:03:04", DisplayFormat.Uptime(new TimeSpan(3, 2, 3, 4)));
         Assert.Equal("Running", VmState.Running.ToDisplayText());
         Assert.Equal("LAN (External)", new VirtualSwitchInfo(Guid.Empty, "LAN", "External").DisplayName);

@@ -13,6 +13,13 @@ public static class DisplayFormat
     /// <summary>Trenner zusammengesetzter Angaben, z. B. „4 MB · 11.12.2026“.</summary>
     public const string Separator = " · ";
 
+    /// <summary>
+    /// Zwischen Zahl und Einheit: geschütztes Leerzeichen (U+00A0), damit „4,0 GB“ nie zwischen Zahl und Einheit umbricht
+    /// (in den Details stand „(Start 4,0“ am Zeilenende und „GB)“ in der nächsten Zeile). Für die Schreibrichtung (Arabisch)
+    /// verhält es sich wie ein normales Leerzeichen.
+    /// </summary>
+    public const string UnitSpace = "\u00A0";
+
     /// <summary>Speichergröße, z. B. "512 MB", "4,0 GB" (deutsch), "4.0 GB" (englisch) und arabisch ("4.0 GB", Trennzeichen lateinischer Ziffern).</summary>
     public static string Bytes(long bytes)
     {
@@ -26,9 +33,9 @@ public static class DisplayFormat
         var culture = UiLanguage.FormatCulture;
         return bytes switch
         {
-            >= (long)tb => (bytes / tb).ToString("0.0", culture) + " TB",
-            >= (long)gb => (bytes / gb).ToString("0.0", culture) + " GB",
-            _ => (bytes / mb).ToString("0", culture) + " MB",
+            >= (long)tb => (bytes / tb).ToString("0.0", culture) + UnitSpace + "TB",
+            >= (long)gb => (bytes / gb).ToString("0.0", culture) + UnitSpace + "GB",
+            _ => (bytes / mb).ToString("0", culture) + UnitSpace + "MB",
         };
     }
 

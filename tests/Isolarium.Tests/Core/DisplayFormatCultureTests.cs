@@ -29,8 +29,8 @@ public class DisplayFormatCultureTests
     public void Arabisch_GroesseImFormatDerOberflaeche_AuchWennDieFormatkulturDeutschIst()
     {
         using var scope = ArabicUiGermanFormat();
-        Assert.Equal("4.0 GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));   // Trennzeichen lateinischer Ziffern, kein Komma, kein ٫
-        Assert.Equal("512 MB", DisplayFormat.Bytes(512L * 1024 * 1024));
+        Assert.Equal("4.0\u00A0GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));   // Trennzeichen lateinischer Ziffern, kein Komma, kein ٫
+        Assert.Equal("512\u00A0MB", DisplayFormat.Bytes(512L * 1024 * 1024));
         Assert.DoesNotContain(",", DisplayFormat.Bytes(1536L * 1024 * 1024));
     }
 
@@ -64,7 +64,7 @@ public class DisplayFormatCultureTests
         using var scope = new Isolarium.Tests.Localization.CultureScope("de-AT");
         CultureInfo.CurrentCulture = CultureInfo.GetCultureInfo("en-US");
         Assert.Equal("de-AT", UiLanguage.FormatCulture.Name);
-        Assert.Equal("4,0 GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));
+        Assert.Equal("4,0\u00A0GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));
     }
 
     [Fact]
@@ -76,7 +76,7 @@ public class DisplayFormatCultureTests
 
         var date = modified.ToString("d", Arabic);
         // Absatz rechts nach links: außen RLM; Größe innen LRM (lateinisch), Datum innen RLM (arabisches Format)
-        var expected = $"{Rlm}{Lrm}4 MB{Lrm}{Rlm} · {Rlm}{date}{Rlm}";
+        var expected = $"{Rlm}{Lrm}4\u00A0MB{Lrm}{Rlm} · {Rlm}{date}{Rlm}";
         Assert.Equal(expected, status.Text);
         // Der Trenner steht außerhalb beider Isolate – sonst ordnete der Bidi-Algorithmus über ihn hinweg neu
         Assert.Equal(2, status.Text.Split(DisplayFormat.Separator).Length);
@@ -86,7 +86,7 @@ public class DisplayFormatCultureTests
     public void Deutsch_StatusDesAbbilds_OhneMarken()
     {
         var status = new SystemImageStatus(SystemImageState.Present, "E:", 4L * 1024 * 1024, new DateTime(2026, 12, 11));
-        Assert.Equal("4 MB · 11.12.2026", status.Text);
+        Assert.Equal("4\u00A0MB · 11.12.2026", status.Text);
     }
 
     [Fact]

@@ -286,7 +286,7 @@ public sealed class OverviewTests : IDisposable
         var images = Vm.Entries.OfType<SystemImageItemViewModel>().ToDictionary(i => i.Name);
         var present = images["TEST-PC-2026-12-09.vhdx"];
         Assert.True(present.IsPresent);
-        Assert.Equal("12,3 GB · 09.12.2026", present.StatusText);
+        Assert.Equal("12,3\u00A0GB · 09.12.2026", present.StatusText);
         Assert.False(present.IsStruckThrough || present.IsDimmed);
 
         var missing = images["TEST-weg.vhdx"];
@@ -395,7 +395,7 @@ public sealed class OverviewTests : IDisposable
         Assert.Empty(_c.Files.Deleted);
         var message = _c.Dialogs.ConfirmMessages.Single();
         Assert.Contains(ImageD, message);
-        Assert.Contains("12,3 GB", message);
+        Assert.Contains("12,3\u00A0GB", message);
 
         _c.Dialogs.ConfirmAnswer = true;
         await Vm.DeleteCommand.ExecuteAsync(null);
