@@ -15,9 +15,11 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 ### Geändert
 - **Dateinamen des Handbuchs:** je Sprache `Isolarium-Manual-<Sprache>.pdf` ohne Versionsnummer – der Link `releases/latest/download/Isolarium-Manual-en.pdf` (bzw. `-de.pdf`) zeigt so immer auf die neueste Fassung. Die bearbeitbaren Fassungen (`.docx` für Word, `.odt` für LibreOffice) aller Sprachen liegen zusammen in `Isolarium-Manual-<Version>-docx-odt.zip`.
 - **Handbuch:** Bildunterschriften sind nummeriert („Abbildung 3:“ bzw. „Figure 3:“); Titelblatt, Datum, Inhaltsverzeichnis, Seitenzahlen sowie Silbentrennung und Rechtschreibprüfung richten sich nach der Sprache des Handbuchs.
-- **Screenshot-Modus** (`--screenshot`): Uhrzeit, Datum und Versionsnummer sind fest (2. März 2026, 9:30 Uhr, Version „x.y.z“), und die Fenster haben einen festen Hintergrund statt Mica, durch den das Hintergrundbild des Desktops schien. So bleiben die Bilder des Handbuchs von Version zu Version gleich, wenn sich die Oberfläche nicht ändert. Setup und Deinstallation zeigen die festen Werte mit der Umgebungsvariablen `ISOLARIUM_SCREENSHOT=1`.
+- **Screenshot-Modus** (`--screenshot`): Uhrzeit, Datum und Versionsnummer sind fest (2. März 2026, 9:30 Uhr, Version „x.y.z“), und die Fenster haben einen festen Hintergrund statt Mica, durch den das Hintergrundbild des Desktops schien. So bleiben die Bilder des Handbuchs von Version zu Version gleich, wenn sich die Oberfläche nicht ändert. Setup und Deinstallation zeigen die festen Werte mit der Umgebungsvariablen `ISOLARIUM_SCREENSHOT=1`. „Wie System (…)“ im Sprachmenü nennt im Screenshot-Modus die Sprache des Laufs (`ISOLARIUM_UI_CULTURE`) statt der Windows-Sprache des Rechners.
+- **Sprachmenü:** bleibt im Fenster – höchstens so hoch wie der Platz über dem Knopf (mit Bildlaufleiste), rechtsbündig am Knopf; die gewählte Sprache ist beim Öffnen sichtbar. Bisher ragte es mit allen Sprachen über die Titelleiste und den Fensterrand hinaus.
 
 ### Behoben
+- **Zahl und Einheit** (z. B. „4,0 GB“) brechen in keiner Sprache mehr um: Zwischen beiden steht ein geschütztes Leerzeichen. Bisher konnte etwa „(Start 4,0“ am Zeilenende und „GB)“ in der nächsten Zeile stehen.
 - **Englische Oberfläche:** einheitlich US-Schreibung „canceled“ statt teils „cancelled“ (Systemabbild, Übernahme, Setup).
 
 ## [0.2.1] – 2026-12-14

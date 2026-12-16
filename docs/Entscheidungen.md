@@ -1222,6 +1222,13 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
 - Eine Bildschirmaufnahme der echten Taskleiste (`CopyFromScreen`) kam aus der Sitzung des Agenten nur schwarz;
   geprüft wurde deshalb mit den Symbolen aus der fertigen Exe auf nachgebildeter Titel- und Taskleiste.
 
+## Zahl und Einheit mit geschütztem Leerzeichen (Dezember 2026)
+
+`DisplayFormat.Bytes` setzt zwischen Zahl und Einheit `DisplayFormat.UnitSpace` (U+00A0): In den Details der VM stand
+„(Start 4,0“ am Zeilenende und „GB)“ darunter. Für die Schreibrichtung (Arabisch) ist U+00A0 wie ein Leerzeichen neutral,
+an der Anordnung ändert sich nichts. Ein Test prüft alle Sprachen der App. Nicht erfasst sind feste Texte in den `.resx`
+mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – dort bei Bedarf ebenfalls U+00A0 verwenden.
+
 ## Benutzerhandbuch (Dezember 2026)
 
 - **Quellen** in `docs\handbuch\<Sprache>\*.md` (ein Kapitel je Datei, in Dateinamen-Reihenfolge, in allen Sprachen
@@ -1305,8 +1312,20 @@ gestartetes Windows PowerShell lädt dann Module von PowerShell 7 und kennt z. B
   Anführungszeichen („“) beenden in PowerShell 5.1 eine Zeichenkette mit doppelten Anführungszeichen.
 - **Mica:** Mit dem Fluent-Design scheint das Hintergrundbild des Desktops leicht durch jedes Fenster. Dadurch galten
   im Pixelvergleich fast alle App-Bilder als geändert, obwohl sich nichts geändert hatte. Im Screenshot-Modus schaltet
-  `ScreenshotBackground` Mica ab (`DWMWA_SYSTEMBACKDROP_TYPE` = keiner) und malt
-  `SolidBackgroundFillColorBaseBrush`, die deckende Grundfarbe des Designs.
+  `ScreenshotBackground` Mica ab und malt `SolidBackgroundFillColorBaseBrush`, die deckende Grundfarbe des Designs.
+  Abschalten über `DWMWA_SYSTEMBACKDROP_TYPE` nach dem Laden reichte nicht: WPF setzte Mica bei manchen Fenstern
+  später erneut (Löschen-Dialog, Rechte-Fenster), deren Titelleiste war dann rosa bzw. grün eingefärbt. Deshalb setzen
+  App und Setup im statischen Konstruktor – vor `InitializeComponent` mit dem `ThemeMode` aus App.xaml – den offiziellen
+  Schalter `Switch.System.Windows.Appearance.DisableFluentThemeWindowBackdrop`.
+- **Sprachmenü über die Titelleiste:** Mit allen Sprachen war das Menü höher als der Platz über dem Knopf; WPF schob
+  es bis an den Bildschirmrand, über Titelleiste und rechten Fensterrand hinaus. Im Bild fehlten so die Knöpfe der
+  Titelleiste, und die durchsichtigen Ecken der Leinwand erschienen in dunklen Bildbetrachtern als dunkler Kasten. Das
+  Menü ist jetzt höchstens so hoch wie der Platz im Fenster über dem Knopf (scrollt) und rechtsbündig am Knopf – das
+  gilt auch im normalen Betrieb. Die Aufnahme selbst war nie eine Bildschirmkopie (jedes Fenster einzeln per PrintWindow).
+- **„Wie System (…)“:** nennt im Screenshot-Modus mit `ISOLARIUM_UI_CULTURE` diese Sprache
+  (`UiLanguageService.SystemLanguageFor`), sonst stünde im englischen Bild die Windows-Sprache des Rechners.
+- **Testdaten:** `TEST-Windows11` bekommt dynamischen Arbeitsspeicher 512 MB – 8 GB; die Vorgabe von `New-VM` (1 TB)
+  sah in den Bildern seltsam aus.
 - **Fenstergröße und Skalierung:** WPF rechnet das Fenster nach dem ersten `SetWindowPos` noch einmal auf seine
   Skalierung um – aus 1600 × 1000 Pixeln wurden 2000 × 1250, breiter als ein Bildschirm mit 1920 Pixeln. Am Rand zum
   Nachbarbildschirm (andere Skalierung) wechselte dann die Skalierung oder Windows maximierte das Fenster; ein Lauf
