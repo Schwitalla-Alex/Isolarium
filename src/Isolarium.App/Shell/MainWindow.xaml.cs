@@ -10,6 +10,9 @@ public partial class MainWindow : Window
     {
         InitializeComponent();
         DataContext = viewModel;
+        // Die gewählte Sprache sichtbar machen, auch wenn das Menü scrollt
+        LanguageMenu.Opened += (_, _) =>
+            LanguageMenu.Items.OfType<MenuItem>().FirstOrDefault(i => i.IsChecked)?.BringIntoView();
     }
 
     /// <summary>Sprachknopf: Menü über dem Knopf öffnen (auch per Tastatur mit Enter oder Leertaste).</summary>
@@ -17,7 +20,11 @@ public partial class MainWindow : Window
     {
         FillLanguageMenu();
         LanguageMenu.PlacementTarget = LanguageButton;
-        LanguageMenu.Placement = PlacementMode.Top;
+        // Über dem Knopf, rechtsbündig mit ihm: Linksbündig ragte das Menü (breiter als der Knopf am rechten Rand) aus dem
+        // Fenster. Bei rechts-nach-links spiegelt WPF die Lage, das Menü bleibt auch dann im Fenster.
+        LanguageMenu.Placement = PlacementMode.Custom;
+        LanguageMenu.CustomPopupPlacementCallback = (popupSize, targetSize, _) =>
+            [new CustomPopupPlacement(new Point(targetSize.Width - popupSize.Width, -popupSize.Height), PopupPrimaryAxis.Horizontal)];
         LanguageMenu.IsOpen = true;
     }
 
@@ -33,6 +40,11 @@ public partial class MainWindow : Window
     {
         if (DataContext is not MainWindowViewModel vm)
             return;
+
+        // Höchstens so hoch wie der Platz im Fenster über dem Knopf: Mit allen Sprachen war das Menü höher, WPF schob es bis an
+        // den Bildschirmrand – über Titelleiste und Fensterrand hinaus. So bleibt es im Fenster und scrollt.
+        var spaceAbove = LanguageButton.TranslatePoint(new Point(0, 0), this).Y - 8;
+        LanguageMenu.MaxHeight = Math.Max(240, spaceAbove);
 
         LanguageMenu.Items.Clear();
         foreach (var item in vm.LanguageItems)
