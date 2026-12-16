@@ -68,6 +68,10 @@ function Save-Shot($w, [string]$name) {
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $hdc = $g.GetHdc(); [SbNative]::PrintWindow($h, $hdc, 2) | Out-Null; $g.ReleaseHdc($hdc); $g.Dispose()
     $crop = $bmp.Clone((New-Object System.Drawing.Rectangle ($f.Left - $r.Left), ($f.Top - $r.Top), ($f.Right - $f.Left), ($f.Bottom - $f.Top)), $bmp.PixelFormat)
+    # Fensterrand hell nachzeichnen (ohne Mica liefert PrintWindow ihn schwarz), wie in New-HandbuchBilder.ps1
+    $cg = [System.Drawing.Graphics]::FromImage($crop)
+    $cg.DrawRectangle((New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(204, 204, 204)), 1), 0, 0, ($crop.Width - 1), ($crop.Height - 1))
+    $cg.Dispose()
     $crop.Save((Join-Path $out "$name.png"), [System.Drawing.Imaging.ImageFormat]::Png)
     $crop.Dispose(); $bmp.Dispose()
     $texts = @($w.Current.Name) + @($w.FindAll($TS::Descendants, [System.Windows.Automation.Condition]::TrueCondition) | ForEach-Object { $_.Current.Name } | Where-Object { $_ })

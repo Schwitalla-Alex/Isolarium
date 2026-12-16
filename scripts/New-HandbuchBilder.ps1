@@ -446,7 +446,12 @@ function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch
     $bmp = New-Object System.Drawing.Bitmap ([int]($right - $left)), ([int]($bottom - $top)), ([System.Drawing.Imaging.PixelFormat]::Format32bppArgb)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $g.SmoothingMode = 'AntiAlias'; $g.TextRenderingHint = 'AntiAliasGridFit'
-    $g.DrawImage($main, ($frame.Left - $left), ($frame.Top - $top), $main.Width, $main.Height); $main.Dispose()
+    $g.DrawImage($main, ($frame.Left - $left), ($frame.Top - $top), $main.Width, $main.Height)
+    # Fensterrand: Ohne Mica (Screenshot-Modus) liefert PrintWindow den 1-Pixel-Rahmen schwarz – hell nachzeichnen, wie
+    # Windows 11 ihn im hellen Design zeigt
+    $g.DrawRectangle((New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(204, 204, 204)), 1),
+        ($frame.Left - $left), ($frame.Top - $top), ($main.Width - 1), ($main.Height - 1))
+    $main.Dispose()
     foreach ($pc in $pieces) { $g.DrawImage($pc.Bitmap, ($pc.X - $left), ($pc.Y - $top), $pc.Bitmap.Width, $pc.Bitmap.Height); $pc.Bitmap.Dispose() }
     # Markierungen: roter Rahmen, Nummer im roten Kreis links oben
     $red = [System.Drawing.Color]::FromArgb(220, 38, 38)
@@ -605,6 +610,8 @@ function New-TestData {
     Write-Host 'Testeinträge anlegen …'
     New-VM -Name $vmName -Generation 2 -MemoryStartupBytes 4GB -NoVHD | Out-Null
     Set-VMProcessor -VMName $vmName -Count 2
+    # Realistischer Höchstwert: Die Vorgabe von New-VM (1 TB) sähe in den Bildern seltsam aus
+    Set-VMMemory -VMName $vmName -DynamicMemoryEnabled $true -MinimumBytes 512MB -StartupBytes 4GB -MaximumBytes 8GB
     Checkpoint-VM -Name $vmName -SnapshotName $testNames.Checkpoint
     Export-VM -Name $vmName -Path "$work\Export"
     New-VHD -Path "$work\$($testNames.Images)\$($testNames.Image)" -SizeBytes 1GB -Dynamic | Out-Null
