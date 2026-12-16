@@ -72,6 +72,21 @@ public sealed class SetupRightToLeftTextTests
         Assert.Equal(@"C:\Users\Test", DisplayPath.RemoveMarks(shown));
     }
 
+    /// <summary>Screenshot-Modus des Setups: der Profilpfad (in der Sandbox C:\Users\WDAGUtilityAccount) wird zum Platzhalter.</summary>
+    [Theory]
+    [InlineData("de-DE", "Benutzer")]
+    [InlineData("en-US", "User")]
+    public void DisplayPath_ImScreenshotModus_ProfilpfadMitPlatzhalter(string culture, string placeholder)
+    {
+        using var scope = new CultureScope(culture);
+        var profile = Environment.GetFolderPath(Environment.SpecialFolder.UserProfile);
+        var path = System.IO.Path.Combine(profile, @"AppData\Local\Programs\Isolarium");
+
+        Assert.Equal($@"C:\Users\{placeholder}\AppData\Local\Programs\Isolarium",
+            DisplayPath.Format(path, rightToLeft: false, screenshot: true));
+        Assert.Equal(path, DisplayPath.Format(path, rightToLeft: false, screenshot: false));
+    }
+
     [Fact]
     public void DisplayPath_LinksNachRechts_Unveraendert() =>
         Assert.Equal(@"C:\Users\Test", DisplayPath.Format(@"C:\Users\Test", rightToLeft: false));

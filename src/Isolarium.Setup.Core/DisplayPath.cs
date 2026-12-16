@@ -1,3 +1,4 @@
+using Isolarium.Core;
 using Isolarium.Core.Localization;
 
 namespace Isolarium.Setup.Core;
@@ -14,10 +15,17 @@ public static class DisplayPath
     public const char WordJoiner = '⁠';
     public const char ZeroWidthSpace = '​';
 
-    public static string Format(string? path) => Format(path, BidiText.IsRightToLeftUi);
+    public static string Format(string? path) => Format(path, BidiText.IsRightToLeftUi, ScreenshotValues.IsActive);
 
-    public static string Format(string? path, bool rightToLeft)
+    public static string Format(string? path, bool rightToLeft) => Format(path, rightToLeft, screenshot: false);
+
+    /// <param name="screenshot">Screenshot-Modus (<c>ISOLARIUM_SCREENSHOT=1</c>): Profilpfad, Benutzer- und Rechnername
+    /// werden wie in der App durch Platzhalter ersetzt – in der Windows Sandbox stand sonst „C:\Users\WDAGUtilityAccount“ in
+    /// den Bildern des Handbuchs.</param>
+    public static string Format(string? path, bool rightToLeft, bool screenshot)
     {
+        if (screenshot)
+            path = new DisplayIdentity(usePlaceholders: true).Mask(path);
         if (string.IsNullOrEmpty(path) || !rightToLeft)
             return path ?? string.Empty;
         return path.Replace("\\", $"{WordJoiner}\\{BidiText.Lrm}{ZeroWidthSpace}");
