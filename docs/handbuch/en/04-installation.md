@@ -9,7 +9,7 @@ Isolarium comes in two forms. You will find both on the project's release page:
 | `Isolarium-<version>-Setup.exe` (also as `Isolarium-Setup.exe`) | **Installer (recommended).** A single file; installs Isolarium for your user account. |
 | `Isolarium-<version>-win-x64.zip` | **Without installation (portable).** Extract and run. |
 
-Instead of `<version>`, the file name contains the version number, for example `0.2.1`.
+Instead of `<version>`, the file name contains the version number, for example `0.2.2`.
 
 ## Verifying the download (recommended)
 
@@ -20,7 +20,7 @@ Next to every file, the release page lists a *checksum* (SHA-256). It lets you c
 3. Type the following command (with the name of your file) and press Enter:
 
    ```
-   Get-FileHash .\Isolarium-0.2.1-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.2-Setup.exe -Algorithm SHA256
    ```
 
 4. Compare the long string of characters shown (the *hash*) with the value on the release page or in the `….sha256` file. If both match, everything is fine.

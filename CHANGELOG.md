@@ -9,6 +9,12 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+## [0.2.2] – 2026-12-16
+
+Englisches Benutzerhandbuch, Handbuch-Dateien ohne Versionsnummer, Sprachmenü bleibt im Fenster; Zahl und Einheit brechen nicht mehr um.
+
+*English summary:* **English user manual.** The user manual is now also available in English, with its own screenshots of the English interface: `Isolarium-Manual-en.pdf` (German: `Isolarium-Manual-de.pdf`). The PDF names no longer contain the version, so `releases/latest/download/Isolarium-Manual-en.pdf` always points to the newest manual; the editable `.docx` and `.odt` files of all languages are in `Isolarium-Manual-<version>-docx-odt.zip`. Figure captions are numbered. Changed: the language menu stays inside the window (scrolls if needed); screenshot mode shows fixed time, date and version, no Mica backdrop, neutral Hyper-V default folders, and masks user paths in the setup too. Fixed: numbers and units (“4.0 GB”) no longer break across lines in any language; the English interface consistently uses “Migrate” (VirtualBox/VMware) and US spelling “canceled”.
+
 ### Neu
 - **Englisches Benutzerhandbuch:** dasselbe Handbuch wie auf Deutsch, von Hand übersetzt, mit eigenen Bildern der englischen Oberfläche (auch Setup und Rechte-Hinweis). Menüs, Knöpfe und Felder heißen genau wie in der englischen Oberfläche; ein Test vergleicht das mit den Texten der App.
 
