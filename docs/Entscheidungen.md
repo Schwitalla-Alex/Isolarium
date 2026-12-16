@@ -1369,8 +1369,8 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
 - Auf GitHub aktiv: Dependabot alerts, Dependabot security updates und CodeQL (Default setup, keine eigene
   Workflow-Datei). Wöchentliche Versions-Updates stehen in `.github/dependabot.yml` (montags, Europe/Berlin).
 - **NuGet** nur für die neun Projekte der Solution (`directories`); `scripts\IconTool` und `scripts\PngTool` sind
-  Hilfswerkzeuge und bleiben außen vor. Gruppen: `tests` (xunit*, coverlet*, Microsoft.NET.Test.Sdk) vor
-  `microsoft` (Microsoft.*, System.*) – Dependabot ordnet ein Paket der ersten passenden Gruppe zu. Die übrigen
+  Hilfswerkzeuge und bleiben außen vor. Gruppen: `tests` (xunit*, coverlet*, Microsoft.NET.Test.Sdk) und
+  `microsoft` (Microsoft.*, System.*, mit `exclude-patterns` für Microsoft.NET.Test.Sdk). Die übrigen
   Pakete (CommunityToolkit.Mvvm, MessageFormat) kommen einzeln.
 - **github-actions** in einer Gruppe; **dotnet-sdk** aktualisiert `global.json`, aber ohne neue Hauptversion: Der
   Wechsel von .NET 10 (LTS) ist eine eigene Entscheidung.
@@ -1379,3 +1379,10 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   (`labels`) setzt Dependabot selbst („dependencies“ plus Ökosystem); eigene Labels müssten erst existieren.
 - `ci.yml` läuft schon bei `pull_request` auf main und braucht keine Secrets – Dependabot-PRs werden also gebaut
   und getestet. Gemergt wird nie automatisch, nur nach grüner CI und Freigabe (Regel in CLAUDE.md).
+- **Erster Lauf (16.12.2026):** Die Gruppe `microsoft` hob Microsoft.Extensions.Hosting, System.Management und
+  System.Net.Http.WinHttpHandler auf 11.x (= .NET 11) und Microsoft.PowerShell.SDK auf 7.7 (baut auf .NET 11 auf) –
+  unter `net10.0-windows` fehlten dann die Assemblies (22 Fehler, „`System.Management` existiert nicht“,
+  „`PSObject` nicht gefunden“). Deshalb `ignore`: für `Microsoft.Extensions.*` und `System.*` keine neue
+  Hauptversion, für `Microsoft.PowerShell.SDK` auch keine neue Minor-Version (bleibt 7.6 / .NET 10). Die Reihenfolge
+  der Gruppen entscheidet **nicht**: Microsoft.NET.Test.Sdk stand in beiden PRs, bis es mit `exclude-patterns` aus
+  `microsoft` herausgenommen wurde. Beim Wechsel auf .NET 12 (nächste LTS) diese Ausschlüsse mit anpassen.
