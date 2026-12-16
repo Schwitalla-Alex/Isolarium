@@ -1386,3 +1386,23 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   Hauptversion, für `Microsoft.PowerShell.SDK` auch keine neue Minor-Version (bleibt 7.6 / .NET 10). Die Reihenfolge
   der Gruppen entscheidet **nicht**: Microsoft.NET.Test.Sdk stand in beiden PRs, bis es mit `exclude-patterns` aus
   `microsoft` herausgenommen wurde. Beim Wechsel auf .NET 12 (nächste LTS) diese Ausschlüsse mit anpassen.
+
+## Smoke-Test gegen Hyper-V (Dezember 2026)
+
+- Die Unit-Tests ersetzen Hyper-V durch Attrappen. Ein Update von `Microsoft.PowerShell.SDK` (trägt die ganze
+  Hyper-V-Anbindung) oder der .NET-Pakete kann deshalb grün durch die CI laufen und trotzdem die echte Anbindung
+  brechen. **Regel:** Vor dem Merge solcher Updates `scripts\Test-Smoke.ps1` mit dem Branch-Build ausführen
+  (zuerst bei PowerShell SDK 7.6.10 → 7.6.11).
+- Ablauf über UI Automation (wie `New-HandbuchBilder.ps1`): Übersicht lädt ohne Fehlermeldung → „Neu › Virtuelle
+  Maschine“ legt `TEST-Smoke` an (ohne Festplatte, **ohne Netzwerkkarte** – so bleibt auch der Default Switch
+  unberührt –, ohne Installationsmedium) → Starten → Ausschalten (mit Rückfrage) → Löschen → App regulär schließen
+  (Exitcode 0) → kein Fehlerprotokoll unter `%LOCALAPPDATA%\Isolarium\Logs`. Exitcode des Skripts 0/1.
+- Sicherheit: Abbruch vor jeder Änderung, wenn die App läuft, Hyper-V nicht erreichbar ist oder `TEST-Smoke` schon
+  existiert. Ein vorhandener Datenordner wird beiseitegelegt (`Isolarium.smoke-sicherung`) und im `finally`
+  zurückgelegt; gelöscht wird nur der Ordner, den der Test selbst angelegt hat. Geprüft auch mit absichtlich
+  beendeter App bei laufender TEST-VM: VM entfernt, Daten zurück.
+- Die App startet mit `ISOLARIUM_UI_CULTURE=de`, damit die Texte aus `AppStrings.resx` passen.
+- Stolperfallen: Die Einträge der Netzwerk-Auswahl heißen in UI Automation wie das Datenobjekt
+  (`SwitchOption { DisplayName = … }`), daher Suche mit `-like`. Der Dialog „Neue VM“ schließt erst einige Sekunden
+  nach `New-VM` (weitere Einstellungen) – darauf warten. Typografische Anführungszeichen („ “) beenden in Windows
+  PowerShell 5.1 einen String in doppelten Anführungszeichen; in Code-Strings nur gerade Anführungszeichen.

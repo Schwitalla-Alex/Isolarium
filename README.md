@@ -201,6 +201,11 @@ dotnet run --project src\Isolarium.App
 In Visual Studio open `Isolarium.slnx`, set `Isolarium.App` as startup project and press F5.
 The executable is `src\Isolarium.App\bin\Debug\net10.0-windows\Isolarium.exe`.
 
+The unit tests replace Hyper-V with fakes. `scripts\Test-Smoke.ps1` is a short real test against Hyper-V: it
+drives the app via UI Automation, creates a VM `TEST-Smoke` without disk or network adapter, starts, turns off
+and deletes it, and checks that no error log was written. It touches nothing else and always cleans up. Run it
+before merging updates of `Microsoft.PowerShell.SDK` or other .NET packages.
+
 The release package (self-contained, win-x64, ZIP with SHA-256 checksum in `artifacts\`) is
 built by the same script the release workflow uses:
 

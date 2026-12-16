@@ -51,6 +51,8 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
 - Keine Pull Requests, Releases, Issues oder Kommentare auf GitHub ohne Freigabe.
 - **Dependabot-PRs nie automatisch mergen** (kein Auto-Merge, kein `gh pr merge`): erst nach grüner CI und
   ausdrücklicher Freigabe des Benutzers. Konfiguration in `.github/dependabot.yml`.
+- Bei Updates von `Microsoft.PowerShell.SDK` oder anderen .NET-Paketen vor dem Merge den Smoke-Test
+  `scripts\Test-Smoke.ps1` mit dem Branch-Build ausführen (echte TEST-VM, räumt selbst auf).
 - Nichts committen, was persönliche Daten enthält (Rechner-, Benutzer-, Server- oder
   Firmennamen, private Pfade, E-Mail-Adressen). Screenshots mit `--screenshot` aufnehmen; Design
   erzwingt die Umgebungsvariable `ISOLARIUM_THEME=Light` bzw. `Dark` (App und Setup, ohne Eintrag in der Oberfläche).
