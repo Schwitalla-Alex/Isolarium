@@ -6,7 +6,7 @@ Isolarium 有两种形式，都可以在项目的发布页面上找到：
 
 | 文件 | 用途 |
 |---|---|
-| `Isolarium-<Version>-Setup.exe`（也作为 `Isolarium-Setup.exe` 提供） | **安装程序（推荐）。**单个文件，为你的用户账户安装 Isolarium。 |
+| `Isolarium-<Version>-Setup.exe`（也作为 `Isolarium-Setup.exe` 提供） | **安装程序（推荐）。**单个文件，为你的用户帐户安装 Isolarium。 |
 | `Isolarium-<Version>-win-x64.zip` | **免安装（便携版）。**解压缩后即可运行。 |
 
 文件名中 `<Version>` 的位置是版本号，例如 `0.2.2`。
@@ -27,7 +27,7 @@ Isolarium 有两种形式，都可以在项目的发布页面上找到：
 
 ## 安装程序（Setup） {#installer-setup}
 
-安装程序**不需要管理员权限**：Isolarium 只为你的用户账户安装。它不会更改任何虚拟机、磁盘、检查点或交换机。
+安装程序**不需要管理员权限**：Isolarium 只为你的用户帐户安装。它不会更改任何虚拟机、磁盘、检查点或交换机。
 
 ![安装程序以欢迎页面和语言选择开始。](../images/zh/15-setup-willkommen.png){width=13cm}
 
@@ -36,7 +36,7 @@ Isolarium 有两种形式，都可以在项目的发布页面上找到：
 
    ![系统检查显示 Hyper-V 和 Windows 沙盒是否已就绪。](../images/zh/16-setup-systempruefung.png){width=13cm}
 
-   如果你的账户还不是该组的成员，安装程序会提供复选框**将我的账户添加到“Hyper-V Administrators”组**。选中后，安装完成时用户帐户控制 (UAC) 会询问一次。只有在你注销 Windows 并重新登录后，成员身份才会生效。
+   如果你的帐户还不是该组的成员，安装程序会提供复选框**将我的帐户添加到“Hyper-V Administrators”组**。选中后，安装完成时用户帐户控制 (UAC) 会询问一次。只有在你注销 Windows 并重新登录后，成员身份才会生效。
 3. **安装文件夹：**默认为 `%LOCALAPPDATA%\Programs\Isolarium`（你的用户配置文件中的一个文件夹）。最好保留此设置。
 4. **选项：**选择是否在“开始”菜单和桌面上创建快捷方式。摘要会再次显示所有内容。单击**安装**。
 5. **完成：**几秒钟后，Isolarium 即安装完毕，并显示在**设置** › **应用** › **已安装的应用**下。单击**完成**关闭安装程序。
@@ -55,4 +55,4 @@ Isolarium 有两种形式，都可以在项目的发布页面上找到：
 
 ## 警告“Windows 已保护你的电脑” {#warning-windows-protected-your-pc}
 
-Isolarium 及其安装程序没有数字签名。因此，首次启动时 Windows 可能会显示蓝色消息 **Windows 已保护你的电脑**（SmartScreen）。此时请单击**更多信息**，然后单击**仍要运行**——但前提是文件的校验和与发布页面上的一致。
+Isolarium 及其安装程序没有数字签名。因此，首次启动时 Windows 可能会显示蓝色消息 “Windows 已保护你的电脑”（SmartScreen）。此时请单击**更多信息**，然后单击**仍要运行**——但前提是文件的校验和与发布页面上的一致。

@@ -22,7 +22,7 @@
 
 如果缺少 Disk2vhd，有三种方法：**安装 Disk2vhd（winget）**会安装 Microsoft 的“Sysinternals Suite”；**打开下载页面**会转到 Microsoft 的页面；使用**选择 Disk2vhd 路径…**可以指定已有的文件。
 
-在**在 Disk2vhd 中选择**下，Isolarium 会显示应在 Disk2vhd 中勾选哪些卷、不应勾选哪些卷。然后单击**启动**并确认安全提示。在用户帐户控制 (UAC) 提示之后，Disk2vhd 将打开：
+在“**在 Disk2vhd 中选择**”下，Isolarium 会显示应在 Disk2vhd 中勾选哪些卷、不应勾选哪些卷。然后单击**启动**并确认安全提示。在用户帐户控制 (UAC) 提示之后，Disk2vhd 将打开：
 
 1. 勾选 **Use Vhdx** 和 **Use Volume Shadow Copy**。
 2. 在 **VHD File name** 中输入 Isolarium 显示的路径（**复制路径**按钮）。

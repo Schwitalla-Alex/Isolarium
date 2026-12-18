@@ -136,6 +136,22 @@ public class HandbookTests
     }
 
     /// <summary>
+    /// Chinesisch und Japanisch ohne Leerzeichen: Steht ein fetter Begriff der Oberfläche direkt neben denselben Zeichen,
+    /// liest man sie doppelt („使用**使用动态内存**“, „在**在 Disk2vhd 中选择**下“, „单击**保存**保存“). Solche Begriffe
+    /// stehen zusätzlich in Anführungszeichen („启用“**使用动态内存**”时“).
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_KeineDoppeltenZeichenAnFettgrenzen(string lang)
+    {
+        var doubled = new System.Text.RegularExpressions.Regex(@"([\u3040-\u30FF\u3400-\u9FFF\uFF66-\uFF9F]{1,4})\*\*\1");
+        var found = ChapterNames(lang)
+            .SelectMany(n => doubled.Matches(ReadChapter(lang, n)).Select(m => $"{n}: „{m.Value}“"))
+            .ToList();
+        Assert.True(found.Count == 0, string.Join("\n", found));
+    }
+
+    /// <summary>
     /// Maschinell übersetzte Fassungen haben einen Hinweis mit Link ({url} → Vorlage translation.yml); der englische
     /// Hinweis steht zusätzlich auf jedem solchen Handbuch und muss deshalb immer vorhanden sein.
     /// </summary>
