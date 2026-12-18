@@ -9,6 +9,11 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Geändert
+- **Handbücher in Finnisch, Griechisch, Tschechisch, Slowakisch, Polnisch, Ungarisch, Kroatisch, Slowenisch,
+  Russisch, Ukrainisch und Bulgarisch** flüssiger: Namen von Knöpfen, Menüs und Feldern stehen mit Bezugswort („Schaltfläche
+  **Weiter**“), damit sie unverändert wie in der App bleiben und der Satz trotzdem grammatisch stimmt.
+
 ## [0.2.4] – 2026-12-18
 
 Benutzerhandbuch in 20 weiteren Sprachen (jetzt 25); Speichereinheiten wie in Windows je Sprache; Handbücher mit Silbentrennung und ohne Umbrüche zwischen Zahl und Einheit oder im Code.
