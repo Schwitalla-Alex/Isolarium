@@ -1,0 +1,22 @@
+{
+  "language": "zh-CN",
+  "pandocLanguage": "zh-Hans",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "italic": false,
+  "eastAsiaFont": "Microsoft YaHei",
+  "eastAsiaLanguage": "zh-CN",
+  "subtitle": "用户手册",
+  "title": "Isolarium {version} – 用户手册",
+  "versionLine": "版本 {version}",
+  "dateLine": "最后更新：{date}",
+  "dateFormat": "yyyy年M月d日",
+  "coverImageAlt": "Isolarium 图标",
+  "contents": "目录",
+  "contentsPlaceholder": "生成手册时将填充目录。",
+  "page": "第 ",
+  "pageSuffix": " 页",
+  "figure": "图",
+  "figureSeparator": "：",
+  "machineNotice": "本手册由德语原版机器翻译而成，未经母语人士审校。如有错误或难以理解之处，请[提出更好的翻译]({url})。"
+}
