@@ -85,7 +85,10 @@ Chinesisch, Japanisch) bleiben ohne Trennung.
 
 Nach dem Export prüft das Skript jedes Handbuch: Silbentrennung wirkt (mindestens eine Trennung bzw. keine bei
 `"hyphenation": false`), kein Wort ist ohne Trennstrich mitten im Wort umbrochen (so bricht LibreOffice ein Wort, das
-über den Rand liefe), die Typografie aus `sprache.json` steht im Ergebnis, nur erlaubte Schriften in der PDF (keine Ersatzschrift), jede
+über den Rand liefe), keine Codestelle im Text bricht um (der Filter setzt WORD JOINER zwischen alle Zeichen) und
+keine Zahl steht ohne ihre Einheit am Zeilenende (der Filter setzt U+00A0 zwischen Zahl und Einheit – Einheiten aller
+Sprachen wie im Windows der Sprache, `ByteUnits` in Isolarium.Core: „Go“, „Gt“, „ГБ“, arabisch ausgeschrieben), die
+Typografie aus `sprache.json` steht im Ergebnis (Französisch auch in der Bildunterschrift „Figure 1 :“), nur erlaubte Schriften in der PDF (keine Ersatzschrift), jede
 Codestelle der Quellen (Pfade, Befehle, Code-Blöcke) steht unverändert im Text von PDF, `.docx` und `.odt` – so lässt
 sie sich kopieren und direkt verwenden –, und nirgends stecken unsichtbare Zeichen. `-KeepWork` behält den
 Arbeitsordner (`%TEMP%\Isolarium-Handbuchbau-<Sprache>`) zur Fehlersuche.

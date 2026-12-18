@@ -279,11 +279,12 @@ function Set-RightToLeftTables([string]$docx) {
 $invisible = '[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]'
 
 # Code der Quellen: Codeblöcke (je Zeile) und `Code` im Text, Leerraum zusammengefasst
-function Get-CodeSnippets([string]$lang) {
+function Get-CodeSnippets([string]$lang, [switch]$InlineOnly) {
     $snippets = New-Object System.Collections.Generic.List[string]
     foreach ($file in Get-ChildItem (Join-Path $book $lang) -Filter '*.md') {
         $text = [IO.File]::ReadAllText($file.FullName, [Text.Encoding]::UTF8)
         foreach ($m in [regex]::Matches($text, '(?ms)^\s*```[^\n]*\n(.*?)^\s*```')) {
+            if ($InlineOnly) { break }
             foreach ($line in $m.Groups[1].Value -split "`r?`n") { if ($line.Trim()) { $snippets.Add($line.Trim()) } }
         }
         $prose = [regex]::Replace($text, '(?ms)^\s*```.*?^\s*```', '')
@@ -367,6 +368,9 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
         $m = [regex]::Match($prose, '.{0,20}(?: [;:!?»]|« ).{0,10}')
         if ($m.Success) { $problems.Add("docx: normales statt schmales geschütztes Leerzeichen: [$($m.Value)]") }
         if (-not $prose.Contains([string][char]0x202F)) { $problems.Add('docx: kein schmales geschütztes Leerzeichen (U+202F) im Text.') }
+        # Auch Texte, die der Filter selbst setzt (Bildunterschrift „Figure 1 :“): kein Satzzeichen direkt am Wort
+        $m = [regex]::Match($pdfText, '.{0,20}[\p{L}\d\)»][;:!?](?=\s|$)')
+        if ($m.Success) { $problems.Add("PDF: Satzzeichen ohne schmales Leerzeichen: [$($m.Value)]") }
     }
     if ($cfg.nbspAfter) {
         $letters = [regex]::Escape($cfg.nbspAfter)
@@ -374,8 +378,30 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
         if ($m) { $problems.Add(('PDF: einbuchstabiges Wort „{0}“ am Zeilenende.' -f $m.Value.Trim())) }
     }
 
-    # Jeder Code muss als genau diese Zeichenfolge im Text stehen (Leerraum und Zeilenumbrüche zählen nicht: ein langer
-    # Pfad darf am Zeilenende umbrechen)
+    # Zahl und Einheit nie auf zwei Zeilen („4“ / „GB“): Zeile endet auf eine Zahl, die nächste beginnt mit einer Einheit
+    # (Einheiten aller Sprachen wie in vorlage\abbildungen.lua)
+    $units = 'KB|kB|MB|GB|TB|Ko|Mo|Go|To|kt|Mt|Gt|Tt|КБ|МБ|ГБ|ТБ|Кб|Мб|Гб|Тб|ميغابايت|غيغابايت|تيرابايت'
+    for ($i = 0; $i -lt $lines.Count - 1; $i++) {
+        $num = [regex]::Match($lines[$i].TrimEnd(), '(?<![\p{L}\d.,])\d[\d.,]*$')
+        $unit = [regex]::Match($lines[$i + 1].TrimStart(), "^(?:$units)(?![\p{L}\d])")
+        if ($num.Success -and $unit.Success) { $problems.Add(('PDF: Zahl und Einheit getrennt („{0}“ / „{1}“).' -f $num.Value, $unit.Value)) }
+    }
+
+    # Code im Text bricht nie um: Jede Codestelle steht in der PDF so oft innerhalb einer Zeile wie im ganzen Text
+    # (sonst ist ein Vorkommen auf zwei Zeilen verteilt, z. B. „Isolarium-<“ / „Version>-Setup.exe“)
+    $lineFlat = @($lines | ForEach-Object { $_ -replace '\s+', '' })
+    $pdfJoined = ($lines -join '') -replace '\s+', ''
+    foreach ($s in @(Get-CodeSnippets $lang -InlineOnly)) {
+        $needle = $s -replace '\s+', ''
+        if (-not $needle) { continue }
+        $whole = ([regex]::Matches($pdfJoined, [regex]::Escape($needle))).Count
+        $inLines = 0
+        foreach ($l in $lineFlat) { if ($l.Contains($needle)) { $inLines += ([regex]::Matches($l, [regex]::Escape($needle))).Count } }
+        if ($inLines -lt $whole) { $problems.Add("PDF: Code [$s] am Zeilenende umbrochen.") }
+    }
+
+    # Jeder Code muss als genau diese Zeichenfolge im Text stehen (Leerraum und Zeilenumbrüche zählen nicht: Zeilen in
+    # Codeblöcken dürfen umbrechen)
     $squeeze = { param($s) $s -replace '\s+', '' }
     $pdfFlat = & $squeeze $pdfText; $docxFlat = & $squeeze $docxText; $odtFlat = & $squeeze $odtText
     foreach ($s in $snippets) {
@@ -386,7 +412,7 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
         }
     }
     if ($problems.Count) { throw "Prüfung des Handbuchs $lang fehlgeschlagen:`n - " + ($problems -join "`n - ") }
-    Write-Host "  Prüfung: Schriften $($fonts -join ', '); $($snippets.Count) Codestellen kopierbar; $($hyphenated.Count) Silbentrennungen; kein Wort über den Rand."
+    Write-Host "  Prüfung: Schriften $($fonts -join ', '); $($snippets.Count) Codestellen kopierbar; $($hyphenated.Count) Silbentrennungen; kein Wort über den Rand, Code und Zahl mit Einheit nie umbrochen."
 }
 
 # ------------------------------------------------------------------ 1.–3. je Sprache

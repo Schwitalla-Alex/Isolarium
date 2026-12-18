@@ -13,6 +13,8 @@ local rtl = false
 local italic = true
 local notice = nil
 local notice_en = nil
+-- Französische Leerzeichen (read_typography, sprache.json „frenchSpacing“); auch für die Bildunterschrift
+local french_spacing = false
 
 local function escape(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
@@ -38,6 +40,11 @@ function Figure(fig)
     return nil
   end
   count = count + 1
+  -- Französisch: „Figure 1 : …“ – dieselbe Regel wie im Text (schmales geschütztes Leerzeichen vor „:“)
+  local separator = separator
+  if french_spacing and separator:find("^[;:!?]") then
+    separator = utf8.char(0x202F) .. separator
+  end
   local prefix = pandoc.RawInline("openxml",
     '<w:r><w:t xml:space="preserve">' .. escape(label) .. ' </w:t></w:r>' ..
     '<w:fldSimple w:instr=" SEQ Figure \\* ARABIC "><w:r><w:t>' .. count .. '</w:t></w:r></w:fldSimple>' ..
@@ -46,28 +53,22 @@ function Figure(fig)
   return fig
 end
 
--- Umbrüche (nur für die PDF – Handbuch-Export.py entfernt beide Zeichen vor dem Speichern von .docx und .odt, damit
--- kopierte Pfade dort sauber sind; in der PDF zeichnet LibreOffice sie nicht, beim Kopieren kommen sie nicht mit):
--- Ein Pfad wie `C:\Tools\Isolarium` oder `%LOCALAPPDATA%\Isolarium` darf nur nach einem „\“ umbrechen,
--- nicht nach „C:“ oder „%LOCALAPPDATA%“. Dafür steht zwischen allen Zeichen ein WORD JOINER (kein Umbruch) und nach
--- jedem „\“ ein ZERO WIDTH SPACE (Umbruchstelle). Ebenso bricht „Hyper-V“ nie am Bindestrich um. Die Schriften haben
+-- Umbrüche (nur für die PDF – Handbuch-Export.py entfernt das Zeichen vor dem Speichern von .docx und .odt, damit
+-- kopierte Pfade dort sauber sind; in der PDF zeichnet LibreOffice es nicht, beim Kopieren kommt es nicht mit):
+-- Code im Text bricht nie um – weder in Pfaden („C:“ / „Tools\…“) noch an Bindestrich, Leerzeichen oder „<“
+-- (polnisch stand „Isolarium-<“ / „Version>-Setup.exe“ auf zwei Zeilen). Dafür steht zwischen allen Zeichen ein
+-- WORD JOINER. Die längste Codestelle im Text hat gut 30 Zeichen und passt in jede Zeile; das Skript prüft, dass
+-- jede Codestelle in der PDF auf einer Zeile steht. Ebenso bricht „Hyper-V“ nie am Bindestrich um. Die Schriften haben
 -- keinen geschützten Bindestrich (U+2011); der WORD JOINER braucht kein Zeichen in der Schrift.
 local WJ = utf8.char(0x2060)
-local ZWSP = utf8.char(0x200B)
 
-local function keep_path(text)
+local function keep_together(text)
   local out = {}
   for _, c in utf8.codes(text) do
-    local ch = utf8.char(c)
-    if #out > 0 and out[#out] ~= ZWSP then
+    if #out > 0 then
       out[#out + 1] = WJ
     end
-    out[#out + 1] = ch
-    -- In Handbüchern rechts nach links nie umbrechen: ein auf zwei Zeilen verteilter Pfad steht dort in
-    -- vertauschter Reihenfolge da (erst „Isolarium“, dann „C:\Tools\“). Die Pfade sind kurz genug für eine Zeile.
-    if ch == "\\" and not rtl then
-      out[#out + 1] = ZWSP
-    end
+    out[#out + 1] = utf8.char(c)
   end
   return table.concat(out)
 end
@@ -79,14 +80,7 @@ local LRM = utf8.char(0x200E)
 local RLM = utf8.char(0x200F)
 
 function Code(code)
-  local text = code.text
-  if text:find("\\", 1, true) or text:find("^%%") then
-    code.text = keep_path(text)
-  elseif text:find("-", 1, true) then
-    -- „THIRD-PARTY-NOTICES.md“, „Get-FileHash“: nicht am Bindestrich umbrechen – manche Programme lassen beim
-    -- Kopieren über das Zeilenende den Bindestrich weg (Silbentrennung).
-    code.text = text:gsub("%-", WJ .. "-" .. WJ):gsub(WJ .. WJ, WJ)
-  end
+  code.text = keep_together(code.text)
   if not rtl then
     return code
   end
@@ -161,7 +155,8 @@ local function add_notice(doc)
         return value
       end
       -- Ein Kasten wie „> **Hinweis:**“; der englische Absatz links nach rechts (auch in Handbüchern rechts nach links)
-      doc.blocks:insert(i + 1, pandoc.Div(blocks(notice), { ["custom-style"] = "Block Text" }))
+      -- Typografie der Sprache auch hier (der Hinweis kommt aus sprache.json, nicht aus den Kapiteln)
+      doc.blocks:insert(i + 1, pandoc.Div(blocks(notice), { ["custom-style"] = "Block Text" }):walk({ Inlines = Inlines }))
       if notice_en ~= nil then
         doc.blocks:insert(i + 2, pandoc.Div(blocks(notice_en), { ["custom-style"] = "Block Text Ltr" }))
       end
@@ -218,7 +213,6 @@ end
 -- schreiben normale Leerzeichen; so bleiben sie frei von unsichtbaren Zeichen und lesbar.
 local NNBSP = utf8.char(0x202F)
 local NBSP = utf8.char(0x00A0)
-local french_spacing = false
 local nbsp_after = {}
 
 local function is_space(el)
@@ -263,10 +257,56 @@ local function single_letter(text)
   return letter ~= nil and nbsp_after[letter] == true
 end
 
-function Inlines(inlines)
-  if not french_spacing and next(nbsp_after) == nil then
-    return nil
+-- Buchstabe? Nur nach Codepunkten (ASCII, Lateinisch mit Akzenten, Griechisch, Kyrillisch, Arabisch) – %a hängt unter
+-- Windows von der Codepage ab.
+local function is_letter(cp)
+  return (cp >= 0x41 and cp <= 0x5A) or (cp >= 0x61 and cp <= 0x7A) or (cp >= 0xC0 and cp <= 0x24F and cp ~= 0xD7 and cp ~= 0xF7)
+    or (cp >= 0x370 and cp <= 0x52F) or (cp >= 0x620 and cp <= 0x64A) or (cp >= 0x66E and cp <= 0x6D3)
+end
+
+local function has_letter(text)
+  for _, c in utf8.codes(text) do
+    if is_letter(c) then
+      return true
+    end
   end
+  return false
+end
+
+-- Zahl und Einheit nie getrennt („4 GB“, „64 Go“, „512 МБ“): geschütztes Leerzeichen dazwischen, in allen Sprachen.
+-- Die Einheiten aller Sprachen (wie Windows sie schreibt, siehe ByteUnits in Isolarium.Core); vorne Satzzeichen wie „(“
+-- erlaubt, hinten Satzzeichen wie „,“ oder „)“.
+local UNITS = { "KB", "kB", "MB", "GB", "TB", "Ko", "Mo", "Go", "To", "kt", "Mt", "Gt", "Tt",
+  "КБ", "МБ", "ГБ", "ТБ", "Кб", "Мб", "Гб", "Тб", "ميغابايت", "غيغابايت", "تيرابايت" }
+
+local function is_number(text)
+  if text == nil then
+    return false
+  end
+  local prefix = text:match("^(.-)%d[%d.,]*$")
+  return prefix ~= nil and not has_letter(prefix) and not prefix:find("%d")
+end
+
+local function is_unit(text)
+  if text == nil then
+    return false
+  end
+  for _, u in ipairs(UNITS) do
+    if text:sub(1, #u) == u then
+      local rest = text:sub(#u + 1)
+      if rest == "" then
+        return true
+      end
+      local first = utf8.codepoint(rest, 1)
+      if not is_letter(first) and not (first >= 0x30 and first <= 0x39) then
+        return true
+      end
+    end
+  end
+  return false
+end
+
+function Inlines(inlines)
   for i = 2, #inlines - 1 do
     if is_space(inlines[i]) then
       local before = last_text(inlines[i - 1])
@@ -275,7 +315,7 @@ function Inlines(inlines)
       if french_spacing and ((after and (after:find("^[;:!?%%]") or after:sub(1, #GUILLEMET_CLOSE) == GUILLEMET_CLOSE))
           or (before and before:sub(-#GUILLEMET_OPEN) == GUILLEMET_OPEN)) then
         replace = NNBSP
-      elseif single_letter(before) then
+      elseif single_letter(before) or (is_number(before) and is_unit(after)) then
         replace = NBSP
       end
       if replace then

@@ -17,6 +17,18 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
   Anführungszeichen und Datum wie in der Sprache üblich, Französisch mit schmalem Leerzeichen vor : ; ! ?, Polnisch
   ohne einzelne Buchstaben am Zeilenende.
 
+### Behoben
+- **Speichereinheiten wie in Windows:** Französisch zeigt jetzt „Mo“, „Go“, „To“, Finnisch „Mt“, „Gt“, „Tt“,
+  Bulgarisch, Ukrainisch und Russisch „МБ“, „ГБ“, „ТБ“, Arabisch die ausgeschriebenen Einheiten – in Größenangaben,
+  Feldbeschriftungen wie „Mémoire (Mo)“ und Meldungen; alle anderen Sprachen weiter „MB“, „GB“, „TB“. Die Handbücher
+  verwenden dieselben Einheiten.
+- **Handbücher – Umbrüche:** Zahl und Einheit stehen immer auf derselben Zeile (vorher z. B. „4“ / „GB“), und Code im
+  Text bricht nie um (vorher z. B. „Isolarium-<“ / „Version>-Setup.exe“ oder Pfade nach einem „\“). Beim Erzeugen prüft
+  das Skript beides.
+- **Französisches Handbuch:** Bildunterschriften mit schmalem Leerzeichen vor dem Doppelpunkt („Figure 1 : …“); „points
+  de restauration“ wie in Windows statt „points de sauvegarde“; die Frage in den FAQ lautet „Isolarium existe-t-il aussi
+  en français ?“ (vorher „… en anglais ?“).
+
 ### Geändert
 - **Benutzerhandbücher mit Silbentrennung:** Alle Handbücher trennen jetzt lange Wörter am Zeilenende (Trennmuster der
   Sprache aus den offiziellen LibreOffice-Wörterbüchern) und bleiben linksbündig; Überschriften, Befehle, Pfade und

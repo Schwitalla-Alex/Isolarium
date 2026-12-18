@@ -1641,3 +1641,27 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   `$PSScriptRoot`, `$root`, `$env:…` oder `Resolve-Path`. Nur zwei Parameter konnten relativ ankommen und werden jetzt
   absolut gemacht: `Get-ChangelogSection.ps1 -Path` (`Resolve-Path`) und `New-ReleaseNotes.ps1 -OutFile` (Datei gibt es
   noch nicht, daher `GetUnresolvedProviderPathFromPSPath`). Die Regel steht seitdem in `CLAUDE.md`.
+
+## Speichereinheiten je Sprache, Umbrüche im Handbuch (Dezember 2026)
+
+- **Einheiten wie im Windows der Sprache** (Rückmeldung zu fr/pl): zentral in `Isolarium.Core.Formatting.ByteUnits`,
+  `DisplayFormat.Bytes` nimmt sie von dort; dieselben Einheiten in den `.resx`-Texten (Feldbeschriftungen, Meldungen)
+  und in den Handbüchern. Beleg: Seite „Windows 11 – Systemanforderungen“ auf support.microsoft.com je Sprache
+  (Dezember 2026) – dort nur „GB“; MB/TB nach demselben Muster abgeleitet. Abweichend von „GB“: fr „Go“, fi „Gt“
+  (gigatavu), bg/uk/ru „ГБ“, ar ausgeschrieben „غيغابايت“ (die Spezifikationsseite schreibt teils „جيجابايت (GB)“ – wir
+  folgen dem Support-Artikel wie bei allen Sprachen). el, zh, ja lateinisch „GB“. Die Glossare von fr, fi, bg, uk, ru, ar
+  verlangten vorher ausdrücklich MB/GB; geändert. Test `ByteUnitsTests` mit eigener Erwartungstabelle (25 Sprachen):
+  formatierte Größe, gleiche Zahl Einheiten je `.resx`-Text wie im deutschen, keine fremden, Handbuch nur eigene.
+- **Arabisch:** Mit der arabischen Einheit entfallen die LRM-Marken um die Größe (rein arabischer Text nach der Zahl).
+- **Handbuch – Zahl und Einheit:** Der Filter setzt U+00A0 zwischen Zahl und Einheit (alle Sprachen), die Prüfung
+  meldet „Zahl“ am Zeilenende + „Einheit“ am nächsten Zeilenanfang. pl hatte „4“ / „GB“.
+- **Handbuch – Code im Text bricht nie um:** WORD JOINER zwischen allen Zeichen (vorher nur in Pfaden mit erlaubtem
+  Umbruch nach „\“ und an Bindestrichen). LibreOffice brach `Isolarium-<Version>-Setup.exe` nach „<“ um. Längste
+  Codestelle im Text gut 30 Zeichen, passt immer. Prüfung: Jede Codestelle steht in der PDF so oft innerhalb einer Zeile
+  wie im ganzen Text.
+- **Französisch, vom Filter erzeugte Texte:** Bildunterschrift „Figure 1 :“ mit U+202F; der Hinweis „maschinell
+  übersetzt“ läuft durch dieselbe Typografie. Die Prüfung sucht zusätzlich im PDF nach ; : ! ? direkt am Wort (die alte
+  Prüfung fand nur normale Leerzeichen, nicht fehlende).
+- **pl „Wyodrębnij wszystko...“** ist laut support.microsoft.com/pl-pl richtig (nicht „wszystkie“).
+- **FAQ „Gibt es Isolarium auch auf …?“** nennt in jeder Übersetzung die eigene Sprache (fr hatte „anglais“ aus dem
+  deutschen „Englisch“ übernommen) – Regel im Auftrag für Übersetzungen.
