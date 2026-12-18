@@ -6,7 +6,7 @@
 | **Hyper-V** activé | pour les machines virtuelles, les points de contrôle, la migration et l’importation |
 | **Bac à sable Windows** activé | pour les profils de bac à sable ; de préférence la nouvelle version avec la commande `wsb.exe`, incluse dans un Windows 11 récent |
 | Droits d’administrateur **ou** appartenance au groupe **« Administrateurs Hyper-V »** | Le groupe est recommandé : Isolarium démarre alors sans invite du contrôle de compte d’utilisateur (voir le chapitre [Premier démarrage et droits](#first-start-and-permissions)). |
-| Mémoire et espace disque | Chaque VM et chaque bac à sable a besoin de sa propre mémoire (au moins 4 GB pour Windows 11 comme système invité) et de place pour ses disques durs virtuels. |
+| Mémoire et espace disque | Chaque VM et chaque bac à sable a besoin de sa propre mémoire (au moins 4 Go pour Windows 11 comme système invité) et de place pour ses disques durs virtuels. |
 
 Il n’est **pas** nécessaire d’installer .NET – tout ce dont Isolarium a besoin est inclus dans le téléchargement.
 

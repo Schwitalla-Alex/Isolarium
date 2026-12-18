@@ -9,7 +9,7 @@ Choisissez **Nouveau** › **Machine virtuelle** › **Créer …**. La boîte d
 ![La boîte de dialogue « Nouvelle machine virtuelle » après un clic sur « Valeurs Windows 11 ».](../images/en/04-neue-vm.png){width=13cm}
 
 1. **Nom** (Name) – un nom pour la VM, par exemple « Windows 11 Test ». Il apparaît dans la vue d’ensemble et dans le Gestionnaire Hyper-V.
-2. **Valeurs Windows 11** (Windows 11 defaults) – définit d’un clic toutes les valeurs dont Windows 11 a besoin comme système invité : génération 2, 4 GB de mémoire, 2 processeurs, disque dur de 64 GB, démarrage sécurisé et TPM virtuel. Le réseau reste volontairement désactivé, afin que la VM n’accède pas au réseau par inadvertance.
+2. **Valeurs Windows 11** (Windows 11 defaults) – définit d’un clic toutes les valeurs dont Windows 11 a besoin comme système invité : génération 2, 4 Go de mémoire, 2 processeurs, disque dur de 64 Go, démarrage sécurisé et TPM virtuel. Le réseau reste volontairement désactivé, afin que la VM n’accède pas au réseau par inadvertance.
 3. **Créer la VM** (Create VM) – crée la VM. Le bouton n’est actif que lorsque toutes les indications sont correctes.
 
 Les autres sections de la boîte de dialogue :
@@ -18,9 +18,9 @@ Les autres sections de la boîte de dialogue :
 |---|---|
 | **Emplacement** | L’endroit où Hyper-V enregistre les fichiers de la VM. **Par défaut** reprend le dossier des paramètres Hyper-V. Isolarium vérifie immédiatement si votre compte a le droit d’y écrire. |
 | **Génération** | **Génération 2 (UEFI, recommandée)** pour tous les systèmes actuels ; **Génération 1** uniquement pour de très anciens systèmes d’exploitation. La génération ne peut plus être modifiée par la suite. |
-| **Mémoire et processeur** | Mémoire de démarrage en MB et nombre de processeurs. Avec **Utiliser la mémoire dynamique**, la VM rend la mémoire inutilisée à l’ordinateur. |
+| **Mémoire et processeur** | Mémoire de démarrage en Mo et nombre de processeurs. Avec **Utiliser la mémoire dynamique**, la VM rend la mémoire inutilisée à l’ordinateur. |
 | **Disque dur** | créer un nouveau VHDX (il ne grandit qu’avec son contenu), utiliser un disque existant ou aucun pour l’instant |
-| **Points de contrôle** | **Points de contrôle automatiques** crée un point de sauvegarde à chaque démarrage (par défaut : désactivé). |
+| **Points de contrôle** | **Points de contrôle automatiques** crée un point de restauration à chaque démarrage (par défaut : désactivé). |
 | **Réseau et installation** | le *commutateur* virtuel pour le réseau et le **Support d’installation**, le plus souvent un fichier ISO de Windows ou de Linux |
 | **Sécurité** | **Démarrage sécurisé** avec le modèle « Microsoft Windows » ou – pour de nombreux systèmes Linux – « Autorité de certification UEFI Microsoft », ainsi que le **TPM virtuel** (obligatoire pour Windows 11) |
 
@@ -45,7 +45,7 @@ Un double-clic sur une VM ouvre également sa fenêtre.
 
 ## Points de contrôle {#checkpoints}
 
-Un *point de contrôle* enregistre l’état d’une VM – comme un point de sauvegarde. Créez-en un avant une mise à jour ou une expérience ; si quelque chose tourne mal, revenez-y.
+Un *point de contrôle* enregistre l’état d’une VM – comme un point de restauration. Créez-en un avant une mise à jour ou une expérience ; si quelque chose tourne mal, revenez-y.
 
 Les points de contrôle de la VM sélectionnée apparaissent à droite sous **Points de contrôle**, sous forme d’arborescence (voir l’image de la vue d’ensemble). La mention « L’état actuel de la VM est basé sur celui-ci » indique à partir de quel point de contrôle la VM continue de fonctionner.
 

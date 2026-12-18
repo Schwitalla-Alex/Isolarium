@@ -106,10 +106,10 @@
     <value>Käyttäjätililläsi ei voi luoda mitään kansioon ”{folder}”. Valitse toinen kansio (esimerkiksi ”D:\Hyper-V”) tai oletussijainti, tai käynnistä sovellus järjestelmänvalvojana.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
-    <value>{field, select, startup {Muistin} minimum {Vähimmäismuistin} other {Enimmäismuistin}} on oltava välillä {min} MB – {max} MB.</value>
+    <value>{field, select, startup {Muistin} minimum {Vähimmäismuistin} other {Enimmäismuistin}} on oltava välillä {min} Mt – {max} Mt.</value>
   </data>
   <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
-    <value>{field, select, startup {Muistin} minimum {Vähimmäismuistin} other {Enimmäismuistin}} on oltava 2 MB:n monikerta.</value>
+    <value>{field, select, startup {Muistin} minimum {Vähimmäismuistin} other {Enimmäismuistin}} on oltava 2 Mt:n monikerta.</value>
   </data>
   <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
     <value>Vähimmäismuisti ei saa olla suurempi kuin käynnistysmuisti.</value>
@@ -121,7 +121,7 @@
     <value>Tässä tietokoneessa ei ole niin paljon muistia (yhteensä {total}). Virtuaalikone ei voisi koskaan käynnistyä.</value>
   </data>
   <data name="NewVm_Error_DiskSize" xml:space="preserve">
-    <value>Kiintolevyn koon on oltava välillä 1 GB – {max} GB.</value>
+    <value>Kiintolevyn koon on oltava välillä 1 Gt – {max} Gt.</value>
   </data>
   <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
     <value>Tiedosto ”{path}” on jo olemassa. Valitse toinen nimi tai sijainti tai käytä olemassa olevaa kiintolevyä.</value>

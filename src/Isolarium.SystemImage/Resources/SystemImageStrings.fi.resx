@@ -160,7 +160,7 @@
     <value>Käytä NTFS-asemaa, jos mahdollista.</value>
   </data>
   <data name="Check_FileSystem_Fat" xml:space="preserve">
-    <value>{fileSystem} sallii vain enintään 4 GB:n tiedostot.</value>
+    <value>{fileSystem} sallii vain enintään 4 Gt:n tiedostot.</value>
   </data>
   <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
     <value>Käytä NTFS-asemaa.</value>

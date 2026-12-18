@@ -46,7 +46,7 @@
 : Transférer une VM de VirtualBox ou de VMware vers Hyper-V : Isolarium convertit ses disques durs en VHDX avec qemu-img et crée une nouvelle VM avec les valeurs lues. La source est uniquement lue.
 
 **Point de contrôle**
-: Un état enregistré d’une VM, auquel vous pouvez revenir plus tard – comme un point de sauvegarde. Ne remplace pas une sauvegarde des données.
+: Un état enregistré d’une VM, auquel vous pouvez revenir plus tard – comme un point de restauration. Ne remplace pas une sauvegarde des données.
 
 **Profil (profil de bac à sable)**
 : Les paramètres enregistrés d’un bac à sable sous forme de fichier `.wsb`.

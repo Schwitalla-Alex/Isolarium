@@ -18,7 +18,7 @@ Kopieren erhalten.
 | Platzhalter, Apostroph | Namen unverändert (`{name}`, `{count}`), Reihenfolge frei. Apostroph immer typografisch **’** (U+2019): „l’image“, „d’administrateur“. Ein gerades `'` vor `{` `}` `#` macht in ICU den Rest zum Literal. |
 | Mehrzahl (CLDR) | Kategorien **one / many / other** in jeder `plural`-Auswahl: `{count, plural, one {# disque} many {# disques} other {# disques}}`. `one` gilt für 0 und 1 („0 disque“), `many` nur für große runde Zahlen (1 000 000) und hat dieselbe Form wie `other`. Zusätzliche Auswahlen aus dem Englischen (z. B. `=0 {}`) bleiben. |
 | Genus | Kongruenz beachten: **la VM**, **l’image** (f.), **le bac à sable**, **le point de contrôle**, **le disque dur**, **la carte réseau**, **le commutateur**. Zustände der VM als Femininum („Désactivée“, „Suspendue“, „Enregistrée“). Bei Platzhaltern unbekannten Geschlechts Sätze ohne angeglichenes Partizip bauen („{device} n’est pas disponible, car cette fonction est bloquée …“). Keine Formen wie „enregistré(e)“ – Ausnahme: „lu(e)“ in `Check_Source_Read` (Review). |
-| Zahlen, Datum, Größen | Nie im Text, nur über Platzhalter (Kultur der Oberfläche). Einheiten MB/GB bleiben (nicht „Mo/Go“), weil Werte und Eingabefelder sie so zeigen. |
+| Zahlen, Datum, Größen | Nie im Text, nur über Platzhalter (Kultur der Oberfläche). Einheiten wie im französischen Windows „Mo“, „Go“, „To“ (seit Dezember 2026, zentral in `ByteUnits`; vorher MB/GB), auch in Feldbeschriftungen („Mémoire (Mo)“). |
 | Abkürzungen | z. B. → **p. ex.**; ca. → **environ**; ID bleibt **ID** (m.). Sparsam verwenden. |
 | Tastenkürzel `_` | Genau ein `_` je Text, wo das Englische eins hat. Menü „+ Nouveau“: oberste Ebene „_Machine virtuelle“ (M), „_Bac à sable“ (B), „_Image système“ (I); Untermenü VM „_Créer …“ (C), „_Importer un export Hyper-V …“ (I), „Migrer depuis _VirtualBox/VMware …“ (V); Bac à sable „_Nouveau profil …“ (N), „Ajouter un profil _existant (.wsb) …“ (E); Image „_Créer …“ (C), „Ajouter une image _existante …“ (E). „_Créer …“ (statt „Créer nouveau/nouvelle“) passt für beide Untermenüs ohne Genusproblem. Feld „_Nom du profil“ (N). |
 | Länge | Französisch ist etwa 20–30 % länger als Englisch. Knöpfe und Spaltenköpfe möglichst kurz („CPU“, „Charge CPU“, „Gén.“, „Masquer“); lieber ein kürzeres Synonym als Abschneiden. |
@@ -45,7 +45,7 @@ Kopieren erhalten.
   GitHub, PayPal, Ko-fi, Google Pay, Apple Pay, Apache License 2.0, VMware Tools, VirtualBox Guest Additions.
 - „Default Switch“ (Name des Switches in Hyper-V).
 - Formate und Kürzel: VHDX, VHD, VDI, VMDK, ISO, OVA, OVF, `.wsb`, `.vmcx`, UEFI, BIOS, TPM, EFI, WinRE, NTFS, exFAT,
-  FAT32, UNC, vGPU, UAC, IBAN, BIC, SEPA, VPN, MB, GB.
+  FAT32, UNC, vGPU, UAC, IBAN, BIC, SEPA, VPN.
 - Beschriftungen in Disk2vhd („Use Vhdx“, „Use Volume Shadow Copy“, „VHD File name“, „Create“, „Completed“) und
   Ordnernamen fremder Programme („Snapshots“, „Virtual Machines“, Snapshot Manager).
 - Elementnamen der `.wsb`-Datei (`Configuration`, `MemoryInMB`, `HostFolder`, `LogonCommand`).

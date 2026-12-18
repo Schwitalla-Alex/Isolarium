@@ -394,7 +394,7 @@
     <value>выкл.</value>
   </data>
   <data name="SandboxItem_MemoryMb" xml:space="preserve">
-    <value>{mb} MB</value>
+    <value>{mb} МБ</value>
   </data>
   <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
     <value>Буфер обмена</value>
@@ -804,7 +804,7 @@
     <value>Значения для Windows 11</value>
   </data>
   <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
-    <value>Поколение 2, безопасная загрузка, виртуальный TPM, 4 GB памяти, 2 процессора, жесткий диск 64 GB</value>
+    <value>Поколение 2, безопасная загрузка, виртуальный TPM, 4 ГБ памяти, 2 процессора, жесткий диск 64 ГБ</value>
   </data>
   <data name="NewVm_General" xml:space="preserve">
     <value>Общие</value>
@@ -834,7 +834,7 @@
     <value>Память и процессор</value>
   </data>
   <data name="NewVm_StartupMemory" xml:space="preserve">
-    <value>Память при запуске (MB)</value>
+    <value>Память при запуске (МБ)</value>
   </data>
   <data name="NewVm_HostMemory" xml:space="preserve">
     <value>Память этого компьютера: {memory}.</value>
@@ -849,10 +849,10 @@
     <value>Использовать динамическую память</value>
   </data>
   <data name="NewVm_MinimumMemory" xml:space="preserve">
-    <value>Минимум (MB)</value>
+    <value>Минимум (МБ)</value>
   </data>
   <data name="NewVm_MaximumMemory" xml:space="preserve">
-    <value>Максимум (MB)</value>
+    <value>Максимум (МБ)</value>
   </data>
   <data name="NewVm_Disk" xml:space="preserve">
     <value>Жесткий диск</value>
@@ -861,7 +861,7 @@
     <value>Создать новый виртуальный жесткий диск (VHDX)</value>
   </data>
   <data name="NewVm_DiskSize" xml:space="preserve">
-    <value>Размер (GB)</value>
+    <value>Размер (ГБ)</value>
   </data>
   <data name="NewVm_DiskGrows" xml:space="preserve">
     <value>Файл растет динамически и поначалу занимает мало места.</value>
@@ -966,13 +966,13 @@
     <value>ISO-файлы (*.iso)|*.iso|Все файлы (*.*)|*.*</value>
   </data>
   <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
-    <value>Введите целое число в MB.</value>
+    <value>Введите целое число в МБ.</value>
   </data>
   <data name="NewVm_Error_WholeNumber" xml:space="preserve">
     <value>Введите целое число.</value>
   </data>
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
-    <value>Введите целое число в GB.</value>
+    <value>Введите целое число в ГБ.</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Сохранить</value>
@@ -1050,7 +1050,7 @@
     <value>Песочница может обращаться к интернету и к сети. Для общих папок (в том числе сетевых дисков) это не требуется.</value>
   </data>
   <data name="SandboxProfile_Memory" xml:space="preserve">
-    <value>Память (MB)</value>
+    <value>Память (МБ)</value>
   </data>
   <data name="SandboxProfile_Advanced" xml:space="preserve">
     <value>Дополнительно</value>
@@ -1140,7 +1140,7 @@
     <value>Не удалось сохранить профиль «{name}»: {error}</value>
   </data>
   <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
-    <value>Память «{value}» невозможна, так как это не целое число. Решение: введите число в MB, например {example}.</value>
+    <value>Память «{value}» невозможна, так как это не целое число. Решение: введите число в МБ, например {example}.</value>
   </data>
   <data name="SandboxProfile_PickFolder" xml:space="preserve">
     <value>Предоставить папку песочнице</value>

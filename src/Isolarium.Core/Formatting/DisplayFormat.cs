@@ -20,7 +20,7 @@ public static class DisplayFormat
     /// </summary>
     public const string UnitSpace = "\u00A0";
 
-    /// <summary>Speichergröße, z. B. "512 MB", "4,0 GB" (deutsch), "4.0 GB" (englisch) und arabisch ("4.0 GB", Trennzeichen lateinischer Ziffern).</summary>
+    /// <summary>Speichergröße, z. B. "512 MB", "4,0 GB" (deutsch), "4.0 GB" (englisch), "4,0 Go" (französisch); Einheiten aus <see cref="ByteUnits"/>.</summary>
     public static string Bytes(long bytes)
     {
         if (bytes <= 0)
@@ -31,11 +31,12 @@ public static class DisplayFormat
         const double tb = gb * 1024;
 
         var culture = UiLanguage.FormatCulture;
+        var units = ByteUnits.For(culture);
         return bytes switch
         {
-            >= (long)tb => (bytes / tb).ToString("0.0", culture) + UnitSpace + "TB",
-            >= (long)gb => (bytes / gb).ToString("0.0", culture) + UnitSpace + "GB",
-            _ => (bytes / mb).ToString("0", culture) + UnitSpace + "MB",
+            >= (long)tb => (bytes / tb).ToString("0.0", culture) + UnitSpace + units.Terabyte,
+            >= (long)gb => (bytes / gb).ToString("0.0", culture) + UnitSpace + units.Gigabyte,
+            _ => (bytes / mb).ToString("0", culture) + UnitSpace + units.Megabyte,
         };
     }
 

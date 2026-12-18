@@ -394,7 +394,7 @@
     <value>ei käytössä</value>
   </data>
   <data name="SandboxItem_MemoryMb" xml:space="preserve">
-    <value>{mb} MB</value>
+    <value>{mb} Mt</value>
   </data>
   <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
     <value>Leikepöytä</value>
@@ -804,7 +804,7 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>Windows 11 -oletukset</value>
   </data>
   <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
-    <value>Sukupolvi 2, suojattu käynnistys, virtuaalinen TPM, 4 GB muistia, 2 suoritinta, 64 GB:n kiintolevy</value>
+    <value>Sukupolvi 2, suojattu käynnistys, virtuaalinen TPM, 4 Gt muistia, 2 suoritinta, 64 Gt:n kiintolevy</value>
   </data>
   <data name="NewVm_General" xml:space="preserve">
     <value>Yleiset</value>
@@ -834,7 +834,7 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>Muisti ja suoritin</value>
   </data>
   <data name="NewVm_StartupMemory" xml:space="preserve">
-    <value>Käynnistysmuisti (MB)</value>
+    <value>Käynnistysmuisti (Mt)</value>
   </data>
   <data name="NewVm_HostMemory" xml:space="preserve">
     <value>Tämän tietokoneen muisti: {memory}.</value>
@@ -849,10 +849,10 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>Käytä dynaamista muistia</value>
   </data>
   <data name="NewVm_MinimumMemory" xml:space="preserve">
-    <value>Vähimmäismäärä (MB)</value>
+    <value>Vähimmäismäärä (Mt)</value>
   </data>
   <data name="NewVm_MaximumMemory" xml:space="preserve">
-    <value>Enimmäismäärä (MB)</value>
+    <value>Enimmäismäärä (Mt)</value>
   </data>
   <data name="NewVm_Disk" xml:space="preserve">
     <value>Kiintolevy</value>
@@ -861,7 +861,7 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>Luo uusi virtuaalinen kiintolevy (VHDX)</value>
   </data>
   <data name="NewVm_DiskSize" xml:space="preserve">
-    <value>Koko (GB)</value>
+    <value>Koko (Gt)</value>
   </data>
   <data name="NewVm_DiskGrows" xml:space="preserve">
     <value>Tiedosto kasvaa dynaamisesti ja vie aluksi vähän tilaa.</value>
@@ -966,13 +966,13 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>ISO-tiedostot (*.iso)|*.iso|Kaikki tiedostot (*.*)|*.*</value>
   </data>
   <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
-    <value>Anna kokonaisluku megatavuina (MB).</value>
+    <value>Anna kokonaisluku megatavuina (Mt).</value>
   </data>
   <data name="NewVm_Error_WholeNumber" xml:space="preserve">
     <value>Anna kokonaisluku.</value>
   </data>
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
-    <value>Anna kokonaisluku gigatavuina (GB).</value>
+    <value>Anna kokonaisluku gigatavuina (Gt).</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Tallenna</value>
@@ -1050,7 +1050,7 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>Hiekkalaatikko saa käyttää internetiä ja verkkoa. Tätä ei tarvita jaettuihin kansioihin (ei myöskään verkkoasemiin).</value>
   </data>
   <data name="SandboxProfile_Memory" xml:space="preserve">
-    <value>Muisti (MB)</value>
+    <value>Muisti (Mt)</value>
   </data>
   <data name="SandboxProfile_Advanced" xml:space="preserve">
     <value>Lisäasetukset</value>
@@ -1140,7 +1140,7 @@ Virtuaalikoneen nykyinen tila säilyy, mutta tähän tarkistuspisteeseen ei voi 
     <value>Profiilia ”{name}” ei voitu tallentaa: {error}</value>
   </data>
   <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
-    <value>Muisti ”{value}” ei ole mahdollinen, koska se ei ole kokonaisluku. Ratkaisu: anna luku megatavuina (MB), esim. {example}.</value>
+    <value>Muisti ”{value}” ei ole mahdollinen, koska se ei ole kokonaisluku. Ratkaisu: anna luku megatavuina (Mt), esim. {example}.</value>
   </data>
   <data name="SandboxProfile_PickFolder" xml:space="preserve">
     <value>Jaa kansio hiekkalaatikon kanssa</value>

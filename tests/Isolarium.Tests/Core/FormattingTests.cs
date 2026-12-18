@@ -22,7 +22,7 @@ public class FormattingTests
         {
             var text = DisplayFormat.Bytes(bytes);
             Assert.DoesNotContain(' ', text);
-            Assert.Matches(@"^\S+\u00A0(MB|GB|TB)$", text);
+            Assert.Matches(@"^\S+\u00A0\S+$", text);   // Einheit der Sprache: ByteUnitsTests
         }
     }
 

@@ -106,10 +106,10 @@
     <value>لا يملك حساب المستخدم الحالي إذن إنشاء أي شيء في «{folder}». يرجى اختيار مجلد آخر (مثل «D:\Hyper‑V») أو موقع التخزين الافتراضي، أو تشغيل التطبيق كمسؤول.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
-    <value>يجب أن تكون قيمة {field, select, startup {الذاكرة} minimum {الحد الأدنى} other {الحد الأقصى}} بين {min} MB و{max} MB.</value>
+    <value>يجب أن تكون قيمة {field, select, startup {الذاكرة} minimum {الحد الأدنى} other {الحد الأقصى}} بين {min} ميغابايت و{max} ميغابايت.</value>
   </data>
   <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
-    <value>يجب أن تكون قيمة {field, select, startup {الذاكرة} minimum {الحد الأدنى} other {الحد الأقصى}} من مضاعفات 2 MB.</value>
+    <value>يجب أن تكون قيمة {field, select, startup {الذاكرة} minimum {الحد الأدنى} other {الحد الأقصى}} من مضاعفات 2 ميغابايت.</value>
   </data>
   <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
     <value>يجب ألا يكون الحد الأدنى أكبر من ذاكرة بدء التشغيل.</value>
@@ -121,7 +121,7 @@
     <value>لا يحتوي هذا الكمبيوتر على هذا القدر من الذاكرة (الإجمالي: {total}). لن يتمكن الجهاز الظاهري من بدء التشغيل أبدًا.</value>
   </data>
   <data name="NewVm_Error_DiskSize" xml:space="preserve">
-    <value>يجب أن يكون حجم القرص الثابت بين 1 GB و{max} GB.</value>
+    <value>يجب أن يكون حجم القرص الثابت بين 1 غيغابايت و{max} غيغابايت.</value>
   </data>
   <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
     <value>الملف «{path}» موجود بالفعل. يرجى اختيار اسم أو موقع آخر، أو استخدام القرص الثابت الموجود.</value>

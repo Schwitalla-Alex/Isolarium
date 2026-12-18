@@ -27,7 +27,7 @@ Choisissez **Nouveau** › **Bac à sable** › **Nouveau profil …** ou sélec
 
 L’icône de corbeille retire un dossier partagé. Les fichiers sur votre ordinateur restent inchangés.
 
-**Paramètres** – **Accès à Internet** (le bac à sable peut accéder à Internet et au réseau ; ce n’est pas nécessaire pour les dossiers partagés) et **Mémoire (MB)**.
+**Paramètres** – **Accès à Internet** (le bac à sable peut accéder à Internet et au réseau ; ce n’est pas nécessaire pour les dossiers partagés) et **Mémoire (Mo)**.
 
 **Avancé** – déplie d’autres paramètres :
 

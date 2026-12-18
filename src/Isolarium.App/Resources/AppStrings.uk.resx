@@ -394,7 +394,7 @@
     <value>вимк.</value>
   </data>
   <data name="SandboxItem_MemoryMb" xml:space="preserve">
-    <value>{mb} MB</value>
+    <value>{mb} МБ</value>
   </data>
   <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
     <value>Буфер обміну</value>
@@ -804,7 +804,7 @@
     <value>Параметри для Windows 11</value>
   </data>
   <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
-    <value>Покоління 2, безпечне завантаження, віртуальний TPM, 4 GB пам’яті, 2 процесори, жорсткий диск 64 GB</value>
+    <value>Покоління 2, безпечне завантаження, віртуальний TPM, 4 ГБ пам’яті, 2 процесори, жорсткий диск 64 ГБ</value>
   </data>
   <data name="NewVm_General" xml:space="preserve">
     <value>Загальні</value>
@@ -834,7 +834,7 @@
     <value>Пам’ять і процесор</value>
   </data>
   <data name="NewVm_StartupMemory" xml:space="preserve">
-    <value>Пам’ять під час запуску (MB)</value>
+    <value>Пам’ять під час запуску (МБ)</value>
   </data>
   <data name="NewVm_HostMemory" xml:space="preserve">
     <value>Пам’ять цього комп’ютера: {memory}.</value>
@@ -849,10 +849,10 @@
     <value>Використовувати динамічну пам’ять</value>
   </data>
   <data name="NewVm_MinimumMemory" xml:space="preserve">
-    <value>Мінімум (MB)</value>
+    <value>Мінімум (МБ)</value>
   </data>
   <data name="NewVm_MaximumMemory" xml:space="preserve">
-    <value>Максимум (MB)</value>
+    <value>Максимум (МБ)</value>
   </data>
   <data name="NewVm_Disk" xml:space="preserve">
     <value>Жорсткий диск</value>
@@ -861,7 +861,7 @@
     <value>Створити новий віртуальний жорсткий диск (VHDX)</value>
   </data>
   <data name="NewVm_DiskSize" xml:space="preserve">
-    <value>Розмір (GB)</value>
+    <value>Розмір (ГБ)</value>
   </data>
   <data name="NewVm_DiskGrows" xml:space="preserve">
     <value>Файл збільшується динамічно й спочатку займає мало місця.</value>
@@ -966,13 +966,13 @@
     <value>Файли ISO (*.iso)|*.iso|Усі файли (*.*)|*.*</value>
   </data>
   <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
-    <value>Введіть ціле число в MB.</value>
+    <value>Введіть ціле число в МБ.</value>
   </data>
   <data name="NewVm_Error_WholeNumber" xml:space="preserve">
     <value>Введіть ціле число.</value>
   </data>
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
-    <value>Введіть ціле число в GB.</value>
+    <value>Введіть ціле число в ГБ.</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Зберегти</value>
@@ -1050,7 +1050,7 @@
     <value>Пісочниця може отримувати доступ до інтернету й мережі. Для спільних папок (зокрема мережних дисків) це не потрібно.</value>
   </data>
   <data name="SandboxProfile_Memory" xml:space="preserve">
-    <value>Пам’ять (MB)</value>
+    <value>Пам’ять (МБ)</value>
   </data>
   <data name="SandboxProfile_Advanced" xml:space="preserve">
     <value>Додатково</value>
@@ -1140,7 +1140,7 @@
     <value>Не вдалося зберегти профіль «{name}»: {error}</value>
   </data>
   <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
-    <value>Обсяг пам’яті «{value}» неможливий, оскільки це не ціле число. Рішення: введіть число в MB, напр. {example}.</value>
+    <value>Обсяг пам’яті «{value}» неможливий, оскільки це не ціле число. Рішення: введіть число в МБ, напр. {example}.</value>
   </data>
   <data name="SandboxProfile_PickFolder" xml:space="preserve">
     <value>Надати пісочниці спільний доступ до папки</value>

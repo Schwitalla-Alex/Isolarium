@@ -33,5 +33,5 @@ La version portable (ZIP) fonctionne sans installation. Les paramètres se trouv
 **Isolarium envoie-t-il des données sur Internet ?**
 Non. Isolarium ne contient aucune télémétrie. Il n’accède à Internet que si vous le déclenchez vous-même – par exemple avec **Signaler une erreur de traduction** (ouvre le navigateur) ou l’installation de Disk2vhd ou de qemu-img avec winget.
 
-**Isolarium existe-t-il aussi en anglais ?**
+**Isolarium existe-t-il aussi en français ?**
 Oui – Isolarium existe en 25 langues, dont le français (traduit automatiquement) et l’anglais (vérifié manuellement). Vous pouvez changer de langue en bas à droite de la barre d’état (voir le chapitre [Langues](#languages)).

@@ -10,7 +10,7 @@ Les deux fonctions font partie de Windows, mais sans outil supplémentaire, elle
 Ce que fait Isolarium :
 
 - créer, démarrer, arrêter, connecter et supprimer des machines virtuelles,
-- créer, appliquer et supprimer des *points de contrôle* (points de sauvegarde) d’une VM,
+- créer, appliquer et supprimer des *points de contrôle* (points de restauration) d’une VM,
 - créer des profils pour le Bac à sable Windows – avec des dossiers partagés, l’accès à Internet et d’autres paramètres,
 - migrer des VM depuis **VirtualBox** ou **VMware** et importer des **exports Hyper-V** existants,
 - créer une **image système** du Windows en cours d’exécution, qui pourra ensuite continuer à fonctionner comme VM.

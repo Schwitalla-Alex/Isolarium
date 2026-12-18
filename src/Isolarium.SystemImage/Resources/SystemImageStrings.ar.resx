@@ -160,7 +160,7 @@
     <value>يرجى استخدام محرك أقراص بنظام NTFS إن أمكن.</value>
   </data>
   <data name="Check_FileSystem_Fat" xml:space="preserve">
-    <value>لا يسمح نظام {fileSystem} إلا بملفات لا يتجاوز حجمها 4 GB.</value>
+    <value>لا يسمح نظام {fileSystem} إلا بملفات لا يتجاوز حجمها 4 غيغابايت.</value>
   </data>
   <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
     <value>يرجى استخدام محرك أقراص بنظام NTFS.</value>

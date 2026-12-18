@@ -394,7 +394,7 @@
     <value>изключено</value>
   </data>
   <data name="SandboxItem_MemoryMb" xml:space="preserve">
-    <value>{mb} MB</value>
+    <value>{mb} МБ</value>
   </data>
   <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
     <value>Клипборд</value>
@@ -804,7 +804,7 @@
     <value>Стойности по подразбиране за Windows 11</value>
   </data>
   <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
-    <value>Поколение 2, защитено зареждане, виртуален TPM, 4 GB памет, 2 процесора, 64 GB твърд диск</value>
+    <value>Поколение 2, защитено зареждане, виртуален TPM, 4 ГБ памет, 2 процесора, 64 ГБ твърд диск</value>
   </data>
   <data name="NewVm_General" xml:space="preserve">
     <value>Общи</value>
@@ -834,7 +834,7 @@
     <value>Памет и процесор</value>
   </data>
   <data name="NewVm_StartupMemory" xml:space="preserve">
-    <value>Стартова памет (MB)</value>
+    <value>Стартова памет (МБ)</value>
   </data>
   <data name="NewVm_HostMemory" xml:space="preserve">
     <value>Памет на този компютър: {memory}.</value>
@@ -849,10 +849,10 @@
     <value>Използвай динамична памет</value>
   </data>
   <data name="NewVm_MinimumMemory" xml:space="preserve">
-    <value>Минимум (MB)</value>
+    <value>Минимум (МБ)</value>
   </data>
   <data name="NewVm_MaximumMemory" xml:space="preserve">
-    <value>Максимум (MB)</value>
+    <value>Максимум (МБ)</value>
   </data>
   <data name="NewVm_Disk" xml:space="preserve">
     <value>Твърд диск</value>
@@ -861,7 +861,7 @@
     <value>Създай нов виртуален твърд диск (VHDX)</value>
   </data>
   <data name="NewVm_DiskSize" xml:space="preserve">
-    <value>Размер (GB)</value>
+    <value>Размер (ГБ)</value>
   </data>
   <data name="NewVm_DiskGrows" xml:space="preserve">
     <value>Файлът нараства динамично и в началото заема малко място.</value>
@@ -966,13 +966,13 @@
     <value>ISO файлове (*.iso)|*.iso|Всички файлове (*.*)|*.*</value>
   </data>
   <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
-    <value>Въведете цяло число в MB.</value>
+    <value>Въведете цяло число в МБ.</value>
   </data>
   <data name="NewVm_Error_WholeNumber" xml:space="preserve">
     <value>Въведете цяло число.</value>
   </data>
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
-    <value>Въведете цяло число в GB.</value>
+    <value>Въведете цяло число в ГБ.</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Запиши</value>
@@ -1050,7 +1050,7 @@
     <value>Пясъчникът може да има достъп до интернет и до мрежата. Това не е нужно за споделените папки (включително мрежовите устройства).</value>
   </data>
   <data name="SandboxProfile_Memory" xml:space="preserve">
-    <value>Памет (MB)</value>
+    <value>Памет (МБ)</value>
   </data>
   <data name="SandboxProfile_Advanced" xml:space="preserve">
     <value>Разширени</value>
@@ -1140,7 +1140,7 @@
     <value>Профилът „{name}“ не можа да бъде записан: {error}</value>
   </data>
   <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
-    <value>Памет „{value}“ не е възможна, защото не е цяло число. Решение: въведете число в MB, напр. {example}.</value>
+    <value>Памет „{value}“ не е възможна, защото не е цяло число. Решение: въведете число в МБ, напр. {example}.</value>
   </data>
   <data name="SandboxProfile_PickFolder" xml:space="preserve">
     <value>Споделяне на папка с пясъчника</value>

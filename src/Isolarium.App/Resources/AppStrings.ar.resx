@@ -394,7 +394,7 @@
     <value>معطّل</value>
   </data>
   <data name="SandboxItem_MemoryMb" xml:space="preserve">
-    <value>{mb} MB</value>
+    <value>{mb} ميغابايت</value>
   </data>
   <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
     <value>الحافظة</value>
@@ -804,7 +804,7 @@
     <value>إعدادات Windows 11 الافتراضية</value>
   </data>
   <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
-    <value>الجيل 2، التمهيد الآمن، TPM ظاهري، ذاكرة 4 GB، معالجان، قرص ثابت 64 GB</value>
+    <value>الجيل 2، التمهيد الآمن، TPM ظاهري، ذاكرة 4 غيغابايت، معالجان، قرص ثابت 64 غيغابايت</value>
   </data>
   <data name="NewVm_General" xml:space="preserve">
     <value>عام</value>
@@ -834,7 +834,7 @@
     <value>الذاكرة والمعالج</value>
   </data>
   <data name="NewVm_StartupMemory" xml:space="preserve">
-    <value>ذاكرة بدء التشغيل (MB)</value>
+    <value>ذاكرة بدء التشغيل (ميغابايت)</value>
   </data>
   <data name="NewVm_HostMemory" xml:space="preserve">
     <value>ذاكرة هذا الكمبيوتر: {memory}.</value>
@@ -849,10 +849,10 @@
     <value>استخدام الذاكرة الديناميكية</value>
   </data>
   <data name="NewVm_MinimumMemory" xml:space="preserve">
-    <value>الحد الأدنى (MB)</value>
+    <value>الحد الأدنى (ميغابايت)</value>
   </data>
   <data name="NewVm_MaximumMemory" xml:space="preserve">
-    <value>الحد الأقصى (MB)</value>
+    <value>الحد الأقصى (ميغابايت)</value>
   </data>
   <data name="NewVm_Disk" xml:space="preserve">
     <value>القرص الثابت</value>
@@ -861,7 +861,7 @@
     <value>إنشاء قرص ثابت ظاهري جديد (VHDX)</value>
   </data>
   <data name="NewVm_DiskSize" xml:space="preserve">
-    <value>الحجم (GB)</value>
+    <value>الحجم (غيغابايت)</value>
   </data>
   <data name="NewVm_DiskGrows" xml:space="preserve">
     <value>ينمو الملف ديناميكيًا ولا يشغل في البداية سوى مساحة صغيرة.</value>
@@ -966,13 +966,13 @@
     <value>ملفات ISO (*.iso)|*.iso|كل الملفات (*.*)|*.*</value>
   </data>
   <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
-    <value>يرجى إدخال عدد صحيح بوحدة MB.</value>
+    <value>يرجى إدخال عدد صحيح بوحدة ميغابايت.</value>
   </data>
   <data name="NewVm_Error_WholeNumber" xml:space="preserve">
     <value>يرجى إدخال عدد صحيح.</value>
   </data>
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
-    <value>يرجى إدخال عدد صحيح بوحدة GB.</value>
+    <value>يرجى إدخال عدد صحيح بوحدة غيغابايت.</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>حفظ</value>
@@ -1050,7 +1050,7 @@
     <value>يُسمح للبيئة المعزولة بالوصول إلى الإنترنت والشبكة. هذا غير مطلوب للمجلدات المشتركة (بما في ذلك محركات أقراص الشبكة).</value>
   </data>
   <data name="SandboxProfile_Memory" xml:space="preserve">
-    <value>الذاكرة (MB)</value>
+    <value>الذاكرة (ميغابايت)</value>
   </data>
   <data name="SandboxProfile_Advanced" xml:space="preserve">
     <value>متقدم</value>
@@ -1140,7 +1140,7 @@
     <value>تعذّر حفظ ملف التعريف «{name}»: {error}</value>
   </data>
   <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
-    <value>قيمة الذاكرة «{value}» غير ممكنة لأنها ليست عددًا صحيحًا. الحل: إدخال عدد بوحدة MB، مثل {example}.</value>
+    <value>قيمة الذاكرة «{value}» غير ممكنة لأنها ليست عددًا صحيحًا. الحل: إدخال عدد بوحدة ميغابايت، مثل {example}.</value>
   </data>
   <data name="SandboxProfile_PickFolder" xml:space="preserve">
     <value>مشاركة مجلد مع البيئة المعزولة</value>

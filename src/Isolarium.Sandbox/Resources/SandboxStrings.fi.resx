@@ -100,13 +100,13 @@
     <value>Internet-yhteys ei ole mahdollinen, koska IT-osasto on estänyt sen (ryhmäkäytäntö). Ratkaisu: poista valinta ”Internet-yhteys”.</value>
   </data>
   <data name="Check_Memory_BelowMinimum" xml:space="preserve">
-    <value>Muisti {memory} MB ei ole mahdollinen, koska hiekkalaatikko tarvitsee vähintään {minimum} MB. Ratkaisu: anna vähintään {minimum} MB.</value>
+    <value>Muisti {memory} Mt ei ole mahdollinen, koska hiekkalaatikko tarvitsee vähintään {minimum} Mt. Ratkaisu: anna vähintään {minimum} Mt.</value>
   </data>
   <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
-    <value>Muisti {memory} MB ei ole mahdollinen, koska tässä tietokoneessa on yhteensä vain {total}. Ratkaisu: anna enintään {maximum} MB, mieluiten paljon vähemmän.</value>
+    <value>Muisti {memory} Mt ei ole mahdollinen, koska tässä tietokoneessa on yhteensä vain {total}. Ratkaisu: anna enintään {maximum} Mt, mieluiten paljon vähemmän.</value>
   </data>
   <data name="Check_Memory_Low" xml:space="preserve">
-    <value>Muisti {memory} MB on niukka, koska vapaana on nyt vain {free} – tietokone ja hiekkalaatikko voivat hidastua. Ratkaisu: anna vähemmän muistia tai sulje ohjelmia.</value>
+    <value>Muisti {memory} Mt on niukka, koska vapaana on nyt vain {free} – tietokone ja hiekkalaatikko voivat hidastua. Ratkaisu: anna vähemmän muistia tai sulje ohjelmia.</value>
   </data>
   <data name="Check_Device_Blocked" xml:space="preserve">
     <value>{device} ei ole käytettävissä, koska IT-osasto on estänyt sen (ryhmäkäytäntö). Ratkaisu: poista valinta ”{device}”.</value>

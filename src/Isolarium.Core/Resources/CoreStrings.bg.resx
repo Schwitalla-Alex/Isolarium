@@ -106,10 +106,10 @@
     <value>Вашият потребителски акаунт не може да създава нищо в папката „{folder}“. Изберете друга папка (например „D:\Hyper-V“), местоположението по подразбиране или стартирайте приложението като администратор.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
-    <value>{field, select, startup {Паметта} minimum {Минимумът} other {Максимумът}} трябва да е между {min} MB и {max} MB.</value>
+    <value>{field, select, startup {Паметта} minimum {Минимумът} other {Максимумът}} трябва да е между {min} МБ и {max} МБ.</value>
   </data>
   <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
-    <value>{field, select, startup {Паметта} minimum {Минимумът} other {Максимумът}} трябва да е кратно на 2 MB.</value>
+    <value>{field, select, startup {Паметта} minimum {Минимумът} other {Максимумът}} трябва да е кратно на 2 МБ.</value>
   </data>
   <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
     <value>Минимумът не трябва да е по-голям от стартовата памет.</value>
@@ -121,7 +121,7 @@
     <value>Този компютър няма толкова памет (общо {total}). Виртуалната машина никога не би могла да стартира.</value>
   </data>
   <data name="NewVm_Error_DiskSize" xml:space="preserve">
-    <value>Размерът на твърдия диск трябва да е между 1 GB и {max} GB.</value>
+    <value>Размерът на твърдия диск трябва да е между 1 ГБ и {max} ГБ.</value>
   </data>
   <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
     <value>Файлът „{path}“ вече съществува. Изберете друго име или местоположение или използвайте съществуващия твърд диск.</value>

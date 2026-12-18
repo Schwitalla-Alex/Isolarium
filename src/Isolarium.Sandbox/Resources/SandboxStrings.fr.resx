@@ -100,13 +100,13 @@
     <value>L’accès à Internet n’est pas possible, car il est bloqué par votre service informatique (stratégie de groupe). Solution : décochez « Accès à Internet ».</value>
   </data>
   <data name="Check_Memory_BelowMinimum" xml:space="preserve">
-    <value>Une mémoire de {memory} MB n’est pas possible, car le bac à sable a besoin d’au moins {minimum} MB. Solution : saisissez au moins {minimum} MB.</value>
+    <value>Une mémoire de {memory} Mo n’est pas possible, car le bac à sable a besoin d’au moins {minimum} Mo. Solution : saisissez au moins {minimum} Mo.</value>
   </data>
   <data name="Check_Memory_MoreThanTotal" xml:space="preserve">
-    <value>Une mémoire de {memory} MB n’est pas possible, car cet ordinateur ne dispose que de {total} au total. Solution : saisissez au plus {maximum} MB, de préférence beaucoup moins.</value>
+    <value>Une mémoire de {memory} Mo n’est pas possible, car cet ordinateur ne dispose que de {total} au total. Solution : saisissez au plus {maximum} Mo, de préférence beaucoup moins.</value>
   </data>
   <data name="Check_Memory_Low" xml:space="preserve">
-    <value>Une mémoire de {memory} MB est juste, car seuls {free} sont libres actuellement – l’ordinateur et le bac à sable risquent de ralentir. Solution : saisissez moins de mémoire ou fermez des programmes.</value>
+    <value>Une mémoire de {memory} Mo est juste, car seuls {free} sont libres actuellement – l’ordinateur et le bac à sable risquent de ralentir. Solution : saisissez moins de mémoire ou fermez des programmes.</value>
   </data>
   <data name="Check_Device_Blocked" xml:space="preserve">
     <value>{device} n’est pas disponible, car cette fonction est bloquée par votre service informatique (stratégie de groupe). Solution : décochez « {device} ».</value>

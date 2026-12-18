@@ -29,8 +29,9 @@ public class DisplayFormatCultureTests
     public void Arabisch_GroesseImFormatDerOberflaeche_AuchWennDieFormatkulturDeutschIst()
     {
         using var scope = ArabicUiGermanFormat();
-        Assert.Equal("4.0\u00A0GB", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));   // Trennzeichen lateinischer Ziffern, kein Komma, kein ٫
-        Assert.Equal("512\u00A0MB", DisplayFormat.Bytes(512L * 1024 * 1024));
+        // Trennzeichen lateinischer Ziffern, kein Komma, kein ٫; Einheit ausgeschrieben wie im arabischen Windows
+        Assert.Equal("4.0\u00A0غيغابايت", DisplayFormat.Bytes(4L * 1024 * 1024 * 1024));
+        Assert.Equal("512\u00A0ميغابايت", DisplayFormat.Bytes(512L * 1024 * 1024));
         Assert.DoesNotContain(",", DisplayFormat.Bytes(1536L * 1024 * 1024));
     }
 
@@ -75,8 +76,9 @@ public class DisplayFormatCultureTests
         var status = new SystemImageStatus(SystemImageState.Present, "E:", 4L * 1024 * 1024, modified);
 
         var date = modified.ToString("d", Arabic);
-        // Absatz rechts nach links: außen RLM; Größe innen LRM (lateinisch), Datum innen RLM (arabisches Format)
-        var expected = $"{Rlm}{Lrm}4\u00A0MB{Lrm}{Rlm} · {Rlm}{date}{Rlm}";
+        // Absatz rechts nach links: außen RLM; Größe mit arabischer Einheit („ميغابايت“ wie im arabischen Windows) ohne LRM,
+        // Datum innen RLM (arabisches Format)
+        var expected = $"{Rlm}4\u00A0ميغابايت{Rlm} · {Rlm}{date}{Rlm}";
         Assert.Equal(expected, status.Text);
         // Der Trenner steht außerhalb beider Isolate – sonst ordnete der Bidi-Algorithmus über ihn hinweg neu
         Assert.Equal(2, status.Text.Split(DisplayFormat.Separator).Length);

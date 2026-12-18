@@ -106,10 +106,10 @@
     <value>Ваша учетная запись не может ничего создавать в папке «{folder}». Выберите другую папку (например, «D:\Hyper-V»), расположение по умолчанию или запустите приложение от имени администратора.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
-    <value>{field, select, startup {Объем памяти} minimum {Минимум} other {Максимум}} должен быть от {min} MB до {max} MB.</value>
+    <value>{field, select, startup {Объем памяти} minimum {Минимум} other {Максимум}} должен быть от {min} МБ до {max} МБ.</value>
   </data>
   <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
-    <value>{field, select, startup {Объем памяти} minimum {Минимум} other {Максимум}} должен быть кратен 2 MB.</value>
+    <value>{field, select, startup {Объем памяти} minimum {Минимум} other {Максимум}} должен быть кратен 2 МБ.</value>
   </data>
   <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
     <value>Минимум не должен превышать память при запуске.</value>
@@ -121,7 +121,7 @@
     <value>У этого компьютера нет столько памяти (всего: {total}). Виртуальная машина никогда не смогла бы запуститься.</value>
   </data>
   <data name="NewVm_Error_DiskSize" xml:space="preserve">
-    <value>Размер жесткого диска должен быть от 1 GB до {max} GB.</value>
+    <value>Размер жесткого диска должен быть от 1 ГБ до {max} ГБ.</value>
   </data>
   <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
     <value>Файл «{path}» уже существует. Выберите другое имя или расположение либо используйте существующий жесткий диск.</value>

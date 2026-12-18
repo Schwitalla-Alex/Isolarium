@@ -160,7 +160,7 @@
     <value>Ако е възможно, използвайте NTFS устройство.</value>
   </data>
   <data name="Check_FileSystem_Fat" xml:space="preserve">
-    <value>{fileSystem} позволява само файлове до 4 GB.</value>
+    <value>{fileSystem} позволява само файлове до 4 ГБ.</value>
   </data>
   <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
     <value>Използвайте NTFS устройство.</value>

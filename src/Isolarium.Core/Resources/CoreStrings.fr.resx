@@ -106,10 +106,10 @@
     <value>Votre compte d’utilisateur ne peut rien créer dans « {folder} ». Choisissez un autre dossier (p. ex. « D:\Hyper-V »), l’emplacement par défaut, ou démarrez l’application en tant qu’administrateur.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
-    <value>{field, select, startup {La mémoire} minimum {Le minimum} other {Le maximum}} doit être compris entre {min} MB et {max} MB.</value>
+    <value>{field, select, startup {La mémoire} minimum {Le minimum} other {Le maximum}} doit être compris entre {min} Mo et {max} Mo.</value>
   </data>
   <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
-    <value>{field, select, startup {La mémoire} minimum {Le minimum} other {Le maximum}} doit être un multiple de 2 MB.</value>
+    <value>{field, select, startup {La mémoire} minimum {Le minimum} other {Le maximum}} doit être un multiple de 2 Mo.</value>
   </data>
   <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
     <value>Le minimum ne doit pas dépasser la mémoire de démarrage.</value>
@@ -121,7 +121,7 @@
     <value>Cet ordinateur ne dispose pas d’autant de mémoire ({total} au total). La VM ne pourrait jamais démarrer.</value>
   </data>
   <data name="NewVm_Error_DiskSize" xml:space="preserve">
-    <value>La taille du disque dur doit être comprise entre 1 GB et {max} GB.</value>
+    <value>La taille du disque dur doit être comprise entre 1 Go et {max} Go.</value>
   </data>
   <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
     <value>Le fichier « {path} » existe déjà. Choisissez un autre nom ou un autre emplacement, ou utilisez le disque dur existant.</value>

@@ -160,7 +160,7 @@
     <value>Utilisez si possible un lecteur NTFS.</value>
   </data>
   <data name="Check_FileSystem_Fat" xml:space="preserve">
-    <value>{fileSystem} n’autorise que des fichiers jusqu’à 4 GB.</value>
+    <value>{fileSystem} n’autorise que des fichiers jusqu’à 4 Go.</value>
   </data>
   <data name="Check_FileSystem_UseNtfs" xml:space="preserve">
     <value>Utilisez un lecteur NTFS.</value>

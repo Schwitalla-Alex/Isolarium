@@ -394,7 +394,7 @@
     <value>désactivé</value>
   </data>
   <data name="SandboxItem_MemoryMb" xml:space="preserve">
-    <value>{mb} MB</value>
+    <value>{mb} Mo</value>
   </data>
   <data name="SandboxItem_Device_Clipboard" xml:space="preserve">
     <value>Presse-papiers</value>
@@ -804,7 +804,7 @@ L’état actuel de la VM est conservé, mais vous ne pourrez plus revenir à ce
     <value>Valeurs Windows 11</value>
   </data>
   <data name="NewVm_Windows11PresetToolTip" xml:space="preserve">
-    <value>Génération 2, démarrage sécurisé, TPM virtuel, 4 GB de mémoire, 2 processeurs, disque dur de 64 GB</value>
+    <value>Génération 2, démarrage sécurisé, TPM virtuel, 4 Go de mémoire, 2 processeurs, disque dur de 64 Go</value>
   </data>
   <data name="NewVm_General" xml:space="preserve">
     <value>Général</value>
@@ -834,7 +834,7 @@ L’état actuel de la VM est conservé, mais vous ne pourrez plus revenir à ce
     <value>Mémoire et processeur</value>
   </data>
   <data name="NewVm_StartupMemory" xml:space="preserve">
-    <value>Mémoire de démarrage (MB)</value>
+    <value>Mémoire de démarrage (Mo)</value>
   </data>
   <data name="NewVm_HostMemory" xml:space="preserve">
     <value>Cet ordinateur dispose de {memory}.</value>
@@ -849,10 +849,10 @@ L’état actuel de la VM est conservé, mais vous ne pourrez plus revenir à ce
     <value>Utiliser la mémoire dynamique</value>
   </data>
   <data name="NewVm_MinimumMemory" xml:space="preserve">
-    <value>Minimum (MB)</value>
+    <value>Minimum (Mo)</value>
   </data>
   <data name="NewVm_MaximumMemory" xml:space="preserve">
-    <value>Maximum (MB)</value>
+    <value>Maximum (Mo)</value>
   </data>
   <data name="NewVm_Disk" xml:space="preserve">
     <value>Disque dur</value>
@@ -861,7 +861,7 @@ L’état actuel de la VM est conservé, mais vous ne pourrez plus revenir à ce
     <value>Créer un disque dur virtuel (VHDX)</value>
   </data>
   <data name="NewVm_DiskSize" xml:space="preserve">
-    <value>Taille (GB)</value>
+    <value>Taille (Go)</value>
   </data>
   <data name="NewVm_DiskGrows" xml:space="preserve">
     <value>Le fichier s’agrandit dynamiquement et occupe peu d’espace au début.</value>
@@ -966,13 +966,13 @@ L’état actuel de la VM est conservé, mais vous ne pourrez plus revenir à ce
     <value>Fichiers ISO (*.iso)|*.iso|Tous les fichiers (*.*)|*.*</value>
   </data>
   <data name="NewVm_Error_WholeNumberMb" xml:space="preserve">
-    <value>Saisissez un nombre entier en MB.</value>
+    <value>Saisissez un nombre entier en Mo.</value>
   </data>
   <data name="NewVm_Error_WholeNumber" xml:space="preserve">
     <value>Saisissez un nombre entier.</value>
   </data>
   <data name="NewVm_Error_WholeNumberGb" xml:space="preserve">
-    <value>Saisissez un nombre entier en GB.</value>
+    <value>Saisissez un nombre entier en Go.</value>
   </data>
   <data name="Common_Save" xml:space="preserve">
     <value>Enregistrer</value>
@@ -1050,7 +1050,7 @@ L’état actuel de la VM est conservé, mais vous ne pourrez plus revenir à ce
     <value>Le bac à sable peut accéder à Internet et au réseau. Ce n’est pas nécessaire pour les dossiers partagés (y compris les lecteurs réseau).</value>
   </data>
   <data name="SandboxProfile_Memory" xml:space="preserve">
-    <value>Mémoire (MB)</value>
+    <value>Mémoire (Mo)</value>
   </data>
   <data name="SandboxProfile_Advanced" xml:space="preserve">
     <value>Avancé</value>
@@ -1140,7 +1140,7 @@ L’état actuel de la VM est conservé, mais vous ne pourrez plus revenir à ce
     <value>Impossible d’enregistrer le profil « {name} » : {error}</value>
   </data>
   <data name="SandboxProfile_MemoryNotNumber" xml:space="preserve">
-    <value>Une mémoire de « {value} » n’est pas possible, car ce n’est pas un nombre entier. Solution : saisissez un nombre en MB, p. ex. {example}.</value>
+    <value>Une mémoire de « {value} » n’est pas possible, car ce n’est pas un nombre entier. Solution : saisissez un nombre en Mo, p. ex. {example}.</value>
   </data>
   <data name="SandboxProfile_PickFolder" xml:space="preserve">
     <value>Partager un dossier avec le bac à sable</value>

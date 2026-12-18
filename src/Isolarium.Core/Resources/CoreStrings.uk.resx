@@ -106,10 +106,10 @@
     <value>Ваш обліковий запис не може нічого створювати в «{folder}». Виберіть іншу папку (наприклад, «D:\Hyper-V»), розташування за замовчуванням або запустіть програму від імені адміністратора.</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
-    <value>{field, select, startup {Пам’ять} minimum {Мінімум} other {Максимум}} має бути від {min} MB до {max} MB.</value>
+    <value>{field, select, startup {Пам’ять} minimum {Мінімум} other {Максимум}} має бути від {min} МБ до {max} МБ.</value>
   </data>
   <data name="NewVm_Error_MemoryMultiple" xml:space="preserve">
-    <value>{field, select, startup {Пам’ять} minimum {Мінімум} other {Максимум}} має бути кратним 2 MB.</value>
+    <value>{field, select, startup {Пам’ять} minimum {Мінімум} other {Максимум}} має бути кратним 2 МБ.</value>
   </data>
   <data name="NewVm_Error_MinimumAboveStartup" xml:space="preserve">
     <value>Мінімум не може перевищувати пам’ять під час запуску.</value>
@@ -121,7 +121,7 @@
     <value>Цей комп’ютер не має стільки пам’яті (усього {total}). VM ніколи не змогла б запуститися.</value>
   </data>
   <data name="NewVm_Error_DiskSize" xml:space="preserve">
-    <value>Розмір жорсткого диска має бути від 1 GB до {max} GB.</value>
+    <value>Розмір жорсткого диска має бути від 1 ГБ до {max} ГБ.</value>
   </data>
   <data name="NewVm_Error_DiskFileExists" xml:space="preserve">
     <value>Файл «{path}» уже існує. Виберіть інше ім’я чи розташування або використайте наявний жорсткий диск.</value>
