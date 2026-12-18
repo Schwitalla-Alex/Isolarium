@@ -1,0 +1,21 @@
+{
+  "language": "pl-PL",
+  "direction": "ltr",
+  "nbspAfter": "aiouwzAIOUWZ",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Podręcznik użytkownika",
+  "title": "Isolarium {version} – Podręcznik użytkownika",
+  "versionLine": "Wersja {version}",
+  "dateLine": "Stan na: {date}",
+  "dateFormat": "d MMMM yyyy",
+  "coverImageAlt": "Ikona Isolarium",
+  "contents": "Spis treści",
+  "contentsPlaceholder": "Spis treści zostanie wypełniony podczas tworzenia podręcznika.",
+  "page": "Strona ",
+  "figure": "Ilustracja",
+  "quotes": "„”",
+  "nestedQuotes": "«»",
+  "imagesNotice": "Ilustracje przedstawiają angielski interfejs w jasnym motywie (nie ma jeszcze ilustracji w języku polskim); czerwone numery na ilustracjach pomagają przyporządkować elementy do opisów w tekście.",
+  "machineNotice": "Ten podręcznik został przetłumaczony maszynowo z niemieckiego oryginału i nie został sprawdzony przez rodzimych użytkowników języka. Jeśli coś jest błędne lub niezrozumiałe, [zaproponuj lepsze tłumaczenie]({url})."
+}
