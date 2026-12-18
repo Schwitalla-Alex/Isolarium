@@ -57,6 +57,13 @@
         Rechts-nach-links-Oberfläche (Marken allein ordnen arabische Abschnitte im Pfad falsch an). Links ausgerichtet =
         am Zeilenanfang, in RTL-Fenstern also rechts. Bricht bei Platzmangel auch mitten im Pfad um.
     -->
+    <!-- Einzeilige Pfadanzeige (controls:PathTextBlock): links nach rechts, in der Mitte gekürzt, Tooltip mit ganzem Pfad -->
+    <Style x:Key="PathLineText" TargetType="controls:PathTextBlock">
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="TextElement.FontSize" Value="12" />
+        <Setter Property="TextElement.Foreground" Value="{DynamicResource TextFillColorSecondaryBrush}" />
+    </Style>
+
     <Style x:Key="PathText" TargetType="TextBlock" BasedOn="{StaticResource SecondaryText}">
         <Setter Property="FlowDirection" Value="LeftToRight" />
         <Setter Property="HorizontalAlignment" Value="Left" />

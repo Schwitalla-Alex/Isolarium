@@ -119,15 +119,17 @@
                                                     </Button>
                                                 </StackPanel>
                                                 <StackPanel>
-                                                    <StackPanel Orientation="Horizontal">
-                                                        <TextBlock Text="{Binding Path}" FlowDirection="LeftToRight" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" ToolTip="{Binding Path}" />
-                                                        <Border Margin="10,0,0,0" Padding="6,0" CornerRadius="4" VerticalAlignment="Center"
+                                                    <!-- DockPanel statt waagerechtem StackPanel: nur so hat der Pfad eine Breite, in der er
+                                                         gekürzt werden kann (vorher schnitt das Fenster ihn in Arabisch am Anfang ab) -->
+                                                    <DockPanel>
+                                                        <Border DockPanel.Dock="Right" Margin="10,0,0,0" Padding="6,0" CornerRadius="4" VerticalAlignment="Center"
                                                                 Background="{DynamicResource SystemFillColorCautionBrush}"
                                                                 Visibility="{Binding AllowWrite, Converter={StaticResource BoolToVisibility}}">
                                                             <TextBlock Text="{x:Static res:AppStrings.SandboxProfile_WriteAccess}" FontSize="11" FontWeight="SemiBold"
                                                                        Foreground="{DynamicResource TextOnAccentFillColorPrimaryBrush}" />
                                                         </Border>
-                                                    </StackPanel>
+                                                        <controls:PathTextBlock Path="{Binding Path}" TextElement.FontWeight="SemiBold" HorizontalAlignment="Left" />
+                                                    </DockPanel>
                                                     <TextBlock Text="{Binding DetailText}" Style="{StaticResource SecondaryText}" FontSize="12" TextWrapping="Wrap" />
                                                 </StackPanel>
                                             </DockPanel>

@@ -1,4 +1,5 @@
 using System.Globalization;
+using Isolarium.App.Controls;
 using Isolarium.App.Resources;
 using Isolarium.Core.Localization;
 using Isolarium.Sandbox;
@@ -52,9 +53,25 @@ public sealed class SandboxProfileItemViewModel(string name, string filePath) : 
 
     // ---------------------------------------------------------------- Details
 
-    public IReadOnlyList<string> SharesLines => Settings is null ? []
-        : Settings.Shares.Count == 0 ? [AppStrings.SandboxItem_NoShares]
-        : Settings.Shares.Select(s => Loc.Format(AppStrings.SandboxItem_Share, ("path", s.Path), ("access", s.AllowWrite ? "write" : "read"))).ToList();
+    /// <summary>Ohne Freigaben der Hinweis „keine“, sonst leer (dann zeigt die Ansicht <see cref="ShareLines"/>).</summary>
+    public string? NoSharesText => Settings is { Shares.Count: 0 } ? AppStrings.SandboxItem_NoShares : null;
+
+    /// <summary>
+    /// Je Freigabe Pfad und Zugriff getrennt: Der Pfad steht in einem eigenen Element links nach rechts (gekürzt mit
+    /// Tooltip), der Zugriff („nur lesen“) als Text der Oberfläche daneben.
+    /// </summary>
+    public IReadOnlyList<PathLine> ShareLines => Settings is null ? []
+        : Settings.Shares.Select(s => new PathLine(AccessText(s.AllowWrite), s.Path)).ToList();
+
+    /// <summary>
+    /// Der Zugriff aus „{path} ({access, select, …})“ ohne den Pfad – so bleibt der übersetzte Text aller Sprachen nutzbar.
+    /// </summary>
+    internal static string AccessText(bool allowWrite)
+    {
+        const string marker = "\u0001";
+        var text = Loc.Format(AppStrings.SandboxItem_Share, ("path", marker), ("access", allowWrite ? "write" : "read"));
+        return text.Replace(marker, "", StringComparison.Ordinal).Trim();
+    }
 
     public string NetworkingText => Settings is null ? "–" : Settings.Networking ? AppStrings.SandboxItem_On : AppStrings.SandboxItem_Off;
 

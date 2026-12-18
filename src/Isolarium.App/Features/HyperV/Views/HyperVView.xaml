@@ -79,14 +79,21 @@
                     <TextBlock Grid.Row="0" Text="{x:Static res:AppStrings.Overview_Detail_Status}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="0" Grid.Column="1" Text="{Binding StatusText}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="1" Text="{x:Static res:AppStrings.Overview_Detail_Shares}" Style="{StaticResource LabelText}" VerticalAlignment="Top" />
-                    <ItemsControl Grid.Row="1" Grid.Column="1" ItemsSource="{Binding SharesLines}" Focusable="False" Margin="0,3"
-                                  AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_Shares}">
-                        <ItemsControl.ItemTemplate>
-                            <DataTemplate>
-                                <TextBlock Text="{Binding}" TextWrapping="Wrap" />
-                            </DataTemplate>
-                        </ItemsControl.ItemTemplate>
-                    </ItemsControl>
+                    <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,3">
+                        <TextBlock Text="{Binding NoSharesText}" Visibility="{Binding NoSharesText, Converter={StaticResource NullToCollapsed}}" />
+                        <!-- Pfad links nach rechts, in der Mitte gekürzt (Tooltip: ganzer Pfad); darunter der Zugriff -->
+                        <ItemsControl ItemsSource="{Binding ShareLines}" Focusable="False"
+                                      AutomationProperties.Name="{x:Static res:AppStrings.Overview_Detail_Shares}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,0,0,2" AutomationProperties.Name="{Binding}">
+                                        <controls:PathTextBlock Path="{Binding Path}" HorizontalAlignment="Left" />
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource SecondaryText}" FontSize="12" />
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
                     <TextBlock Grid.Row="2" Text="{x:Static res:AppStrings.Overview_Detail_Internet}" Style="{StaticResource LabelText}" />
                     <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding NetworkingText}" Style="{StaticResource ValueText}" />
                     <TextBlock Grid.Row="3" Text="{x:Static res:AppStrings.Overview_Detail_Memory}" Style="{StaticResource LabelText}" />

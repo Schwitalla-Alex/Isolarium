@@ -57,7 +57,7 @@
                                 <DataTemplate>
                                     <DockPanel>
                                         <TextBlock DockPanel.Dock="Left" Text="{Binding Label}" Style="{StaticResource SecondaryText}" FontSize="12" Margin="0,0,4,0" />
-                                        <TextBlock Text="{Binding Path}" Style="{StaticResource PathText}" />
+                                        <controls:PathTextBlock Path="{Binding Path}" Style="{StaticResource PathLineText}" />
                                     </DockPanel>
                                 </DataTemplate>
                             </ItemsControl.ItemTemplate>
