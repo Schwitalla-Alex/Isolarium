@@ -1,0 +1,20 @@
+{
+  "language": "da-DK",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Brugervejledning",
+  "title": "Isolarium {version} – Brugervejledning",
+  "versionLine": "Version {version}",
+  "dateLine": "Opdateret: {date}",
+  "dateFormat": "d. MMMM yyyy",
+  "coverImageAlt": "Ikon for Isolarium",
+  "contents": "Indhold",
+  "contentsPlaceholder": "Indholdsfortegnelsen udfyldes, når vejledningen genereres.",
+  "page": "Side ",
+  "figure": "Figur",
+  "quotes": "»«",
+  "nestedQuotes": "›‹",
+  "imagesNotice": "Billederne viser den engelske brugerflade i det lyse tema (der findes endnu ingen billeder på dansk); de røde numre i billederne hjælper dig med at knytte elementerne til beskrivelserne i teksten.",
+  "machineNotice": "Denne vejledning er maskinoversat fra den tyske original og er ikke gennemgået af personer med dansk som modersmål. Hvis noget er forkert eller svært at forstå, kan du [foreslå en bedre oversættelse]({url})."
+}
