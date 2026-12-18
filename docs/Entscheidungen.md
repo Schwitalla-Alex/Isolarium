@@ -1726,3 +1726,32 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
 - **Stolperfalle Perl:** `perl -0pi -e` **ohne** `-CSD -Mutf8`, aber mit `\x{…}`-Zeichen über 255 im Ersetzungstext,
   schreibt die ganze Datei doppelt kodiert (vorhandenes UTF-8 wird als Latin-1 gelesen). Lokal baute das noch, in der CI
   nicht mehr („Newline in constant“). Für Nicht-ASCII-Text immer `perl -CSD -Mutf8` oder das Edit-Werkzeug nehmen.
+
+## UI-Smoke-Test auf englischem Windows, App hing ohne Hyper-V beim Beenden (nach 0.2.4)
+
+- **`scripts\Test-UiSmoke.ps1`** läuft im CI-Job „Release-Trockenlauf“ gegen das fertige Paket (englisches Windows
+  Server, Administrator, ohne Hyper-V und Sandbox; `shell: powershell` = 5.1 wie lokal). Erwartete Texte kommen aus den
+  `.resx` der Sprache, in der die App läuft. Lokal vorher in der **Windows Sandbox** geprüft (frisches Windows ohne
+  Hyper-V, Konto nicht in der Gruppe) – gleiche Lage wie auf dem Runner, nur mit `-Language en`.
+  - Rechte-Fenster: Start mit `runas /trustlevel:0x20000` (ohne Administratorrechte). Ist das Konto in
+    „Hyper-V-Administratoren“, erscheint es nicht – dann wird der Schritt übersprungen.
+  - Ohne Sandbox lehnt „Neues Sandbox-Profil“ bewusst mit einer Meldung ab. Angelegt wird das Profil dann über
+    „Vorhandenes Profil hinzufügen“ mit dem **echten** Windows-Dateidialog (der Testzugang `ISOLARIUM_TEST_PICK_FILE`
+    gibt es nur im Debug-Build) und mit „Bearbeiten“ geprüft. Feld „Dateiname“ hat die ID 1148; je nach Dialog Edit
+    oder ComboBox mit Edit darin – notfalls Pfad tippen, der Fokus steht dort.
+  - Fehlerhinweise (`ErrorBanner`) stehen in einer schreibgeschützten TextBox: Text über `ValuePattern`, nicht `Name`.
+  - Bildschirmfotos nur vom Bereich der App-Fenster (lokal sonst private Fenster im Bild).
+  - Stolperfalle: `„…“` in doppelt angeführten Zeichenketten bricht Windows PowerShell 5.1 (`“` gilt als
+    Anführungszeichen) – im Skript `»…«`.
+- **Befund dabei (Fehler seit jeher):** Ohne Hyper-V-Modul beendete sich die App nach dem Schließen nie. Speicherabbild
+  (`MiniDumpWriteDump` in der Sandbox, Auswertung mit `dotnet-dump` → `clrthreads`, Thread ohne Hintergrund-Bit 0x200):
+  `PipelineThread.WorkerProc` von PowerShell. Ursache: `RunspacePool.Open()` scheitert am `ImportPSModule("Hyper-V")`
+  (mit `ErrorActionPreference = Stop`), der Runspace hat mit `PSThreadOptions.ReuseThread` aber schon seinen
+  **Vordergrund**-Thread gestartet. `Dispose()` auf dem Pool im Zustand „Broken“ beendet ihn **nicht** (geprüft).
+  Lösung: `PowerShellRunner.IsModuleInstalled` prüft vorher, ob das Modul in einem Modulordner liegt
+  (`System32\WindowsPowerShell\v1.0\Modules` und `PSModulePath`); fehlt es, wird gar kein Pool geöffnet, die Meldung
+  bleibt dieselbe (`RunspaceOpenModuleLoadException` → `Error_ModuleMissing`). `OpenOrDispose` als zweite Absicherung.
+  Im Unit-Test ist der Thread nicht zuverlässig zu sehen; den Rückfall fängt der UI-Smoke-Test (Beenden ≤ 30 s).
+- **TEST-VM:** `scripts\New-TestVmEnglish.ps1` legt `TEST-Win11-EN` an (Gen 2, Secure Boot, vTPM, 4 CPUs, 8 GB fest
+  wegen verschachtelter Virtualisierung, 80 GB dynamisch, Default Switch nur verbunden, MAC-Spoofing), `-Remove` entfernt
+  sie samt VHDX. Prüfliste: `docs\Test-Englisches-Windows.md` (Sandbox und innere TEST-VM mit höchstens 1 GB nacheinander).

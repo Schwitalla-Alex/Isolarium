@@ -208,6 +208,12 @@ drives the app via UI Automation, creates a VM `TEST-Smoke` without disk or netw
 and deletes it, and checks that no error log was written. It touches nothing else and always cleans up. Run it
 before merging updates of `Microsoft.PowerShell.SDK` or other .NET packages.
 
+`scripts\Test-UiSmoke.ps1` runs in CI on the English Windows runner (no Hyper-V, no Windows Sandbox) against the
+release package: permission window, the "Hyper-V missing" notice, adding and checking a sandbox profile through the real
+file dialog, a clean exit and no error log. For a manual test on English Windows 11 with Hyper-V and Sandbox inside a VM
+with nested virtualization, `scripts\New-TestVmEnglish.ps1` creates `TEST-Win11-EN`; the checklist is in
+`docs\Test-Englisches-Windows.md` (German).
+
 The release package (self-contained, win-x64, ZIP with SHA-256 checksum in `artifacts\`) is
 built by the same script the release workflow uses:
 
