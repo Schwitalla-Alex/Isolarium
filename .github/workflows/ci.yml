@@ -101,6 +101,25 @@ jobs:
         shell: pwsh
         run: ./scripts/Publish-Release.ps1 -OutputDirectory artifacts
 
+      # Oberfläche des fertigen Pakets auf englischem Windows ohne Hyper-V und ohne Sandbox: Rechte-Fenster, Hinweis
+      # „Hyper-V fehlt“, Sandbox-Profil anlegen und prüfen, sauberes Beenden ohne Fehlerprotokoll.
+      - name: UI-Smoke-Test (englisches Windows, ohne Hyper-V)
+        timeout-minutes: 10
+        shell: powershell   # Windows PowerShell 5.1 – UI Automation wie lokal
+        run: |
+          $exe = Get-ChildItem artifacts -Directory -Filter 'Isolarium-*-win-x64' | Select-Object -First 1 | ForEach-Object { Join-Path $_.FullName 'Isolarium.exe' }
+          ./scripts/Test-UiSmoke.ps1 -AppExe $exe -OutputDirectory "$env:RUNNER_TEMP\ui-smoke"
+          exit $LASTEXITCODE
+
+      - name: UI-Smoke-Test – Bilder und Texte hochladen (bei Fehler)
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: ui-smoke
+          path: ${{ runner.temp }}/ui-smoke
+          retention-days: 7
+          if-no-files-found: ignore
+
       # Hier streng (anders als im Release): Scheitert das Handbuch, wird der Trockenlauf rot – vor dem Tag.
       - name: pandoc und LibreOffice für das Handbuch
         if: steps.handbuch.outputs.bauen == 'true'
