@@ -54,4 +54,4 @@ Inštalátor sa spustí v jazyku systému Windows; na prvej strane môžete vybr
 
 ## Nahlásenie chyby v preklade {#reporting-translation-errors}
 
-Chyby a nešikovné formulácie v preklade nahlásite cez **Pomocník** › **Nahlásiť chybu v preklade** alebo cez poznámku úplne dole v ponuke jazykov. Isolarium potom v prehliadači otvorí pripravený formulár na GitHube, v ktorom sú jazyk a verzia už vyplnené. Na odoslanie potrebujete bezplatné konto GitHub. Opravy sú veľmi vítané!
+Chyby a nešikovné formulácie v preklade nahlásite cez ponuku **Pomocník** › **Nahlásiť chybu v preklade** alebo cez poznámku úplne dole v ponuke jazykov. Isolarium potom v prehliadači otvorí pripravený formulár na GitHube, v ktorom sú jazyk a verzia už vyplnené. Na odoslanie potrebujete bezplatné konto GitHub. Opravy sú veľmi vítané!

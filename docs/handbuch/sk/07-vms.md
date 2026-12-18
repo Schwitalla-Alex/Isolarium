@@ -16,11 +16,11 @@ Vyberte **Nový** › **Virtuálny počítač** › **Vytvoriť nový …**. Otv
 
 | Časť | Význam |
 |---|---|
-| **Umiestnenie** | Kam Hyper-V ukladá súbory virtuálneho počítača. **Predvolené** prevezme priečinok z nastavení Hyper-V. Isolarium hneď skontroluje, či do neho vaše konto smie zapisovať. |
+| **Umiestnenie** | Kam Hyper-V ukladá súbory virtuálneho počítača. Možnosť **Predvolené** prevezme priečinok z nastavení Hyper-V. Isolarium hneď skontroluje, či do neho vaše konto smie zapisovať. |
 | **Generácia** | **Generácia 2 (UEFI, odporúčané)** pre všetky aktuálne systémy; **Generácia 1** iba pre veľmi staré operačné systémy. Generáciu neskôr už nemožno zmeniť. |
 | **Pamäť a procesor** | Pamäť pri spustení v MB a počet procesorov. Pomocou možnosti **Použiť dynamickú pamäť** vracia virtuálny počítač nepoužívanú pamäť počítaču. |
 | **Pevný disk** | vytvoriť nový VHDX (rastie až s obsahom), použiť existujúci alebo zatiaľ žiadny |
-| **Kontrolné body** | **Automatické kontrolné body** vytvorí pri každom spustení bod obnovenia (predvolene: vypnuté). |
+| **Kontrolné body** | Možnosť **Automatické kontrolné body** vytvorí pri každom spustení bod obnovenia (predvolene: vypnuté). |
 | **Sieť a inštalácia** | virtuálny *prepínač* pre sieť a **Inštalačné médium**, väčšinou súbor ISO systému Windows alebo Linux |
 | **Zabezpečenie** | **Zabezpečené spustenie** so šablónou „Microsoft Windows“ alebo – pre mnohé systémy Linux – „Microsoft UEFI Certificate Authority“ a k tomu **Virtuálny modul TPM** (potrebný pre Windows 11) |
 
@@ -65,7 +65,7 @@ Isolarium odstráni virtuálny počítač a jeho kontrolné body z Hyper-V. **Vi
 
 ## Import exportu Hyper-V {#importing-a-hyper-v-export}
 
-Virtuálny počítač, ktorý bol zálohovaný príkazom **Exportovať** v Správcovi technológie Hyper-V (napríklad na inom počítači), vrátite späť pomocou **Nový** › **Virtuálny počítač** › **Importovať export Hyper-V …**. Najprv vyberte priečinok exportu.
+Virtuálny počítač, ktorý bol zálohovaný príkazom **Exportovať** v Správcovi technológie Hyper-V (napríklad na inom počítači), vrátite späť pomocou ponuky **Nový** › **Virtuálny počítač** › **Importovať export Hyper-V …**. Najprv vyberte priečinok exportu.
 
 ![Import exportu Hyper-V s kópiou, novým názvom a výberom siete.](../images/en/11-hyperv-import.png){width=13cm}
 

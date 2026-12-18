@@ -1,6 +1,6 @@
 # Prevzatie virtuálnych počítačov z VirtualBox alebo VMware {#migrating-vms-from-virtualbox-or-vmware}
 
-Virtuálne počítače z **VirtualBox** alebo **VMware** môžete ďalej používať v Hyper-V. Isolarium na to načíta nastavenia virtuálneho počítača, skonvertuje jeho pevné disky na súbory VHDX a vytvorí zodpovedajúci virtuálny počítač Hyper-V. **Zdrojové súbory sa pritom iba čítajú, nikdy sa nemenia.**
+Virtuálne počítače z programov **VirtualBox** alebo **VMware** môžete ďalej používať v Hyper-V. Isolarium na to načíta nastavenia virtuálneho počítača, skonvertuje jeho pevné disky na súbory VHDX a vytvorí zodpovedajúci virtuálny počítač Hyper-V. **Zdrojové súbory sa pritom iba čítajú, nikdy sa nemenia.**
 
 Podporované sú súbory `.vbox` (VirtualBox), `.vmx` (VMware), `.ovf` a `.ova` (formát exportu oboch programov), ako aj jednotlivé pevné disky vo formáte `.vdi`, `.vmdk` a `.vhd`.
 

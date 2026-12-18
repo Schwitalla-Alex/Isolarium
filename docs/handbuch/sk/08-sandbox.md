@@ -47,8 +47,8 @@ V dolnej časti dialógového okna je **Výsledok kontroly** (číslo 2 na obrá
 
 Isolarium kontroluje profil pri každej zmene, pri pripojení alebo odpojení jednotky a každých desať sekúnd – bez toho, aby okno pritom zamrzlo.
 
-- **Chyba** zablokuje spustenie, napríklad zdieľaný priečinok, ktorý už neexistuje, odpojená sieťová jednotka, nedostupný server, viac pamäte, než má počítač, alebo nastavenie, ktoré blokuje skupinová politika. Každé hlásenie uvádza, ako chybu odstrániť.
-- **Upozornenie** povolí spustenie po potvrdení, napríklad pri prístupe na zápis do zdieľaného priečinka, na sieťovú jednotku alebo na jednotku USB.
+- Hlásenia typu **Chyba** zablokujú spustenie, napríklad zdieľaný priečinok, ktorý už neexistuje, odpojená sieťová jednotka, nedostupný server, viac pamäte, než má počítač, alebo nastavenie, ktoré blokuje skupinová politika. Každé hlásenie uvádza, ako chybu odstrániť.
+- Hlásenia typu **Upozornenie** povolia spustenie po potvrdení, napríklad pri prístupe na zápis do zdieľaného priečinka, na sieťovú jednotku alebo na jednotku USB.
 
 ## Kým sandbox beží {#while-the-sandbox-is-running}
 
@@ -58,7 +58,7 @@ Naraz môže bežať vždy iba **jeden** sandbox. Stavový riadok aplikácie Iso
 
 ## Pridanie existujúceho profilu {#adding-an-existing-profile}
 
-Ak už máte súbor `.wsb` (napríklad od kolegu), prevezmete ho pomocou **Nový** › **Sandbox** › **Pridať existujúci profil (.wsb) …**.
+Ak už máte súbor `.wsb` (napríklad od kolegu), prevezmete ho pomocou ponuky **Nový** › **Sandbox** › **Pridať existujúci profil (.wsb) …**.
 
 ![Existujúci súbor .wsb sa pred prevzatím skontroluje.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

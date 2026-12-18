@@ -12,7 +12,7 @@ Obe funkcie patria k systému Windows, no bez pomocných nástrojov sa dajú ovl
 - vytvárať, spúšťať, vypínať, pripájať a odstraňovať virtuálne počítače,
 - vytvárať, obnovovať a odstraňovať *kontrolné body* (body obnovenia) virtuálneho počítača,
 - vytvárať profily pre Windows Sandbox – so zdieľanými priečinkami, prístupom na internet a ďalšími nastaveniami,
-- preberať virtuálne počítače z **VirtualBox** alebo **VMware** a importovať existujúce **exporty Hyper-V**,
+- preberať virtuálne počítače z programov **VirtualBox** alebo **VMware** a importovať existujúce **exporty Hyper-V**,
 - vytvoriť **obraz systému** spusteného systému Windows, ktorý neskôr pobeží ďalej ako virtuálny počítač.
 
 > **Poznámka:** Isolarium nič nezmení na vašich virtuálnych počítačoch, pevných diskoch ani nastaveniach bez vášho výslovného potvrdenia. Pred každým krokom, ktorý niečo odstráni alebo prepíše, sa program opýta.
