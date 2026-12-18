@@ -9,6 +9,7 @@ Dokumente liegen nicht im Repository.
 |---|---|
 | `de\` | deutsche Ausgangsfassung: ein Kapitel je Datei, in der Reihenfolge der Dateinamen. Anrede „Sie“, ohne PowerShell-Kenntnisse verständlich. |
 | `en\` | englische Fassung (von Hand übersetzt), dieselben Dateinamen wie `de\` |
+| `ar\` | arabische Fassung (maschinell übersetzt, rechts nach links), Kapitel mit englischen Kennungen (`{#installation}`) |
 | `<Sprache>\sprache.json` | Texte und Formate der Sprache für Titelblatt, Inhaltsverzeichnis, Fußzeile („Seite“) und Bildunterschriften („Abbildung“), Sprachkennung (`de-DE`, `en-US`) und Schreibrichtung |
 | `images\<Sprache>\` | Bildschirmfotos der Sprache, erzeugt mit `scripts\New-HandbuchBilder.ps1 -Language <Sprache>` – nicht von Hand bearbeiten |
 | `images\alle\` | Bilder für alle Sprachen gleich (die arabische Übersicht) |
@@ -69,7 +70,18 @@ Ablauf: pandoc setzt Titelblatt, Feld für das Inhaltsverzeichnis und alle Kapit
 zusammen (Dokumentsprache für Silbentrennung und Rechtschreibprüfung aus `sprache.json`, Bildunterschriften als
 „Abbildung n:“ bzw. „Figure n:“ mit Feld `SEQ Figure`); LibreOffice füllt unsichtbar (eigenes Profil, mit seinem
 eigenen Python über `scripts\Handbuch-Export.py`) Inhaltsverzeichnis, Abbildungsnummern und Seitenzahlen und
-speichert die drei Formate. Schriften: nur Arial und Courier New – sie sehen in Word und LibreOffice gleich aus.
+speichert die drei Formate. Schriften: Arial und Courier New (sehen in Word und LibreOffice gleich aus), dazu
+Segoe UI Symbol (❤), Microsoft YaHei (Chinesisch) und Yu Gothic (Japanisch). Fehlt eine davon, bricht das Skript ab.
+
+Nach dem Export prüft das Skript jedes Handbuch: nur erlaubte Schriften in der PDF (keine Ersatzschrift), jede
+Codestelle der Quellen (Pfade, Befehle, Code-Blöcke) steht unverändert im Text von PDF, `.docx` und `.odt` – so lässt
+sie sich kopieren und direkt verwenden –, und nirgends stecken unsichtbare Zeichen. `-KeepWork` behält den
+Arbeitsordner (`%TEMP%\Isolarium-Handbuchbau-<Sprache>`) zur Fehlersuche.
+
+Weitere Felder in `sprache.json`: `machineTranslated` und `machineNotice` (Hinweis mit Link `]({url})` auf
+Titelblatt und am Anfang von Kapitel 1, dazu der englische Hinweis aus `en\sprache.json`), `italic` (für Arabisch,
+Chinesisch, Japanisch `false`), `monthNames` (Arabisch: wie die App, gregorianisch), `eastAsiaFont` und
+`eastAsiaLanguage` (Chinesisch/Japanisch).
 
 ## Schreibregeln
 
@@ -84,4 +96,6 @@ speichert die drei Formate. Schriften: nur Arial und Courier New – sie sehen i
 - Querverweise auf Kapitel: `[Kapitelname](#kennung)`; die Kennung ist die Überschrift der jeweiligen Sprache in
   Kleinbuchstaben mit Bindestrichen (`#first-start-and-permissions`).
 - Hinweise als Zitat: `> **Hinweis:** …` bzw. `> **Note:** …`, `> **Tipp:** …` bzw. `> **Tip:** …`.
+- Code, Pfade und Befehle in Backticks; keine unsichtbaren Zeichen in den Quellen (Umbruchhilfen setzt der Filter nur
+  für die PDF). Rechts nach links: keine Richtungszeichen von Hand – der Filter setzt sie.
 - Keine persönlichen Daten: keine Namen, Adressen oder Spendenangaben – Kontakt nur über die GitHub-Issues.

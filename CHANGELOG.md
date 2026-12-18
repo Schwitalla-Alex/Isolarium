@@ -9,7 +9,11 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Arabisches Benutzerhandbuch** (`Isolarium-Manual-ar.pdf`): maschinell übersetzt, mit Hinweis und Link zum Melden besserer Übersetzungen, rechts nach links (Absätze, Tabellen, Listen, Inhaltsverzeichnis, Fußzeile) und mit eigenen Bildern der arabischen Oberfläche. Pfade, Befehle und Code stehen links nach rechts und lassen sich unverändert kopieren; Menünamen genau wie in der App, Datum mit denselben Monatsnamen wie die App.
+
 ### Behoben
+- **Screenshot-Modus, arabische Oberfläche:** Der Standardordner für virtuelle Festplatten wurde nicht durch den neutralen Ordner ersetzt, wenn ihm eine Richtungsmarke folgte.
 - **Handbuch – Pfade und Befehle kopieren:** In den bearbeitbaren Fassungen (`.docx`, `.odt`) steckten unsichtbare Zeichen in Pfaden, Befehlen und „Hyper-V“ (Hilfen für den Zeilenumbruch). Ein kopierter Pfad wie `%LOCALAPPDATA%\Isolarium` funktionierte dann nicht im Explorer oder in PowerShell. Jetzt lassen sich Code, Pfade und Befehle aus PDF, `.docx` und `.odt` unverändert kopieren; Befehle wie `Get-FileHash` brechen in der PDF nicht mehr am Bindestrich um. Beim Erzeugen prüft das Skript das für jedes Handbuch.
 - **Handbuch – Schriften:** Das Herz in „Isolarium unterstützen ❤“ und der japanische Sprachname im Kapitel „Sprachen“ erschienen in einer Ersatzschrift (MS Gothic bzw. der chinesischen Form der Zeichen). Jetzt: Segoe UI Symbol bzw. Yu Gothic. Fehlt eine Schrift der Vorlage, bricht die Erzeugung ab.
 - **Systemabbild:** Wer den Zielordner änderte, während die Prüfung des vorigen Werts noch lief, konnte das Ergebnis der alten Prüfung sehen – etwa „Zielordner fehlt“ für einen halb eingegebenen Pfad –, und „Starten“ blieb bis zur nächsten Eingabe gesperrt. Jetzt zählt immer nur die neueste Prüfung.

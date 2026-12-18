@@ -1456,3 +1456,47 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   des Systemabbilds). Überlappungen gezielt mit Sperren in den Attrappen herstellen (`FakeForeignVmProbe.Gate`,
   `FakeSystemInfo.TargetGates`), nie mit Wartezeiten.
 - Nachweis: Die Testklassen beider Dialoge (28 Tests) liefen 20-mal hintereinander ohne Fehler.
+
+## Handbuch: kopierbare Pfade, Schriften, Arabisch (Dezember 2026)
+
+- **Unsichtbare Umbruchhilfen nur in der PDF:** WORD JOINER und ZERO WIDTH SPACE (siehe „Umbrüche in der PDF“) zeichnet
+  LibreOffice nicht, und `pdftotext` liefert sie nicht – in der PDF stören sie beim Kopieren nicht. In `.docx`/`.odt`
+  blieben sie aber im Text (373 bzw. 15 Stück), ein kopierter Pfad ging dann nicht im Explorer. `Handbuch-Export.py`
+  entfernt sie nach dem PDF-Export mit `replaceAll` (wörtliche Suche, mehrmals: ein Durchgang ließ zwei
+  aufeinanderfolgende stehen; die Regex `[\x{2060}\x{200B}]` fand nichts) und auch aus Beschreibung/Titel der Bilder
+  (Alternativtext).
+- **Bindestrich in Code:** „THIRD-PARTY-NOTICES.md“ brach am Bindestrich um, `pdftotext` verlor ihn dabei. Inline-Code
+  mit Bindestrich bekommt WORD JOINER um jeden Bindestrich; Code-Blöcke (`Get-FileHash …`) bleiben ganz unverändert.
+- **Prüfung jedes Handbuchs** (`Test-ManualOutput` in `New-Handbuch.ps1`): Jede Codestelle der Quellen (Zeilen aus
+  Code-Blöcken und Inline-Code) muss im Text von PDF (`pdftotext -raw` aus Git für Windows), `.docx` und `.odt`
+  unverändert stehen (Leerraum zusammengefasst); `.docx`/`.odt` dürfen kein U+200B/U+2060 enthalten, der PDF-Text keine
+  unsichtbaren Zeichen (außer U+202A–202E, die `pdftotext` selbst um Text rechts nach links setzt); jede Schrift der
+  PDF muss eine erlaubte sein. `-raw` ist nötig: ohne ordnet `pdftotext` Zeilen mit arabischem Text selbst um und setzt
+  den Punkt hinter einem Pfad an dessen Anfang. Ein Test (`Sprache_QuellenOhneUnsichtbareZeichen`) hält unsichtbare
+  Zeichen aus den Quellen fern.
+- **Ersatzschriften:** „❤“ kam aus MS Gothic, „日本語“ in der chinesischen Form (YaHei). Zeichenvorlagen „Symbol Char“
+  (Segoe UI Symbol), „Lang ja“ (Yu Gothic) und „Lang zh“ (Microsoft YaHei), gesetzt vom Lua-Filter (`[日本語]{lang=ja}`).
+  `Test-RequiredFonts` bricht vor dem Bau ab, wenn eine Schrift fehlt – in der CI rot, im Release Warnung (der
+  Schritt ist dort `continue-on-error`). Die Runner von GitHub (Windows Server) haben Arial, Courier New, Segoe UI
+  Symbol, Microsoft YaHei und Yu Gothic; Noto nur, falls das einmal nicht mehr stimmt.
+- **Arabisch (rechts nach links):** pandocs `dir: rtl` setzte `<w:rtl/>` auf jeden Textlauf, auch auf Code – Pfade
+  standen dann rückwärts. Stattdessen `<w:bidi/>` im Absatz-Standard der Vorlage (`{{BIDI}}`), Code-Absätze mit
+  `<w:bidi w:val="0"/>`, Code-Zeichen mit `<w:rtl w:val="0"/>`, Tabellen mit `<w:bidiVisual/>` (nachträglich in
+  `document.xml`). Lateinische Wörter mit Satzzeichen am Rand bekommen eine Richtungsmarke wie in der App
+  (`RtlLatinRuns`): „TEST-“, „.NET“, „Hyper-V»“; Inline-Code eine LEFT-TO-RIGHT MARK außen, wenn er mit einem
+  Nicht-Buchstaben beginnt oder endet (`….sha256`). Pfade brechen in RTL gar nicht um – ein umbrochener Pfad stand in
+  vertauschter Reihenfolge da. Der englische Hinweis „maschinell übersetzt“ ist ein eigener Absatz links nach rechts.
+- **Keine Kursivschrift in Arabisch, Chinesisch, Japanisch** (`"italic": false` in `sprache.json`): Arial Italic hat keine
+  arabischen Zeichen, LibreOffice nahm Tahoma.
+- **Arabisches Datum:** .NET 10 liefert für `ar` den gregorianischen Kalender mit lateinischen Ziffern (wie die App),
+  Windows PowerShell 5.1 (NLS) dagegen `ar-SA` mit Hidschri-Kalender. Die Monatsnamen stehen deshalb in
+  `sprache.json` (`monthNames`); `Sprache_MonatsnamenWieDieOberflaeche` vergleicht sie mit `CultureInfo("ar")`.
+- **Querverweise:** Übersetzte Kapitel tragen die englische Kennung (`# التثبيت {#installation}`), damit Verweise
+  und Tests nicht von der Umschrift arabischer Überschriften abhängen.
+- **Bilder rechts nach links:** `PrintWindow` liefert Fenster mit `WS_EX_LAYOUTRTL` gespiegelt (in der Sandbox: Setup,
+  Rechte-Hinweis, Deinstallation); sie werden zurückgespiegelt. Die Nummern der Markierungen sitzen dort oben rechts.
+  `IdentityMasker` erkennt Ordner auch mit Richtungsmarke dahinter (`Loc.Format` setzt in Arabisch eine LRM) – sonst
+  stand der echte VHD-Ordner im Bild.
+- **Bilder richtig lesen:** Beim Ansehen von Seiten mit gemischter Schreibrichtung täuscht der Eindruck leicht; die
+  Reihenfolge von Punkt und Wort lässt sich sicher nur an den Pixeln (Spalten mit Tinte) prüfen.
+- **Offen:** In der arabischen Oberfläche schneidet das Sandbox-Profil lange Freigabepfade am Anfang ab („C:“ fehlt).

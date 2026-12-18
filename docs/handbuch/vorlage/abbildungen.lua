@@ -10,6 +10,7 @@ local count = 0
 local rtl = false
 local italic = true
 local notice = nil
+local notice_en = nil
 
 local function escape(s)
   return (s:gsub("&", "&amp;"):gsub("<", "&lt;"):gsub(">", "&gt;"))
@@ -22,6 +23,7 @@ function Meta(meta)
   rtl = meta["handbook-dir"] ~= nil and pandoc.utils.stringify(meta["handbook-dir"]) == "rtl"
   italic = meta["italic"] == nil or pandoc.utils.stringify(meta["italic"]) ~= "false"
   notice = meta["machine-notice"]
+  notice_en = meta["machine-notice-en"]
 end
 
 function Figure(fig)
@@ -55,7 +57,9 @@ local function keep_path(text)
       out[#out + 1] = WJ
     end
     out[#out + 1] = ch
-    if ch == "\\" then
+    -- In Handbüchern rechts nach links nie umbrechen: ein auf zwei Zeilen verteilter Pfad steht dort in
+    -- vertauschter Reihenfolge da (erst „Isolarium“, dann „C:\Tools\“). Die Pfade sind kurz genug für eine Zeile.
+    if ch == "\\" and not rtl then
       out[#out + 1] = ZWSP
     end
   end
@@ -69,7 +73,8 @@ end
 local LRM = utf8.char(0x200E)
 
 local function strong_ltr(ch)
-  return ch:match("^[%a]$") ~= nil
+  -- nur ASCII-Buchstaben: %a hängt von der Locale ab und hielt das erste Byte von „…“ (0xE2) für einen Buchstaben
+  return ch:match("^[A-Za-z]$") ~= nil
 end
 
 function Code(code)
@@ -152,18 +157,44 @@ local function add_notice(doc)
   end
   for i, block in ipairs(doc.blocks) do
     if block.t == "Header" and block.level == 1 then
-      local content = notice
-      if pandoc.utils.type(content) == "Inlines" then
-        content = { pandoc.Para(content) }
+      local function blocks(value)
+        if pandoc.utils.type(value) == "Inlines" then
+          return { pandoc.Para(value) }
+        end
+        return value
       end
-      doc.blocks:insert(i + 1, pandoc.BlockQuote(content))
+      -- Ein Kasten wie „> **Hinweis:**“; der englische Absatz links nach rechts (auch in Handbüchern rechts nach links)
+      doc.blocks:insert(i + 1, pandoc.Div(blocks(notice), { ["custom-style"] = "Block Text" }))
+      if notice_en ~= nil then
+        doc.blocks:insert(i + 2, pandoc.Div(blocks(notice_en), { ["custom-style"] = "Block Text Ltr" }))
+      end
       return doc
     end
   end
   return nil
 end
 
+-- Lateinische Wörter mit Satzzeichen am Rand in Text rechts nach links (wie RtlLatinRuns der App): „TEST-“ stünde
+-- sonst als „-TEST“ da, „.NET“ als „NET.“, „Hyper-V»“ im Inhaltsverzeichnis mit der Klammer auf der falschen Seite. Eine LEFT-TO-RIGHT
+-- MARK hinter einem Zeichen, das zum lateinischen Wort gehört (- / \ + #), eine RIGHT-TO-LEFT MARK hinter einer
+-- schließenden Klammer oder einem Anführungszeichen des arabischen Satzes. Nur Fließtext, nie Code.
+local RLM = utf8.char(0x200F)
+
+local function mark_latin_edges(text)
+  if not text:find("[A-Za-z]") then
+    return text
+  end
+  text = text:gsub("^([%.%%%-/\\#]+[A-Za-z])", LRM .. "%1")
+  text = text:gsub("([A-Za-z0-9][%-/\\+#]+)$", "%1" .. LRM)
+  text = text:gsub("([A-Za-z0-9])(" .. utf8.char(0x00BB) .. ")", "%1%2" .. RLM)
+  text = text:gsub("([A-Za-z0-9])(%))", "%1%2" .. RLM)
+  return text
+end
+
 function Str(str)
+  if rtl then
+    str.text = mark_latin_edges(str.text)
+  end
   if str.text:find("Hyper-V", 1, true) then
     str.text = str.text:gsub("Hyper%-V", "Hyper" .. WJ .. "-" .. WJ .. "V")
   end

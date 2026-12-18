@@ -287,7 +287,9 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
     $pdftotext = Get-Command pdftotext -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
     if (-not $pdftotext) { $pdftotext = @("$env:ProgramFiles\Git\mingw64\bin\pdftotext.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1 }
     if (-not $pdftotext) { throw 'pdftotext wurde nicht gefunden (Teil von Git für Windows: mingw64\bin).' }
-    & $pdftotext -enc UTF-8 -nopgbrk "$base.pdf" "$base.txt"
+    # -raw: Reihenfolge wie in der PDF gespeichert (logisch). Ohne -raw ordnet pdftotext Zeilen mit Rechts-nach-links-
+    # Text selbst um und setzt dabei Satzzeichen am Ende lateinischer Abschnitte (Pfade) falsch.
+    & $pdftotext -raw -enc UTF-8 -nopgbrk "$base.pdf" "$base.txt"
     if ($LASTEXITCODE) { throw "pdftotext ist fehlgeschlagen (Code $LASTEXITCODE)." }
     # pdftotext setzt um Abschnitte anderer Richtung selbst Einbettungen (U+202A–202E); die stehen nicht in der PDF.
     $pdfText = [IO.File]::ReadAllText("$base.txt", [Text.Encoding]::UTF8) -replace '[\u202A-\u202E]', ''
@@ -331,7 +333,9 @@ function Build-Manual([string]$lang) {
         $styles = $styles.Replace('{{SPRACHE}}', $cfg.language).Replace('{{OSTASIEN_SCHRIFT}}', $cfg.eastAsiaFont).
             Replace('{{OSTASIEN_SPRACHE}}', $cfg.eastAsiaLanguage).
             Replace('{{BIDI}}', $(if ($cfg.direction -eq 'rtl') { '<w:bidi />' } else { '' })).
-            Replace('{{KURSIV}}', $(if ($cfg.italic) { '<w:i />' } else { '' }))
+            Replace('{{KURSIV}}', $(if ($cfg.italic) { '<w:i />' } else { '' })).
+            Replace('{{LTR_IN_RTL}}', $(if ($cfg.direction -eq 'rtl') {
+                '<w:pBdr><w:left w:val="nil" /><w:right w:val="single" w:sz="24" w:space="8" w:color="8E3BA8" /></w:pBdr><w:ind w:left="-140" w:right="460" />' } else { '' }))
         [IO.File]::WriteAllText((Join-Path $refDir 'word\styles.xml'), $styles, $utf8)
         $footer = [IO.File]::ReadAllText((Join-Path $book 'vorlage\footer.xml'), [Text.Encoding]::UTF8)
         $footer = $footer.Replace('{{TITEL}}', [Security.SecurityElement]::Escape($title)).Replace('{{SEITE}}', [Security.SecurityElement]::Escape($cfg.page))
@@ -368,9 +372,11 @@ function Build-Manual([string]$lang) {
         $notice = ''
         if ($cfg.machineTranslated) {
             $english = (Read-LanguageSettings 'en').machineNotice
-            $noticeText = "$($cfg.machineNotice.Replace('{url}', $translationUrl))`n`n$($english.Replace('{url}', $translationUrl))"
-            $yaml = ($noticeText -split "`n" | ForEach-Object { "  $_" }) -join "`n"
-            $notice = "`n::: {custom-style=`"Cover Notice`"}`n$noticeText`n:::`n`n---`nmachine-notice: |`n$yaml`n---`n"
+            $local = $cfg.machineNotice.Replace('{url}', $translationUrl)
+            $english = $english.Replace('{url}', $translationUrl)
+            # Der englische Hinweis ist ein eigener Absatz links nach rechts (Vorlagen „Cover Notice Ltr“, „Block Text Ltr“)
+            $notice = "`n::: {custom-style=`"Cover Notice`"}`n$local`n:::`n`n::: {custom-style=`"Cover Notice Ltr`"}`n$english`n:::`n`n" +
+                "---`nmachine-notice: |`n  $local`nmachine-notice-en: |`n  $english`n---`n"
         }
         $cover = @"
 ::: {custom-style="Cover Image"}

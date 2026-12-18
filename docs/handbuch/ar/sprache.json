@@ -1,0 +1,18 @@
+{
+  "language": "ar-SA",
+  "direction": "rtl",
+  "machineTranslated": true,
+  "italic": false,
+  "subtitle": "دليل المستخدم",
+  "title": "Isolarium {version} – دليل المستخدم",
+  "versionLine": "الإصدار {version}",
+  "dateLine": "آخر تحديث: {date}",
+  "dateFormat": "d MMMM yyyy",
+  "monthNames": ["يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو", "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"],
+  "coverImageAlt": "رمز Isolarium",
+  "contents": "المحتويات",
+  "contentsPlaceholder": "يتم ملء جدول المحتويات عند إنشاء الدليل.",
+  "page": "الصفحة ",
+  "figure": "الشكل",
+  "machineNotice": "تمت ترجمة هذا الدليل آليًا من النسخة الألمانية الأصلية، ولم يراجعه متحدثون أصليون. إذا كان هناك خطأ أو نص غير مفهوم، يرجى [اقتراح ترجمة أفضل]({url})."
+}
