@@ -17,10 +17,10 @@ Valitse **Uusi** › **Järjestelmän näköistiedosto** › **Luo uusi …**.
 
 ![Valintaikkuna ”Luo järjestelmän näköistiedosto” ja tarkistukset ennen aloittamista.](../images/en/10-systemabbild.png){width=13cm}
 
-1. **Kohdekansio** (Target folder) – valitse **Selaa …** (Browse …) -painikkeella kansio, jossa on riittävästi vapaata tilaa, mieluiten toisella asemalla tai ulkoisella kiintolevyllä. **Tiedostonimi** (File name) on esitäytetty tietokoneen nimellä ja päivämäärällä.
+1. **Kohdekansio** (Target folder) – valitse painikkeella **Selaa …** (Browse …) kansio, jossa on riittävästi vapaata tilaa, mieluiten toisella asemalla tai ulkoisella kiintolevyllä. **Tiedostonimi** (File name) on esitäytetty tietokoneen nimellä ja päivämäärällä.
 2. **Tarkistukset ennen aloittamista** (Checks before starting) – Isolarium tarkistaa, onko Disk2vhd käytettävissä ja aidosti allekirjoitettu, mitkä taltiot kuuluvat näköistiedostoon, onko BitLocker käytössä, sopiiko kohdekansio (tiedostojärjestelmä, vapaa tila) ja mitä oikeuksia tarvitaan. **Tarkista uudelleen** (Check again) toistaa tarkistuksen, esimerkiksi kun olet asentanut Disk2vhd-ohjelman.
 
-Jos Disk2vhd puuttuu, vaihtoehtoja on kolme: **Asenna Disk2vhd (winget)** asentaa Microsoftin ”Sysinternals Suite” -paketin; **Avaa lataussivu** vie Microsoftin sivulle; **Valitse Disk2vhd-polku …** -painikkeella ilmoitat jo olemassa olevan tiedoston.
+Jos Disk2vhd puuttuu, vaihtoehtoja on kolme: **Asenna Disk2vhd (winget)** asentaa Microsoftin ”Sysinternals Suite” -paketin; **Avaa lataussivu** vie Microsoftin sivulle; painikkeella **Valitse Disk2vhd-polku …** ilmoitat jo olemassa olevan tiedoston.
 
 Kohdassa **Valitse Disk2vhd-ohjelmassa** Isolarium näyttää, mitkä taltiot sinun pitää valita Disk2vhd-ohjelmassa ja mitkä ei. Valitse sen jälkeen **Aloita** ja vahvista turvallisuusilmoitus. Käyttäjätilien valvonnan kehotteen jälkeen Disk2vhd avautuu:
 

@@ -1,6 +1,6 @@
 # Ohje ja tuki {#help-and-support}
 
-Toimintopalkin **Ohje**-valikossa on kolme kohtaa:
+Toimintopalkin valikossa **Ohje** on kolme kohtaa:
 
 - **Tietoja Isolariumista** – näyttää tarkan version (lähdekoodin tilan tunnisteen kera), käyttöoikeuden, lähdekoodin osoitteen ja kehittäjän yhteystiedot. Kun ilmoitat virheestä, mainitse tässä näkyvä versio.
 - **Ilmoita käännösvirheestä** – avaa valmiin GitHub-lomakkeen (katso luku [Kielet](#languages)).

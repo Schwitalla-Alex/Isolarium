@@ -13,7 +13,7 @@ Mitä Isolarium osaa:
 - luoda virtuaalikoneen *tarkistuspisteitä* (palautuspisteitä), palauttaa niitä ja poistaa niitä,
 - luoda Windows Sandboxin profiileja – jaetuilla kansioilla, internet-yhteydellä ja muilla asetuksilla,
 - siirtää virtuaalikoneita **VirtualBoxista** tai **VMwaresta** ja tuoda olemassa olevia **Hyper-V-vientejä**,
-- tehdä **järjestelmän näköistiedosto** -toiminnolla kopion käynnissä olevasta Windowsista; kopio toimii myöhemmin virtuaalikoneena.
+- tehdä kopion käynnissä olevasta Windowsista (toiminto **järjestelmän näköistiedosto**); kopio toimii myöhemmin virtuaalikoneena.
 
 > **Huomautus:** Isolarium ei muuta virtuaalikoneitasi, kiintolevyjäsi tai asetuksiasi, ellet vahvista sitä nimenomaisesti. Ennen jokaista vaihetta, joka poistaa tai korvaa jotain, ohjelma kysyy vahvistusta.
 
@@ -26,6 +26,6 @@ Tämän käyttöoppaan merkintätavat:
 - **Lihavoituina** ovat painikkeet, valikkokohdat ja kentät sellaisina kuin ne Isolariumissa nimetään, esimerkiksi **Uusi** › **Hiekkalaatikko**.
 - Merkki › erottaa valikon vaiheet.
 - `Tasalevyinen fontti` merkitsee tiedosto- ja kansionimiä sekä syötteitä.
-- **Huomautus**- tai **Vinkki**-laatikot sisältävät tärkeitä lisätietoja.
+- Laatikot **Huomautus** ja **Vinkki** sisältävät tärkeitä lisätietoja.
 
 Termit, kuten *VHDX*, *tarkistuspiste* tai *kytkin*, selitetään lopun [sanastossa](#glossary).

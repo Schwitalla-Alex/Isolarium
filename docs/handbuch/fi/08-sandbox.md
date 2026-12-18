@@ -47,8 +47,8 @@ Valintaikkunan alaosassa on **Tarkistuksen tulos** (kuvan numero 2: **Tarkista u
 
 Isolarium tarkistaa profiilin jokaisen muutoksen yhteydessä, kun asema liitetään tai irrotetaan, sekä kymmenen sekunnin välein – ilman että ikkuna jumittuu.
 
-- **Virhe**-merkityt tarkistukset estävät käynnistyksen, esimerkiksi jaettu kansio, jota ei enää ole, irrotettu verkkoasema, palvelin, johon ei saada yhteyttä, enemmän muistia kuin tietokoneessa on tai asetus, jonka ryhmäkäytäntö estää. Jokainen ilmoitus kertoo, miten korjaat virheen.
-- **Varoitus**-merkityt tarkistukset sallivat käynnistyksen vahvistuksen jälkeen, esimerkiksi kun jaetulla kansiolla, verkkoasemalla tai USB-asemalla on kirjoitusoikeus.
+- Tarkistukset, joiden merkintä on **Virhe**, estävät käynnistyksen, esimerkiksi jaettu kansio, jota ei enää ole, irrotettu verkkoasema, palvelin, johon ei saada yhteyttä, enemmän muistia kuin tietokoneessa on tai asetus, jonka ryhmäkäytäntö estää. Jokainen ilmoitus kertoo, miten korjaat virheen.
+- Tarkistukset, joiden merkintä on **Varoitus**, sallivat käynnistyksen vahvistuksen jälkeen, esimerkiksi kun jaetulla kansiolla, verkkoasemalla tai USB-asemalla on kirjoitusoikeus.
 
 ## Kun hiekkalaatikko on käynnissä {#while-the-sandbox-is-running}
 

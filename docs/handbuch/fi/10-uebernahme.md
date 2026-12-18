@@ -14,7 +14,7 @@ Valitse **Uusi** › **Virtuaalikone** › **Siirrä VirtualBoxista/VMwaresta �
 
 **Tarkistukset ennen aloittamista** – Isolarium tarkistaa muun muassa, onko lähdevirtuaalikone vielä käynnissä, onko sillä tilannevedoksia (siirretään vain nykyinen tila), onko vapaata tilaa riittävästi ja pitäisikö vanhan ohjelman vierasohjelmistolaajennukset poistaa.
 
-**Muunna ja luo VM …** -painikkeella Isolarium muuntaa kiintolevyt dynaamisesti laajeneviksi VHDX-tiedostoiksi. Sen jälkeen avautuu valintaikkuna ”Uusi virtuaalikone” siirretyin arvoin. Verkko on tällöin tarkoituksella pois käytöstä; valitse tarvittaessa kytkin.
+Painikkeella **Muunna ja luo VM …** Isolarium muuntaa kiintolevyt dynaamisesti laajeneviksi VHDX-tiedostoiksi. Sen jälkeen avautuu valintaikkuna ”Uusi virtuaalikone” siirretyin arvoin. Verkko on tällöin tarkoituksella pois käytöstä; valitse tarvittaessa kytkin.
 
 > **Huomautus:** `.vdi`- ja `.vmdk`-kiintolevyjä varten Isolarium tarvitsee **qemu-img**-työkalun vapaasta QEMU-ohjelmasta. Se ei kuulu Isolariumiin; jos se puuttuu, Isolarium tarjoutuu asentamaan sen wingetillä.
 

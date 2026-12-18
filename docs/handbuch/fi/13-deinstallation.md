@@ -5,7 +5,7 @@
 Jos asensit Isolariumin asennusohjelmalla, poistat sen kuten minkä tahansa muun ohjelman:
 
 1. Avaa **Asetukset** › **Sovellukset** › **Asennetut sovellukset**.
-2. Valitse **Isolarium**-kohdan kolme pistettä ja valitse **Poista asennus**.
+2. Valitse kohdan **Isolarium** kolme pistettä ja valitse **Poista asennus**.
 
 ![Asennuksen poisto kysyy, poistetaanko myös Isolariumin tiedot.](../images/en/18-deinstallation.png){width=13cm}
 
