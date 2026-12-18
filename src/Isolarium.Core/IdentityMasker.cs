@@ -105,8 +105,11 @@ public sealed class IdentityMasker
     }
 
     /// <summary>Ein Ordner als Ganzes: danach Ende, Trennzeichen, Leerraum oder ein Satz-/Anführungszeichen.</summary>
+    // Danach ein Trenner – auch eine Richtungsmarke oder ein Isolat (U+200E/U+200F, U+061C, U+2066–2069), die
+    // Loc.Format in Oberflächen mit Schreibrichtung rechts nach links um Pfade setzt. Ohne sie traf die Regel im Arabischen
+    // den Ordner nicht, im Bild stand der echte Standardordner der Festplatten.
     private static string FolderPattern(string folder) =>
-        Regex.Escape(folder) + @"(?=$|[\\/\s""'“”„»«)\],;:.])";
+        Regex.Escape(folder) + @"(?=$|[\\/\s""'“”„»«)\],;:.\u200E\u200F\u061C\u2066-\u2069])";
 
     private void Add(string pattern, string replacement, bool wholeWord = true)
     {

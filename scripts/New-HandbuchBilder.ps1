@@ -373,13 +373,16 @@ function Set-MainWindowSize([IntPtr]$h) {
     }
 }
 
+# Fenster mit Schreibrichtung rechts nach links (WS_EX_LAYOUTRTL)
+function Test-RightToLeft([IntPtr]$h) { ([HbNative]::GetWindowLong($h, -20) -band 0x400000) -ne 0 }
+
 function Get-WindowBitmap([IntPtr]$h) {
     $r = Get-Rect $h
     $bmp = New-Object System.Drawing.Bitmap ($r.Right - $r.Left), ($r.Bottom - $r.Top)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $hdc = $g.GetHdc(); [HbNative]::PrintWindow($h, $hdc, 2) | Out-Null; $g.ReleaseHdc($hdc); $g.Dispose()
     # Rechts-nach-links-Fenster (WS_EX_LAYOUTRTL) liefert PrintWindow seitenverkehrt
-    if (([HbNative]::GetWindowLong($h, -20) -band 0x400000) -ne 0) { $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
+    if (Test-RightToLeft $h) { $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
     $bmp
 }
 
@@ -453,7 +456,9 @@ function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch
         ($frame.Left - $left), ($frame.Top - $top), ($main.Width - 1), ($main.Height - 1))
     $main.Dispose()
     foreach ($pc in $pieces) { $g.DrawImage($pc.Bitmap, ($pc.X - $left), ($pc.Y - $top), $pc.Bitmap.Width, $pc.Bitmap.Height); $pc.Bitmap.Dispose() }
-    # Markierungen: roter Rahmen, Nummer im roten Kreis links oben
+    # Markierungen: roter Rahmen, Nummer im roten Kreis links oben – bei gespiegelter Oberfläche rechts oben (dort
+    # beginnt die Leserichtung)
+    $rtlWindow = Test-RightToLeft $h
     $red = [System.Drawing.Color]::FromArgb(220, 38, 38)
     $pen = New-Object System.Drawing.Pen $red, 3
     $font = New-Object System.Drawing.Font 'Segoe UI', 11, ([System.Drawing.FontStyle]::Bold), ([System.Drawing.GraphicsUnit]::Pixel)
@@ -461,7 +466,8 @@ function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch
         $x = [int]($m.Rect.Left - $left) - 4; $y = [int]($m.Rect.Top - $top) - 4
         $w = [int]$m.Rect.Width + 8; $hh = [int]$m.Rect.Height + 8
         $g.DrawRectangle($pen, $x, $y, $w, $hh)
-        $d = 24; $cx = [Math]::Max(0, $x - $d / 2); $cy = [Math]::Max(0, $y - $d / 2)
+        $d = 24; $cy = [Math]::Max(0, $y - $d / 2)
+        $cx = if ($rtlWindow) { [Math]::Min($bmp.Width - $d, $x + $w - $d / 2) } else { [Math]::Max(0, $x - $d / 2) }
         $g.FillEllipse((New-Object System.Drawing.SolidBrush $red), $cx, $cy, $d, $d)
         $g.DrawEllipse((New-Object System.Drawing.Pen ([System.Drawing.Color]::White), 2), $cx, $cy, $d, $d)
         $sf = New-Object System.Drawing.StringFormat; $sf.Alignment = 'Center'; $sf.LineAlignment = 'Center'
@@ -678,8 +684,11 @@ function New-AppImages {
             $grid = Find-Element $procId -id 'EntryGrid'
             $checkpointHeading = Find-Element $procId -name (T 'Overview_Checkpoints') -type $CT::Text
             $gr = Get-ElRect $grid; $cr = Get-ElRect $checkpointHeading; $fr = Get-FrameRect $app.Handle
-            $details = New-Object System.Windows.Rect ($gr.Right + 18), $gr.Top, ($fr.Right - 26 - $gr.Right - 18), ($cr.Top - 22 - $gr.Top)
-            $checkpoints = New-Object System.Windows.Rect ($gr.Right + 18), ($cr.Top - 12), ($fr.Right - 26 - $gr.Right - 18), ($gr.Bottom - $cr.Top + 12)
+            # Details neben der Liste: rechts davon, bei Schreibrichtung rechts nach links (gespiegelt) links davon
+            if (Test-RightToLeft $app.Handle) { $dl = $fr.Left + 26; $dw = $gr.Left - 18 - $dl }
+            else { $dl = $gr.Right + 18; $dw = $fr.Right - 26 - $dl }
+            $details = New-Object System.Windows.Rect $dl, $gr.Top, $dw, ($cr.Top - 22 - $gr.Top)
+            $checkpoints = New-Object System.Windows.Rect $dl, ($cr.Top - 12), $dw, ($gr.Bottom - $cr.Top + 12)
             $actions = Join-Rect (Get-ElRect (Find-Element $procId -name (T 'Overview_Toolbar_Start') -type $CT::Button)) (Get-ElRect (Find-Element $procId -name (T 'Overview_Toolbar_Refresh') -type $CT::Button))
             $filter = Join-Rect (Get-ElRect (Find-Element $procId -name (T 'Overview_Filter_Show') -type $CT::Text)) (Get-ElRect (Find-Element $procId -name (T 'Overview_Filter_Images') -type $CT::RadioButton))
             Save-Shot '01-uebersicht' $app.Window $procId @(

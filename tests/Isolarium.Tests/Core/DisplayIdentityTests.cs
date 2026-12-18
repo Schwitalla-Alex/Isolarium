@@ -56,6 +56,9 @@ public sealed class DisplayIdentityTests
         Assert.Equal(@"Ordner „C:\Hyper-V\Virtual Machines“.", identity.Mask(@"Ordner „C:\Hyper-V“."));
         Assert.Equal(@"C:\Hyper-V-Alt", identity.Mask(@"C:\Hyper-V-Alt"));
         Assert.Equal(@"C:\Hyper-V\Festplatten\x", identity.UnmaskPath(@"C:\Hyper-V\Virtual Hard Disks\x"));
+        // Arabische Oberfläche: Loc.Format setzt Richtungsmarken um den Pfad
+        Assert.Equal("«\u200F\u200EC:\\Hyper-V\\Virtual Hard Disks\u200E\u200F»",
+            identity.Mask("«\u200F\u200EC:\\Hyper-V\\Festplatten\u200E\u200F»"));
         Assert.Equal(@"C:\Hyper-V", identity.UnmaskPath(@"C:\Hyper-V\Virtual Machines"));
     }
 

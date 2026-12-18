@@ -28,6 +28,7 @@ public static class SbNative {
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
   [DllImport("user32.dll")] public static extern bool PrintWindow(IntPtr h, IntPtr hdc, uint flags);
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
+  [DllImport("user32.dll")] public static extern int GetWindowLong(IntPtr h, int i);
   [DllImport("user32.dll")] public static extern bool SetProcessDpiAwarenessContext(IntPtr v);
   [DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int a, out RECT r, int s);
   [StructLayout(LayoutKind.Sequential)] public struct RECT { public int Left, Top, Right, Bottom; }
@@ -67,6 +68,8 @@ function Save-Shot($w, [string]$name) {
     $bmp = New-Object System.Drawing.Bitmap ($r.Right - $r.Left), ($r.Bottom - $r.Top)
     $g = [System.Drawing.Graphics]::FromImage($bmp)
     $hdc = $g.GetHdc(); [SbNative]::PrintWindow($h, $hdc, 2) | Out-Null; $g.ReleaseHdc($hdc); $g.Dispose()
+    # Rechts-nach-links-Fenster (WS_EX_LAYOUTRTL, Arabisch) liefert PrintWindow seitenverkehrt – wie in New-HandbuchBilder.ps1
+    if (([SbNative]::GetWindowLong($h, -20) -band 0x400000) -ne 0) { $bmp.RotateFlip([System.Drawing.RotateFlipType]::RotateNoneFlipX) }
     $crop = $bmp.Clone((New-Object System.Drawing.Rectangle ($f.Left - $r.Left), ($f.Top - $r.Top), ($f.Right - $f.Left), ($f.Bottom - $f.Top)), $bmp.PixelFormat)
     # Fensterrand hell nachzeichnen (ohne Mica liefert PrintWindow ihn schwarz), wie in New-HandbuchBilder.ps1
     $cg = [System.Drawing.Graphics]::FromImage($crop)
