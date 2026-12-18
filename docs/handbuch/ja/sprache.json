@@ -1,0 +1,21 @@
+{
+  "language": "ja-JP",
+  "latinLanguage": "en-US",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "italic": false,
+  "eastAsiaFont": "Yu Gothic",
+  "eastAsiaLanguage": "ja-JP",
+  "lineSpacing": 1.0,
+  "subtitle": "ユーザー マニュアル",
+  "title": "Isolarium {version} – ユーザー マニュアル",
+  "versionLine": "バージョン {version}",
+  "dateLine": "最終更新日: {date}",
+  "dateFormat": "yyyy年M月d日",
+  "coverImageAlt": "Isolarium のアイコン",
+  "contents": "目次",
+  "contentsPlaceholder": "目次はマニュアルの生成時に作成されます。",
+  "page": "ページ ",
+  "figure": "図",
+  "machineNotice": "このマニュアルはドイツ語の原文から機械翻訳されたもので、ネイティブ スピーカーによる確認は行われていません。誤りやわかりにくい箇所がありましたら、[より良い翻訳を提案してください]({url})。"
+}
