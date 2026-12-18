@@ -1,0 +1,20 @@
+{
+  "language": "hr-HR",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Korisnički priručnik",
+  "title": "Isolarium {version} – Korisnički priručnik",
+  "versionLine": "Verzija {version}",
+  "dateLine": "Stanje: {date}",
+  "dateFormat": "d. MMMM yyyy.",
+  "coverImageAlt": "Ikona programa Isolarium",
+  "contents": "Sadržaj",
+  "contentsPlaceholder": "Sadržaj se popunjava pri izradi priručnika.",
+  "page": "Stranica ",
+  "figure": "Slika",
+  "quotes": "„“",
+  "nestedQuotes": "‚‘",
+  "imagesNotice": "Slike prikazuju englesko sučelje u svijetloj temi (još nema slika na hrvatskom); crvene brojke na slikama pomažu povezati elemente s opisima u tekstu.",
+  "machineNotice": "Ovaj je priručnik strojno preveden s njemačkog izvornika i nisu ga provjerili izvorni govornici. Ako je nešto pogrešno ili teško razumljivo, [predložite bolji prijevod]({url})."
+}
