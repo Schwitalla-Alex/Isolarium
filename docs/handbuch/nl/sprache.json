@@ -1,0 +1,20 @@
+{
+  "language": "nl-NL",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Gebruikershandleiding",
+  "title": "Isolarium {version} – Gebruikershandleiding",
+  "versionLine": "Versie {version}",
+  "dateLine": "Bijgewerkt op {date}",
+  "dateFormat": "d MMMM yyyy",
+  "coverImageAlt": "Pictogram van Isolarium",
+  "contents": "Inhoud",
+  "contentsPlaceholder": "De inhoudsopgave wordt ingevuld wanneer de handleiding wordt gemaakt.",
+  "page": "Pagina ",
+  "figure": "Afbeelding",
+  "quotes": "“”",
+  "nestedQuotes": "‘’",
+  "imagesNotice": "De afbeeldingen tonen de Engelse interface in de lichte modus (er zijn nog geen afbeeldingen in het Nederlands); de rode nummers in de afbeeldingen helpen je om de elementen te koppelen aan de beschrijvingen in de tekst.",
+  "machineNotice": "Deze handleiding is machinaal vertaald uit het Duitse origineel en is niet gecontroleerd door moedertaalsprekers. Als iets niet klopt of moeilijk te begrijpen is, kun je [een betere vertaling voorstellen]({url})."
+}
