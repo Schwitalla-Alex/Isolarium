@@ -1723,3 +1723,6 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
 - **Test:** `QemuNonAsciiPathTests` wandelt echte 64-MB-Platten (vdi, vmdk) aus/in Ordner mit ar/zh/ja/ru-Namen um,
   dazu eine Gegenprobe ohne Brücke. Läuft nur mit `ISOLARIUM_QEMU_TEST=1` und installiertem qemu-img (nicht in der
   CI). Stolperfalle: Ohne die Variable endet der Test still grün – bei Änderungen bewusst mit Variable laufen lassen.
+- **Stolperfalle Perl:** `perl -0pi -e` **ohne** `-CSD -Mutf8`, aber mit `\x{…}`-Zeichen über 255 im Ersetzungstext,
+  schreibt die ganze Datei doppelt kodiert (vorhandenes UTF-8 wird als Latin-1 gelesen). Lokal baute das noch, in der CI
+  nicht mehr („Newline in constant“). Für Nicht-ASCII-Text immer `perl -CSD -Mutf8` oder das Edit-Werkzeug nehmen.

@@ -7,8 +7,8 @@ namespace Isolarium.Tests.Migration;
 
 /// <summary>
 /// Echter Lauf von qemu-img mit 64-MB-TEST-Platten in Ordnern mit arabischen, chinesischen, japanischen und kyrillischen
-/// Namen (Quelle und Ziel), nur unter %TEMP%. LÃ¤uft nur mit ISOLARIUM_QEMU_TEST=1 und installiertem qemu-img â sonst
-/// (z. B. in der CI) wird nichts geprÃ¼ft.
+/// Namen (Quelle und Ziel), nur unter %TEMP%. Läuft nur mit ISOLARIUM_QEMU_TEST=1 und installiertem qemu-img – sonst
+/// (z. B. in der CI) wird nichts geprüft.
 /// </summary>
 public sealed class QemuNonAsciiPathTests : IDisposable
 {
@@ -17,7 +17,7 @@ public sealed class QemuNonAsciiPathTests : IDisposable
 
     public QemuNonAsciiPathTests()
     {
-        // Mit gesetzter Variable muss qemu-img da sein – sonst wäre „grün“ nur ein übersprungener Test.
+        // Mit gesetzter Variable muss qemu-img da sein, sonst wäre ein grüner Lauf nur ein übersprungener Test.
         if (Environment.GetEnvironmentVariable("ISOLARIUM_QEMU_TEST") == "1")
             Assert.True(_qemu != null, "ISOLARIUM_QEMU_TEST=1, aber qemu-img wurde nicht gefunden.");
     }
@@ -30,20 +30,20 @@ public sealed class QemuNonAsciiPathTests : IDisposable
 
     public static TheoryData<string, string, string, string> Cases => new()
     {
-        { "ÙØ¬ÙØ¯-Ø§ÙÙØµØ¯Ø±", "ÙØ±Øµ.vdi", "Ø§ÙÙØ¯Ù", "vdi" },
-        { "æµè¯æº", "ç£ç.vdi", "æµè¯ç®æ ", "vdi" },
-        { "ãã¹ãå", "ãã£ã¹ã¯.vmdk", "ãã¹ãå", "vmdk" },
-        { "ÐÑÑÐ¾ÑÐ½Ð¸Ðº", "Ð´Ð¸ÑÐº.vdi", "Ð¦ÐµÐ»Ñ", "vdi" },
-        { "ascii-quelle", "disk.vmdk", "Ziel-æ¥æ¬", "vmdk" },
+        { "مجلد-المصدر", "قرص.vdi", "الهدف", "vdi" },
+        { "测试源", "磁盘.vdi", "测试目标", "vdi" },
+        { "テスト元", "ディスク.vmdk", "テスト先", "vmdk" },
+        { "Источник", "диск.vdi", "Цель", "vdi" },
+        { "ascii-quelle", "disk.vmdk", "Ziel-日本", "vmdk" },
     };
 
-    /// <summary>Gegenprobe: Ohne BrÃ¼cke scheitert qemu-img an einem chinesischen Ordnernamen (ANSI-Codepage 1252).</summary>
+    /// <summary>Gegenprobe: Ohne Brücke scheitert qemu-img an einem chinesischen Ordnernamen (ANSI-Codepage 1252).</summary>
     [Fact]
     public async Task OhneBruecke_ScheitertQemuImgAnNichtAsciiPfad()
     {
-        if (_qemu == null || AsciiPathBridge.IsAnsiRepresentable("æµè¯"))
+        if (_qemu == null || AsciiPathBridge.IsAnsiRepresentable("测试"))
             return;
-        var folder = Path.Combine(_root, "æµè¯");
+        var folder = Path.Combine(_root, "测试");
         Directory.CreateDirectory(folder);
 
         var result = await new ToolRunner().RunAsync(_qemu, ["create", "-f", "vdi", Path.Combine(folder, "disk.vdi"), "64M"]);
@@ -63,7 +63,7 @@ public sealed class QemuNonAsciiPathTests : IDisposable
         var source = Path.Combine(sourceFolder, fileName);
         var tools = new ToolRunner();
 
-        // TEST-Platte Ã¼ber die BrÃ¼cke anlegen (qemu-img create hat dasselbe ANSI-Problem)
+        // TEST-Platte über die Brücke anlegen (qemu-img create hat dasselbe ANSI-Problem)
         var bridge = new AsciiPathBridge();
         var dummy = Path.Combine(_root, "dummy.vdi");
         File.WriteAllText(dummy, "");
@@ -80,7 +80,7 @@ public sealed class QemuNonAsciiPathTests : IDisposable
             Kind = ForeignSourceKind.DiskOnly,
             SourceFile = source,
             ConfigFile = source,
-            Name = "TEST-Ãbernahme",
+            Name = "TEST-Übernahme",
             MemoryMB = 512,
             ProcessorCount = 1,
             Firmware = FirmwareType.Efi,
