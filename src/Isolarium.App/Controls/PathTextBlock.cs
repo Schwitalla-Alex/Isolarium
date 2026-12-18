@@ -53,7 +53,7 @@ public sealed class PathTextBlock : Decorator
 
     protected override Size MeasureOverride(Size constraint)
     {
-        _text.Text = PathEllipsis.Shorten(Path ?? "", MeasureText, constraint.Width);
+        _text.Text = PathEllipsis.KeepSegmentOrder(PathEllipsis.Shorten(Path ?? "", MeasureText, constraint.Width));
         return base.MeasureOverride(constraint);
     }
 

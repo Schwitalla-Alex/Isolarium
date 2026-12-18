@@ -13,11 +13,7 @@ public class ViewLoadTests
     [Fact]
     public void Uebersicht_LaedtMitDenRessourcenDerApp_UndDieLeisteBrichtNichtUm() => StaThread.Run(() =>
     {
-        // Nur ausdrücklich beenden: Mit der Vorgabe OnLastWindowClose begann beim Schließen des Fensters unten das Beenden
-        // der Application, deren Thread danach endet – sie wurde nie fertig beendet, und WPF zeigte im ganzen Testprozess
-        // kein Fenster mehr an (Window.Show tat nichts). Andere Tests mit Fenster scheiterten dann je nach Reihenfolge.
-        var app = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Isolarium;component/Themes/Styles.xaml") });
+        StaThread.EnsureApplication();
         var view = new HyperVView();
         var window = new Window
         {

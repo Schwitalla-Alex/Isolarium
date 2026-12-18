@@ -33,9 +33,7 @@ public class KindColumnTests
     public void TypSpalte_FasstLaengstenTypnamen_AuchWennEintraegeSpaeterKommen(string language) => StaThread.Run(() =>
     {
         using var _ = new CultureScope(language);
-        var app = Application.Current ?? new Application { ShutdownMode = ShutdownMode.OnExplicitShutdown };
-        if (!app.Resources.MergedDictionaries.Any(d => d.Source?.OriginalString.EndsWith("Styles.xaml") == true))
-            app.Resources.MergedDictionaries.Add(new ResourceDictionary { Source = new Uri("pack://application:,,,/Isolarium;component/Themes/Styles.xaml") });
+        StaThread.EnsureApplication();
         var view = new HyperVView();
         var grid = (DataGrid)view.FindName("EntryGrid");
         var entries = new ObservableCollection<EntryItemViewModel>();

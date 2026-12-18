@@ -11,6 +11,23 @@ public static class PathEllipsis
     public const string Ellipsis = "…";
 
     /// <summary>
+    /// Nur für die Anzeige: Enthält der Pfad Schrift von rechts nach links (z. B. arabische Ordnernamen), bekommt jeder
+    /// Trenner „\“ bzw. „/“ beidseitig eine LEFT-TO-RIGHT MARK. Sonst sortiert Windows die Ordner samt Trennern als
+    /// rechts-nach-links-Folge um („المشاريع-TEST\مجلدات مشتركة\…\C:“), obwohl der Pfad links nach rechts steht.
+    /// Tooltip, Screenreader und Kopieren nutzen den unveränderten Pfad.
+    /// </summary>
+    public static string KeepSegmentOrder(string? text)
+    {
+        if (string.IsNullOrEmpty(text) || !text.Any(IsRightToLeft))
+            return text ?? "";
+        return text.Replace("\\", "\u200E\\\u200E").Replace("/", "\u200E/\u200E");
+    }
+
+    /// <summary>Hebräisch, Arabisch, Syrisch, Thaana, N'Ko und die arabischen Darstellungsformen.</summary>
+    private static bool IsRightToLeft(char c) =>
+        c is >= '\u0590' and <= '\u08FF' or >= '\uFB1D' and <= '\uFDFF' or >= '\uFE70' and <= '\uFEFC';
+
+    /// <summary>
     /// Liefert <paramref name="path"/> unverändert, wenn er in <paramref name="maxWidth"/> passt, sonst die längste
     /// gekürzte Form, die passt (mindestens das Auslassungszeichen).
     /// </summary>

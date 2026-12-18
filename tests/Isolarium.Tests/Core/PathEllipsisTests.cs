@@ -81,4 +81,20 @@ public class PathEllipsisTests
 
         Assert.Equal(path, PathEllipsis.Shorten(path, Chars, double.PositiveInfinity));
     }
+
+    [Fact]
+    public void ArabischeOrdner_TrennerMitRichtungsmarken()
+    {
+        var path = @"C:\Temp\مجلدات مشتركة\TEST-المشاريع";
+
+        Assert.Equal("C:\u200E\\\u200ETemp\u200E\\\u200Eمجلدات مشتركة\u200E\\\u200ETEST-المشاريع", PathEllipsis.KeepSegmentOrder(path));
+    }
+
+    [Fact]
+    public void LateinischerPfad_Unveraendert()
+    {
+        var path = @"C:\Users\User\AppData\Local\Temp";
+
+        Assert.Equal(path, PathEllipsis.KeepSegmentOrder(path));
+    }
 }
