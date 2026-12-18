@@ -15,7 +15,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ### Behoben
 - **Lange Pfade, arabische Oberfläche:** Im Sandbox-Profil wurden lange Freigabepfade am Anfang abgeschnitten („C:“ fehlte). Pfade stehen jetzt in allen Sprachen immer links nach rechts in einer Zeile und werden bei Platzmangel in der Mitte gekürzt („C:\…\Projekte\Bericht“), notfalls am Ende – der Anfang bleibt immer sichtbar. Der vollständige Pfad erscheint als Tooltip (Profilfenster, Sandbox-Details, Neue VM, Übernahme).
-- **Pfade mit arabischen Ordnernamen:** Die Ordner standen in umgekehrter Reihenfolge da („المشاريع-TEST\مجلدات مشتركة\…\C:“), obwohl der Pfad links nach rechts angezeigt wird; jetzt in der richtigen Reihenfolge.
+- **Pfade mit arabischen Ordnernamen:** Folgten zwei arabische Ordner direkt aufeinander (`C:\مجلد\ملف`), tauschten sie in der Anzeige die Plätze, obwohl der Pfad links nach rechts steht; jetzt bleibt die Reihenfolge.
 - **Übersicht, Spalte „Typ“:** Die Spalte ist jetzt mindestens so breit wie der längste Typname der Sprache samt Abstand; vorher stieß z. B. japanisch „サンドボックス“ ohne Abstand an den Namen.
 - **Chinesische Oberfläche:** „Generation“ heißt wie in Hyper-V „代“ (Spalte, Feld, „第 2 代“) statt „代数“ (Algebra); „Konto“ wie in Windows „帐户“ statt „账户“ (z. B. „用户帐户控制“).
 - **Hilfemenü „Isolarium unterstützen“:** Nur noch das rote Herzsymbol; das zusätzliche Textherz „❤“ erschien je nach Sprache und Schrift grau oder farbig.

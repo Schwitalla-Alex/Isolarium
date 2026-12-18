@@ -875,7 +875,7 @@ Weitere Stellen:
 - Oberflächenprüfung (UI Automation + PrintWindow, `--screenshot`) in beiden Sprachen: Übersicht (bei 960 px ohne
   waagrechten Bildlauf), Menüs mit Kürzeln, neue VM, Sandbox-Profil (mit „Erweitert“), Import und Übernahme über den
   Testzugang, Systemabbild, „Über“, „Unterstützen“ – keine Kästchen, keine abgeschnittenen Texte. Behoben: Lizenzzeile,
-  „Apple Pay“-Umbruch, zh „账户“ statt „帐户“ (wie Windows 11). „Netzwerkkarte“ im Import ist der Adaptername aus der
+  „Apple Pay“-Umbruch, zh „账户“ statt „帐户“ (später zurückgenommen: Windows schreibt „帐户“, siehe Handbuch zh/ja). „Netzwerkkarte“ im Import ist der Adaptername aus der
   exportierten VM (Daten, keine Übersetzung).
 - `qemu-img.exe` liest Argumente in der ANSI-Codepage (siehe Welle 3) – betrifft auch Pfade mit chinesischen oder
   japanischen Zeichen (offen).
@@ -1546,3 +1546,30 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   (er setzt nur `IsOpen = true`, kein Umschalten) und wartet auf „Über Isolarium“. Die Prüfung von „Wie System (…)“
   schneidet am Platzhalter ab (zh hat die vollbreite Klammer „（“). Zwei Bildläufe nie gleichzeitig starten – sie
   nutzen dieselben TEST-Einträge und räumen sich gegenseitig weg.
+
+## Korrekturen vor 0.2.3 (Dezember 2026)
+
+- **Spalte „Typ“ der Übersicht:** `Width="Auto"` fasst nur die Zellen, die beim Anordnen da sind, und lässt keinen
+  Abstand zum Namen. Die Mindestbreite ist jetzt der längste der drei Typnamen der Sprache (gemessen) plus Symbol und
+  Innenabstand (`HyperVView.KindColumnMinWidth`). Test über alle 25 Sprachen (`KindColumnTests`): ohne die Korrektur
+  fielen fi und es durch; die japanische Lücke zeigte erst das Bild.
+- **zh „代“ und „帐户“:** „代数“ heißt Algebra; Hyper-V schreibt „代“ („第 2 代“, Spalte „代“). Windows schreibt
+  „帐户“ („用户帐户控制“) – die frühere Wahl „账户“ (Abschnitt Oberflächenprüfung) ist damit zurückgenommen. Nur das
+  Bankkonto („账户持有人“) und das PayPal-Konto bleiben „账户“, wie im Zahlungsverkehr üblich.
+- **Herz im Hilfemenü:** Nur das Symbol (Segoe Fluent Icons, rot); das Textherz „❤“ im Menütext kam je nach Schrift
+  grau (YaHei, Yu Gothic) oder farbig (Emoji) – in keiner Sprache mehr im Text, auch nicht im Handbuch.
+- **Code im arabischen Handbuch:** Vor jedem Code eine LRM, dahinter LRM + RLM (außerhalb der Codeformatierung).
+  Nur LRM an neutralen Rändern reichte nicht immer; LRM auf beiden Seiten allein ließ benachbarte Codes samt
+  arabischem Komma zu einer Folge links nach rechts verschmelzen („`.vhdx`، `.vhd`، …“ stand verkehrt herum) – die
+  RLM gibt Komma und Leerzeichen dem arabischen Satz zurück. Isolate (LRI/PDI) wären sauberer, landen aber im
+  Textauszug der PDF (Prüfung auf unsichtbare Zeichen schlägt an, Kopieren nähme sie mit); LRM/RLM lässt LibreOffice
+  dort weg. Code, der in einer Klammer über das Zeilenende umbricht, bringt die Klammer trotzdem durcheinander –
+  solche Stellen ohne Klammer formulieren.
+- **Pfade mit arabischen Ordnern (App):** Ein „\“ zwischen arabischem und lateinischem Ordner wird ohnehin links nach
+  rechts gelesen; nur zwischen zwei arabischen Ordnern ist er rechts nach links und vertauscht sie. `PathTextBlock`
+  setzt deshalb in der Anzeige LRM um jeden Trenner (`PathEllipsis.KeepSegmentOrder`), Tooltip und Name bleiben roh.
+- **Doppelte Zeichen an Fettgrenzen (zh/ja):** Ohne Leerzeichen liest man „使用**使用动态内存**“ als „使用使用…“.
+  Begriffe der Oberfläche dort zusätzlich in Anführungszeichen; `HandbookTests` meldet bis zu vier gleiche CJK-Zeichen
+  vor und nach „**“.
+- **TEST-Daten in der Sprache des Bildlaufs:** Checkpoint, Freigabeordner und neue VM tragen in ar/zh/ja übersetzte
+  Namen (immer mit „TEST-“ davor); Datei- und Arbeitsordner bleiben lateinisch.

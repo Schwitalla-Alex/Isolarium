@@ -13,7 +13,8 @@ public static class PathEllipsis
     /// <summary>
     /// Nur für die Anzeige: Enthält der Pfad Schrift von rechts nach links (z. B. arabische Ordnernamen), bekommt jeder
     /// Trenner „\“ bzw. „/“ beidseitig eine LEFT-TO-RIGHT MARK. Sonst sortiert Windows die Ordner samt Trennern als
-    /// rechts-nach-links-Folge um („المشاريع-TEST\مجلدات مشتركة\…\C:“), obwohl der Pfad links nach rechts steht.
+    /// rechts-nach-links-Folge um: Zwischen zwei arabischen Ordnern ist der Trenner selbst rechts nach links, und
+    /// „C:\مجلد\ملف“ erscheint als „C:\ملف\مجلد“, obwohl der Pfad links nach rechts steht.
     /// Tooltip, Screenreader und Kopieren nutzen den unveränderten Pfad.
     /// </summary>
     public static string KeepSegmentOrder(string? text)
