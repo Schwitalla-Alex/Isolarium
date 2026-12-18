@@ -54,4 +54,4 @@ Namestitveni program se zažene v jeziku sistema Windows; na prvi strani lahko i
 
 ## Prijava napake v prevodu {#reporting-translation-errors}
 
-Napake in okorne formulacije v prevodu prijavite prek **Pomoč** › **Prijavi napako v prevodu** ali prek opombe čisto spodaj v meniju jezikov. Isolarium nato v brskalniku odpre pripravljen obrazec v GitHubu, v katerem sta jezik in različica že vnesena. Za pošiljanje potrebujete brezplačen račun GitHub. Popravki so zelo dobrodošli!
+Napake in okorne formulacije v prevodu prijavite prek menija **Pomoč** › **Prijavi napako v prevodu** ali prek opombe čisto spodaj v meniju jezikov. Isolarium nato v brskalniku odpre pripravljen obrazec v GitHubu, v katerem sta jezik in različica že vnesena. Za pošiljanje potrebujete brezplačen račun GitHub. Popravki so zelo dobrodošli!

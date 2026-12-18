@@ -41,7 +41,7 @@ Z ikono koša odstranite mapo iz skupne rabe. Datoteke v vašem računalniku pri
 | **Grafična kartica (vGPU)** | hitreje, vendar manj izolirano | izklopljeno |
 | **Ukaz po prijavi** | program, ki se po zagonu samodejno izvede. Datoteka mora biti v mapi v skupni rabi in navedena s svojo potjo *v peskovniku*. Če polje ostane prazno, se v Raziskovalcu odpre prva mapa v skupni rabi. | prazno |
 
-Na dnu pogovornega okna je **Rezultat preverjanja** (številka 2 na sliki: **Preveri znova** (Check again)). S **Shrani** shranite profil, s **Shrani in zaženi** pa takoj zaženete peskovnik.
+Na dnu pogovornega okna je **Rezultat preverjanja** (številka 2 na sliki: **Preveri znova** (Check again)). Z gumbom **Shrani** shranite profil, z gumbom **Shrani in zaženi** pa takoj zaženete peskovnik.
 
 ## Preverjanje pred zagonom {#the-check-before-starting}
 
@@ -52,16 +52,16 @@ Isolarium preveri profil ob vsaki spremembi, ob priključitvi ali odstranitvi po
 
 ## Med izvajanjem peskovnika {#while-the-sandbox-is-running}
 
-Hkrati se lahko izvaja samo **en** peskovnik. Vrstica stanja programa Isolarium prikaže peskovnik, ki se izvaja, in ponuja **Ustavi** in **Odpri okno**.
+Hkrati se lahko izvaja samo **en** peskovnik. Vrstica stanja programa Isolarium prikaže peskovnik, ki se izvaja, in ponuja gumba **Ustavi** in **Odpri okno**.
 
 > **Opomba:** Zaprtje okna peskovnika peskovnika ne ustavi – ta se izvaja naprej v ozadju in zaseda pomnilnik. Za ustavitev izberite **Ustavi** v vrstici stanja ali **Izklopi** v vrstici z dejanji. Vsi programi in spremembe v peskovniku se pri tem izgubijo; mape v skupni rabi v vašem računalniku se ohranijo.
 
 ## Dodajanje obstoječega profila {#adding-an-existing-profile}
 
-Če že imate datoteko `.wsb` (na primer od sodelavca), jo prevzamete z **Novo** › **Peskovnik** › **Dodaj obstoječi profil (.wsb) …**.
+Če že imate datoteko `.wsb` (na primer od sodelavca), jo prevzamete prek menija **Novo** › **Peskovnik** › **Dodaj obstoječi profil (.wsb) …**.
 
 ![Obstoječa datoteka .wsb se pred prevzemom preveri.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 
-Isolarium datoteko najprej preveri: obliko, neznane vnose, mape v skupni rabi in ukaz ob prijavi. Posebno pozornost namenite mapam v skupni rabi z dostopom za pisanje in ukazu ob prijavi – oboje mora izvirati iz zaupanja vrednega vira. Z **Dodaj** se datoteka nespremenjena kopira v mapo profilov programa Isolarium; izvirnik ostane, kakršen je.
+Isolarium datoteko najprej preveri: obliko, neznane vnose, mape v skupni rabi in ukaz ob prijavi. Posebno pozornost namenite mapam v skupni rabi z dostopom za pisanje in ukazu ob prijavi – oboje mora izvirati iz zaupanja vrednega vira. Z gumbom **Dodaj** se datoteka nespremenjena kopira v mapo profilov programa Isolarium; izvirnik ostane, kakršen je.
 
 > **Namig:** Brez nove različice Peskovnika Windows (ukaz `wsb.exe`) Isolarium zaganja profile prek datoteke `.wsb`. Peskovnik je potem mogoče ustaviti samo prek njegovega lastnega okna. Posodobljeni Windows 11 vključuje novo različico.

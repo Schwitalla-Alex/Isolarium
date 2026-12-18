@@ -5,7 +5,7 @@
 Če je bil Isolarium nameščen z namestitvenim programom, ga odstranite kot vsak drug program:
 
 1. Odprite **Nastavitve** › **Aplikacije** › **Nameščene aplikacije**.
-2. Pri **Isolarium** kliknite tri pike in izberite **Odstrani**.
+2. Pri vnosu **Isolarium** kliknite tri pike in izberite **Odstrani**.
 
 ![Odstranitev vpraša, ali naj se izbrišejo tudi podatki programa Isolarium.](../images/en/18-deinstallation.png){width=13cm}
 

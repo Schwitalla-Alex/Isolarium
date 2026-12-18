@@ -18,15 +18,15 @@ Drugi razdelki pogovornega okna:
 |---|---|
 | **Mesto** | Kam Hyper-V shrani datoteke navideznega računalnika. **Privzeto** prevzame mapo iz nastavitev Hyper-V. Isolarium takoj preveri, ali lahko vaš račun tam piše. |
 | **Generacija** | **Generacija 2 (UEFI, priporočeno)** za vse sodobne sisteme; **Generacija 1** samo za zelo stare operacijske sisteme. Generacije pozneje ni več mogoče spremeniti. |
-| **Pomnilnik in procesor** | Zagonski pomnilnik v MB in število procesorjev. Z **Uporabi dinamični pomnilnik** navidezni računalnik vrne neuporabljeni pomnilnik računalniku. |
+| **Pomnilnik in procesor** | Zagonski pomnilnik v MB in število procesorjev. Z možnostjo **Uporabi dinamični pomnilnik** navidezni računalnik vrne neuporabljeni pomnilnik računalniku. |
 | **Trdi disk** | ustvarjanje novega VHDX (raste šele z vsebino), uporaba obstoječega ali zaenkrat brez diska |
-| **Kontrolne točke** | **Samodejne kontrolne točke** ob vsakem zagonu ustvari točko za obnovitev (privzeto: izklopljeno). |
+| **Kontrolne točke** | Možnost **Samodejne kontrolne točke** ob vsakem zagonu ustvari točko za obnovitev (privzeto: izklopljeno). |
 | **Omrežje in namestitev** | navidezno *stikalo* za omrežje in **Namestitveni medij**, običajno datoteka ISO sistema Windows ali Linux |
 | **Varnost** | **Varni zagon** s predlogo „Microsoft Windows“ ali – za številne sisteme Linux – „Microsoft UEFI Certificate Authority“, poleg tega **Navidezni TPM** (potreben za Windows 11) |
 
 Isolarium napačne vnose takoj označi in pojasni, kaj je treba spremeniti.
 
-> **Namig:** Za omrežje v navideznem računalniku pod **Omrežje** izberite „Default Switch“. Tako navidezni računalnik prek vašega računalnika dostopa do interneta, ne da bi bil viden v omrežju podjetja.
+> **Namig:** Za omrežje v navideznem računalniku v polju **Omrežje** izberite „Default Switch“. Tako navidezni računalnik prek vašega računalnika dostopa do interneta, ne da bi bil viden v omrežju podjetja.
 
 ## Zagon, povezovanje in zaustavitev navideznega računalnika {#starting-connecting-to-and-stopping-a-vm}
 
@@ -47,7 +47,7 @@ Dvoklik na navidezni računalnik prav tako odpre njegovo okno.
 
 *Kontrolna točka* zabeleži stanje navideznega računalnika – kot točka za obnovitev. Ustvarite jo pred posodobitvijo ali poskusom; če gre kaj narobe, se vrnete nanjo.
 
-Kontrolne točke izbranega navideznega računalnika so prikazane desno pod **Kontrolne točke** kot drevo (glejte sliko pregleda). Oznaka „Trenutno stanje navideznega računalnika temelji na tej točki“ pokaže, od katere kontrolne točke navidezni računalnik trenutno deluje naprej.
+Kontrolne točke izbranega navideznega računalnika so prikazane desno v razdelku **Kontrolne točke** kot drevo (glejte sliko pregleda). Oznaka „Trenutno stanje navideznega računalnika temelji na tej točki“ pokaže, od katere kontrolne točke navidezni računalnik trenutno deluje naprej.
 
 - **Ustvari** – ustvari novo kontrolno točko; Isolarium vpraša za ime.
 - **Uveljavi** – povrne navidezni računalnik na izbrano kontrolno točko. Pri tem se izgubijo vse spremembe od zadnje kontrolne točke. Če želite ohraniti trenutno stanje, prej ustvarite novo kontrolno točko.
@@ -65,11 +65,11 @@ Isolarium odstrani navidezni računalnik in njegove kontrolne točke iz Hyper-V.
 
 ## Uvoz izvoza Hyper-V {#importing-a-hyper-v-export}
 
-Navidezni računalnik, ki je bil shranjen z ukazom **Izvozi** v upravitelju Hyper-V (na primer v drugem računalniku), vrnete z **Novo** › **Navidezni računalnik** › **Uvozi izvoz Hyper-V …**. Najprej izberite mapo izvoza.
+Navidezni računalnik, ki je bil shranjen z ukazom **Izvozi** v upravitelju Hyper-V (na primer v drugem računalniku), vrnete prek menija **Novo** › **Navidezni računalnik** › **Uvozi izvoz Hyper-V …**. Najprej izberite mapo izvoza.
 
 ![Uvoz izvoza Hyper-V s kopijo, novim imenom in izbiro omrežja.](../images/en/11-hyperv-import.png){width=13cm}
 
 - **Kopiraj z novim ID-jem (priporočeno)** – datoteke se kopirajo v privzete mape Hyper-V. Izvoz ostane nespremenjen in ga je mogoče znova uvoziti.
 - **Registriraj na mestu** – nič se ne kopira; navidezni računalnik se izvaja neposredno iz mape izvoza. To je hitro in prihrani prostor, vendar mape pozneje ni dovoljeno premakniti ali izbrisati.
 
-Če ime že obstaja, Isolarium predlaga prosto ime. Če manjka stikalo, s katerim je bil navidezni računalnik v izvozu povezan, pod **Omrežne kartice** izberite obstoječe stikalo ali „Brez omrežja“. Hyper-V pred uvozom preveri, ali se navidezni računalnik lahko izvaja v tem računalniku (**Preverjanje (Compare-VM)**). Z **Uvozi** se uvoz začne; glede na velikost traja nekaj minut.
+Če ime že obstaja, Isolarium predlaga prosto ime. Če manjka stikalo, s katerim je bil navidezni računalnik v izvozu povezan, v razdelku **Omrežne kartice** izberite obstoječe stikalo ali „Brez omrežja“. Hyper-V pred uvozom preveri, ali se navidezni računalnik lahko izvaja v tem računalniku (**Preverjanje (Compare-VM)**). Z gumbom **Uvozi** se uvoz začne; glede na velikost traja nekaj minut.

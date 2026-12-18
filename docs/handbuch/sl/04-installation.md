@@ -31,7 +31,7 @@ Namestitveni program **ne potrebuje skrbniških pravic**: Isolarium se namesti s
 
 ![Namestitveni program se začne s pozdravom in izbiro jezika.](../images/en/15-setup-willkommen.png){width=13cm}
 
-1. **Dobrodošli:** Zaženite `Isolarium-<Version>-Setup.exe`. Namestitveni program uporablja jezik vašega sistema Windows. Pod **Jezik** lahko izberete drugega; pri novi namestitvi velja tudi za Isolarium. Kliknite **Naprej**.
+1. **Dobrodošli:** Zaženite `Isolarium-<Version>-Setup.exe`. Namestitveni program uporablja jezik vašega sistema Windows. V polju **Jezik** lahko izberete drugega; pri novi namestitvi velja tudi za Isolarium. Kliknite **Naprej**.
 2. **Preverjanje sistema:** Namestitveni program pokaže, kaj je v vašem računalniku pripravljeno: izdaja sistema Windows, Hyper-V, Peskovnik Windows in članstvo v skupini „Skrbniki za Hyper-V“. Preverjanje ničesar ne spremeni in namestitev je mogoča v vsakem primeru.
 
    ![Preverjanje sistema pokaže, ali sta Hyper-V in Peskovnik Windows pripravljena.](../images/en/16-setup-systempruefung.png){width=13cm}
@@ -39,7 +39,7 @@ Namestitveni program **ne potrebuje skrbniških pravic**: Isolarium se namesti s
    Če vaš račun še ni član skupine, namestitveni program ponudi potrditveno polje **Dodaj moj račun v skupino „Skrbniki za Hyper-V“**. Če ga potrdite, nadzor uporabniškega računa po namestitvi enkrat vpraša za potrditev. Članstvo začne veljati šele po odjavi iz sistema Windows in ponovni prijavi.
 3. **Namestitvena mapa:** Privzeta je `%LOCALAPPDATA%\Programs\Isolarium` (mapa v vašem uporabniškem profilu). Najbolje jo obdržite.
 4. **Možnosti:** Izberite, ali naj se ustvarijo bližnjice v meniju Start in na namizju. Povzetek še enkrat prikaže vse. Kliknite **Namesti**.
-5. **Končano:** Po nekaj sekundah je Isolarium nameščen in se prikaže v **Nastavitve** › **Aplikacije** › **Nameščene aplikacije**. Z **Dokončaj** zaprete namestitveni program.
+5. **Končano:** Po nekaj sekundah je Isolarium nameščen in se prikaže v razdelku **Nastavitve** › **Aplikacije** › **Nameščene aplikacije**. Z gumbom **Dokončaj** zaprete namestitveni program.
 
 ## Posodobitev na novo različico {#updating-to-a-new-version}
 

@@ -17,12 +17,12 @@ Izberite **Novo** › **Slika sistema** › **Ustvari na novo …**.
 
 ![Pogovorno okno „Ustvari sliko sistema“ s preverjanji pred začetkom.](../images/en/10-systemabbild.png){width=13cm}
 
-1. **Ciljna mapa** (Target folder) – s **Prebrskaj …** (Browse …) izberite mapo z dovolj prostega prostora, najbolje na drugem pogonu ali zunanjem trdem disku. **Ime datoteke** (File name) je vnaprej izpolnjeno z imenom računalnika in datumom.
-2. **Preverjanja pred začetkom** (Checks before starting) – Isolarium preveri, ali je Disk2vhd na voljo in pristno podpisan, kateri nosilci spadajo v sliko, ali je funkcija BitLocker aktivna, ali je ciljna mapa primerna (datotečni sistem, prosti prostor) in katere pravice so potrebne. S **Preveri znova** (Check again) ponovite preverjanje, na primer po namestitvi orodja Disk2vhd.
+1. **Ciljna mapa** (Target folder) – z gumbom **Prebrskaj …** (Browse …) izberite mapo z dovolj prostega prostora, najbolje na drugem pogonu ali zunanjem trdem disku. **Ime datoteke** (File name) je vnaprej izpolnjeno z imenom računalnika in datumom.
+2. **Preverjanja pred začetkom** (Checks before starting) – Isolarium preveri, ali je Disk2vhd na voljo in pristno podpisan, kateri nosilci spadajo v sliko, ali je funkcija BitLocker aktivna, ali je ciljna mapa primerna (datotečni sistem, prosti prostor) in katere pravice so potrebne. Z gumbom **Preveri znova** (Check again) ponovite preverjanje, na primer po namestitvi orodja Disk2vhd.
 
-Če Disk2vhd manjka, imate tri možnosti: **Namesti Disk2vhd (winget)** namesti „Sysinternals Suite“ družbe Microsoft; **Odpri stran za prenos** odpre Microsoftovo stran; z **Izberi pot do Disk2vhd …** navedete datoteko, ki že obstaja.
+Če Disk2vhd manjka, imate tri možnosti: **Namesti Disk2vhd (winget)** namesti „Sysinternals Suite“ družbe Microsoft; **Odpri stran za prenos** odpre Microsoftovo stran; z gumbom **Izberi pot do Disk2vhd …** navedete datoteko, ki že obstaja.
 
-Pod **Izbira v Disk2vhd** Isolarium pokaže, katere nosilce označite v orodju Disk2vhd in katerih ne. Nato kliknite **Začni** in potrdite varnostno opozorilo. Po pozivu nadzora uporabniškega računa se odpre Disk2vhd:
+V razdelku **Izbira v Disk2vhd** Isolarium pokaže, katere nosilce označite v orodju Disk2vhd in katerih ne. Nato kliknite **Začni** in potrdite varnostno opozorilo. Po pozivu nadzora uporabniškega računa se odpre Disk2vhd:
 
 1. Označite **Use Vhdx** in **Use Volume Shadow Copy**.
 2. Kot **VHD File name** vnesite pot, ki jo prikaže Isolarium (gumb **Kopiraj pot**).
@@ -34,6 +34,6 @@ Isolarium medtem prikazuje ocenjen napredek; natančno stanje prikaže Disk2vhd 
 
 Dokončane slike so v pregledu prikazane z vrsto **Slika**. Izberite eno in kliknite **Ustvari VM iz slike** (ali v pogovornem oknu **Ustvari VM iz te slike**). Odpre se pogovorno okno „Nov navidezni računalnik“ z ustreznimi privzetimi vrednostmi: generacija 2, VHDX kot trdi disk, varni zagon, TPM in **brez omrežja**.
 
-Sliko, ki je bila ustvarjena drugje, dodate na seznam z **Novo** › **Slika sistema** › **Dodaj obstoječo sliko …**.
+Sliko, ki je bila ustvarjena drugje, dodate na seznam prek menija **Novo** › **Slika sistema** › **Dodaj obstoječo sliko …**.
 
-> **Opomba:** Če se navidezni računalnik iz slike ne zažene, je vaš računalnik morda še nameščen v starem načinu BIOS. Navidezni računalnik potem ustvarite z **Generacija 1**.
+> **Opomba:** Če se navidezni računalnik iz slike ne zažene, je vaš računalnik morda še nameščen v starem načinu BIOS. Navidezni računalnik potem ustvarite z nastavitvijo **Generacija 1**.

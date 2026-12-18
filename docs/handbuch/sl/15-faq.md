@@ -10,7 +10,7 @@ Ne. Windows 11 Home ne vsebuje niti Hyper-V niti Peskovnika Windows. Isolarium j
 Za namestitev ne. Za delo z navideznimi računalniki potrebujete skrbniške pravice ali članstvo v skupini „Skrbniki za Hyper-V“ (priporočeno). Peskovnik deluje brez obojega.
 
 **Ali Isolarium spremeni moje obstoječe navidezne računalnike?**
-Samo, če to izrecno naročite, na primer z **Zaženi**, **Uveljavi kontrolno točko** ali **Izbriši**. Pred vsakim korakom, ki kaj izbriše ali prepiše, Isolarium vpraša za potrditev.
+Samo, če to izrecno naročite, na primer z ukazi **Zaženi**, **Uveljavi kontrolno točko** ali **Izbriši**. Pred vsakim korakom, ki kaj izbriše ali prepiše, Isolarium vpraša za potrditev.
 
 **Ali lahko še naprej uporabljam upravitelja Hyper-V?**
 Da. Isolarium dela z istimi navideznimi računalniki kot upravitelj Hyper-V. Spremembe v enem od obeh programov so v drugem vidne po naslednji osvežitvi.

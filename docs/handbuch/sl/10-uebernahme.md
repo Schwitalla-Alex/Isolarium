@@ -14,7 +14,7 @@ Izberite **Novo** › **Navidezni računalnik** › **Prenesi iz VirtualBox/VMwa
 
 **Preverjanja pred začetkom** – Isolarium med drugim preveri, ali se izvorni navidezni računalnik še izvaja, ali ima posnetke (prenese se samo trenutno stanje), ali je dovolj prostega prostora in ali bi bilo treba odstraniti razširitve za goste starega programa.
 
-Z **Pretvori in ustvari VM …** Isolarium pretvori trde diske v dinamično rastoče datoteke VHDX. Nato se odpre pogovorno okno „Nov navidezni računalnik“ s prevzetimi vrednostmi. Omrežje je pri tem namerno izklopljeno; po potrebi izberite stikalo.
+Z gumbom **Pretvori in ustvari VM …** Isolarium pretvori trde diske v dinamično rastoče datoteke VHDX. Nato se odpre pogovorno okno „Nov navidezni računalnik“ s prevzetimi vrednostmi. Omrežje je pri tem namerno izklopljeno; po potrebi izberite stikalo.
 
 > **Opomba:** Za trde diske `.vdi` in `.vmdk` Isolarium potrebuje orodje **qemu-img** iz prostega programa QEMU. Ni del programa Isolarium; če manjka, Isolarium ponudi namestitev z winget.
 

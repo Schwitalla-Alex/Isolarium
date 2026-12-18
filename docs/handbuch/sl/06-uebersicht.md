@@ -15,7 +15,7 @@ Po zagonu Isolarium prikaže **Pregled**: seznam vseh navideznih računalnikov, 
 7. **Kontrolne točke** (Checkpoints) – samo pri navideznih računalnikih: kontrolne točke navideznega računalnika kot drevo.
 8. **Jezik** (Language) – preklopi jezik uporabniškega vmesnika (glejte poglavje [Jeziki](#languages)).
 
-Desno zgoraj sta ime računalnika in čas zadnje osvežitve. Seznam se samodejno osveži vsake tri sekunde, z **Osveži** ali tipko **F5** pa takoj. Levo spodaj v vrstici stanja vidite svoje uporabniško ime in ali se Isolarium izvaja s pravicami skupine „Skrbniki za Hyper-V“ ali kot skrbnik.
+Desno zgoraj sta ime računalnika in čas zadnje osvežitve. Seznam se samodejno osveži vsake tri sekunde, z gumbom **Osveži** ali tipko **F5** pa takoj. Levo spodaj v vrstici stanja vidite svoje uporabniško ime in ali se Isolarium izvaja s pravicami skupine „Skrbniki za Hyper-V“ ali kot skrbnik.
 
 ## Meni „Novo“ {#the-new-menu}
 
