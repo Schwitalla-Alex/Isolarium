@@ -1,0 +1,20 @@
+{
+  "language": "sv-SE",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Användarhandbok",
+  "title": "Isolarium {version} – Användarhandbok",
+  "versionLine": "Version {version}",
+  "dateLine": "Senast uppdaterad: {date}",
+  "dateFormat": "d MMMM yyyy",
+  "coverImageAlt": "Ikon för Isolarium",
+  "contents": "Innehåll",
+  "contentsPlaceholder": "Innehållsförteckningen fylls i när handboken skapas.",
+  "page": "Sida ",
+  "figure": "Figur",
+  "quotes": "””",
+  "nestedQuotes": "’’",
+  "imagesNotice": "Bilderna visar det engelska användargränssnittet i ljust tema (det finns ännu inga bilder på svenska); de röda siffrorna i bilderna hjälper dig att koppla elementen till beskrivningarna i texten.",
+  "machineNotice": "Den här handboken har maskinöversatts från det tyska originalet och har inte granskats av personer med svenska som modersmål. Om något är fel eller svårt att förstå kan du [föreslå en bättre översättning]({url})."
+}
