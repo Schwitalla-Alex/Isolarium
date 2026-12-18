@@ -74,14 +74,9 @@ end
 
 -- Schreibrichtung: In einem Absatz rechts nach links stünde ein Pfad wie `%LOCALAPPDATA%\Isolarium` als
 -- „Isolarium\%LOCALAPPDATA%“, weil „%“ am Anfang ein neutrales Zeichen ist. Eine LEFT-TO-RIGHT MARK (U+200E) direkt
--- vor bzw. hinter dem Code – außerhalb der Codeformatierung, nicht im Code selbst – bindet solche Zeichen an den Code.
--- Nur wo nötig: wenn der Code mit einem Zeichen ohne eigene Richtung beginnt bzw. endet (kein lateinischer Buchstabe).
+-- vor bzw. hinter dem Code reichte nicht immer (siehe Code); jetzt isoliert. LRM braucht weiter mark_latin_edges.
 local LRM = utf8.char(0x200E)
-
-local function strong_ltr(ch)
-  -- nur ASCII-Buchstaben: %a hängt von der Locale ab und hielt das erste Byte von „…“ (0xE2) für einen Buchstaben
-  return ch:match("^[A-Za-z]$") ~= nil
-end
+local RLM = utf8.char(0x200F)
 
 function Code(code)
   local text = code.text
@@ -95,16 +90,12 @@ function Code(code)
   if not rtl then
     return code
   end
-  local result = { code }
-  local first = text:sub(1, 1)
-  local last = text:sub(-1)
-  if not strong_ltr(first) then
-    table.insert(result, 1, pandoc.Str(LRM))
-  end
-  if not strong_ltr(last) then
-    table.insert(result, pandoc.Str(LRM))
-  end
-  return result
+  -- Jeden Code einfassen: LEFT-TO-RIGHT MARK davor und dahinter bindet „.vdi“ oder „%TEMP%\…“ an den Code
+  -- (vorher stand „.vdi“ als „vdi.“ da). Die RIGHT-TO-LEFT MARK danach gibt Komma und Leerzeichen bis zum nächsten
+  -- Code dem arabischen Satz zurück – sonst verschmolz eine Liste „`.vhdx`، `.vhd`، …“ zu einer Folge links nach
+  -- rechts und stand verkehrt herum. Echte Isolate (LRI/PDI) landen im Textauszug der PDF (Kopieren); die Marken
+  -- lässt LibreOffice dort weg. Alles außerhalb der Codeformatierung.
+  return { pandoc.Str(LRM), code, pandoc.Str(LRM .. RLM) }
 end
 
 -- Sprachnamen in fremder Schrift ([日本語]{lang=ja}) und Symbole wie ❤, die Arial nicht hat: eigene
@@ -184,8 +175,6 @@ end
 -- sonst als „-TEST“ da, „.NET“ als „NET.“, „Hyper-V»“ im Inhaltsverzeichnis mit der Klammer auf der falschen Seite. Eine LEFT-TO-RIGHT
 -- MARK hinter einem Zeichen, das zum lateinischen Wort gehört (- / \ + #), eine RIGHT-TO-LEFT MARK hinter einer
 -- schließenden Klammer oder einem Anführungszeichen des arabischen Satzes. Nur Fließtext, nie Code.
-local RLM = utf8.char(0x200F)
-
 local function mark_latin_edges(text)
   if not text:find("[A-Za-z]") then
     return text
