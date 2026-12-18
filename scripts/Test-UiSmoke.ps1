@@ -32,11 +32,15 @@
 .PARAMETER OutputDirectory
     Ordner für Bildschirmfotos und Texte. Standard: artifacts\ui-smoke.
 
+.PARAMETER ExpectHyperVModuleMissing
+    Verlangt den Fall »Hyper-V-Modul fehlt« (CI: Modulordner auf dem Runner versteckt). Ist das Modul doch sichtbar,
+    bricht der Test ab, statt still den anderen Fall zu prüfen.
+
 .EXAMPLE
     .\scripts\Test-UiSmoke.ps1 -AppExe .\artifacts\Isolarium-0.2.4-win-x64\Isolarium.exe -Language en
 #>
 [CmdletBinding()]
-param([string]$AppExe, [string]$Language, [string]$OutputDirectory)
+param([string]$AppExe, [string]$Language, [string]$OutputDirectory, [switch]$ExpectHyperVModuleMissing)
 
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
@@ -254,6 +258,7 @@ function Wait-AppProcess([int]$timeout = 30) {
 }
 
 $hyperVPresent = [bool](Get-Module -ListAvailable -Name Hyper-V)
+if ($ExpectHyperVModuleMissing -and $hyperVPresent) { throw '-ExpectHyperVModuleMissing: Das Hyper-V-Modul ist noch sichtbar.' }
 $hyperVRunning = (Get-Service vmms -ErrorAction SilentlyContinue).Status -eq 'Running'
 $sandboxPresent = [bool](Get-Command wsb.exe -ErrorAction SilentlyContinue)
 $groupSid = 'S-1-5-32-578'   # Hyper-V-Administratoren
@@ -408,7 +413,11 @@ try {
     if ($proc.ExitCode -ne 0) { throw "Die App endet mit Exitcode $($proc.ExitCode)." }
     $logs = Join-Path $dataDir 'Logs'
     if ((Test-Path $logs) -and (Get-ChildItem $logs -File)) { throw 'Die App hat ein Fehlerprotokoll geschrieben.' }
+    Start-Sleep -Seconds 2
+    $left = @(Get-Process Isolarium -ErrorAction SilentlyContinue)
+    if ($left) { throw "Nach dem Schließen läuft noch ein Isolarium-Prozess (PID $(($left | ForEach-Object Id) -join ', '))." }
     Write-Host '  Exitcode 0, kein Fehlerprotokoll.'
+    Write-Host '  kein Isolarium-Prozess übrig.'
 }
 catch {
     $failed = $_

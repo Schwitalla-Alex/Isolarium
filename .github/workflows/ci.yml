@@ -112,12 +112,33 @@ jobs:
           ./scripts/Test-UiSmoke.ps1 -AppExe $exe -OutputDirectory "$env:RUNNER_TEMP\ui-smoke"
           exit $LASTEXITCODE
 
+      # Rückfallschutz für den Hänger beim Beenden ohne Hyper-V-Modul (0.2.5): Auf dem Wegwerf-Runner den Modulordner
+      # verstecken – wie ein Windows ohne Hyper-V-Verwaltungstools. Ein eingeschränkter PSModulePath reicht nicht,
+      # Isolarium prüft den System32-Modulordner immer. Nie lokal ausführen.
+      - name: UI-Smoke-Test ohne Hyper-V-Modul
+        timeout-minutes: 10
+        shell: powershell
+        run: |
+          if ($env:GITHUB_ACTIONS -ne 'true') { throw 'Nur auf dem CI-Runner.' }
+          $modules = Join-Path $env:SystemRoot 'System32\WindowsPowerShell\v1.0\Modules'
+          $module = Join-Path $modules 'Hyper-V'
+          foreach ($p in $modules, $module) {
+            takeown /f $p /a | Out-Null
+            icacls $p /grant '*S-1-5-32-544:F' /c /q | Out-Null
+          }
+          Rename-Item $module 'Hyper-V.versteckt'
+          $exe = Get-ChildItem artifacts -Directory -Filter 'Isolarium-*-win-x64' | Select-Object -First 1 | ForEach-Object { Join-Path $_.FullName 'Isolarium.exe' }
+          ./scripts/Test-UiSmoke.ps1 -AppExe $exe -OutputDirectory "$env:RUNNER_TEMP\ui-smoke-ohne-modul" -ExpectHyperVModuleMissing
+          exit $LASTEXITCODE
+
       - name: UI-Smoke-Test – Bilder und Texte hochladen (bei Fehler)
         if: failure()
         uses: actions/upload-artifact@v7
         with:
           name: ui-smoke
-          path: ${{ runner.temp }}/ui-smoke
+          path: |
+            ${{ runner.temp }}/ui-smoke
+            ${{ runner.temp }}/ui-smoke-ohne-modul
           retention-days: 7
           if-no-files-found: ignore
 
