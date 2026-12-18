@@ -1344,7 +1344,10 @@ mit eigener Einheit (z. B. „{mb} MB“ beim Arbeitsspeicher der Sandbox) – d
   wird (`SetForegroundWindow`), wenn es `WM_NCACTIVATE` bekommt oder wenn sich der Mauszeiger bewegt; ein Zeiger über
   dem Menü öffnet außerdem ein anderes Untermenü. Darum holt `Step` das Fenster vor dem Schritt nach vorn und setzt den
   Zeiger beiseite (links oben); bei Bildern mit Menü (`-WithPopups`) rührt `Save-Shot` weder Fenster noch Zeiger an und
-  meldet ein inzwischen geschlossenes Menü als Fehler – `Step` versucht es dann ein zweites Mal.
+  meldet ein inzwischen geschlossenes Menü als Fehler. Bilder mit Menü nennen außerdem Einträge, die im Bild zu sehen
+  sein müssen (`-ExpectMenuItems`, z. B. der erste Eintrag des Untermenüs); fehlt einer, gilt das Menü als nicht offen.
+  `Step … -Retries 3` schließt dann alle Menüs, holt das Fenster nach vorn und versucht es bis zu dreimal erneut; erst
+  danach gilt das Bild als gescheitert (und wird gelöscht, statt ein falsches Bild zu übernehmen).
 - **Gleiche Bilder bei Dialogen:** Ohne Fokus zeichnet Windows die Titelleiste blass. `Save-Shot` schickt deshalb
   `WM_NCACTIVATE` (Titelleiste aktiv) und setzt den Zeiger für die Aufnahme beiseite (kein Hover-Effekt).
 - **Tastaturhinweise nach ESC:** `Close-Popups` schließt Menüs mit ESC; danach zeigt WPF unterstrichene Zugriffstasten
@@ -1499,4 +1502,12 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   stand der echte VHD-Ordner im Bild.
 - **Bilder richtig lesen:** Beim Ansehen von Seiten mit gemischter Schreibrichtung täuscht der Eindruck leicht; die
   Reihenfolge von Punkt und Wort lässt sich sicher nur an den Pixeln (Spalten mit Tinte) prüfen.
-- **Offen:** In der arabischen Oberfläche schneidet das Sandbox-Profil lange Freigabepfade am Anfang ab („C:“ fehlt).
+- **Lange Pfade in der Oberfläche (behoben):** In Arabisch schnitt das Sandbox-Profil lange Freigabepfade am Anfang ab
+  („C:“ fehlte). Ursache: Der Pfad stand in einem waagerechten `StackPanel` und bekam unbegrenzte Breite; in einem
+  RTL-Fenster ist der Anfang einer zu langen LTR-Zeile der Teil, der links aus dem sichtbaren Bereich fällt. Lösung:
+  `Controls\PathTextBlock` (ein `Decorator` – `TextBlock.MeasureOverride` ist versiegelt) zeigt Pfade immer LTR in
+  einer Zeile und kürzt sie beim Messen mit `Core.Formatting.PathEllipsis`: zuerst in der Mitte („C:\…\Ordner\Datei“,
+  Wurzel bleibt, auch `\\server\freigabe\` und `%VAR%\`), sonst am Ende. Der Anfang eines Pfads wird nie
+  abgeschnitten; der vollständige Pfad steht im Tooltip und im Namen für Screenreader. Verwendet für Freigaben
+  (Profilfenster, Sandbox-Details) und die Pfadzeilen in „Neue VM“ und „Übernahme“; schreibgeschützte Textfelder
+  (Speicherort, Profildatei) bleiben umbrechend und vollständig, damit man sie markieren und kopieren kann.

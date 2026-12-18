@@ -390,7 +390,7 @@ function Get-WindowBitmap([IntPtr]$h) {
   Nimmt ein Fenster auf (ohne unsichtbaren Rand), setzt offene Menüs des Prozesses dazu, zeichnet Markierungen und
   prüft die Texte. $Markers: Liste von @{ Rect = [System.Windows.Rect] (Bildschirm); N = Nummer }.
 #>
-function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch]$WithPopups) {
+function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch]$WithPopups, [string[]]$ExpectMenuItems = @()) {
     $h = [IntPtr]$window.Current.NativeWindowHandle
     if ($window.Current.Name -eq 'Isolarium' -and -not $WithPopups) { Set-MainWindowSize $h }   # Popups schlössen sich
     if (-not $WithPopups) { [HbNative]::SetForegroundWindow($h) | Out-Null }   # bei offenem Menü schon vorn (Step)
@@ -411,6 +411,7 @@ function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch
     $texts = @(Get-WindowTexts $window)
     # Popups (Menüs) einsammeln: Bild und Lage auf dem Bildschirm
     $pieces = @()
+    $popupTexts = @()
     if ($WithPopups) {
         foreach ($p in Get-ProcWindows $procId | Where-Object { $_.Current.ClassName -eq 'Popup' }) {
             $ph = [IntPtr]$p.Current.NativeWindowHandle
@@ -434,10 +435,14 @@ function Save-Shot([string]$name, $window, [int]$procId, $markers = @(), [switch
             $piece = $pb.Clone($src, [System.Drawing.Imaging.PixelFormat]::Format32bppArgb); $pb.Dispose()
             $piece.MakeTransparent([System.Drawing.Color]::FromArgb(0, 0, 0))
             $pieces += [pscustomobject]@{ Bitmap = $piece; X = $pr.Left + $src.Left; Y = $pr.Top + $src.Top }
-            $texts += @(Get-WindowTexts $p)
+            $popupTexts += @(Get-WindowTexts $p)
         }
+        $texts += $popupTexts
         # Ein Menü schließt sich, wenn ein anderes Fenster den Vordergrund nimmt – dann wiederholt Step den Schritt
         if (-not $pieces) { throw 'Das Menü ist nicht (mehr) offen.' }
+        # Offen heißt: die erwarteten Einträge (auch die des Untermenüs) sind im aufgenommenen Menü zu sehen
+        $missing = @($ExpectMenuItems | Where-Object { $e = $_; -not ($popupTexts | Where-Object { $_ -and $_.Contains($e) }) })
+        if ($missing) { throw ('Menü nicht vollständig offen, es fehlt: ' + ($missing -join ', ')) }
     }
     } finally { [HbNative]::SetCursorPos($cursor.X, $cursor.Y) | Out-Null }
     # Leinwand: Fenster plus herausragende Menüs (z. B. das hohe Sprachmenü über dem Fensterrand), Rest durchsichtig
@@ -539,7 +544,7 @@ function Update-Images {
 }
 
 # Ein Bild; Fehler werden gesammelt, die übrigen Bilder entstehen trotzdem
-function Step([string]$name, [scriptblock]$body) {
+function Step([string]$name, [scriptblock]$body, [int]$Retries = 1) {
     # Vor jedem Schritt das Hauptfenster auf die feste Größe bringen – auch für Bilder mit geöffnetem Menü
     $main = Get-Variable app -ValueOnly -ErrorAction SilentlyContinue
     if ($main -and $main.Handle) { Set-MainWindowSize $main.Handle }
@@ -548,13 +553,21 @@ function Step([string]$name, [scriptblock]$body) {
     # Mauszeiger beiseite, bevor ein Menü aufgeht: Ein Zeiger über dem Menü öffnet sonst ein anderes Untermenü oder
     # schließt es (nach dem Öffnen darf er nicht mehr bewegt werden – das schlösse das Menü).
     [HbNative]::SetCursorPos(0, 0) | Out-Null
-    # Ein zweiter Versuch, wenn etwas dazwischenkam (z. B. ein Menü, das sich durch ein anderes Fenster geschlossen hat)
+    # Weitere Versuche, wenn etwas dazwischenkam (z. B. ein Menü, das sich durch ein anderes Fenster geschlossen hat);
+    # Bilder mit offenem Menü bis zu dreimal wiederholen (-Retries 3), erst dann gilt der Schritt als gescheitert
     for ($try = 1; ; $try++) {
         try { & $body; return }
         catch {
-            if ($try -lt 2) {
-                Write-Warning "$name – $($_.Exception.Message) – zweiter Versuch"
-                if ($main -and $main.Handle) { Close-Popups $main.Handle }
+            if ($try -le $Retries) {
+                Write-Warning "$name – $($_.Exception.Message) – Wiederholung $try von $Retries"
+                # Neu aufsetzen wie vor dem ersten Versuch: Menüs zu, Fenster nach vorn, Mauszeiger beiseite
+                if ($main -and $main.Handle) {
+                    Close-Popups $main.Handle
+                    Start-Sleep -Milliseconds 500
+                    [HbNative]::SetForegroundWindow($main.Handle) | Out-Null
+                    Start-Sleep -Milliseconds 300
+                }
+                [HbNative]::SetCursorPos(0, 0) | Out-Null
                 continue
             }
             $script:problems.Add("$name – $($_.Exception.Message)")
@@ -699,15 +712,20 @@ function New-AppImages {
         }
         Step '02-menue-neu' {
             Invoke-NewMenu $procId $app.Handle 'Overview_New_Vm_Name'
+            # Warten, bis das Untermenü aufgeklappt ist (sein erster Eintrag ist sichtbar)
+            Find-Element $procId -name (T 'Overview_New_Vm_CreateName') -type $CT::MenuItem -timeout 5 | Out-Null
             Start-Sleep -Milliseconds 500
-            Save-Shot '02-menue-neu' $app.Window $procId -WithPopups
+            Save-Shot '02-menue-neu' $app.Window $procId -WithPopups -ExpectMenuItems @((T 'Overview_New_Vm_Name'), (T 'Overview_New_Vm_CreateName'))
             Close-Popups $app.Handle
-        }
+        } -Retries 3
         Step '03-menue-hilfe' {
             Invoke-Element (Find-Element $procId -id 'HelpButton')
-            Save-Shot '03-menue-hilfe' $app.Window $procId -WithPopups
+            # Warten, bis das Menü offen ist – sonst schlösse der nächste Versuch ein verspätet geöffnetes Menü wieder
+            Find-Element $procId -name (T 'Help_About') -type $CT::MenuItem -timeout 5 | Out-Null
+            Start-Sleep -Milliseconds 300
+            Save-Shot '03-menue-hilfe' $app.Window $procId -WithPopups -ExpectMenuItems @((T 'Help_About'), (T 'Help_Support'))
             Close-Popups $app.Handle
-        }
+        } -Retries 3
         Step '04-neue-vm' {
             Invoke-NewMenu $procId $app.Handle 'Overview_New_Vm_Name' 'Overview_New_Vm_CreateName'
             $dlg = Wait-Window $procId (T 'NewVm_Title')
@@ -808,9 +826,9 @@ function New-AppImages {
             $first = @($menu | ForEach-Object { $_.FindAll($TS::Descendants, (New-Cond $AE::ControlTypeProperty $CT::MenuItem)) } |
                 Where-Object { $_.Current.Name.StartsWith($systemPrefix) -and -not $_.Current.IsOffscreen })
             if (-not $first) { throw ('Menüeintrag „' + $systemPrefix + ' …“ nicht sichtbar.') }
-            Save-Shot '13-sprachmenue' $app.Window $procId @((Marker (Get-ElRect $button) 1)) -WithPopups
+            Save-Shot '13-sprachmenue' $app.Window $procId @((Marker (Get-ElRect $button) 1)) -WithPopups -ExpectMenuItems @($systemPrefix)
             Close-Popups $app.Handle
-        }
+        } -Retries 3
     } finally { Stop-App $app }
 
     # Eigener Start: Die Dateiauswahl ist für einen Lauf fest (vorhandenes .wsb-Profil)
