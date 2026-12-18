@@ -11,5 +11,6 @@
   "contents": "Contents",
   "contentsPlaceholder": "The table of contents is filled in when the manual is built.",
   "page": "Page ",
-  "figure": "Figure"
+  "figure": "Figure",
+  "machineNotice": "This manual was translated by machine from the German original and has not been reviewed by native speakers. If something is wrong or hard to understand, please [suggest a better translation]({url})."
 }

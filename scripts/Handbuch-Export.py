@@ -55,18 +55,30 @@ def main():
         indexes = doc.getDocumentIndexes()
         if indexes.getCount() == 0:
             raise RuntimeError("Kein Inhaltsverzeichnis im Dokument gefunden.")
-        for _ in range(2):
-            for i in range(indexes.getCount()):
-                indexes.getByIndex(i).update()
-            doc.getTextFields().refresh()
+
+        def update():
+            for _ in range(2):
+                for i in range(indexes.getCount()):
+                    indexes.getByIndex(i).update()
+                doc.getTextFields().refresh()
+
+        update()
 
         props = doc.getDocumentProperties()
         props.Title = title
         parts = language.split("-")
         props.Language = uno.createUnoStruct("com.sun.star.lang.Locale", parts[0], parts[1] if len(parts) > 1 else "", "")
 
-        doc.storeToURL(uno.systemPathToFileUrl(target + ".odt"), (prop("FilterName", "writer8"),))
-        doc.storeToURL(uno.systemPathToFileUrl(target + ".docx"), (prop("FilterName", "MS Word 2007 XML"),))
+        # Alternativtext der Bilder ohne Umbruchhilfen (Bildschirmleser, .docx, .odt) – abbildungen.lua setzt sie in
+        # „Hyper-V“ auch dort ein.
+        graphics = doc.getGraphicObjects()
+        for i in range(graphics.getCount()):
+            g = graphics.getByIndex(i)
+            for name in ("Description", "Title"):
+                value = g.getPropertyValue(name)
+                if value and ("\u2060" in value or "\u200b" in value):
+                    g.setPropertyValue(name, value.replace("\u2060", "").replace("\u200b", ""))
+
         pdf_options = (
             prop("UseTaggedPDF", True),        # barrierearm: Struktur für Bildschirmleser
             prop("ExportBookmarks", True),     # Kapitel als Lesezeichen
@@ -77,6 +89,22 @@ def main():
         )
         doc.storeToURL(uno.systemPathToFileUrl(target + ".pdf"),
                        (prop("FilterName", "writer_pdf_Export"), prop("FilterData", pdf_options)))
+
+        # Umbruchhilfen nur für die PDF: WORD JOINER und ZERO WIDTH SPACE aus abbildungen.lua zeichnet LibreOffice nicht,
+        # in der PDF kommen sie beim Kopieren nicht mit. In .docx und .odt wären sie echte Zeichen – ein kopierter Pfad
+        # mit einem unsichtbaren Zeichen nach „C:\“ funktioniert dann nicht. Deshalb vor dem Speichern der bearbeitbaren Fassungen entfernen.
+        for invisible in ("\u2060", "\u200b"):
+            search = doc.createReplaceDescriptor()
+            search.SearchString = invisible
+            search.ReplaceString = ""
+            # Zwei gleiche Zeichen direkt hintereinander findet ein Durchgang nur einmal – wiederholen, bis keins mehr da ist
+            for _ in range(10):
+                if doc.replaceAll(search) == 0:
+                    break
+        update()
+
+        doc.storeToURL(uno.systemPathToFileUrl(target + ".odt"), (prop("FilterName", "writer8"),))
+        doc.storeToURL(uno.systemPathToFileUrl(target + ".docx"), (prop("FilterName", "MS Word 2007 XML"),))
         doc.close(True)
         try:
             desktop.terminate()

@@ -15,6 +15,10 @@
        vorlage\abbildungen.lua nummeriert die Bildunterschriften („Abbildung 1:“, „Figure 1:“).
     3. LibreOffice (unsichtbar, eigenes Profil, mit seinem eigenen Python): füllt Inhaltsverzeichnis, Seitenzahlen
        und Nummern der Abbildungen und speichert .pdf, .docx und .odt.
+    4. Prüfung der Ergebnisse: nur erlaubte Schriften in der PDF (keine Ersatzschrift), Code und Pfade lassen sich
+       aus PDF, .docx und .odt unverändert kopieren (keine unsichtbaren Zeichen, Textauszug mit pdftotext).
+
+    Vor dem Bau prüft das Skript, ob alle Schriften der Vorlage installiert sind (siehe $requiredFonts).
 
     Ergebnis in OutputDirectory (Standard: artifacts\handbuch):
       Isolarium-Manual-<Sprache>.pdf                       – je Sprache, ohne Version im Namen (feste Links auf
@@ -47,7 +51,9 @@ param(
     [datetime]$Date = (Get-Date),
     [string]$Pandoc,
     [string]$Soffice,
-    [switch]$CheckOnly
+    [switch]$CheckOnly,
+    # Arbeitsordner (%TEMP%\Isolarium-Handbuchbau-<Sprache>) zur Fehlersuche nicht löschen
+    [switch]$KeepWork
 )
 
 $ErrorActionPreference = 'Stop'
@@ -69,7 +75,53 @@ function Read-LanguageSettings([string]$lang) {
                      'contents', 'contentsPlaceholder', 'page', 'figure') {
         if (-not $cfg.$key) { throw "docs\handbuch\$lang\sprache.json: '$key' fehlt." }
     }
+    if ($cfg.direction -notin 'ltr', 'rtl') { throw "docs\handbuch\$lang\sprache.json: 'direction' muss ltr oder rtl sein." }
+    if ($cfg.machineTranslated -and -not $cfg.machineNotice) { throw "docs\handbuch\$lang\sprache.json: 'machineNotice' fehlt (maschinell übersetzt)." }
+    if ($cfg.monthNames -and @($cfg.monthNames).Count -ne 12) { throw "docs\handbuch\$lang\sprache.json: 'monthNames' braucht 12 Namen." }
+    # Vorgaben für Angaben, die nur manche Sprachen brauchen
+    foreach ($d in @(@('eastAsiaFont', 'Microsoft YaHei'), @('eastAsiaLanguage', 'zh-CN'), @('italic', $true))) {
+        if ($null -eq $cfg.($d[0])) { $cfg | Add-Member -NotePropertyName $d[0] -NotePropertyValue $d[1] }
+    }
     $cfg
+}
+
+# Datum auf dem Titelblatt: Format aus sprache.json, immer gregorianisch und mit lateinischen Ziffern. Monatsnamen aus
+# sprache.json (wie die Oberfläche – .NET 10 für „ar“; Windows PowerShell 5.1 kennt für „ar“ nur den Hijri-Kalender von
+# ar-SA), sonst aus der Kultur der Sprache.
+function Format-ManualDate([datetime]$date, $cfg) {
+    if ($cfg.monthNames) {
+        $dtf = [Globalization.CultureInfo]::InvariantCulture.DateTimeFormat.Clone()
+        $dtf.MonthNames = @($cfg.monthNames) + ''
+        $dtf.MonthGenitiveNames = @($cfg.monthNames) + ''
+        return $date.ToString($cfg.dateFormat, $dtf)
+    }
+    $culture = [Globalization.CultureInfo]::GetCultureInfo($cfg.language)
+    $date.ToString($cfg.dateFormat, $culture)
+}
+
+# Schriften der Vorlage (styles.xml, abbildungen.lua): Datei unter %WINDIR%\Fonts. Alle Handbücher brauchen alle, weil
+# das Kapitel „Sprachen“ die Namen 中文 und 日本語 zeigt.
+$requiredFonts = [ordered]@{
+    'Arial'           = 'arial.ttf', 'arialbd.ttf', 'ariali.ttf'
+    'Courier New'     = 'cour.ttf'
+    'Segoe UI Symbol' = 'seguisym.ttf'
+    'Microsoft YaHei' = 'msyh.ttc', 'msyhbd.ttc'
+    'Yu Gothic'       = 'YuGothR.ttc', 'YuGothB.ttc'
+}
+# Schriften, die in der PDF stehen dürfen (Name ohne Präfix der Teilmenge „ABCDEF+“). Alles andere ist eine
+# Ersatzschrift, die LibreOffice für fehlende Zeichen gewählt hat.
+$allowedPdfFonts = '^(Arial(-BoldMT|-ItalicMT|-BoldItalicMT|MT)|CourierNewPS(-Bold)?MT|SymbolMT|SegoeUISymbol|MicrosoftYaHei(-Bold)?|YuGothic(-Regular|-Bold|-Medium)?)$'
+
+function Test-RequiredFonts {
+    $dir = Join-Path $env:WINDIR 'Fonts'
+    $userDir = Join-Path $env:LOCALAPPDATA 'Microsoft\Windows\Fonts'
+    $missing = foreach ($font in $requiredFonts.Keys) {
+        foreach ($file in $requiredFonts[$font]) {
+            if (-not ((Test-Path (Join-Path $dir $file)) -or (Test-Path (Join-Path $userDir $file)))) { "$font ($file)" }
+        }
+    }
+    if ($missing) { throw "Schriften für das Handbuch fehlen: $($missing -join ', '). Ohne sie setzt LibreOffice Ersatzschriften ein." }
+    Write-Host "Schriften: $($requiredFonts.Keys -join ', ') vorhanden."
 }
 
 # ------------------------------------------------------------------ 0. Prüfung
@@ -135,6 +187,7 @@ function Test-HandbookStructure([string[]]$languages) {
 
 Test-HandbookStructure $Language
 if ($CheckOnly) { return }
+Test-RequiredFonts
 
 # ------------------------------------------------------------------ Werkzeuge und Version
 
@@ -163,12 +216,103 @@ $editable = Join-Path $OutputDirectory 'bearbeitbar'
 New-Item -ItemType Directory -Force $editable | Out-Null
 Add-Type -AssemblyName System.IO.Compression, System.IO.Compression.FileSystem
 
+# ------------------------------------------------------------------ Hilfsfunktionen für Bau und Prüfung
+
+$translationUrl = 'https://github.com/Schwitalla-Alex/Isolarium/issues/new?template=translation.yml'
+
+# Teil einer .docx/.odt (ZIP) als Text lesen bzw. ersetzen
+function Read-ZipText([string]$file, [string]$entry) {
+    $zip = [IO.Compression.ZipFile]::OpenRead($file)
+    try {
+        $e = $zip.GetEntry($entry)
+        if (-not $e) { throw "$entry fehlt in $file" }
+        $reader = [IO.StreamReader]::new($e.Open(), [Text.Encoding]::UTF8)
+        try { $reader.ReadToEnd() } finally { $reader.Dispose() }
+    } finally { $zip.Dispose() }
+}
+function Write-ZipText([string]$file, [string]$entry, [string]$text) {
+    $zip = [IO.Compression.ZipFile]::Open($file, 'Update')
+    try {
+        $zip.GetEntry($entry).Delete()
+        $writer = [IO.StreamWriter]::new($zip.CreateEntry($entry).Open(), $utf8)
+        try { $writer.Write($text) } finally { $writer.Dispose() }
+    } finally { $zip.Dispose() }
+}
+
+# Tabellen rechts nach links: Spalten von rechts (w:bidiVisual). Eine Tabellenvorlage überträgt das nicht zuverlässig.
+function Set-RightToLeftTables([string]$docx) {
+    $xml = Read-ZipText $docx 'word/document.xml'
+    $xml = [regex]::Replace($xml, '<w:tblPr>(?!<w:bidiVisual)', '<w:tblPr><w:bidiVisual />')
+    Write-ZipText $docx 'word/document.xml' $xml
+}
+
+# Unsichtbare Zeichen, die beim Kopieren mitkämen und einen Pfad oder Befehl unbrauchbar machen
+$invisible = '[\u00AD\u200B-\u200F\u202A-\u202E\u2060-\u2064\u2066-\u2069\uFEFF]'
+
+# Code der Quellen: Codeblöcke (je Zeile) und `Code` im Text, Leerraum zusammengefasst
+function Get-CodeSnippets([string]$lang) {
+    $snippets = New-Object System.Collections.Generic.List[string]
+    foreach ($file in Get-ChildItem (Join-Path $book $lang) -Filter '*.md') {
+        $text = [IO.File]::ReadAllText($file.FullName, [Text.Encoding]::UTF8)
+        foreach ($m in [regex]::Matches($text, '(?ms)^\s*```[^\n]*\n(.*?)^\s*```')) {
+            foreach ($line in $m.Groups[1].Value -split "`r?`n") { if ($line.Trim()) { $snippets.Add($line.Trim()) } }
+        }
+        $prose = [regex]::Replace($text, '(?ms)^\s*```.*?^\s*```', '')
+        foreach ($m in [regex]::Matches($prose, '`([^`]+)`')) { $snippets.Add(($m.Groups[1].Value -replace '\s+', ' ').Trim()) }
+    }
+    $snippets | Sort-Object -Unique
+}
+
+# 4. Prüfung der fertigen Dateien
+function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
+    $problems = New-Object System.Collections.Generic.List[string]
+
+    # Schriften der PDF: /BaseFont-Einträge (LibreOffice schreibt sie unkomprimiert)
+    $pdfBytes = [IO.File]::ReadAllBytes("$base.pdf")
+    $pdfLatin = [Text.Encoding]::GetEncoding(28591).GetString($pdfBytes)
+    $fonts = [regex]::Matches($pdfLatin, '/BaseFont\s*/(?:[A-Z]{6}\+)?([^\s/<>\[\]()]+)') | ForEach-Object { $_.Groups[1].Value } | Sort-Object -Unique
+    if (-not $fonts) { $problems.Add('PDF: keine Schriften gefunden.') }
+    foreach ($f in $fonts | Where-Object { $_ -notmatch $allowedPdfFonts }) { $problems.Add("PDF: Ersatzschrift $f (Zeichen fehlt in den Schriften der Vorlage).") }
+
+    # .docx und .odt: keine Umbruchhilfen; im Code gar keine unsichtbaren Zeichen
+    foreach ($part in @(@('docx', 'word/document.xml'), @('odt', 'content.xml'))) {
+        $xml = Read-ZipText "$base.$($part[0])" $part[1]
+        foreach ($m in [regex]::Matches($xml, '[\u200B\u2060]')) { $problems.Add("$($part[0]): Umbruchhilfe U+$('{0:X4}' -f [int]$m.Value[0]) im Text."); break }
+    }
+    $snippets = @(Get-CodeSnippets $lang)
+    $docxText = (Read-ZipText "$base.docx" 'word/document.xml') -replace '<w:tab/>', ' ' -replace '<[^>]+>', '' -replace '&lt;', '<' -replace '&gt;', '>' -replace '&amp;', '&' -replace '&quot;', '"' -replace '&apos;', "'"
+    $odtText = (Read-ZipText "$base.odt" 'content.xml') -replace '<text:s[^>]*/>', ' ' -replace '<[^>]+>', '' -replace '&lt;', '<' -replace '&gt;', '>' -replace '&amp;', '&' -replace '&quot;', '"' -replace '&apos;', "'"
+
+    # PDF: Textauszug (pdftotext, Teil von Git für Windows)
+    $pdftotext = Get-Command pdftotext -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty Source
+    if (-not $pdftotext) { $pdftotext = @("$env:ProgramFiles\Git\mingw64\bin\pdftotext.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1 }
+    if (-not $pdftotext) { throw 'pdftotext wurde nicht gefunden (Teil von Git für Windows: mingw64\bin).' }
+    & $pdftotext -enc UTF-8 -nopgbrk "$base.pdf" "$base.txt"
+    if ($LASTEXITCODE) { throw "pdftotext ist fehlgeschlagen (Code $LASTEXITCODE)." }
+    # pdftotext setzt um Abschnitte anderer Richtung selbst Einbettungen (U+202A–202E); die stehen nicht in der PDF.
+    $pdfText = [IO.File]::ReadAllText("$base.txt", [Text.Encoding]::UTF8) -replace '[\u202A-\u202E]', ''
+    foreach ($m in [regex]::Matches($pdfText, $invisible)) { $problems.Add("PDF: unsichtbares Zeichen U+$('{0:X4}' -f [int]$m.Value[0]) im Textauszug."); break }
+
+    # Jeder Code muss als genau diese Zeichenfolge im Text stehen (Leerraum und Zeilenumbrüche zählen nicht: ein langer
+    # Pfad darf am Zeilenende umbrechen)
+    $squeeze = { param($s) $s -replace '\s+', '' }
+    $pdfFlat = & $squeeze $pdfText; $docxFlat = & $squeeze $docxText; $odtFlat = & $squeeze $odtText
+    foreach ($s in $snippets) {
+        $needle = & $squeeze $s
+        if (-not $needle) { continue }
+        foreach ($t in @(@('PDF', $pdfFlat), @('docx', $docxFlat), @('odt', $odtFlat))) {
+            if (-not $t[1].Contains($needle)) { $problems.Add("$($t[0]): Code [$s] steht nicht unverändert im Text.") }
+        }
+    }
+    if ($problems.Count) { throw "Prüfung des Handbuchs $lang fehlgeschlagen:`n - " + ($problems -join "`n - ") }
+    Write-Host "  Prüfung: Schriften $($fonts -join ', '); $($snippets.Count) Codestellen kopierbar."
+}
+
 # ------------------------------------------------------------------ 1.–3. je Sprache
 
 function Build-Manual([string]$lang) {
     $cfg = Read-LanguageSettings $lang
-    $culture = [Globalization.CultureInfo]::GetCultureInfo($cfg.language)
-    $dateText = $Date.ToString($cfg.dateFormat, $culture)
+    $dateText = Format-ManualDate $Date $cfg
     $title = $cfg.title.Replace('{version}', $Version)
     Write-Host "Handbuch $lang für Isolarium $Version ($dateText)"
 
@@ -184,7 +328,11 @@ function Build-Manual([string]$lang) {
         [IO.Compression.ZipFile]::ExtractToDirectory($defaultRef, $refDir)
 
         $styles = [IO.File]::ReadAllText((Join-Path $book 'vorlage\styles.xml'), [Text.Encoding]::UTF8)
-        [IO.File]::WriteAllText((Join-Path $refDir 'word\styles.xml'), $styles.Replace('{{SPRACHE}}', $cfg.language), $utf8)
+        $styles = $styles.Replace('{{SPRACHE}}', $cfg.language).Replace('{{OSTASIEN_SCHRIFT}}', $cfg.eastAsiaFont).
+            Replace('{{OSTASIEN_SPRACHE}}', $cfg.eastAsiaLanguage).
+            Replace('{{BIDI}}', $(if ($cfg.direction -eq 'rtl') { '<w:bidi />' } else { '' })).
+            Replace('{{KURSIV}}', $(if ($cfg.italic) { '<w:i />' } else { '' }))
+        [IO.File]::WriteAllText((Join-Path $refDir 'word\styles.xml'), $styles, $utf8)
         $footer = [IO.File]::ReadAllText((Join-Path $book 'vorlage\footer.xml'), [Text.Encoding]::UTF8)
         $footer = $footer.Replace('{{TITEL}}', [Security.SecurityElement]::Escape($title)).Replace('{{SEITE}}', [Security.SecurityElement]::Escape($cfg.page))
         [IO.File]::WriteAllText((Join-Path $refDir 'word\footer1.xml'), $footer, $utf8)
@@ -215,6 +363,15 @@ function Build-Manual([string]$lang) {
         # -------------------------------------------------------------- 2. Titelblatt und pandoc
         $icon = (Join-Path $root 'assets\icon\isolarium-256.png') -replace '\\', '/'
         $x = { param($s) [Security.SecurityElement]::Escape($s) }
+        # Maschinell übersetzt: Hinweis in der Sprache und auf Englisch, mit Link zur Vorlage für Verbesserungen –
+        # auf dem Titelblatt und (abbildungen.lua) am Anfang von Kapitel 1.
+        $notice = ''
+        if ($cfg.machineTranslated) {
+            $english = (Read-LanguageSettings 'en').machineNotice
+            $noticeText = "$($cfg.machineNotice.Replace('{url}', $translationUrl))`n`n$($english.Replace('{url}', $translationUrl))"
+            $yaml = ($noticeText -split "`n" | ForEach-Object { "  $_" }) -join "`n"
+            $notice = "`n::: {custom-style=`"Cover Notice`"}`n$noticeText`n:::`n`n---`nmachine-notice: |`n$yaml`n---`n"
+        }
         $cover = @"
 ::: {custom-style="Cover Image"}
 ![$($cfg.coverImageAlt)]($icon){width=4.5cm}\
@@ -235,6 +392,7 @@ $($cfg.versionLine.Replace('{version}', $Version))
 ::: {custom-style="Cover Info"}
 $($cfg.dateLine.Replace('{date}', $dateText))
 :::
+$notice
 
 ``````{=openxml}
 <w:p><w:pPr><w:pStyle w:val="TOCHeading" /></w:pPr><w:r><w:t>$(& $x $cfg.contents)</w:t></w:r></w:p>
@@ -247,16 +405,21 @@ $($cfg.dateLine.Replace('{date}', $dateText))
         $chapters = Get-ChildItem (Join-Path $book $lang) -Filter '*.md' | Sort-Object Name | ForEach-Object FullName
         $raw = Join-Path $work 'pandoc.docx'
         # markdown-smart: Anführungszeichen stehen schon typografisch im Text („…“, “…”) und bleiben so.
+        # Schreibrichtung nicht über „dir“: pandoc setzte damit <w:rtl/> an jeden Textlauf, auch an Code und lateinische
+        # Wörter. Die Richtung der Absätze kommt aus styles.xml ({{BIDI}}), Code bleibt dort links nach rechts.
         & $pandocExe $coverFile @chapters -f markdown-smart -t docx -o $raw --reference-doc $reference --number-sections `
             --resource-path (Join-Path $book $lang) --lua-filter (Join-Path $book 'vorlage\abbildungen.lua') `
-            -M "lang=$($cfg.language)" -M "dir=$($cfg.direction)" -M "figure-label=$($cfg.figure)" --fail-if-warnings
+            -M "lang=$($cfg.language)" -M "handbook-dir=$($cfg.direction)" -M "figure-label=$($cfg.figure)" `
+            -M "italic=$($cfg.italic.ToString().ToLowerInvariant())" --fail-if-warnings
         if ($LASTEXITCODE) { throw "pandoc ist fehlgeschlagen (Code $LASTEXITCODE)." }
+        if ($cfg.direction -eq 'rtl') { Set-RightToLeftTables $raw }
 
         # -------------------------------------------------------------- 3. LibreOffice: Verzeichnis, Formate
         $base = Join-Path $work 'export'
         $profile = Join-Path $work 'libreoffice-profil'
         & $python (Join-Path $PSScriptRoot 'Handbuch-Export.py') $sofficeExe $profile $raw $base $title $cfg.language
         if ($LASTEXITCODE) { throw "LibreOffice-Export ist fehlgeschlagen (Code $LASTEXITCODE)." }
+        Test-ManualOutput $lang $cfg $base
         $pdf = Join-Path $OutputDirectory "Isolarium-Manual-$lang.pdf"
         Copy-Item "$base.pdf" $pdf -Force
         foreach ($ext in 'docx', 'odt') { Copy-Item "$base.$ext" (Join-Path $editable "Isolarium-Manual-$Version-$lang.$ext") -Force }
@@ -265,7 +428,7 @@ $($cfg.dateLine.Replace('{date}', $dateText))
         }
     }
     finally {
-        Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue
+        if (-not $KeepWork) { Remove-Item $work -Recurse -Force -ErrorAction SilentlyContinue }
     }
 }
 

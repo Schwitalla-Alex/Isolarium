@@ -1,22 +1,26 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <!--
   Formatvorlagen des Handbuchs (ersetzt word/styles.xml der Standardvorlage von pandoc, siehe scripts\New-Handbuch.ps1).
-  Nur Schriften, die in Word unter Windows und in LibreOffice gleich aussehen: Arial (Text) und Courier New (Code);
-  für Chinesisch/Japanisch Microsoft YaHei. Die Sprache ({{SPRACHE}}, für Silbentrennung und Rechtschreibprüfung) setzt
-  das Skript aus sprache.json der jeweiligen Sprache ein. Farbe der Überschriften: Violett wie die Auswahl in der App.
+  Nur Schriften, die in Word unter Windows und in LibreOffice gleich aussehen: Arial (Text, auch Arabisch) und Courier
+  New (Code); für Chinesisch/Japanisch {{OSTASIEN_SCHRIFT}} (Microsoft YaHei bzw. Yu Gothic), für Symbole wie ❤
+  Segoe UI Symbol. Platzhalter setzt das Skript aus sprache.json der jeweiligen Sprache ein: {{SPRACHE}} (Silbentrennung,
+  Rechtschreibprüfung), {{OSTASIEN_SCHRIFT}} und {{OSTASIEN_SPRACHE}}, {{BIDI}} (Schreibrichtung rechts nach links:
+  <w:bidi />, sonst leer) und {{KURSIV}} (<w:i /> für Bildunterschriften; leer für Chinesisch/Japanisch, die keine echten
+  Kursivschnitte haben). Code bleibt immer links nach rechts. Farbe der Überschriften: Violett wie die Auswahl in der App.
 -->
 <w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">
   <w:docDefaults>
     <w:rPrDefault>
       <w:rPr>
-        <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="Microsoft YaHei" w:cs="Arial" />
+        <w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:eastAsia="{{OSTASIEN_SCHRIFT}}" w:cs="Arial" />
         <w:sz w:val="21" />
         <w:szCs w:val="21" />
-        <w:lang w:val="{{SPRACHE}}" w:eastAsia="zh-CN" w:bidi="ar-SA" />
+        <w:lang w:val="{{SPRACHE}}" w:eastAsia="{{OSTASIEN_SPRACHE}}" w:bidi="ar-SA" />
       </w:rPr>
     </w:rPrDefault>
     <w:pPrDefault>
       <w:pPr>
+        {{BIDI}}
         <w:spacing w:after="120" w:line="288" w:lineRule="auto" />
       </w:pPr>
     </w:pPrDefault>
@@ -184,6 +188,21 @@
     </w:rPr>
   </w:style>
 
+  <w:style w:type="paragraph" w:customStyle="1" w:styleId="CoverNotice">
+    <w:name w:val="Cover Notice" />
+    <w:basedOn w:val="Normal" />
+    <w:pPr>
+      <w:spacing w:before="0" w:after="160" />
+      <w:ind w:left="1134" w:right="1134" />
+      <w:jc w:val="center" />
+    </w:pPr>
+    <w:rPr>
+      <w:color w:val="555555" />
+      <w:sz w:val="18" />
+      <w:szCs w:val="18" />
+    </w:rPr>
+  </w:style>
+
   <!-- Hinweise (Markdown-Zitate „> **Hinweis:** …“) -->
   <w:style w:type="paragraph" w:styleId="BlockText">
     <w:name w:val="Block Text" />
@@ -226,7 +245,7 @@
       <w:spacing w:before="0" w:after="240" />
     </w:pPr>
     <w:rPr>
-      <w:i />
+      {{KURSIV}}
       <w:color w:val="555555" />
       <w:sz w:val="18" />
       <w:szCs w:val="18" />
@@ -276,6 +295,7 @@
     <w:basedOn w:val="Normal" />
     <w:link w:val="VerbatimChar" />
     <w:pPr>
+      <w:bidi w:val="0" />
       <w:wordWrap w:val="off" />
       <w:shd w:val="clear" w:color="auto" w:fill="F2F2F2" />
       <w:spacing w:before="60" w:after="160" w:line="240" w:lineRule="auto" />
@@ -399,8 +419,33 @@
     <w:link w:val="SourceCode" />
     <w:rPr>
       <w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New" />
+      <w:rtl w:val="0" />
       <w:sz w:val="19" />
       <w:szCs w:val="19" />
+    </w:rPr>
+  </w:style>
+  <!-- Sprachnamen in anderer Schrift (Kapitel „Sprachen“: [日本語]{lang=ja}) und Symbole (❤), siehe abbildungen.lua -->
+  <w:style w:type="character" w:customStyle="1" w:styleId="LangJa">
+    <w:name w:val="Lang ja" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:rPr>
+      <w:rFonts w:eastAsia="Yu Gothic" />
+      <w:lang w:eastAsia="ja-JP" />
+    </w:rPr>
+  </w:style>
+  <w:style w:type="character" w:customStyle="1" w:styleId="LangZh">
+    <w:name w:val="Lang zh" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:rPr>
+      <w:rFonts w:eastAsia="Microsoft YaHei" />
+      <w:lang w:eastAsia="zh-CN" />
+    </w:rPr>
+  </w:style>
+  <w:style w:type="character" w:customStyle="1" w:styleId="SymbolChar">
+    <w:name w:val="Symbol Char" />
+    <w:basedOn w:val="DefaultParagraphFont" />
+    <w:rPr>
+      <w:rFonts w:ascii="Segoe UI Symbol" w:hAnsi="Segoe UI Symbol" w:eastAsia="Segoe UI Symbol" w:cs="Segoe UI Symbol" />
     </w:rPr>
   </w:style>
   <w:style w:type="character" w:styleId="Hyperlink">

@@ -27,8 +27,8 @@ Isolarium gibt es in 25 Sprachen. **Deutsch** ist die Originalsprache, **Englisc
 | uk | Ukrainisch | Українська | links → rechts | maschinell |
 | ru | Russisch | Русский | links → rechts | maschinell |
 | ar | Arabisch | العربية | rechts → links | maschinell |
-| zh | Chinesisch (vereinfacht) | 中文（简体） | links → rechts | maschinell |
-| ja | Japanisch | 日本語 | links → rechts | maschinell |
+| zh | Chinesisch (vereinfacht) | [中文（简体）]{lang=zh} | links → rechts | maschinell |
+| ja | Japanisch | [日本語]{lang=ja} | links → rechts | maschinell |
 
 ## Sprache beim ersten Start
 

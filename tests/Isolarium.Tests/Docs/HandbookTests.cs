@@ -117,6 +117,58 @@ public class HandbookTests
     }
 
     /// <summary>
+    /// Keine unsichtbaren Zeichen in den Quellen (Word Joiner, Zero Width Space, Richtungsmarken, Isolate, weiches
+    /// Trennzeichen): Sie kämen beim Kopieren eines Pfads oder Befehls aus .docx/.odt mit. Umbruchhilfen und
+    /// Richtungsmarken setzt allein vorlage\abbildungen.lua beim Bauen; Handbuch-Export.py entfernt die Umbruchhilfen
+    /// aus .docx/.odt wieder, New-Handbuch.ps1 prüft die fertigen Dateien.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_QuellenOhneUnsichtbareZeichen(string lang)
+    {
+        var found = ChapterNames(lang)
+            .SelectMany(n => ReadChapter(lang, n).Select((c, i) => (Name: n, Char: c, Index: i)))
+            .Where(x => x.Char is '­' or '﻿' or (>= '​' and <= '‏') or (>= '‪' and <= '‮')
+                or (>= '⁠' and <= '⁤') or (>= '⁦' and <= '⁩') or '‑')
+            .Select(x => $"{x.Name}: U+{(int)x.Char:X4} an Stelle {x.Index}")
+            .ToList();
+        Assert.True(found.Count == 0, string.Join("\n", found));
+    }
+
+    /// <summary>
+    /// Maschinell übersetzte Fassungen haben einen Hinweis mit Link ({url} → Vorlage translation.yml); der englische
+    /// Hinweis steht zusätzlich auf jedem solchen Handbuch und muss deshalb immer vorhanden sein.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_MaschinellUebersetzt_HatHinweisMitLink(string lang)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Book, lang, "sprache.json")));
+        var root = json.RootElement;
+        var machine = root.TryGetProperty("machineTranslated", out var m) && m.GetBoolean();
+        if (machine || lang == "en")
+            Assert.Contains("]({url})", root.GetProperty("machineNotice").GetString());
+        Assert.True(File.Exists(Path.Combine(RepositoryRoot.Path, ".github", "ISSUE_TEMPLATE", "translation.yml")));
+    }
+
+    /// <summary>
+    /// Datum auf dem Titelblatt mit denselben Monatsnamen wie die Oberfläche: Steht „monthNames“ in sprache.json
+    /// (Arabisch – Windows PowerShell 5.1 kennt für „ar“ nur den Hijri-Kalender), müssen es die gregorianischen
+    /// Monatsnamen der Kultur der Oberfläche unter .NET sein.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_MonatsnamenWieDieOberflaeche(string lang)
+    {
+        using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Book, lang, "sprache.json")));
+        if (!json.RootElement.TryGetProperty("monthNames", out var names))
+            return;
+        var culture = System.Globalization.CultureInfo.GetCultureInfo(lang);
+        Assert.IsType<System.Globalization.GregorianCalendar>(culture.Calendar);
+        Assert.Equal(culture.DateTimeFormat.MonthNames.Take(12), names.EnumerateArray().Select(e => e.GetString()));
+    }
+
+    /// <summary>
     /// Namen der Oberfläche: Jeder fett gesetzte Begriff des deutschen Kapitels, der ein Text der Oberfläche ist
     /// (Wert in einer neutralen .resx), muss im Kapitel der anderen Sprache fett und genau wie in deren .resx stehen
     /// (derselbe Schlüssel; Zugriffstaste, Anführungszeichen, „:“ und „…“ am Ende und Groß-/Kleinschreibung zählen
@@ -157,6 +209,9 @@ public class HandbookTests
 
     private static string Normalize(string s)
     {
+        // Richtungsmarken und geschützter Bindestrich der RTL-Texte in den .resx (siehe RtlLatinRuns) zählen nicht: Das
+        // Handbuch schreibt sie nicht (Sprache_QuellenOhneUnsichtbareZeichen).
+        s = s.Replace("‑", "-").Replace("‎", "").Replace("‏", "").Replace("؜", "");
         var t = Regex.Replace(s.Replace("__", "\u0001"), @"_(?=\S)", "").Replace("\u0001", "_");
         t = t.Trim().Trim('„', '“', '”', '"', '«', '»', ' ');
         t = Regex.Replace(t, @"[\s:…]+$", "");

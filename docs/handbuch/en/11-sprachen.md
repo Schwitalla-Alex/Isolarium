@@ -27,8 +27,8 @@ Isolarium is available in 25 languages. **German** is the original language, **E
 | uk | Ukrainian | Українська | left → right | machine |
 | ru | Russian | Русский | left → right | machine |
 | ar | Arabic | العربية | right → left | machine |
-| zh | Chinese (Simplified) | 中文（简体） | left → right | machine |
-| ja | Japanese | 日本語 | left → right | machine |
+| zh | Chinese (Simplified) | [中文（简体）]{lang=zh} | left → right | machine |
+| ja | Japanese | [日本語]{lang=ja} | left → right | machine |
 
 ## Language at the first start
 
