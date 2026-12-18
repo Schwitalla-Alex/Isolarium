@@ -1683,3 +1683,5 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   „Hyper-V-Administratoren“ und des Hyper-V-Managers – support.microsoft.com hat dazu keine lokalisierten Seiten.
 - **Aufruf mit mehreren Sprachen:** `powershell -File scripts\New-Handbuch.ps1 -Language a,b` übergibt „a,b“ als *einen*
   Text; mehrere Sprachen nur mit `-Command "& .\scripts\New-Handbuch.ps1 -Language a,b"`.
+- **Dauer in der CI** (Lauf nach Welle 2, 25 Sprachen): Handbuch-Schritt 3:36 min (Welle 1 mit 11 Sprachen: 1:46 min),
+  Installation von pandoc und LibreOffice 2:06 min. Keine Aufteilung in eine Matrix nötig (Grenze etwa 10 min).
