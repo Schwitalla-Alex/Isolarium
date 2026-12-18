@@ -1511,3 +1511,38 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   abgeschnitten; der vollständige Pfad steht im Tooltip und im Namen für Screenreader. Verwendet für Freigaben
   (Profilfenster, Sandbox-Details) und die Pfadzeilen in „Neue VM“ und „Übernahme“; schreibgeschützte Textfelder
   (Speicherort, Profildatei) bleiben umbrechend und vollständig, damit man sie markieren und kopieren kann.
+
+## Handbuch: Chinesisch und Japanisch (Dezember 2026)
+
+- **Übersetzung** wie Arabisch: Deutsch als Quelle, Englisch als zweite Referenz, Begriffe der Oberfläche aus den
+  `.resx`, Glossar `docs\i18n-glossar\<Sprache>.md`, Kennungen der Überschriften wie `ar\`. Rückübersetzung von
+  Sicherheitshinweisen, Systemabbild und Deinstallation: ein fehlendes „erst“ (ja, Mitgliedschaft wirkt *erst* nach
+  dem Abmelden) korrigiert. Fett direkt am CJK-Text ohne Leerzeichen; Gedankenstrich zh „——“ (wie die zh-`.resx`),
+  ja „ – “ (wie die ja-`.resx`).
+- **Windows-Begriffe** außerhalb der App (SmartScreen, Einstellungen › Apps › Installierte Apps, Im Terminal öffnen,
+  Alle extrahieren, Windows-Features, Benutzerkontensteuerung) wie im Windows der Sprache bzw. support.microsoft.com.
+  Die Hilfeseiten sind teils selbst maschinell übersetzt und weichen von der Oberfläche ab (z. B. zh „全部提取“ statt
+  „全部解压缩…“); dann gilt die Oberfläche. Die zh-App schreibt „用户账户控制“, Microsoft „用户帐户控制“.
+- **pandoc kennt „zh-CN“ nicht** (keine Übersetzung der eingebauten Begriffe → Warnung → Abbruch wegen
+  `--fail-if-warnings`): `pandocLanguage` „zh-Hans“ nur für pandoc; danach setzt das Skript in der `.docx` wieder
+  „zh-CN“.
+- **Lateinische Wörter mitten im Wort umbrochen (ja):** pandoc schreibt bei ostasiatischen Sprachen `w:lang w:val=…`
+  an jeden Textlauf; mit „ja-JP“ als Sprache auch für lateinischen Text bricht LibreOffice ihn japanisch um („D“ /
+  „isk2vhd“, „r“ / „eviewed“). Lösung: `latinLanguage` „en-US“ – das Skript ersetzt die Sprache der Textläufe durch
+  `w:val="en-US" w:eastAsia="ja-JP"`. Die Prüfung meldet jetzt jedes Wort der Quellen, das in der PDF über zwei Zeilen
+  getrennt ist.
+- **Zeilenabstand Japanisch:** Yu Gothic hat sehr hohe Zeilen (etwa 1,7 em bei einfachem Abstand); mit dem Faktor 1,2
+  der Vorlage lagen sie bei gut 2 em. `lineSpacing` 1.0 für ja. Nicht die Ursache war `AddExternalLeading` (getestet:
+  kaum Wirkung).
+- **Automatischer Abstand zwischen CJK und lateinischem Text** (LibreOffice: `ParaIsCharacterDistance`, Word:
+  `w:autoSpaceDE`/`autoSpaceDN`): aus, weil die Texte das halbbreite Leerzeichen selbst setzen – sonst „2026 年 12 月
+  18 日“ statt „2026年12月18日“. LibreOffice übernimmt `w:autoSpaceDE` aus den Vorgaben der `.docx` nicht;
+  `Handbuch-Export.py` schaltet es an allen Absatzvorlagen ab.
+- **Tabellenzeilen** dürfen nicht über eine Seite hinweg teilen (`w:cantSplit`, für alle Sprachen): Sonst stand der
+  Rest einer Zeile als leere Zeile unter der wiederholten Kopfzeile.
+- **Fußzeile und Bildunterschrift:** `pageSuffix` („第 3 页“) und `figureSeparator` (zh „图 3：“, vollbreit, ohne
+  Leerzeichen danach).
+- **Bilder:** Das Hilfemenü ging per UI Automation manchmal nicht auf; der Schritt löst den Knopf bis zu dreimal aus
+  (er setzt nur `IsOpen = true`, kein Umschalten) und wartet auf „Über Isolarium“. Die Prüfung von „Wie System (…)“
+  schneidet am Platzhalter ab (zh hat die vollbreite Klammer „（“). Zwei Bildläufe nie gleichzeitig starten – sie
+  nutzen dieselben TEST-Einträge und räumen sich gegenseitig weg.

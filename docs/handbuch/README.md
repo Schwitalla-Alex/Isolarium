@@ -10,6 +10,7 @@ Dokumente liegen nicht im Repository.
 | `de\` | deutsche Ausgangsfassung: ein Kapitel je Datei, in der Reihenfolge der Dateinamen. Anrede „Sie“, ohne PowerShell-Kenntnisse verständlich. |
 | `en\` | englische Fassung (von Hand übersetzt), dieselben Dateinamen wie `de\` |
 | `ar\` | arabische Fassung (maschinell übersetzt, rechts nach links), Kapitel mit englischen Kennungen (`{#installation}`) |
+| `zh\`, `ja\` | chinesische (vereinfacht) und japanische Fassung (maschinell übersetzt), Schrift Microsoft YaHei bzw. Yu Gothic, ohne Kursivschrift, Kennungen wie `ar\` |
 | `<Sprache>\sprache.json` | Texte und Formate der Sprache für Titelblatt, Inhaltsverzeichnis, Fußzeile („Seite“) und Bildunterschriften („Abbildung“), Sprachkennung (`de-DE`, `en-US`) und Schreibrichtung |
 | `images\<Sprache>\` | Bildschirmfotos der Sprache, erzeugt mit `scripts\New-HandbuchBilder.ps1 -Language <Sprache>` – nicht von Hand bearbeiten |
 | `images\alle\` | Bilder für alle Sprachen gleich (die arabische Übersicht) |
@@ -81,7 +82,13 @@ Arbeitsordner (`%TEMP%\Isolarium-Handbuchbau-<Sprache>`) zur Fehlersuche.
 Weitere Felder in `sprache.json`: `machineTranslated` und `machineNotice` (Hinweis mit Link `]({url})` auf
 Titelblatt und am Anfang von Kapitel 1, dazu der englische Hinweis aus `en\sprache.json`), `italic` (für Arabisch,
 Chinesisch, Japanisch `false`), `monthNames` (Arabisch: wie die App, gregorianisch), `eastAsiaFont` und
-`eastAsiaLanguage` (Chinesisch/Japanisch).
+`eastAsiaLanguage` (Chinesisch/Japanisch), `figureSeparator` (Trenner nach der Bildnummer, Standard „:“; Chinesisch
+vollbreit „：“) und `pageSuffix` (Text nach der Seitenzahl in der Fußzeile, Chinesisch „第 3 页“: `page` = „第 “,
+`pageSuffix` = „ 页“)), `pandocLanguage` (nur für die eingebauten Begriffe von pandoc, wenn es die Sprachkennung nicht
+kennt: Chinesisch `zh-Hans` statt `zh-CN`; die Datei behält `zh-CN`)), `lineSpacing` (Zeilenabstand des Fließtexts als Vielfaches, Standard 1.2; Japanisch 1.0, weil Yu Gothic
+schon sehr hohe Zeilen hat – mit 1.2 lägen sie bei etwa 2 em) und `latinLanguage` (Sprache für lateinischen Text, Standard
+`language`; Japanisch `en-US`: Mit `ja-JP` bricht LibreOffice lateinische Wörter mitten im Wort um, etwa
+„D“/„isk2vhd“).
 
 ## Schreibregeln
 

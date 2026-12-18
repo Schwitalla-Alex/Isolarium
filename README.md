@@ -49,7 +49,7 @@ Both downloads are on the [latest release](https://github.com/Schwitalla-Alex/Is
 |---|---|
 | `Isolarium-<version>-Setup.exe` (also as `Isolarium-Setup.exe`) | **Installer (recommended).** One file, installs for your user account. |
 | `Isolarium-<version>-win-x64.zip` | **Portable.** Extract and run, no installation. |
-| `Isolarium-Manual-en.pdf`, `Isolarium-Manual-de.pdf`, `Isolarium-Manual-ar.pdf` | **User manual** (with screenshots) in English, German and Arabic (machine translated, right to left): installation, VMs, checkpoints, sandbox, system image, import, languages, troubleshooting, FAQ. Editable `.docx`/`.odt` files are in `Isolarium-Manual-<version>-docx-odt.zip`. Direct links to the latest version: [English](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-en.pdf), [German](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-de.pdf), [Arabic](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-ar.pdf) (from the next release). Since 0.2.2 (0.2.1: German only, as `Isolarium-Handbuch-0.2.1-de.pdf`). |
+| `Isolarium-Manual-en.pdf`, `Isolarium-Manual-de.pdf`, `Isolarium-Manual-ar.pdf`, `Isolarium-Manual-zh.pdf`, `Isolarium-Manual-ja.pdf` | **User manual** (with screenshots) in English, German, Arabic (right to left), Chinese (Simplified) and Japanese – the last three machine translated: installation, VMs, checkpoints, sandbox, system image, import, languages, troubleshooting, FAQ. Editable `.docx`/`.odt` files are in `Isolarium-Manual-<version>-docx-odt.zip`. Direct links to the latest version: [English](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-en.pdf), [German](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-de.pdf), [Arabic](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-ar.pdf), [Chinese](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-zh.pdf), [Japanese](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-ja.pdf) (these three from the next release). Since 0.2.2 (0.2.1: German only, as `Isolarium-Handbuch-0.2.1-de.pdf`). |
 
 ### Installer (recommended)
 
@@ -237,7 +237,8 @@ and uninstaller show the fixed values with the environment variable `ISOLARIUM_S
 ### User manual
 
 The manual is written in Markdown in [docs/handbuch](docs/handbuch/README.md): German (`de`, the
-original), English (`en`, translated by hand) and Arabic (`ar`, machine translated, right to left), with the same
+original), English (`en`, translated by hand), Arabic (`ar`, right to left), Chinese (Simplified, `zh`) and Japanese
+(`ja`) – the last three machine translated –, with the same
 chapters and the same picture names. The build checks that every path and command can be copied unchanged from the
 PDF, `.docx` and `.odt`, and that no fallback font is used.
 `scripts\New-HandbuchBilder.ps1 -Language <code>` creates the screenshots of one language with TEST entries
