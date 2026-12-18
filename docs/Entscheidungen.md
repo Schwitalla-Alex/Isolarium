@@ -1665,3 +1665,21 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
 - **pl „Wyodrębnij wszystko...“** ist laut support.microsoft.com/pl-pl richtig (nicht „wszystkie“).
 - **FAQ „Gibt es Isolarium auch auf …?“** nennt in jeder Übersetzung die eigene Sprache (fr hatte „anglais“ aus dem
   deutschen „Englisch“ übernommen) – Regel im Auftrag für Übersetzungen.
+
+## Handbuch Welle 2: sv, da, nb, fi, cs, sk, hu, ro, el, bg, hr, sl, uk, ru (Dezember 2026)
+
+- **Windows-Begriffe statt App-Begriffe in Kapitel 13:** „Einstellungen › Apps › Installierte Apps“ und
+  „Deinstallieren“ meinen Windows, nicht die App. Der Test `Sprache_NenntMenueKnopfUndFeldGenauWieDieOberflaeche`
+  ordnete sie trotzdem den gleichlautenden deutschen `.resx`-Texten zu (uk verlangte „Параметри“, Windows sagt
+  „Настройки“; hu „Beállítások“ statt „Gépház“). Ausnahmen je Kapitel stehen in `WindowsTerms` im Test.
+- **Ungarisch:** Nummer vor dem Wort – Bildunterschrift „1. ábra:“ (`figureNumberFirst`), Seitenzahl „5. oldal“
+  (`page` leer, `pageSuffix` „. oldal“). `page` darf deshalb leer sein, wenn `pageSuffix` gesetzt ist.
+- **Glossare** (Kapitel 17) nach der Kultur sortiert (`CompareInfo`); Stichwörter in lateinischer Schrift stehen in el,
+  bg, uk und ru vor den übrigen.
+- **Rückübersetzung (blind):** Fehler im Sinn nur in nb/sv („VHDX-Datei *danach* schützen“ statt „entsprechend“) und
+  sk (Kasus vor „Generácia 1“). Viele „Auffälligkeiten“ sind gewollt: fette Begriffe der Oberfläche stehen im
+  Nominativ wie in der `.resx`, auch wo die Grammatik eine gebeugte Form verlangt (fi, el, cs, sk).
+- **Nicht belegt** sind in fast allen Sprachen die SmartScreen-Texte, „Im Terminal öffnen“, der Name der Gruppe
+  „Hyper-V-Administratoren“ und des Hyper-V-Managers – support.microsoft.com hat dazu keine lokalisierten Seiten.
+- **Aufruf mit mehreren Sprachen:** `powershell -File scripts\New-Handbuch.ps1 -Language a,b` übergibt „a,b“ als *einen*
+  Text; mehrere Sprachen nur mit `-Command "& .\scripts\New-Handbuch.ps1 -Language a,b"`.

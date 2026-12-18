@@ -10,8 +10,10 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 ## [Unveröffentlicht]
 
 ### Neu
-- **Benutzerhandbuch auf Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch und Polnisch**
-  (`Isolarium-Manual-fr.pdf`, `-es`, `-it`, `-pt`, `-nl`, `-pl`): maschinell übersetzt, mit Hinweis und Link zum Melden
+- **Benutzerhandbuch auf Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch, Polnisch, Schwedisch, Dänisch,
+  Norwegisch (Bokmål), Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch,
+  Slowenisch, Ukrainisch und Russisch** (`Isolarium-Manual-fr.pdf`, `-es`, `-it`, `-pt`, `-nl`, `-pl`, `-sv`, `-da`, `-nb`,
+  `-fi`, `-cs`, `-sk`, `-hu`, `-ro`, `-el`, `-bg`, `-hr`, `-sl`, `-uk`, `-ru`): maschinell übersetzt, mit Hinweis und Link zum Melden
   besserer Übersetzungen. Die Bilder zeigen die englische Oberfläche; die roten Nummern helfen beim Zuordnen, und in den
   Listen dazu steht beim ersten Begriff der englische Text in Klammern. Menünamen genau wie in der App,
   Anführungszeichen und Datum wie in der Sprache üblich, Französisch mit schmalem Leerzeichen vor : ; ! ?, Polnisch
