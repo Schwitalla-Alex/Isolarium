@@ -1637,3 +1637,7 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   Support-Seite schreibt „Abilita o disabilita le funzionalità di Windows“, Handbuch und App „Attiva o disattiva
   funzionalità di Windows“ – offen, an einem echten italienischen Windows prüfen.
 - **Dauer:** lokal etwa 10 s je Sprache (11 Sprachen 1:50 min); in der CI vorher 40–50 s für 5 Sprachen.
+- **Prüfung der Skripte (Dezember 2026):** Alle .NET-Aufrufe in `scripts\` durchgesehen. Fast alle Pfade entstehen aus
+  `$PSScriptRoot`, `$root`, `$env:…` oder `Resolve-Path`. Nur zwei Parameter konnten relativ ankommen und werden jetzt
+  absolut gemacht: `Get-ChangelogSection.ps1 -Path` (`Resolve-Path`) und `New-ReleaseNotes.ps1 -OutFile` (Datei gibt es
+  noch nicht, daher `GetUnresolvedProviderPathFromPSPath`). Die Regel steht seitdem in `CLAUDE.md`.

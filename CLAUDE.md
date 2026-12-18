@@ -120,6 +120,9 @@ Entwickelt wird auf echten Rechnern mit aktivem Hyper-V.
 
 - In Windows PowerShell 5.1 müssen innere Anführungszeichen an native Programme als `\"`
   geschrieben werden, und ein leeres Argument (`""`) wird gar nicht übergeben.
+- In PowerShell bei .NET-Aufrufen (`[IO.File]`, `[IO.Directory]`, `[IO.Compression.ZipFile]` usw.) immer absolute
+  Pfade übergeben (`Resolve-Path`, `Join-Path $PWD …` bzw. `Join-Path $root …`): .NET hat einen eigenen aktuellen
+  Ordner, der nicht mit `Set-Location` mitwandert.
 - In Git Bash kommt `\\` in `sed`/`perl`-Mustern nicht als Backslash an – Windows-Pfade
   dort mit `\x5C` schreiben oder das Edit-Werkzeug nehmen.
 - Symbole der Schrift Segoe Fluent Icons im Quelltext immer als Escape schreiben

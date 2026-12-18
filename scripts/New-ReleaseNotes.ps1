@@ -29,6 +29,9 @@ param(
 $ErrorActionPreference = 'Stop'
 $ArtifactsDirectory = (Resolve-Path -LiteralPath $ArtifactsDirectory).Path
 if (-not $OutFile) { $OutFile = Join-Path $ArtifactsDirectory 'release-notes.md' }
+# Absolut machen (die Datei gibt es noch nicht): [IO.File] schreibt relative Pfade in den .NET-Arbeitsordner, nicht in
+# den Ordner von PowerShell
+$OutFile = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutFile)
 
 $name = "Isolarium-$Version-win-x64.zip"
 $setup = "Isolarium-$Version-Setup.exe"

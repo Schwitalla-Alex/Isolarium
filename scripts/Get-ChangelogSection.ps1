@@ -18,6 +18,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if (-not $Path) { $Path = Join-Path (Split-Path -Parent $PSScriptRoot) 'CHANGELOG.md' }
+# Absolut machen: [IO.File] liest relative Pfade aus dem .NET-Arbeitsordner, nicht aus dem Ordner von PowerShell
+$Path = (Resolve-Path -LiteralPath $Path).ProviderPath
 
 $lines = [System.IO.File]::ReadAllLines($Path, [System.Text.Encoding]::UTF8)
 $heading = '## [' + $Version + ']'
