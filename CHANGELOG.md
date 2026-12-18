@@ -9,6 +9,12 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+## [0.2.4] – 2026-12-18
+
+Benutzerhandbuch in 20 weiteren Sprachen (jetzt 25); Speichereinheiten wie in Windows je Sprache; Handbücher mit Silbentrennung und ohne Umbrüche zwischen Zahl und Einheit oder im Code.
+
+*English summary:* **User manual in 20 more languages** – French, Spanish, Italian, Portuguese (Portugal), Dutch, Polish, Swedish, Danish, Norwegian (Bokmål), Finnish, Czech, Slovak, Hungarian, Romanian, Greek, Bulgarian, Croatian, Slovenian, Ukrainian and Russian (`Isolarium-Manual-<language>.pdf`): machine translated, with the English screenshots (the red numbers help to match them) and the English term in brackets in the lists. Fixed: storage units as Windows shows them in each language (French “Mo”/“Go”, Finnish “Mt”/“Gt”, Bulgarian, Ukrainian and Russian “МБ”/“ГБ”, Arabic written out) in the app and the manuals; in the manuals a number never breaks away from its unit and code never breaks across lines; French figure captions with a narrow space before the colon. Changed: all manuals hyphenate long words (except Finnish, Arabic, Chinese and Japanese).
+
 ### Neu
 - **Benutzerhandbuch auf Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch, Polnisch, Schwedisch, Dänisch,
   Norwegisch (Bokmål), Finnisch, Tschechisch, Slowakisch, Ungarisch, Rumänisch, Griechisch, Bulgarisch, Kroatisch,

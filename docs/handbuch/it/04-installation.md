@@ -9,7 +9,7 @@ Isolarium è disponibile in due forme. Le trovi entrambe nella pagina delle rele
 | `Isolarium-<Version>-Setup.exe` (anche come `Isolarium-Setup.exe`) | **Programma di installazione (consigliato).** Un solo file, installa Isolarium per il tuo account utente. |
 | `Isolarium-<Version>-win-x64.zip` | **Senza installazione (portatile).** Estrai e avvia. |
 
-Al posto di `<Version>` il nome del file contiene il numero di versione, ad esempio `0.2.3`.
+Al posto di `<Version>` il nome del file contiene il numero di versione, ad esempio `0.2.4`.
 
 ## Verificare il download (consigliato) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Accanto a ogni file, nella pagina delle release si trova un *checksum* (SHA-256)
 3. Digita il comando seguente (con il nome del tuo file) e premi Invio:
 
    ```
-   Get-FileHash .\Isolarium-0.2.3-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
    ```
 
 4. Confronta la lunga sequenza di caratteri visualizzata (l’*hash*) con il valore riportato nella pagina delle release o nel file `….sha256`. Se coincidono, è tutto in ordine.

@@ -9,7 +9,7 @@ Az Isolarium két formában érhető el. Mindkettőt megtalálja a projekt kiad�
 | `Isolarium-<Version>-Setup.exe` (`Isolarium-Setup.exe` néven is) | **Telepítőprogram (ajánlott).** Egyetlen fájl, amely az Isolarium programot az Ön felhasználói fiókjára telepíti. |
 | `Isolarium-<Version>-win-x64.zip` | **Telepítés nélkül (hordozható).** Kicsomagolás és indítás. |
 
-A `<Version>` helyén a fájlnévben a verziószám áll, például `0.2.3`.
+A `<Version>` helyén a fájlnévben a verziószám áll, például `0.2.4`.
 
 ## A letöltés ellenőrzése (ajánlott) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ A kiadási oldalon minden fájl mellett található egy *ellenőrzőösszeg* (SH
 3. Írja be a következő parancsot (a saját fájlja nevével), és nyomja le az Enter billentyűt:
 
    ```
-   Get-FileHash .\Isolarium-0.2.3-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
    ```
 
 4. Hasonlítsa össze a megjelenő hosszú karaktersorozatot (*hash*) a kiadási oldalon vagy a `….sha256` fájlban szereplő értékkel. Ha a kettő egyezik, minden rendben van.

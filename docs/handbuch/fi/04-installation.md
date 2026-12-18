@@ -9,7 +9,7 @@ Isolariumista on kaksi versiota. Molemmat löytyvät projektin julkaisusivulta:
 | `Isolarium-<Version>-Setup.exe` (myös nimellä `Isolarium-Setup.exe`) | **Asennusohjelma (suositus).** Yksi tiedosto; asentaa Isolariumin käyttäjätilillesi. |
 | `Isolarium-<Version>-win-x64.zip` | **Ilman asennusta (siirrettävä).** Pura ja käynnistä. |
 
-Tiedostonimessä on `<Version>`-kohdan tilalla versionumero, esimerkiksi `0.2.3`.
+Tiedostonimessä on `<Version>`-kohdan tilalla versionumero, esimerkiksi `0.2.4`.
 
 ## Latauksen tarkistaminen (suositus) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Julkaisusivulla on jokaisen tiedoston vieressä *tarkistussumma* (SHA-256). Sen 
 3. Kirjoita seuraava komento (oman tiedostosi nimellä) ja paina Enter-näppäintä:
 
    ```
-   Get-FileHash .\Isolarium-0.2.3-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
    ```
 
 4. Vertaa näytettyä pitkää merkkijonoa (*hajautusarvoa*) julkaisusivun tai tiedoston `….sha256` arvoon. Jos ne ovat samat, kaikki on kunnossa.

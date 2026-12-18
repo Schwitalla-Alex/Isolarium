@@ -9,7 +9,7 @@ Isolarium には 2 つの形式があります。どちらもプロジェクト�
 | `Isolarium-<Version>-Setup.exe` (`Isolarium-Setup.exe` としても提供) | **インストール プログラム (推奨)。** 1 つのファイルで、Isolarium をユーザー アカウント用にインストールします。 |
 | `Isolarium-<Version>-win-x64.zip` | **インストール不要 (ポータブル)。** 展開して起動します。 |
 
-ファイル名の `<Version>` の部分には、バージョン番号 (例: `0.2.3`) が入ります。
+ファイル名の `<Version>` の部分には、バージョン番号 (例: `0.2.4`) が入ります。
 
 ## ダウンロードの確認 (推奨) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Isolarium には 2 つの形式があります。どちらもプロジェクト�
 3. 次のコマンドを (自分のファイル名で) 入力し、Enter キーを押します:
 
    ```
-   Get-FileHash .\Isolarium-0.2.3-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
    ```
 
 4. 表示された長い文字列 (*ハッシュ*) を、リリース ページまたはファイル `….sha256` の値と比較します。両方が一致すれば問題ありません。
