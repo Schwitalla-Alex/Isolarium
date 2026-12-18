@@ -1685,3 +1685,10 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   Text; mehrere Sprachen nur mit `-Command "& .\scripts\New-Handbuch.ps1 -Language a,b"`.
 - **Dauer in der CI** (Lauf nach Welle 2, 25 Sprachen): Handbuch-Schritt 3:36 min (Welle 1 mit 11 Sprachen: 1:46 min),
   Installation von pandoc und LibreOffice 2:06 min. Keine Aufteilung in eine Matrix nötig (Grenze etwa 10 min).
+- **Offen für eine spätere Version:** holprige Stellen in fi, el, cs und sk glätten, an denen ein fetter Begriff der
+  Oberfläche im Nominativ steht, obwohl der Satz eine gebeugte Form verlangt (fi Kap. 01/06 „järjestelmän
+  näköistiedosto“, „Yleiskatsaus“; el „Με το **Επανέλεγχος**“; cs/sk Kap. 08 „Chyba“/„Upozornění“). Lösung:
+  umformulieren mit einem Bezugswort („Schaltfläche **X**“, „Ansicht **X**“, „Option **X**“), sodass der Begriff
+  selbst unverändert bleiben kann.
+- **uk:** Benutzerkontensteuerung im Handbuch wie in der App „Контроль облікових записів користувачів“ (Microsoft
+  schreibt „служба захисту користувачів“). da Kapitel 13 bleibt bei „Afinstaller“ (Entscheidung des Benutzers).
