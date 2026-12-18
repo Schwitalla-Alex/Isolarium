@@ -9,6 +9,12 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+## [0.2.3] – 2026-12-18
+
+Benutzerhandbuch auf Arabisch, Chinesisch und Japanisch; Pfade immer links nach rechts und in der Mitte gekürzt; Korrekturen der chinesischen Oberfläche und der Handbücher.
+
+*English summary:* **User manual in Arabic, Chinese (Simplified) and Japanese** (`Isolarium-Manual-ar.pdf`, `Isolarium-Manual-zh.pdf`, `Isolarium-Manual-ja.pdf`): machine translated, with their own screenshots; Arabic right to left. Paths, commands and code can be copied unchanged from PDF, `.docx` and `.odt` in all manuals. Fixed: long paths are always shown left to right and shortened in the middle (full path as tooltip) – in the Arabic interface they were cut off at the start; the “Type” column of the overview fits the longest type name of every language; Chinese interface uses “代” for generation and “帐户” for user accounts as in Windows; the “Support Isolarium” menu item shows a single heart icon; table rows in the manuals no longer split across pages.
+
 ### Neu
 - **Arabisches Benutzerhandbuch** (`Isolarium-Manual-ar.pdf`): maschinell übersetzt, mit Hinweis und Link zum Melden besserer Übersetzungen, rechts nach links (Absätze, Tabellen, Listen, Inhaltsverzeichnis, Fußzeile) und mit eigenen Bildern der arabischen Oberfläche. Pfade, Befehle und Code stehen links nach rechts und lassen sich unverändert kopieren; Menünamen genau wie in der App, Datum mit denselben Monatsnamen wie die App.
 - **Chinesisches und japanisches Benutzerhandbuch** (`Isolarium-Manual-zh.pdf`, `Isolarium-Manual-ja.pdf`): maschinell übersetzt, mit eigenen Bildern der Oberfläche, Schrift Microsoft YaHei bzw. Yu Gothic, ohne Kursivschrift, vollbreite Satzzeichen und Datum wie „2026年12月18日“. Windows-Begriffe (SmartScreen, Einstellungen, Terminal, „Alle extrahieren“, Windows-Features, Benutzerkontensteuerung) wie im Windows der Sprache.
@@ -17,14 +23,14 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 - **Lange Pfade, arabische Oberfläche:** Im Sandbox-Profil wurden lange Freigabepfade am Anfang abgeschnitten („C:“ fehlte). Pfade stehen jetzt in allen Sprachen immer links nach rechts in einer Zeile und werden bei Platzmangel in der Mitte gekürzt („C:\…\Projekte\Bericht“), notfalls am Ende – der Anfang bleibt immer sichtbar. Der vollständige Pfad erscheint als Tooltip (Profilfenster, Sandbox-Details, Neue VM, Übernahme).
 - **Pfade mit arabischen Ordnernamen:** Folgten zwei arabische Ordner direkt aufeinander (`C:\مجلد\ملف`), tauschten sie in der Anzeige die Plätze, obwohl der Pfad links nach rechts steht; jetzt bleibt die Reihenfolge.
 - **Übersicht, Spalte „Typ“:** Die Spalte ist jetzt mindestens so breit wie der längste Typname der Sprache samt Abstand; vorher stieß z. B. japanisch „サンドボックス“ ohne Abstand an den Namen.
-- **Chinesische Oberfläche:** „Generation“ heißt wie in Hyper-V „代“ (Spalte, Feld, „第 2 代“) statt „代数“ (Algebra); „Konto“ wie in Windows „帐户“ statt „账户“ (z. B. „用户帐户控制“).
+- **Chinesische Oberfläche:** „Generation“ heißt wie in Hyper-V „代“ (Spalte, Feld, „第 2 代“) statt „代数“ (Algebra); Benutzerkonten wie in Windows „帐户“ statt „账户“ (z. B. „用户帐户控制“); Bank- und PayPal-Konto bleiben „账户“.
 - **Hilfemenü „Isolarium unterstützen“:** Nur noch das rote Herzsymbol; das zusätzliche Textherz „❤“ erschien je nach Sprache und Schrift grau oder farbig.
 - **Arabisches Handbuch:** Code im Text (z. B. `.vdi`, `.vmdk`) steht nicht mehr mit vertauschtem Punkt da; die Tabelle der Downloads ohne verrutschte Klammer; die SmartScreen-Meldung überall gleich.
 - **Chinesisches und japanisches Handbuch:** Keine doppelt gelesenen Zeichen mehr an fetten Begriffen („使用使用动态内存“), Begriffe dort in Anführungszeichen; SmartScreen-Meldung einheitlich; ja „概要“ einheitlich; zh „台湾、香港“ neutral wie im Original.
 - **Handbuch – Tabellen:** Eine Tabellenzeile wird nicht mehr über zwei Seiten geteilt; bisher konnte oben auf der nächsten Seite eine leere Zeile unter der wiederholten Kopfzeile stehen.
 - **Screenshot-Modus, arabische Oberfläche:** Der Standardordner für virtuelle Festplatten wurde nicht durch den neutralen Ordner ersetzt, wenn ihm eine Richtungsmarke folgte.
 - **Handbuch – Pfade und Befehle kopieren:** In den bearbeitbaren Fassungen (`.docx`, `.odt`) steckten unsichtbare Zeichen in Pfaden, Befehlen und „Hyper-V“ (Hilfen für den Zeilenumbruch). Ein kopierter Pfad wie `%LOCALAPPDATA%\Isolarium` funktionierte dann nicht im Explorer oder in PowerShell. Jetzt lassen sich Code, Pfade und Befehle aus PDF, `.docx` und `.odt` unverändert kopieren; Befehle wie `Get-FileHash` brechen in der PDF nicht mehr am Bindestrich um. Beim Erzeugen prüft das Skript das für jedes Handbuch.
-- **Handbuch – Schriften:** Das Herz in „Isolarium unterstützen ❤“ und der japanische Sprachname im Kapitel „Sprachen“ erschienen in einer Ersatzschrift (MS Gothic bzw. der chinesischen Form der Zeichen). Jetzt: Segoe UI Symbol bzw. Yu Gothic. Fehlt eine Schrift der Vorlage, bricht die Erzeugung ab.
+- **Handbuch – Schriften:** Der japanische Sprachname im Kapitel „Sprachen“ erschien in der chinesischen Form der Zeichen; jetzt in Yu Gothic. Fehlt eine Schrift der Vorlage, bricht die Erzeugung ab.
 - **Systemabbild:** Wer den Zielordner änderte, während die Prüfung des vorigen Werts noch lief, konnte das Ergebnis der alten Prüfung sehen – etwa „Zielordner fehlt“ für einen halb eingegebenen Pfad –, und „Starten“ blieb bis zur nächsten Eingabe gesperrt. Jetzt zählt immer nur die neueste Prüfung.
 
 ## [0.2.2] – 2026-12-16

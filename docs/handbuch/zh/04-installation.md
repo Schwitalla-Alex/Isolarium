@@ -9,7 +9,7 @@ Isolarium 有两种形式，都可以在项目的发布页面上找到：
 | `Isolarium-<Version>-Setup.exe`（也作为 `Isolarium-Setup.exe` 提供） | **安装程序（推荐）。**单个文件，为你的用户帐户安装 Isolarium。 |
 | `Isolarium-<Version>-win-x64.zip` | **免安装（便携版）。**解压缩后即可运行。 |
 
-文件名中 `<Version>` 的位置是版本号，例如 `0.2.2`。
+文件名中 `<Version>` 的位置是版本号，例如 `0.2.3`。
 
 ## 验证下载（推荐） {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Isolarium 有两种形式，都可以在项目的发布页面上找到：
 3. 键入以下命令（使用你的文件名），然后按 Enter：
 
    ```
-   Get-FileHash .\Isolarium-0.2.2-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.3-Setup.exe -Algorithm SHA256
    ```
 
 4. 将显示的长字符串（*哈希*）与发布页面上或 `….sha256` 文件中的值进行比较。如果两者一致，则一切正常。
