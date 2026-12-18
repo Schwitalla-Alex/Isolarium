@@ -32,5 +32,8 @@
     <w:r>
       <w:fldChar w:fldCharType="end" />
     </w:r>
+    <w:r>
+      <w:t xml:space="preserve">{{SEITE_NACH}}</w:t>
+    </w:r>
   </w:p>
 </w:ftr>

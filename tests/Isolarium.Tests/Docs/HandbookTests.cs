@@ -212,9 +212,11 @@ public class HandbookTests
         // Richtungsmarken und geschützter Bindestrich der RTL-Texte in den .resx (siehe RtlLatinRuns) zählen nicht: Das
         // Handbuch schreibt sie nicht (Sprache_QuellenOhneUnsichtbareZeichen).
         s = s.Replace("‑", "-").Replace("‎", "").Replace("‏", "").Replace("؜", "");
+        // Chinesisch/Japanisch: Zugriffstaste hinter dem Text in Klammern („新規作成(_C)…“) – Handbücher nennen sie nicht
+        s = Regex.Replace(s, @"\(_[A-Za-z0-9]\)", "");
         var t = Regex.Replace(s.Replace("__", "\u0001"), @"_(?=\S)", "").Replace("\u0001", "_");
-        t = t.Trim().Trim('„', '“', '”', '"', '«', '»', ' ');
-        t = Regex.Replace(t, @"[\s:…]+$", "");
+        t = t.Trim().Trim('„', '“', '”', '"', '«', '»', '「', '」', ' ');
+        t = Regex.Replace(t, @"[\s:：…]+$", "");
         return t.Trim();
     }
 

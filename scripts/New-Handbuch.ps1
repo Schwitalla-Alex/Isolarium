@@ -79,7 +79,9 @@ function Read-LanguageSettings([string]$lang) {
     if ($cfg.machineTranslated -and -not $cfg.machineNotice) { throw "docs\handbuch\$lang\sprache.json: 'machineNotice' fehlt (maschinell übersetzt)." }
     if ($cfg.monthNames -and @($cfg.monthNames).Count -ne 12) { throw "docs\handbuch\$lang\sprache.json: 'monthNames' braucht 12 Namen." }
     # Vorgaben für Angaben, die nur manche Sprachen brauchen
-    foreach ($d in @(@('eastAsiaFont', 'Microsoft YaHei'), @('eastAsiaLanguage', 'zh-CN'), @('italic', $true))) {
+    foreach ($d in @(@('eastAsiaFont', 'Microsoft YaHei'), @('eastAsiaLanguage', 'zh-CN'), @('italic', $true),
+            @('figureSeparator', ':'), @('pageSuffix', ''), @('pandocLanguage', $cfg.language), @('lineSpacing', 1.2),
+            @('latinLanguage', $cfg.language))) {
         if ($null -eq $cfg.($d[0])) { $cfg | Add-Member -NotePropertyName $d[0] -NotePropertyValue $d[1] }
     }
     $cfg
@@ -240,6 +242,15 @@ function Write-ZipText([string]$file, [string]$entry, [string]$text) {
 }
 
 # Tabellen rechts nach links: Spalten von rechts (w:bidiVisual). Eine Tabellenvorlage überträgt das nicht zuverlässig.
+# Tabellenzeilen nicht über eine Seite hinweg teilen: Sonst stand der Rest einer Zeile (oft nur ihr leerer Innenabstand)
+# als leere Zeile unter der wiederholten Kopfzeile auf der nächsten Seite.
+function Set-TableRowsKeepTogether([string]$docx) {
+    $xml = Read-ZipText $docx 'word/document.xml'
+    $xml = $xml.Replace('<w:tr><w:trPr>', '<w:tr><w:trPr><w:cantSplit />')
+    $xml = [regex]::Replace($xml, '<w:tr>(?!<w:trPr>)', '<w:tr><w:trPr><w:cantSplit /></w:trPr>')
+    Write-ZipText $docx 'word/document.xml' $xml
+}
+
 function Set-RightToLeftTables([string]$docx) {
     $xml = Read-ZipText $docx 'word/document.xml'
     $xml = [regex]::Replace($xml, '<w:tblPr>(?!<w:bidiVisual)', '<w:tblPr><w:bidiVisual />')
@@ -295,6 +306,21 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
     $pdfText = [IO.File]::ReadAllText("$base.txt", [Text.Encoding]::UTF8) -replace '[\u202A-\u202E]', ''
     foreach ($m in [regex]::Matches($pdfText, $invisible)) { $problems.Add("PDF: unsichtbares Zeichen U+$('{0:X4}' -f [int]$m.Value[0]) im Textauszug."); break }
 
+    # Lateinische Wörter dürfen nicht mitten im Wort umbrechen (LibreOffice tat das mit Japanisch als Sprache für
+    # lateinischen Text: „D“ / „isk2vhd“). Gesucht: Zeilenende + Zeilenanfang, die zusammen ein Wort der Quellen ergeben.
+    $sourceText = (Get-ChildItem (Join-Path $book $lang) -Filter '*.md' | ForEach-Object { [IO.File]::ReadAllText($_.FullName, [Text.Encoding]::UTF8) }) -join "`n"
+    $sourceText += "`n" + $cfg.machineNotice + "`n" + (Read-LanguageSettings 'en').machineNotice
+    $words = New-Object 'System.Collections.Generic.HashSet[string]'
+    foreach ($m in [regex]::Matches($sourceText, '[A-Za-z][A-Za-z0-9]{3,}')) { [void]$words.Add($m.Value) }
+    $lines = $pdfText -split "`r?`n"
+    for ($i = 0; $i -lt $lines.Count - 1; $i++) {
+        $tail = [regex]::Match($lines[$i].TrimEnd(), '[A-Za-z0-9]+$').Value
+        $head = [regex]::Match($lines[$i + 1].TrimStart(), '^[a-z0-9][A-Za-z0-9]*').Value
+        if ($tail -and $head -and $words.Contains($tail + $head) -and -not $words.Contains($tail)) {
+            $problems.Add(('PDF: Wort „{0}{1}“ mitten im Wort umbrochen („{0}“ / „{1}“).' -f $tail, $head))
+        }
+    }
+
     # Jeder Code muss als genau diese Zeichenfolge im Text stehen (Leerraum und Zeilenumbrüche zählen nicht: ein langer
     # Pfad darf am Zeilenende umbrechen)
     $squeeze = { param($s) $s -replace '\s+', '' }
@@ -330,15 +356,17 @@ function Build-Manual([string]$lang) {
         [IO.Compression.ZipFile]::ExtractToDirectory($defaultRef, $refDir)
 
         $styles = [IO.File]::ReadAllText((Join-Path $book 'vorlage\styles.xml'), [Text.Encoding]::UTF8)
-        $styles = $styles.Replace('{{SPRACHE}}', $cfg.language).Replace('{{OSTASIEN_SCHRIFT}}', $cfg.eastAsiaFont).
+        $styles = $styles.Replace('{{SPRACHE}}', $cfg.latinLanguage).Replace('{{OSTASIEN_SCHRIFT}}', $cfg.eastAsiaFont).
             Replace('{{OSTASIEN_SPRACHE}}', $cfg.eastAsiaLanguage).
+            Replace('{{ZEILENABSTAND}}', [string][int][Math]::Round(240 * [double]$cfg.lineSpacing)).
             Replace('{{BIDI}}', $(if ($cfg.direction -eq 'rtl') { '<w:bidi />' } else { '' })).
             Replace('{{KURSIV}}', $(if ($cfg.italic) { '<w:i />' } else { '' })).
             Replace('{{LTR_IN_RTL}}', $(if ($cfg.direction -eq 'rtl') {
                 '<w:pBdr><w:left w:val="nil" /><w:right w:val="single" w:sz="24" w:space="8" w:color="8E3BA8" /></w:pBdr><w:ind w:left="-140" w:right="460" />' } else { '' }))
         [IO.File]::WriteAllText((Join-Path $refDir 'word\styles.xml'), $styles, $utf8)
         $footer = [IO.File]::ReadAllText((Join-Path $book 'vorlage\footer.xml'), [Text.Encoding]::UTF8)
-        $footer = $footer.Replace('{{TITEL}}', [Security.SecurityElement]::Escape($title)).Replace('{{SEITE}}', [Security.SecurityElement]::Escape($cfg.page))
+        $footer = $footer.Replace('{{TITEL}}', [Security.SecurityElement]::Escape($title)).Replace('{{SEITE}}', [Security.SecurityElement]::Escape($cfg.page)).
+            Replace('{{SEITE_NACH}}', [Security.SecurityElement]::Escape($cfg.pageSuffix))
         [IO.File]::WriteAllText((Join-Path $refDir 'word\footer1.xml'), $footer, $utf8)
 
         $rels = Join-Path $refDir 'word\_rels\document.xml.rels'
@@ -415,10 +443,25 @@ $notice
         # Wörter. Die Richtung der Absätze kommt aus styles.xml ({{BIDI}}), Code bleibt dort links nach rechts.
         & $pandocExe $coverFile @chapters -f markdown-smart -t docx -o $raw --reference-doc $reference --number-sections `
             --resource-path (Join-Path $book $lang) --lua-filter (Join-Path $book 'vorlage\abbildungen.lua') `
-            -M "lang=$($cfg.language)" -M "handbook-dir=$($cfg.direction)" -M "figure-label=$($cfg.figure)" `
+            -M "lang=$($cfg.pandocLanguage)" -M "handbook-dir=$($cfg.direction)" -M "figure-label=$($cfg.figure)" -M "figure-separator=$($cfg.figureSeparator)" `
             -M "italic=$($cfg.italic.ToString().ToLowerInvariant())" --fail-if-warnings
         if ($LASTEXITCODE) { throw "pandoc ist fehlgeschlagen (Code $LASTEXITCODE)." }
+        Set-TableRowsKeepTogether $raw
         if ($cfg.direction -eq 'rtl') { Set-RightToLeftTables $raw }
+        # pandoc schreibt „lang“ als ostasiatische Sprache der Vorlage; mit eigenem „pandocLanguage“ (nur für pandocs
+        # eingebaute Begriffe, z. B. „zh-Hans“ – „zh-CN“ kennt pandoc nicht) wieder die Sprache aus sprache.json setzen
+        if ($cfg.pandocLanguage -ne $cfg.language) {
+            $styles = Read-ZipText $raw 'word/styles.xml'
+            Write-ZipText $raw 'word/styles.xml' $styles.Replace("w:eastAsia=`"$($cfg.pandocLanguage)`"", "w:eastAsia=`"$($cfg.eastAsiaLanguage)`"")
+        }
+        # pandoc schreibt bei ostasiatischen Sprachen „lang“ als w:val an jeden Textlauf – damit gälte die Sprache auch
+        # für lateinischen Text in diesem Lauf, und LibreOffice bräche ihn japanisch um (mitten im Wort). Lateinischer
+        # Text bekommt die Sprache „latinLanguage“, ostasiatischer behält die der Sprache.
+        if ($cfg.latinLanguage -ne $cfg.language) {
+            $xml = Read-ZipText $raw 'word/document.xml'
+            Write-ZipText $raw 'word/document.xml' ([regex]::Replace($xml, '<w:lang w:val="' + [regex]::Escape($cfg.pandocLanguage) + '"\s*/>',
+                    "<w:lang w:val=`"$($cfg.latinLanguage)`" w:eastAsia=`"$($cfg.eastAsiaLanguage)`" />"))
+        }
 
         # -------------------------------------------------------------- 3. LibreOffice: Verzeichnis, Formate
         $base = Join-Path $work 'export'

@@ -51,6 +51,15 @@ def main():
         if doc is None:
             raise RuntimeError("LibreOffice konnte %s nicht öffnen." % source)
 
+        # Kein automatischer Abstand zwischen ostasiatischem und lateinischem Text (Absatzvorlagen; das w:autoSpaceDE der
+        # .docx übernimmt LibreOffice nicht): Die Texte setzen das halbbreite Leerzeichen selbst (Microsoft-Regel), sonst
+        # stünde es doppelt da und das Datum hieße „2026 年 12 月 18 日“.
+        styles = doc.getStyleFamilies().getByName("ParagraphStyles")
+        for i in range(styles.getCount()):
+            style = styles.getByIndex(i)
+            if style.getPropertySetInfo().hasPropertyByName("ParaIsCharacterDistance"):
+                style.setPropertyValue("ParaIsCharacterDistance", False)
+
         # Verzeichnis und Seitenzahlen: zweimal, weil das gefüllte Verzeichnis die Seiten danach verschieben kann.
         indexes = doc.getDocumentIndexes()
         if indexes.getCount() == 0:

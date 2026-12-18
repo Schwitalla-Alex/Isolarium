@@ -6,6 +6,8 @@
 -- Die Nummer steht als Feld SEQ in der .docx; LibreOffice aktualisiert es beim Export, die vorab gesetzte Nummer stimmt aber schon.
 
 local label = "Figure"
+-- Trenner nach der Nummer: „:“ mit Leerzeichen, im Chinesischen vollbreit „：“ ohne Leerzeichen (sprache.json)
+local separator = ": "
 local count = 0
 local rtl = false
 local italic = true
@@ -17,6 +19,10 @@ local function escape(s)
 end
 
 function Meta(meta)
+  if meta["figure-separator"] then
+    local s = pandoc.utils.stringify(meta["figure-separator"])
+    separator = s:match("^%p$") and (s .. " ") or s
+  end
   if meta["figure-label"] then
     label = pandoc.utils.stringify(meta["figure-label"])
   end
@@ -35,7 +41,7 @@ function Figure(fig)
   local prefix = pandoc.RawInline("openxml",
     '<w:r><w:t xml:space="preserve">' .. escape(label) .. ' </w:t></w:r>' ..
     '<w:fldSimple w:instr=" SEQ Figure \\* ARABIC "><w:r><w:t>' .. count .. '</w:t></w:r></w:fldSimple>' ..
-    '<w:r><w:t xml:space="preserve">: </w:t></w:r>')
+    '<w:r><w:t xml:space="preserve">' .. escape(separator) .. '</w:t></w:r>')
   blocks[1].content:insert(1, prefix)
   return fig
 end
