@@ -719,9 +719,12 @@ function New-AppImages {
             Close-Popups $app.Handle
         } -Retries 3
         Step '03-menue-hilfe' {
-            Invoke-Element (Find-Element $procId -id 'HelpButton')
-            # Warten, bis das Menü offen ist – sonst schlösse der nächste Versuch ein verspätet geöffnetes Menü wieder
-            Find-Element $procId -name (T 'Help_About') -type $CT::MenuItem -timeout 5 | Out-Null
+            # Der Klick setzt nur IsOpen = true (kein Umschalten) – geht das Menü nicht auf, einfach noch einmal auslösen
+            for ($open = 1; ; $open++) {
+                Invoke-Element (Find-Element $procId -id 'HelpButton')
+                try { Find-Element $procId -name (T 'Help_About') -type $CT::MenuItem -timeout 3 | Out-Null; break }
+                catch { if ($open -ge 3) { throw } }
+            }
             Start-Sleep -Milliseconds 300
             Save-Shot '03-menue-hilfe' $app.Window $procId -WithPopups -ExpectMenuItems @((T 'Help_About'), (T 'Help_Support'))
             Close-Popups $app.Handle
@@ -821,7 +824,8 @@ function New-AppImages {
             }
             Start-Sleep -Milliseconds 500
             # „Wie System (…)“ sichtbar? Die Sprache in der Klammer hängt vom Rechner ab – nur der Anfang zählt.
-            $systemPrefix = (T 'Language_System' @{ language = '' }).TrimEnd('(', ')', ' ')
+            $systemText = T 'Language_System'
+            $systemPrefix = $systemText.Substring(0, $systemText.IndexOf('{language}')).TrimEnd('(', '（', ' ')
             $menu = Get-ProcWindows $procId | Where-Object { $_.Current.ClassName -eq 'Popup' }
             $first = @($menu | ForEach-Object { $_.FindAll($TS::Descendants, (New-Cond $AE::ControlTypeProperty $CT::MenuItem)) } |
                 Where-Object { $_.Current.Name.StartsWith($systemPrefix) -and -not $_.Current.IsOffscreen })
