@@ -1,0 +1,20 @@
+{
+  "language": "es-ES",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Manual del usuario",
+  "title": "Isolarium {version} – Manual del usuario",
+  "versionLine": "Versión {version}",
+  "dateLine": "Fecha: {date}",
+  "dateFormat": "d 'de' MMMM 'de' yyyy",
+  "coverImageAlt": "Icono de Isolarium",
+  "contents": "Contenido",
+  "contentsPlaceholder": "El índice se rellena al generar el manual.",
+  "page": "Página ",
+  "figure": "Figura",
+  "quotes": "«»",
+  "nestedQuotes": "“”",
+  "imagesNotice": "Las imágenes muestran la interfaz en inglés con el tema claro (todavía no hay imágenes en español); los números rojos de las imágenes te ayudan a relacionar los elementos con las descripciones del texto.",
+  "machineNotice": "Este manual se ha traducido automáticamente del original en alemán y no lo han revisado hablantes nativos. Si algo es incorrecto o difícil de entender, [propón una traducción mejor]({url})."
+}
