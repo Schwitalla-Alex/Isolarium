@@ -1,0 +1,21 @@
+{
+  "language": "fi-FI",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "hyphenation": false,
+  "images": "en",
+  "subtitle": "Käyttöopas",
+  "title": "Isolarium {version} – Käyttöopas",
+  "versionLine": "Versio {version}",
+  "dateLine": "Päivitetty: {date}",
+  "dateFormat": "d. MMMM yyyy",
+  "coverImageAlt": "Isolariumin kuvake",
+  "contents": "Sisällys",
+  "contentsPlaceholder": "Sisällysluettelo täytetään, kun käyttöopas luodaan.",
+  "page": "Sivu ",
+  "figure": "Kuva",
+  "quotes": "””",
+  "nestedQuotes": "’’",
+  "imagesNotice": "Kuvissa näkyy englanninkielinen käyttöliittymä vaaleassa teemassa (suomenkielisiä kuvia ei vielä ole); kuvien punaiset numerot auttavat yhdistämään elementit tekstin kuvauksiin.",
+  "machineNotice": "Tämä käyttöopas on käännetty koneellisesti saksankielisestä alkuperäisversiosta, eivätkä äidinkieliset puhujat ole tarkistaneet sitä. Jos jokin on virheellistä tai vaikeasti ymmärrettävää, [ehdota parempaa käännöstä]({url})."
+}
