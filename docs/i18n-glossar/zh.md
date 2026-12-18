@@ -136,6 +136,7 @@ Weitere feste Formen:
 | Fehler / Warnung / Info | Error / Warning / Info | 错误 / 警告 / 信息 | |
 | Tag (Laufzeit) | day | 天 | |
 | Datei / Ordner | file / folder | 文件 / 文件夹 | |
-| Konto | account | 帐户 | wie Windows („用户帐户控制“); nur Bank- und PayPal-Konto „账户“ |
+| Konto (Benutzer) | account | 帐户 | Benutzerkonten wie in Windows („用户帐户控制“, „将我的帐户添加到…“) |
+| Konto (Geld) | account | 账户 | Bank- und PayPal-Konto im Spendenfenster („账户持有人“, „PayPal 账户“); nie für Benutzerkonten |
 | Pfad | path | 路径 | |
 | Spende / spenden | donation / donate | 捐赠 | |
