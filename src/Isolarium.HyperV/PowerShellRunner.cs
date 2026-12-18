@@ -15,18 +15,25 @@ public sealed class PowerShellRunner : IDisposable
 {
     private readonly Lazy<RunspacePool> _pool;
 
-    public PowerShellRunner(IEnumerable<SessionStateFunctionEntry>? functions = null)
+    /// <param name="functions">Zusätzliche Funktionen in jedem Runspace.</param>
+    /// <param name="module">Modul, das jeder Runspace lädt (Tests: ein Modul, das es nicht gibt).</param>
+    public PowerShellRunner(IEnumerable<SessionStateFunctionEntry>? functions = null, string module = "Hyper-V")
     {
         var functionList = functions?.ToList() ?? [];
-        _pool = new Lazy<RunspacePool>(() => CreatePool(functionList), LazyThreadSafetyMode.ExecutionAndPublication);
+        _pool = new Lazy<RunspacePool>(() => CreatePool(functionList, module), LazyThreadSafetyMode.ExecutionAndPublication);
     }
 
-    private static RunspacePool CreatePool(IReadOnlyList<SessionStateFunctionEntry> functions)
+    private static RunspacePool CreatePool(IReadOnlyList<SessionStateFunctionEntry> functions, string module)
     {
+        // Fehlt das Modul, gar nicht erst öffnen: Ein gescheitertes Open() lässt seinen Runspace-Thread (ReuseThread,
+        // Vordergrund) zurück, auch nach Dispose() – die App lief dann nach dem Schließen unsichtbar weiter.
+        if (!IsModuleInstalled(module))
+            throw new RunspaceOpenModuleLoadException(module);
+
         var state = InitialSessionState.CreateDefault2();
         state.ExecutionPolicy = ExecutionPolicy.Bypass; // gilt nur für diese eingebettete Sitzung
         state.ThreadOptions = PSThreadOptions.ReuseThread;
-        state.ImportPSModule("Hyper-V");
+        state.ImportPSModule(module);
 
         // Jeder Fehler bricht das Skript ab, damit kein halber Zustand unbemerkt bleibt.
         state.Variables.Add(new SessionStateVariableEntry("ErrorActionPreference", ActionPreference.Stop, "Fehler brechen ab"));
@@ -39,8 +46,38 @@ public sealed class PowerShellRunner : IDisposable
         var pool = RunspaceFactory.CreateRunspacePool(state);
         pool.SetMinRunspaces(1);
         pool.SetMaxRunspaces(4);
-        pool.Open();
+        OpenOrDispose(pool);
         return pool;
+    }
+
+    /// <summary>
+    /// Liegt das Modul in einem Modulordner? Hyper-V installiert es unter
+    /// <c>%SystemRoot%\System32\WindowsPowerShell\v1.0\Modules\Hyper-V</c>; dazu die Ordner aus <c>PSModulePath</c>.
+    /// </summary>
+    public static bool IsModuleInstalled(string module)
+    {
+        var folders = new List<string> { Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "Modules") };
+        folders.AddRange((Environment.GetEnvironmentVariable("PSModulePath") ?? "")
+            .Split(';', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries));
+        return folders.Any(folder => Directory.Exists(Path.Combine(folder, module)));
+    }
+
+    /// <summary>
+    /// Öffnet den Pool; scheitert das, wird er sofort entsorgt (der <see cref="Lazy{T}"/> merkt sich sonst nur die
+    /// Ausnahme, <see cref="Dispose"/> erreicht den Pool nie). Zweite Absicherung: Den Runspace-Thread eines
+    /// gescheiterten Open() beendet auch Dispose() nicht – deshalb prüft <see cref="IsModuleInstalled"/> vorher.
+    /// </summary>
+    public static void OpenOrDispose(RunspacePool pool)
+    {
+        try
+        {
+            pool.Open();
+        }
+        catch
+        {
+            pool.Dispose();
+            throw;
+        }
     }
 
     /// <summary>Öffnet den Runspace-Pool vorab, damit der erste echte Aufruf schnell ist.</summary>

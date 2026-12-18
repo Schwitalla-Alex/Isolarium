@@ -1,4 +1,6 @@
+using System.IO;
 using System.Management.Automation.Runspaces;
+using Isolarium.Core;
 using Isolarium.HyperV;
 using Microsoft.PowerShell;
 
@@ -29,6 +31,40 @@ public sealed class PowerShellStartFailureTests
         var failure = PowerShellRunner.StartFailure(Context, ex);
         Assert.Contains(HyperVErrorTranslator.ModuleMissing, failure.Message);
         Assert.StartsWith(Context, failure.Message);
+    }
+
+    /// <summary>
+    /// Echter Runner ohne Modul: verständliche Meldung, und Entsorgen klappt. Dass dabei kein Runspace-Thread übrig
+    /// bleibt (die App lief sonst nach dem Schließen weiter), prüft der UI-Smoke-Test auf dem CI-Runner ohne Hyper-V –
+    /// im Test ist der Thread nicht zuverlässig zu sehen.
+    /// </summary>
+    [Fact]
+    public async Task Runner_OhneModul_MeldetModulFehltUndLaesstSichEntsorgen()
+    {
+        using var runner = new PowerShellRunner(module: "Isolarium-Test-ModulGibtEsNicht");
+
+        var ex = await Assert.ThrowsAsync<HyperVException>(() => runner.InvokeAsync("1", null, Context));
+
+        Assert.Contains(HyperVErrorTranslator.ModuleMissing, ex.Message);
+    }
+
+    [Fact]
+    public void ModulPruefung_FindetModulImPSModulePath_UndMeldetFehlendes()
+    {
+        var root = Path.Combine(Path.GetTempPath(), "IsolariumTests-Module-" + Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(Path.Combine(root, "Isolarium-Test-Modul"));
+        var old = Environment.GetEnvironmentVariable("PSModulePath");
+        try
+        {
+            Environment.SetEnvironmentVariable("PSModulePath", root + ";" + old);
+            Assert.True(PowerShellRunner.IsModuleInstalled("Isolarium-Test-Modul"));
+            Assert.False(PowerShellRunner.IsModuleInstalled("Isolarium-Test-ModulGibtEsNicht"));
+        }
+        finally
+        {
+            Environment.SetEnvironmentVariable("PSModulePath", old);
+            Directory.Delete(root, recursive: true);
+        }
     }
 
     [Fact]
