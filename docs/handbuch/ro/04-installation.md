@@ -9,7 +9,7 @@ Isolarium este disponibil în două forme. Pe amândouă le găsiți pe pagina d
 | `Isolarium-<Version>-Setup.exe` (și ca `Isolarium-Setup.exe`) | **Program de instalare (recomandat).** Un singur fișier, instalează Isolarium pentru contul dvs. de utilizator. |
 | `Isolarium-<Version>-win-x64.zip` | **Fără instalare (portabil).** Dezarhivați și porniți. |
 
-În locul `<Version>`, numele fișierului conține numărul versiunii, de exemplu `0.2.4`.
+În locul `<Version>`, numele fișierului conține numărul versiunii, de exemplu `0.2.5`.
 
 ## Verificarea descărcării (recomandat) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Lângă fiecare fișier, pagina de versiuni conține o *sumă de control* (SHA-2
 3. Tastați comanda următoare (cu numele fișierului dvs.) și apăsați Enter:
 
    ```
-   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.5-Setup.exe -Algorithm SHA256
    ```
 
 4. Comparați șirul lung de caractere afișat (*hash*) cu valoarea de pe pagina de versiuni sau din fișierul `….sha256`. Dacă cele două coincid, totul este în ordine.

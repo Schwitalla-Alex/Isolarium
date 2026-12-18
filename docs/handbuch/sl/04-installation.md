@@ -9,7 +9,7 @@ Isolarium je na voljo v dveh oblikah. Obe najdete na strani z izdajami projekta:
 | `Isolarium-<Version>-Setup.exe` (tudi kot `Isolarium-Setup.exe`) | **Namestitveni program (priporočeno).** Ena datoteka, ki namesti Isolarium za vaš uporabniški račun. |
 | `Isolarium-<Version>-win-x64.zip` | **Brez namestitve (prenosna različica).** Razširite in zaženite. |
 
-Namesto `<Version>` je v imenu datoteke številka različice, na primer `0.2.4`.
+Namesto `<Version>` je v imenu datoteke številka različice, na primer `0.2.5`.
 
 ## Preverjanje prenosa (priporočeno) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Ob vsaki datoteki je na strani z izdajami *kontrolna vsota* (SHA-256). Z njo ugo
 3. Vnesite ta ukaz (z imenom svoje datoteke) in pritisnite tipko Enter:
 
    ```
-   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.5-Setup.exe -Algorithm SHA256
    ```
 
 4. Prikazani dolgi niz znakov (*zgoščeno vrednost*) primerjajte z vrednostjo na strani z izdajami ali v datoteki `….sha256`. Če se ujemata, je vse v redu.

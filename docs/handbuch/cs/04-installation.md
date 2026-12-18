@@ -9,7 +9,7 @@ Isolarium je k dispozici ve dvou podobách. Obě najdete na stránce vydání pr
 | `Isolarium-<Version>-Setup.exe` (také jako `Isolarium-Setup.exe`) | **Instalační program (doporučeno).** Jeden soubor, nainstaluje Isolarium pro váš uživatelský účet. |
 | `Isolarium-<Version>-win-x64.zip` | **Bez instalace (přenosná verze).** Rozbalit a spustit. |
 
-Místo `<Version>` obsahuje název souboru číslo verze, například `0.2.4`.
+Místo `<Version>` obsahuje název souboru číslo verze, například `0.2.5`.
 
 ## Kontrola staženého souboru (doporučeno) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Vedle každého souboru je na stránce vydání *kontrolní součet* (SHA-256). 
 3. Zadejte následující příkaz (s názvem vašeho souboru) a stiskněte klávesu Enter:
 
    ```
-   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.5-Setup.exe -Algorithm SHA256
    ```
 
 4. Porovnejte zobrazený dlouhý řetězec znaků (*hash*) s hodnotou na stránce vydání nebo v souboru `….sha256`. Pokud se shodují, je vše v pořádku.

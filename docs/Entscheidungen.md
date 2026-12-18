@@ -1755,6 +1755,12 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   (`System32\WindowsPowerShell\v1.0\Modules` und `PSModulePath`); fehlt es, wird gar kein Pool geöffnet, die Meldung
   bleibt dieselbe (`RunspaceOpenModuleLoadException` → `Error_ModuleMissing`). `OpenOrDispose` als zweite Absicherung.
   Im Unit-Test ist der Thread nicht zuverlässig zu sehen; den Rückfall fängt der UI-Smoke-Test (Beenden ≤ 30 s).
+- **Rückfallschutz in der CI (0.2.5):** zweiter UI-Smoke-Lauf mit `-ExpectHyperVModuleMissing`. Dafür wird auf dem
+  Wegwerf-Runner der Ordner `System32\WindowsPowerShell\v1.0\Modules\Hyper-V` umbenannt (`takeown` + `icacls` für
+  Administratoren, Schutz über `GITHUB_ACTIONS`, nie lokal). Ein eingeschränkter `PSModulePath` reicht nicht:
+  `IsModuleInstalled` prüft den System32-Ordner bewusst immer, damit ein verbogener `PSModulePath` nicht fälschlich
+  „Hyper-V fehlt“ meldet. Das Skript verlangt dann den Hinweis, Exitcode 0 innerhalb von 30 s und dass kein
+  Isolarium-Prozess übrig bleibt. Dass der Test den alten Fehler erkennt, zeigte der Sandbox-Lauf mit dem alten Build.
 - **TEST-VM:** `scripts\New-TestVmEnglish.ps1` legt `TEST-Win11-EN` an (Gen 2, Secure Boot, vTPM, 4 CPUs, 8 GB fest
   wegen verschachtelter Virtualisierung, 80 GB dynamisch, Default Switch nur verbunden, MAC-Spoofing), `-Remove` entfernt
   sie samt VHDX. Prüfliste: `docs\Test-Englisches-Windows.md` (Sandbox und innere TEST-VM mit höchstens 1 GB nacheinander).

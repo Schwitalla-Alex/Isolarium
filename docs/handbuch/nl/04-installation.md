@@ -9,7 +9,7 @@ Isolarium is er in twee vormen. Je vindt beide op de releasepagina van het proje
 | `Isolarium-<version>-Setup.exe` (ook als `Isolarium-Setup.exe`) | **Installatieprogramma (aanbevolen).** Eén bestand, installeert Isolarium voor je gebruikersaccount. |
 | `Isolarium-<version>-win-x64.zip` | **Zonder installatie (draagbaar).** Uitpakken en starten. |
 
-In plaats van `<version>` staat in de bestandsnaam het versienummer, bijvoorbeeld `0.2.4`.
+In plaats van `<version>` staat in de bestandsnaam het versienummer, bijvoorbeeld `0.2.5`.
 
 ## Download controleren (aanbevolen) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Naast elk bestand staat op de releasepagina een *controlesom* (SHA-256). Daarmee
 3. Typ de volgende opdracht (met de naam van jouw bestand) en druk op Enter:
 
    ```
-   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.5-Setup.exe -Algorithm SHA256
    ```
 
 4. Vergelijk de weergegeven lange tekenreeks (*hash*) met de waarde op de releasepagina of in het bestand `….sha256`. Komen beide overeen, dan is alles in orde.

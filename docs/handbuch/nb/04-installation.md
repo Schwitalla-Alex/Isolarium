@@ -9,7 +9,7 @@ Isolarium finnes i to former. Du finner begge på utgivelsessiden for prosjektet
 | `Isolarium-<Version>-Setup.exe` (også som `Isolarium-Setup.exe`) | **Installasjonsprogram (anbefales).** Én fil, installerer Isolarium for brukerkontoen din. |
 | `Isolarium-<Version>-win-x64.zip` | **Uten installasjon (bærbar).** Pakk ut og start. |
 
-I stedet for `<Version>` står versjonsnummeret i filnavnet, for eksempel `0.2.4`.
+I stedet for `<Version>` står versjonsnummeret i filnavnet, for eksempel `0.2.5`.
 
 ## Kontroller nedlastingen (anbefales) {#verifying-the-download-recommended}
 
@@ -20,7 +20,7 @@ Ved siden av hver fil ligger det en *kontrollsum* (SHA-256) på utgivelsessiden.
 3. Skriv inn følgende kommando (med navnet på filen din), og trykk på Enter:
 
    ```
-   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.5-Setup.exe -Algorithm SHA256
    ```
 
 4. Sammenlign den lange tegnstrengen som vises (*hash*), med verdien på utgivelsessiden eller i filen `….sha256`. Hvis de stemmer overens, er alt i orden.

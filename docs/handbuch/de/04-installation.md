@@ -9,7 +9,7 @@ Isolarium gibt es in zwei Formen. Beide finden Sie auf der Release-Seite des Pro
 | `Isolarium-<Version>-Setup.exe` (auch als `Isolarium-Setup.exe`) | **Installationsprogramm (empfohlen).** Eine Datei, installiert Isolarium für Ihr Benutzerkonto. |
 | `Isolarium-<Version>-win-x64.zip` | **Ohne Installation (portabel).** Entpacken und starten. |
 
-Statt `<Version>` steht im Dateinamen die Versionsnummer, zum Beispiel `0.2.4`.
+Statt `<Version>` steht im Dateinamen die Versionsnummer, zum Beispiel `0.2.5`.
 
 ## Download prüfen (empfohlen)
 
@@ -20,7 +20,7 @@ Neben jeder Datei liegt auf der Release-Seite eine *Prüfsumme* (SHA-256). Damit
 3. Tippen Sie folgenden Befehl ein (mit dem Namen Ihrer Datei) und drücken Sie die Eingabetaste:
 
    ```
-   Get-FileHash .\Isolarium-0.2.4-Setup.exe -Algorithm SHA256
+   Get-FileHash .\Isolarium-0.2.5-Setup.exe -Algorithm SHA256
    ```
 
 4. Vergleichen Sie die angezeigte lange Zeichenfolge (*Hash*) mit dem Wert auf der Release-Seite oder in der Datei `….sha256`. Stimmen beide überein, ist alles in Ordnung.

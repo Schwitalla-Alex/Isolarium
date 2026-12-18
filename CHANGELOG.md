@@ -9,6 +9,12 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+## [0.2.5] – 2026-12-18
+
+Fehlerbehebungen: Isolarium beendet sich ohne Hyper-V wieder sauber; Übernahme aus und in Ordner mit arabischen, chinesischen, japanischen oder kyrillischen Namen; flüssigere Handbücher in elf Sprachen.
+
+*English summary:* **Fixed:** On Windows without Hyper-V (no Hyper-V PowerShell module), Isolarium kept running invisibly in the background after its window was closed – it now exits immediately. Importing from VirtualBox/VMware failed when the source or destination folder contained characters qemu-img cannot read (e.g. Arabic, Chinese, Japanese or Cyrillic names); such paths are now passed through temporary links with plain names that only the current user can access and that are removed afterwards. **Changed:** the Finnish, Greek, Czech, Slovak, Polish, Hungarian, Croatian, Slovenian, Russian, Ukrainian and Bulgarian manuals read more smoothly – button, menu and field names now come with a word such as “button” or “menu”, so they stay exactly as in the app while the sentence remains grammatical.
+
 ### Geändert
 - **Handbücher in Finnisch, Griechisch, Tschechisch, Slowakisch, Polnisch, Ungarisch, Kroatisch, Slowenisch,
   Russisch, Ukrainisch und Bulgarisch** flüssiger: Namen von Knöpfen, Menüs und Feldern stehen mit Bezugswort („Schaltfläche
