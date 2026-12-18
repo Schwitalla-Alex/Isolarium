@@ -1739,6 +1739,9 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
     „Vorhandenes Profil hinzufügen“ mit dem **echten** Windows-Dateidialog (der Testzugang `ISOLARIUM_TEST_PICK_FILE`
     gibt es nur im Debug-Build) und mit „Bearbeiten“ geprüft. Feld „Dateiname“ hat die ID 1148; je nach Dialog Edit
     oder ComboBox mit Edit darin – notfalls Pfad tippen, der Fokus steht dort.
+  - Der Runner hat das Hyper-V-PowerShell-Modul, aber keinen laufenden Dienst `vmms`: Dort muss ein verständlicher
+    Hinweis erscheinen (wird ausgegeben). Der Weg „Modul fehlt“ (Hänger beim Beenden, s. u.) ist nur in der Sandbox
+    geprüft.
   - Fehlerhinweise (`ErrorBanner`) stehen in einer schreibgeschützten TextBox: Text über `ValuePattern`, nicht `Name`.
   - Bildschirmfotos nur vom Bereich der App-Fenster (lokal sonst private Fenster im Bild).
   - Stolperfalle: `„…“` in doppelt angeführten Zeichenketten bricht Windows PowerShell 5.1 (`“` gilt als

@@ -254,10 +254,11 @@ function Wait-AppProcess([int]$timeout = 30) {
 }
 
 $hyperVPresent = [bool](Get-Module -ListAvailable -Name Hyper-V)
+$hyperVRunning = (Get-Service vmms -ErrorAction SilentlyContinue).Status -eq 'Running'
 $sandboxPresent = [bool](Get-Command wsb.exe -ErrorAction SilentlyContinue)
 $groupSid = 'S-1-5-32-578'   # Hyper-V-Administratoren
 $inGroup = [Security.Principal.WindowsIdentity]::GetCurrent().Groups.Value -contains $groupSid
-Write-Host "Sprache: $lang · Hyper-V: $hyperVPresent · Sandbox: $sandboxPresent · Gruppe Hyper-V-Administratoren: $inGroup"
+Write-Host "Sprache: $lang · Hyper-V-Modul: $hyperVPresent · Dienst vmms: $hyperVRunning · Sandbox: $sandboxPresent · Gruppe Hyper-V-Administratoren: $inGroup"
 Write-Host "Ausgabe: $OutputDirectory"
 
 $proc = $null
@@ -313,9 +314,17 @@ try {
     if ($windows.Count -ne 1) { throw "Neben der Übersicht sind weitere Fenster offen: $(($windows | ForEach-Object { $_.Current.Name }) -join ' | ')" }
     $shown = @(Get-Texts $main)
     $moduleMissing = T 'Error_ModuleMissing' 'HyperV'
-    if ($hyperVPresent) {
+    # Fehlerhinweis = Inhalt der schreibgeschützten TextBox im ErrorBanner (die einzigen Eingabefelder mit Text)
+    $banner = @(foreach ($e in $main.FindAll($TS::Descendants, (New-Cond $AE::ControlTypeProperty $CT::Edit))) {
+        try { $v = $e.GetCurrentPattern([System.Windows.Automation.ValuePattern]::Pattern).Current.Value; if ($v) { $v } } catch { }
+    }) -join ' | '
+    if ($hyperVPresent -and -not $hyperVRunning) {
+        # z. B. der CI-Runner: Modul da, Hyper-V läuft nicht – ein verständlicher Hinweis muss erscheinen
+        if (-not $banner) { throw "Hyper-V läuft nicht, aber die Übersicht zeigt keinen Hinweis. Angezeigt: $($shown -join ' | ')" }
+        Write-Host "  Hinweis (Hyper-V-Modul da, Dienst vmms läuft nicht): $banner"
+    } elseif ($hyperVPresent) {
         if ($shown | Where-Object { $_ -like "*$moduleMissing*" }) { throw 'Hinweis »Hyper-V-Modul fehlt«, obwohl Hyper-V da ist.' }
-        Write-Host '  Übersicht geladen (Hyper-V vorhanden).'
+        Write-Host "  Übersicht geladen (Hyper-V läuft)$(if ($banner) { ', Hinweis: ' + $banner })."
     } else {
         $banner = $shown | Where-Object { $_ -like "*$moduleMissing*" } | Select-Object -First 1
         if (-not $banner) { throw "Ohne Hyper-V fehlt der Hinweis '$moduleMissing'. Angezeigt: $($shown -join ' | ')" }
