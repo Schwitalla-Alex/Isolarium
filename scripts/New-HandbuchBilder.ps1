@@ -69,7 +69,13 @@ $dataDir = Join-Path $env:LOCALAPPDATA 'Isolarium'
 $dataBackup = "$dataDir.handbuch-sicherung"
 $vmName = 'TEST-Windows11'
 
-# Namen der Testeinträge, die im Bild zu sehen sind, in der Sprache des Handbuchs (Englisch für alle außer Deutsch)
+# Namen der Testeinträge, die im Bild zu sehen sind, in der Sprache des Handbuchs (sonst Englisch). Immer mit „TEST-“
+# davor (Aufräumen); Datei- und Arbeitsordner bleiben lateinisch, sichtbare Namen (Checkpoint, Freigaben, neue VM) übersetzt.
+$localNames = @{
+    ar = @{ Shares = 'مجلدات مشتركة'; ReadOnly = 'TEST-المشاريع'; ReadWrite = 'TEST-الأرشيف'; Checkpoint = 'TEST-قبل التحديث'; NewVm = 'TEST-Windows11-جديد' }
+    zh = @{ Shares = '共享'; ReadOnly = 'TEST-项目'; ReadWrite = 'TEST-存档'; Checkpoint = 'TEST-更新前'; NewVm = 'TEST-Windows11-新' }
+    ja = @{ Shares = '共有'; ReadOnly = 'TEST-プロジェクト'; ReadWrite = 'TEST-保管'; Checkpoint = 'TEST-更新前'; NewVm = 'TEST-Windows11-新規' }
+}
 $testNames = if ($Language -eq 'de') {
     @{ Work = 'Isolarium-Handbuch'; Shares = 'Freigaben'; ReadOnly = 'TEST-Projekte'; ReadWrite = 'TEST-Ablage'
        Images = 'Abbilder'; Image = 'TEST-Systemabbild-PC01.vhdx'; Import = 'Uebernahme'; Checkpoint = 'TEST-Vor dem Update'
@@ -79,6 +85,7 @@ $testNames = if ($Language -eq 'de') {
        Images = 'Images'; Image = 'TEST-SystemImage-PC01.vhdx'; Import = 'Import'; Checkpoint = 'TEST-Before update'
        NewVm = 'TEST-Windows11-New' }
 }
+if ($localNames.ContainsKey($Language)) { foreach ($key in $localNames[$Language].Keys) { $testNames[$key] = $localNames[$Language][$key] } }
 
 # ------------------------------------------------------------------ Texte der Oberfläche aus den .resx
 
