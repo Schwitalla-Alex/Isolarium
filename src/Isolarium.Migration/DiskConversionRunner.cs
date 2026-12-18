@@ -17,8 +17,11 @@ public sealed record ConversionProgress(int DiskIndex, int DiskCount, string Dis
 /// Convert-VHD. Die Quelldateien werden nur gelesen. Bei Abbruch oder Fehler werden alle in diesem
 /// Lauf angelegten Zieldateien gelöscht – es bleibt keine halbe VM zurück.
 /// </summary>
-public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLocator locator, IHyperVService hyperV)
+public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLocator locator, IHyperVService hyperV,
+    IAsciiPathBridge? bridge = null)
 {
+    private readonly IAsciiPathBridge _bridge = bridge ?? new AsciiPathBridge();
+
     /// <summary>Abstand der Größenabfrage bei Convert-VHD (liefert selbst keinen Fortschritt).</summary>
     public TimeSpan PollInterval { get; init; } = TimeSpan.FromMilliseconds(500);
 
@@ -56,7 +59,7 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
                 if (disk.Format == DiskFormat.Vhd)
                     await ConvertVhdAsync(disk, target, Report, cancellationToken);
                 else
-                    await ConvertWithQemuAsync(disk, target, Report, cancellationToken);
+                    await ConvertWithQemuAsync(disk, target, created, Report, cancellationToken);
                 done += weights[i];
                 Report(100);
             }
@@ -92,10 +95,16 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
             ? double.Parse(m.Groups[1].Value, CultureInfo.InvariantCulture)
             : null;
 
-    private async Task ConvertWithQemuAsync(ForeignDisk disk, string target, Action<double> report, CancellationToken cancellationToken)
+    private async Task ConvertWithQemuAsync(ForeignDisk disk, string target, List<string> created, Action<double> report,
+        CancellationToken cancellationToken)
     {
         var qemu = locator.Find() ?? throw new MigrationException(MigrationStrings.Convert_QemuNotFound);
-        var result = await tools.RunAsync(qemu, QemuArguments(disk, target), line =>
+        // Pfade mit Zeichen außerhalb der ANSI-Codepage über ASCII-Verknüpfungen (qemu-img liest ANSI); räumt immer auf.
+        using var paths = _bridge.Prepare(disk.Path, target, disk.Format);
+        if (!string.Equals(paths.WrittenFile, target, StringComparison.OrdinalIgnoreCase))
+            created.Add(paths.WrittenFile);
+        paths.Verify();
+        var result = await tools.RunAsync(qemu, QemuArguments(disk with { Path = paths.Source }, paths.Target), line =>
         {
             if (ParseQemuProgress(line) is { } percent)
                 report(percent);
@@ -106,6 +115,7 @@ public sealed partial class DiskConversionRunner(IToolRunner tools, IQemuImgLoca
             {
                 TechnicalDetails = result.Combined,
             };
+        paths.Complete();
     }
 
     /// <summary>Convert-VHD liefert keinen Fortschritt: Größe der wachsenden Zieldatei im Verhältnis zur Quelle.</summary>

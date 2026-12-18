@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Het gastbesturingssysteem is onbekend (“{os}”). Controleer voor generatie 2 in de volgende stap de sjabloon voor beveiligd opstarten.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img kan paden met deze tekens niet lezen. Wijzig de naam van de map of het bestand, of kies een andere map: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Er kon voor qemu-img geen tijdelijke map worden gemaakt met een pad zonder speciale tekens.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Een tijdelijke koppeling voor qemu-img is onverwacht gewijzigd. De conversie is om veiligheidsredenen gestopt: {path}</value>
+  </data>
 </root>

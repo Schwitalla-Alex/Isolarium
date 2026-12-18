@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>来宾操作系统未知（“{os}”）。对于第 2 代虚拟机，请在下一步中检查安全启动模板。</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img 无法读取包含这些字符的路径。请重命名文件夹或文件，或者选择其他文件夹：{path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>无法为 qemu-img 创建路径中不含特殊字符的临时文件夹。</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>qemu-img 使用的临时链接被意外更改。出于安全原因，转换已停止：{path}</value>
+  </data>
 </root>

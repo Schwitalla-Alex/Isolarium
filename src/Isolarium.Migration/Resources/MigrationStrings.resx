@@ -283,4 +283,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Das Gastsystem ist nicht bekannt („{os}“). Bei Generation 2 bitte die Secure-Boot-Vorlage im nächsten Schritt prüfen.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img kann Pfade mit diesen Zeichen nicht lesen. Benennen Sie den Ordner oder die Datei um oder wählen Sie einen anderen Ordner: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Für qemu-img ließ sich kein temporärer Ordner mit einem Pfad ohne Sonderzeichen anlegen.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Eine temporäre Verknüpfung für qemu-img wurde unerwartet verändert. Die Umwandlung wurde aus Sicherheitsgründen abgebrochen: {path}</value>
+  </data>
 </root>

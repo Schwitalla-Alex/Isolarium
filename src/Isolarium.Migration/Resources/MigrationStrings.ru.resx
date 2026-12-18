@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Гостевая операционная система неизвестна («{os}»). Для поколения 2 проверьте шаблон безопасной загрузки на следующем шаге.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img не может читать пути с такими символами. Переименуйте папку или файл либо выберите другую папку: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Не удалось создать для qemu-img временную папку с путем без специальных символов.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Временная ссылка для qemu-img была неожиданно изменена. Преобразование остановлено из соображений безопасности: {path}</value>
+  </data>
 </root>

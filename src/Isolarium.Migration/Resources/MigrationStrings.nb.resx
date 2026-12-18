@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Gjesteoperativsystemet er ukjent («{os}»). For generasjon 2 bør du kontrollere malen for sikker oppstart i neste trinn.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img kan ikke lese baner med disse tegnene. Gi mappen eller filen nytt navn, eller velg en annen mappe: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Det var ikke mulig å opprette en midlertidig mappe for qemu-img med en bane uten spesialtegn.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>En midlertidig kobling for qemu-img ble endret uventet. Konverteringen ble stoppet av sikkerhetshensyn: {path}</value>
+  </data>
 </root>

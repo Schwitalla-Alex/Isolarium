@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Gostujući operacijski sustav nije poznat („{os}“). Za generaciju 2 u sljedećem koraku provjerite predložak za sigurno pokretanje.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img ne može čitati putove s tim znakovima. Preimenujte mapu ili datoteku ili odaberite drugu mapu: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Za qemu-img nije bilo moguće stvoriti privremenu mapu s putom bez posebnih znakova.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Privremena veza za qemu-img neočekivano je promijenjena. Pretvorba je iz sigurnosnih razloga zaustavljena: {path}</value>
+  </data>
 </root>

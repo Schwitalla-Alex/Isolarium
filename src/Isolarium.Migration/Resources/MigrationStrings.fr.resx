@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Le système d’exploitation invité est inconnu (« {os} »). Pour la génération 2, vérifiez le modèle de démarrage sécurisé à l’étape suivante.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img ne peut pas lire les chemins contenant ces caractères. Renommez le dossier ou le fichier, ou choisissez un autre dossier : {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Impossible de créer pour qemu-img un dossier temporaire dont le chemin ne contient pas de caractères spéciaux.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Un lien temporaire pour qemu-img a été modifié de manière inattendue. La conversion a été arrêtée pour des raisons de sécurité : {path}</value>
+  </data>
 </root>

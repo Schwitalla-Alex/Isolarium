@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Il sistema operativo guest è sconosciuto (“{os}”). Per la generazione 2, controlla il modello di avvio protetto nel passaggio successivo.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img non può leggere percorsi con questi caratteri. Rinomina la cartella o il file oppure scegli un'altra cartella: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Non è stato possibile creare per qemu-img una cartella temporanea con un percorso senza caratteri speciali.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Un collegamento temporaneo per qemu-img è stato modificato in modo imprevisto. La conversione è stata interrotta per motivi di sicurezza: {path}</value>
+  </data>
 </root>

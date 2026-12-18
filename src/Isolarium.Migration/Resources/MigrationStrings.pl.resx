@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>System operacyjny gościa jest nieznany („{os}”). W przypadku generacji 2 sprawdź w następnym kroku szablon bezpiecznego rozruchu.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img nie może odczytać ścieżek z tymi znakami. Zmień nazwę folderu lub pliku albo wybierz inny folder: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Nie udało się utworzyć dla qemu-img folderu tymczasowego ze ścieżką bez znaków specjalnych.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Tymczasowe łącze dla qemu-img zostało nieoczekiwanie zmienione. Ze względów bezpieczeństwa konwersja została przerwana: {path}</value>
+  </data>
 </root>

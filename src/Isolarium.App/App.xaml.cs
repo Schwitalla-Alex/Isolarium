@@ -33,6 +33,8 @@ public partial class App : Application
         AppDomain.CurrentDomain.UnhandledException += OnDomainUnhandledException;
         TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
         _errorLog.DeleteOld();
+        // Verknüpfungen für qemu-img, die ein Absturz liegen gelassen hat (nur Verknüpfungen, nie die Daten dahinter)
+        _ = Task.Run(() => Isolarium.Migration.AsciiPathBridge.CleanupLeftovers());
 
         // Entwickler-Schalter ISOLARIUM_THEME (Light/Dark) für einheitliche Bildschirmfotos; sonst wie Windows
         if (ThemeFor(UiTheme.FromEnvironment()) is { } theme)

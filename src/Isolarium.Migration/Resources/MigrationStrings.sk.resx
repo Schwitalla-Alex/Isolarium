@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Hosťovský operačný systém je neznámy („{os}“). Pri generácii 2 skontrolujte v ďalšom kroku šablónu zabezpečeného spustenia.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img nevie čítať cesty s týmito znakmi. Premenujte priečinok alebo súbor, alebo vyberte iný priečinok: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Pre qemu-img sa nepodarilo vytvoriť dočasný priečinok s cestou bez špeciálnych znakov.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Dočasné prepojenie pre qemu-img sa neočakávane zmenilo. Prevod bol z bezpečnostných dôvodov zastavený: {path}</value>
+  </data>
 </root>

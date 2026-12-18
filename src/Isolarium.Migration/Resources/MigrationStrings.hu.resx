@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>A vendég operációs rendszer ismeretlen („{os}”). 2. generáció esetén a következő lépésben ellenőrizze a biztonságos rendszerindítás sablonját.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>A qemu-img nem tudja olvasni az ilyen karaktereket tartalmazó elérési utakat. Nevezze át a mappát vagy a fájlt, vagy válasszon másik mappát: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Nem sikerült a qemu-img számára speciális karakterek nélküli elérési úttal rendelkező ideiglenes mappát létrehozni.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>A qemu-img egyik ideiglenes hivatkozása váratlanul megváltozott. Az átalakítás biztonsági okokból leállt: {path}</value>
+  </data>
 </root>

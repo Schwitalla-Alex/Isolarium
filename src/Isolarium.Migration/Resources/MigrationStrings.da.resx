@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>Gæsteoperativsystemet er ukendt (»{os}«). Kontrollér skabelonen til sikker start i næste trin for generation 2.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img kan ikke læse stier med disse tegn. Omdøb mappen eller filen, eller vælg en anden mappe: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Der kunne ikke oprettes en midlertidig mappe til qemu-img med en sti uden specialtegn.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Et midlertidigt link til qemu-img blev ændret uventet. Konverteringen blev stoppet af sikkerhedsmæssige årsager: {path}</value>
+  </data>
 </root>

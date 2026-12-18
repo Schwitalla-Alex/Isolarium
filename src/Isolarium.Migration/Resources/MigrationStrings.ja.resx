@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>ゲスト オペレーティング システムが不明です (「{os}」)。第 2 世代の場合は、次の手順でセキュア ブートのテンプレートを確認してください。</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>qemu-img は、これらの文字を含むパスを読み取れません。フォルダーまたはファイルの名前を変更するか、別のフォルダーを選択してください: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>特殊文字を含まないパスで qemu-img 用の一時フォルダーを作成できませんでした。</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>qemu-img 用の一時リンクが予期せず変更されました。セキュリティ上の理由により変換を中止しました: {path}</value>
+  </data>
 </root>

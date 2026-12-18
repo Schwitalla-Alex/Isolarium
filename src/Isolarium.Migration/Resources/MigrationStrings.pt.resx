@@ -282,4 +282,13 @@
   <data name="Check_Guest_UnknownWithOs" xml:space="preserve">
     <value>O sistema operativo convidado é desconhecido («{os}»). Para a geração 2, verifique o modelo de arranque seguro no passo seguinte.</value>
   </data>
+  <data name="Convert_PathNotSupported" xml:space="preserve">
+    <value>O qemu-img não consegue ler caminhos com estes carateres. Mude o nome da pasta ou do ficheiro, ou escolha outra pasta: {path}</value>
+  </data>
+  <data name="Convert_NoAsciiFolder" xml:space="preserve">
+    <value>Não foi possível criar para o qemu-img uma pasta temporária com um caminho sem carateres especiais.</value>
+  </data>
+  <data name="Convert_BridgeChanged" xml:space="preserve">
+    <value>Uma ligação temporária para o qemu-img foi alterada inesperadamente. A conversão foi interrompida por motivos de segurança: {path}</value>
+  </data>
 </root>

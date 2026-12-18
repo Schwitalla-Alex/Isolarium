@@ -13,6 +13,7 @@ public static class MigrationRegistration
         services.AddSingleton<IQemuImgLocator, QemuImgLocator>(_ => new QemuImgLocator());
         services.AddSingleton<IForeignVmProbe, ForeignVmProbe>();
         services.AddSingleton(sp => new ForeignVmAnalyzer(sp.GetRequiredService<IToolRunner>(), ForeignVmAnalyzer.DefaultTempRoot));
+        services.AddSingleton<IAsciiPathBridge>(_ => new AsciiPathBridge());
         services.AddSingleton<DiskConversionRunner>();
         services.AddSingleton<IMigrationDialogService, MigrationDialogService>();
         return services;
