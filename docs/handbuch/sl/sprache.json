@@ -1,0 +1,20 @@
+{
+  "language": "sl-SI",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Uporabniški priročnik",
+  "title": "Isolarium {version} – Uporabniški priročnik",
+  "versionLine": "Različica {version}",
+  "dateLine": "Stanje: {date}",
+  "dateFormat": "d. MMMM yyyy",
+  "coverImageAlt": "Ikona programa Isolarium",
+  "contents": "Kazalo",
+  "contentsPlaceholder": "Kazalo vsebine se izpolni pri ustvarjanju priročnika.",
+  "page": "Stran ",
+  "figure": "Slika",
+  "quotes": "„“",
+  "nestedQuotes": "‚‘",
+  "imagesNotice": "Slike prikazujejo angleški uporabniški vmesnik v svetlem načinu (slik v slovenščini še ni); rdeče številke na slikah pomagajo povezati elemente z opisi v besedilu.",
+  "machineNotice": "Ta priročnik je bil strojno preveden iz nemškega izvirnika in ga naravni govorci niso pregledali. Če je kaj napačno ali težko razumljivo, [predlagajte boljši prevod]({url})."
+}
