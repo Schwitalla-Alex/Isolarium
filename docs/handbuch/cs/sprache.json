@@ -1,0 +1,21 @@
+{
+  "language": "cs-CZ",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "nbspAfter": "aiksouvzAIKSOUVZ",
+  "images": "en",
+  "subtitle": "Uživatelská příručka",
+  "title": "Isolarium {version} – Uživatelská příručka",
+  "versionLine": "Verze {version}",
+  "dateLine": "Stav ke dni {date}",
+  "dateFormat": "d. MMMM yyyy",
+  "coverImageAlt": "Ikona Isolarium",
+  "contents": "Obsah",
+  "contentsPlaceholder": "Obsah se vyplní při vytváření příručky.",
+  "page": "Strana ",
+  "figure": "Obrázek",
+  "quotes": "„“",
+  "nestedQuotes": "‚‘",
+  "imagesNotice": "Obrázky zobrazují anglické rozhraní ve světlém motivu (obrázky v češtině zatím nejsou); červená čísla na obrázcích pomáhají přiřadit prvky k popisům v textu.",
+  "machineNotice": "Tato příručka byla strojově přeložena z německého originálu a nebyla zkontrolována rodilými mluvčími. Pokud je něco chybně nebo nesrozumitelně, [navrhněte lepší překlad]({url})."
+}
