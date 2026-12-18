@@ -9,6 +9,14 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Benutzerhandbuch auf Französisch, Spanisch, Italienisch, Portugiesisch (Portugal), Niederländisch und Polnisch**
+  (`Isolarium-Manual-fr.pdf`, `-es`, `-it`, `-pt`, `-nl`, `-pl`): maschinell übersetzt, mit Hinweis und Link zum Melden
+  besserer Übersetzungen. Die Bilder zeigen die englische Oberfläche; die roten Nummern helfen beim Zuordnen, und in den
+  Listen dazu steht beim ersten Begriff der englische Text in Klammern. Menünamen genau wie in der App,
+  Anführungszeichen und Datum wie in der Sprache üblich, Französisch mit schmalem Leerzeichen vor : ; ! ?, Polnisch
+  ohne einzelne Buchstaben am Zeilenende.
+
 ### Geändert
 - **Benutzerhandbücher mit Silbentrennung:** Alle Handbücher trennen jetzt lange Wörter am Zeilenende (Trennmuster der
   Sprache aus den offiziellen LibreOffice-Wörterbüchern) und bleiben linksbündig; Überschriften, Befehle, Pfade und

@@ -1613,3 +1613,27 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   Nummern eines Bilds erklären, steht der englische Text in Klammern („**Nouveau** (New)“).
 - **Sprachenzahl:** Der alte Test kennt nur „Sprachen/languages“; neu verlangt ein Test die Zahl in „Sprachen“ und in
   den häufigen Fragen jeder Fassung.
+- **Stolperfalle beim Bearbeiten per PowerShell:** `[IO.File]::ReadAllText('README.md')` liest relativ zum
+  .NET-Arbeitsordner des Prozesses, nicht zu `Set-Location`. Stand der noch auf `docs\handbuch`, wurde die README des
+  Handbuchs über die Haupt-README geschrieben (aus Git wiederhergestellt). In Skripten immer absolute Pfade
+  (`Resolve-Path`, `Join-Path $root …`) an `[IO.File]` geben.
+
+## Handbuch Welle 1: fr, es, it, pt, nl, pl (Dezember 2026)
+
+- **Übersetzung** wie ar/zh/ja (Deutsch als Quelle, Englisch zum Abgleich, `.resx` und Glossar der Sprache), je
+  Sprache ein Unteragent. Anführungszeichen nach dem Glossar der Sprache (wie die App) – das weicht teils von
+  allgemeinen Faustregeln ab: it und nl “…”, da »…«, hu/ro/pl „…”, sv/fi ”…”.
+- **Englische Klammern** stehen in allen Listen, die die roten Nummern eines Bilds erklären (Kapitel 6, 7, 8, 9 – die
+  Markierungen setzt `New-HandbuchBilder.ps1`), beim ersten Vorkommen; Bereichsnamen ohne Text der Oberfläche
+  („Aktionsleiste“, „Liste“, „Details“) ohne Klammer. Englisch genau wie im englischen Handbuch („Target folder“).
+- **Glossar-Kapitel** alphabetisch in der Sprache sortiert (Definitionsliste, `CompareInfo` der Kultur).
+- **Rückübersetzung** (blind, Hinweiskästen, Kapitel 9 und 13): keine sinnverändernden Fehler. Geglättet: es „Ni
+  siquiera entonces … nunca“ (doppelte Verneinung, missverständlich) → „Incluso en ese caso … nunca“; pt „Mesmo assim“
+  (= trotzdem) → „Mesmo nesse caso“; pl „prawdopodobnie“ (wahrscheinlich) → „być może“ (womöglich).
+- **Windows-Begriffe:** Auf support.microsoft.com belegt sind in allen sechs Sprachen „Installierte Apps“, „Alle
+  extrahieren“ und „Benutzerkontensteuerung“ (meist auch „Windows-Features aktivieren oder deaktivieren“). Nicht belegbar
+  waren die SmartScreen-Meldung (Titel, „Weitere Informationen“, „Trotzdem ausführen“) und „Im Terminal öffnen“ – dort
+  nur learn.microsoft.com oder Dritte –, ebenso der Gruppenname „Hyper-V-Administratoren“ (wie `.resx`/Glossar). it:
+  Support-Seite schreibt „Abilita o disabilita le funzionalità di Windows“, Handbuch und App „Attiva o disattiva
+  funzionalità di Windows“ – offen, an einem echten italienischen Windows prüfen.
+- **Dauer:** lokal etwa 10 s je Sprache (11 Sprachen 1:50 min); in der CI vorher 40–50 s für 5 Sprachen.
