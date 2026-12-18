@@ -31,7 +31,7 @@ Instalacijskom programu **nisu potrebna administratorska prava**: Isolarium se i
 
 ![Instalacijski program počinje dobrodošlicom i odabirom jezika.](../images/en/15-setup-willkommen.png){width=13cm}
 
-1. **Dobro došli:** Pokrenite `Isolarium-<Version>-Setup.exe`. Instalacijski program koristi jezik vašeg sustava Windows. Pod **Jezik** možete odabrati drugi; pri novoj instalaciji vrijedi i za Isolarium. Kliknite **Dalje**.
+1. **Dobro došli:** Pokrenite `Isolarium-<Version>-Setup.exe`. Instalacijski program koristi jezik vašeg sustava Windows. U polju **Jezik** možete odabrati drugi; pri novoj instalaciji vrijedi i za Isolarium. Kliknite **Dalje**.
 2. **Provjera sustava:** Instalacijski program prikazuje što je spremno na vašem računalu: izdanje sustava Windows, Hyper-V, Windows Sandbox i članstvo u grupi „Hyper-V administratori“. Provjera ništa ne mijenja, a instalacija je moguća u svakom slučaju.
 
    ![Provjera sustava pokazuje jesu li Hyper-V i Windows Sandbox spremni.](../images/en/16-setup-systempruefung.png){width=13cm}
@@ -39,7 +39,7 @@ Instalacijskom programu **nisu potrebna administratorska prava**: Isolarium se i
    Ako vaš račun još nije član grupe, instalacijski program nudi okvir **Dodaj moj račun u grupu „Hyper-V administratori“**. Ako ga potvrdite, kontrola korisničkog računa nakon instalacije jednom traži potvrdu. Članstvo stupa na snagu tek kada se odjavite iz sustava Windows i ponovno prijavite.
 3. **Instalacijska mapa:** Zadana je mapa `%LOCALAPPDATA%\Programs\Isolarium` (mapa u vašem korisničkom profilu). Najbolje je zadržati je.
 4. **Mogućnosti:** Odaberite hoće li se stvoriti prečaci u izborniku Start i na radnoj površini. Sažetak još jednom prikazuje sve. Kliknite **Instaliraj**.
-5. **Gotovo:** Nakon nekoliko sekundi Isolarium je instaliran i prikazuje se pod **Postavke** › **Aplikacije** › **Instalirane aplikacije**. Pomoću **Završi** zatvarate instalacijski program.
+5. **Gotovo:** Nakon nekoliko sekundi Isolarium je instaliran i prikazuje se u odjeljku **Postavke** › **Aplikacije** › **Instalirane aplikacije**. Pomoću gumba **Završi** zatvarate instalacijski program.
 
 ## Ažuriranje na novu verziju {#updating-to-a-new-version}
 

@@ -15,7 +15,7 @@ Brojke na slici znače:
 7. **Kontrolne točke** (Checkpoints) – samo kod virtualnih strojeva: kontrolne točke virtualnog stroja u obliku stabla.
 8. **Jezik** (Language) – mijenja jezik sučelja (pogledajte poglavlje [Jezici](#languages)).
 
-Gore desno nalaze se naziv računala i vrijeme posljednjeg osvježavanja. Popis se sam osvježava svake tri sekunde; pomoću **Osvježi** ili tipke **F5** odmah. Dolje lijevo na traci stanja vidite svoje korisničko ime te izvodi li se Isolarium s pravima grupe „Hyper-V administratori“ ili kao administrator.
+Gore desno nalaze se naziv računala i vrijeme posljednjeg osvježavanja. Popis se sam osvježava svake tri sekunde; pomoću gumba **Osvježi** ili tipke **F5** odmah. Dolje lijevo na traci stanja vidite svoje korisničko ime te izvodi li se Isolarium s pravima grupe „Hyper-V administratori“ ili kao administrator.
 
 ## Izbornik „Novo“ {#the-new-menu}
 

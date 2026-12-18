@@ -41,7 +41,7 @@ Pomoću ikone koša za smeće uklanjate zajedničku mapu. Datoteke na vašem ra�
 | **Grafička kartica (vGPU)** | brže, ali slabije izolirano | isključeno |
 | **Naredba nakon prijave** | program koji se automatski izvodi nakon pokretanja. Datoteka se mora nalaziti u zajedničkoj mapi i biti navedena sa svojim putem *u sandboxu*. Ako ostane prazno, prva zajednička mapa otvara se u Eksploreru za datoteke. | prazno |
 
-Na dnu dijaloškog okvira nalazi se **Rezultat provjere** (broj 2 na slici: **Ponovno provjeri** (Check again)). Pomoću **Spremi** spremate profil, a pomoću **Spremi i pokreni** odmah pokrećete sandbox.
+Na dnu dijaloškog okvira nalazi se **Rezultat provjere** (broj 2 na slici: **Ponovno provjeri** (Check again)). Pomoću gumba **Spremi** spremate profil, a pomoću gumba **Spremi i pokreni** odmah pokrećete sandbox.
 
 ## Provjera prije pokretanja {#the-check-before-starting}
 
@@ -52,16 +52,16 @@ Isolarium provjerava profil pri svakoj promjeni, pri priključivanju ili uklanja
 
 ## Dok je sandbox pokrenut {#while-the-sandbox-is-running}
 
-Istodobno se uvijek može izvoditi samo **jedan** sandbox. Traka stanja programa Isolarium prikazuje pokrenuti sandbox i nudi **Zaustavi** i **Otvori prozor**.
+Istodobno se uvijek može izvoditi samo **jedan** sandbox. Traka stanja programa Isolarium prikazuje pokrenuti sandbox i nudi gumbe **Zaustavi** i **Otvori prozor**.
 
 > **Napomena:** Zatvaranje prozora sandboxa ne zaustavlja sandbox – nastavlja se izvoditi u pozadini i zauzima memoriju. Da biste ga zaustavili, odaberite **Zaustavi** na traci stanja ili **Ugasi** na traci s radnjama. Pritom se gube svi programi i promjene u sandboxu; zajedničke mape na vašem računalu se zadržavaju.
 
 ## Dodavanje postojećeg profila {#adding-an-existing-profile}
 
-Ako već imate datoteku `.wsb` (npr. od kolege), preuzmite je pomoću **Novo** › **Sandbox** › **Dodaj postojeći profil (.wsb) …**.
+Ako već imate datoteku `.wsb` (npr. od kolege), preuzmite je putem izbornika **Novo** › **Sandbox** › **Dodaj postojeći profil (.wsb) …**.
 
 ![Postojeća datoteka .wsb provjerava se prije preuzimanja.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 
-Isolarium prethodno provjerava datoteku: format, nepoznate unose, zajedničke mape i naredbu nakon prijave. Posebno obratite pozornost na zajedničke mape s pristupom za pisanje i na naredbu nakon prijave – oboje bi trebalo potjecati iz pouzdanog izvora. Pomoću **Dodaj** datoteka se nepromijenjena kopira u mapu profila programa Isolarium; izvornik ostaje kakav jest.
+Isolarium prethodno provjerava datoteku: format, nepoznate unose, zajedničke mape i naredbu nakon prijave. Posebno obratite pozornost na zajedničke mape s pristupom za pisanje i na naredbu nakon prijave – oboje bi trebalo potjecati iz pouzdanog izvora. Pomoću gumba **Dodaj** datoteka se nepromijenjena kopira u mapu profila programa Isolarium; izvornik ostaje kakav jest.
 
 > **Savjet:** Bez nove verzije značajke Windows Sandbox (naredba `wsb.exe`) Isolarium pokreće profile putem datoteke `.wsb`. Sandbox se tada može zaustaviti samo putem vlastitog prozora. Aktualni Windows 11 donosi novu verziju.

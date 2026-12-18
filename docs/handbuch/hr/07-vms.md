@@ -18,15 +18,15 @@ Ostali odjeljci dijaloškog okvira:
 |---|---|
 | **Lokacija** | Gdje Hyper-V sprema datoteke virtualnog stroja. **Zadano** preuzima mapu iz postavki sustava Hyper-V. Isolarium odmah provjerava smije li vaš račun ondje pisati. |
 | **Generacija** | **Generacija 2 (UEFI, preporučeno)** za sve aktualne sustave; **Generacija 1** samo za vrlo stare operacijske sustave. Generacija se poslije više ne može promijeniti. |
-| **Memorija i procesor** | Memorija pri pokretanju u MB i broj procesora. Uz **Upotrijebi dinamičku memoriju** virtualni stroj vraća neiskorištenu memoriju računalu. |
+| **Memorija i procesor** | Memorija pri pokretanju u MB i broj procesora. Ako je uključena mogućnost **Upotrijebi dinamičku memoriju**, virtualni stroj vraća neiskorištenu memoriju računalu. |
 | **Tvrdi disk** | stvaranje novog VHDX-a (raste tek sa sadržajem), korištenje postojećeg ili zasad nijedan |
-| **Kontrolne točke** | **Automatske kontrolne točke** stvara kontrolnu točku pri svakom pokretanju (zadano: isključeno). |
+| **Kontrolne točke** | Mogućnost **Automatske kontrolne točke** stvara kontrolnu točku pri svakom pokretanju (zadano: isključeno). |
 | **Mreža i instalacija** | virtualni *prekidač* za mrežu i **Instalacijski medij**, najčešće ISO datoteka sustava Windows ili Linux |
 | **Sigurnost** | **Sigurno pokretanje** s predloškom „Microsoft Windows“ ili – za mnoge sustave Linux – „Microsoft UEFI Certificate Authority“, uz to **Virtualni TPM** (potreban za Windows 11) |
 
 Pogrešne unose Isolarium odmah označava i objašnjava što treba promijeniti.
 
-> **Savjet:** Za mrežu u virtualnom stroju pod **Mreža** odaberite „Default Switch“. Tako virtualni stroj preko vašeg računala dolazi do interneta, a da nije vidljiv u mreži tvrtke.
+> **Savjet:** Za mrežu u virtualnom stroju u polju **Mreža** odaberite „Default Switch“. Tako virtualni stroj preko vašeg računala dolazi do interneta, a da nije vidljiv u mreži tvrtke.
 
 ## Pokretanje, povezivanje i zaustavljanje virtualnog stroja {#starting-connecting-to-and-stopping-a-vm}
 
@@ -47,7 +47,7 @@ Dvostruki klik na virtualni stroj također otvara njegov prozor.
 
 *Kontrolna točka* bilježi stanje virtualnog stroja – kao točka vraćanja. Stvorite je prije ažuriranja ili eksperimenta; ako nešto pođe po zlu, vratite se na nju.
 
-Kontrolne točke odabranog virtualnog stroja prikazuju se desno pod **Kontrolne točke** u obliku stabla (pogledajte sliku pregleda). Napomena „Trenutačno stanje virtualnog stroja temelji se na ovoj točki“ pokazuje od koje kontrolne točke virtualni stroj trenutačno nastavlja raditi.
+Kontrolne točke odabranog virtualnog stroja prikazuju se desno u odjeljku **Kontrolne točke** u obliku stabla (pogledajte sliku pregleda). Napomena „Trenutačno stanje virtualnog stroja temelji se na ovoj točki“ pokazuje od koje kontrolne točke virtualni stroj trenutačno nastavlja raditi.
 
 - **Stvori** – stvara novu kontrolnu točku; Isolarium traži naziv.
 - **Primijeni** – vraća virtualni stroj na odabranu kontrolnu točku. Pritom se gube sve promjene od posljednje kontrolne točke. Ako želite zadržati trenutačno stanje, prethodno stvorite novu kontrolnu točku.
@@ -65,11 +65,11 @@ Isolarium uklanja virtualni stroj i njegove kontrolne točke iz sustava Hyper-V.
 
 ## Uvoz izvoza sustava Hyper-V {#importing-a-hyper-v-export}
 
-Virtualni stroj spremljen pomoću **Izvezi** u Upravitelju za Hyper-V (npr. na drugom računalu) vraćate pomoću **Novo** › **Virtualni stroj** › **Uvezi izvoz Hyper-V …**. Najprije odaberite mapu izvoza.
+Virtualni stroj spremljen pomoću naredbe **Izvezi** u Upravitelju za Hyper-V (npr. na drugom računalu) vraćate putem izbornika **Novo** › **Virtualni stroj** › **Uvezi izvoz Hyper-V …**. Najprije odaberite mapu izvoza.
 
 ![Uvoz izvoza sustava Hyper-V s kopijom, novim nazivom i odabirom mreže.](../images/en/11-hyperv-import.png){width=13cm}
 
 - **Kopiraj s novim ID-om (preporučeno)** – datoteke se kopiraju u zadane mape sustava Hyper-V. Izvoz ostaje nepromijenjen i može se ponovno uvesti.
 - **Registriraj na mjestu** – ništa se ne kopira; virtualni stroj izvodi se izravno iz mape izvoza. To je brzo i štedi prostor, ali se mapa poslije ne smije premjestiti ni izbrisati.
 
-Ako naziv već postoji, Isolarium predlaže slobodan. Ako nedostaje prekidač s kojim je virtualni stroj u izvozu bio povezan, pod **Mrežni adapteri** odaberite postojeći ili „Bez mreže“. Hyper-V prije uvoza provjerava može li se virtualni stroj izvoditi na ovom računalu (**Provjera (Compare-VM)**). Pomoću **Uvezi** počinje uvoz; ovisno o veličini traje nekoliko minuta.
+Ako naziv već postoji, Isolarium predlaže slobodan. Ako nedostaje prekidač s kojim je virtualni stroj u izvozu bio povezan, u odjeljku **Mrežni adapteri** odaberite postojeći ili „Bez mreže“. Hyper-V prije uvoza provjerava može li se virtualni stroj izvoditi na ovom računalu (**Provjera (Compare-VM)**). Pomoću gumba **Uvezi** počinje uvoz; ovisno o veličini traje nekoliko minuta.

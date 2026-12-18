@@ -14,7 +14,7 @@ Odaberite **Novo** › **Virtualni stroj** › **Preuzmi iz VirtualBox/VMware �
 
 **Provjere prije početka** – Isolarium među ostalim provjerava je li izvorni virtualni stroj još pokrenut, ima li snimke (preuzima se samo trenutačno stanje), ima li dovoljno slobodnog prostora i bi li trebalo ukloniti dodatke za goste staroga programa.
 
-Pomoću **Pretvori i stvori VM …** Isolarium pretvara tvrde diskove u dinamički rastuće datoteke VHDX. Zatim se otvara dijaloški okvir „Novi virtualni stroj“ s preuzetim vrijednostima. Mreža je pritom namjerno isključena; po potrebi odaberite prekidač.
+Pomoću gumba **Pretvori i stvori VM …** Isolarium pretvara tvrde diskove u dinamički rastuće datoteke VHDX. Zatim se otvara dijaloški okvir „Novi virtualni stroj“ s preuzetim vrijednostima. Mreža je pritom namjerno isključena; po potrebi odaberite prekidač.
 
 > **Napomena:** Za tvrde diskove `.vdi` i `.vmdk` Isolarium treba alat **qemu-img** iz slobodnog programa QEMU. On nije dio programa Isolarium; ako nedostaje, Isolarium nudi instalaciju pomoću alata winget.
 

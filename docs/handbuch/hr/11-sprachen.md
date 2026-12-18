@@ -54,4 +54,4 @@ Instalacijski program pokreće se na jeziku sustava Windows; na prvoj stranici m
 
 ## Prijava pogrešaka u prijevodu {#reporting-translation-errors}
 
-Pogreške i nespretne formulacije u prijevodu prijavljujete putem **Pomoć** › **Prijavi pogrešku u prijevodu** ili putem napomene na samom dnu izbornika jezika. Isolarium tada u pregledniku otvara pripremljeni obrazac na GitHubu u kojem su jezik i verzija već uneseni. Za slanje vam je potreban besplatni račun na GitHubu. Ispravci su vrlo dobrodošli!
+Pogreške i nespretne formulacije u prijevodu prijavljujete putem izbornika **Pomoć** › **Prijavi pogrešku u prijevodu** ili putem napomene na samom dnu izbornika jezika. Isolarium tada u pregledniku otvara pripremljeni obrazac na GitHubu u kojem su jezik i verzija već uneseni. Za slanje vam je potreban besplatni račun na GitHubu. Ispravci su vrlo dobrodošli!
