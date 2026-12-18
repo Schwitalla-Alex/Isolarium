@@ -1,7 +1,7 @@
 # CI: Release-Build ohne Warnungen und alle Unit-Tests bei jedem Push und Pull Request auf main, daneben ein Trockenlauf
 # der Release-Schritte (Paket, Paketprüfungen, Handbuch, Release-Text) ohne Veröffentlichung.
 # Die Tests greifen nie auf echtes Hyper-V, die Windows Sandbox oder echte Laufwerke zu (Attrappen) und laufen deshalb
-# auch auf dem GitHub-Server ohne Hyper-V, Sandbox, qemu-img und Disk2vhd.
+# überall, auch ohne Hyper-V, Sandbox, qemu-img und Disk2vhd.
 name: CI
 
 on:
@@ -101,9 +101,10 @@ jobs:
         shell: pwsh
         run: ./scripts/Publish-Release.ps1 -OutputDirectory artifacts
 
-      # Oberfläche des fertigen Pakets auf englischem Windows ohne Hyper-V und ohne Sandbox: Rechte-Fenster, Hinweis
-      # „Hyper-V fehlt“, Sandbox-Profil anlegen und prüfen, sauberes Beenden ohne Fehlerprotokoll.
-      - name: UI-Smoke-Test (englisches Windows, ohne Hyper-V)
+      # Oberfläche des fertigen Pakets auf englischem Windows (Runner: Hyper-V läuft, keine Sandbox, Konto nicht in
+      # „Hyper-V-Administratoren“): Rechte-Fenster, Übersicht, Sandbox-Profil ohne Sandbox anlegen und prüfen, sauberes
+      # Beenden ohne Fehlerprotokoll. Den Fall „Hyper-V fehlt“ deckt der Lauf in der Windows Sandbox ab.
+      - name: UI-Smoke-Test (englisches Windows)
         timeout-minutes: 10
         shell: powershell   # Windows PowerShell 5.1 – UI Automation wie lokal
         run: |

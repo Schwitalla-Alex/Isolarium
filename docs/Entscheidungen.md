@@ -1730,18 +1730,18 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
 ## UI-Smoke-Test auf englischem Windows, App hing ohne Hyper-V beim Beenden (nach 0.2.4)
 
 - **`scripts\Test-UiSmoke.ps1`** läuft im CI-Job „Release-Trockenlauf“ gegen das fertige Paket (englisches Windows
-  Server, Administrator, ohne Hyper-V und Sandbox; `shell: powershell` = 5.1 wie lokal). Erwartete Texte kommen aus den
+  Server, Administrator, Hyper-V läuft, keine Sandbox; `shell: powershell` = 5.1 wie lokal). Erwartete Texte kommen aus den
   `.resx` der Sprache, in der die App läuft. Lokal vorher in der **Windows Sandbox** geprüft (frisches Windows ohne
-  Hyper-V, Konto nicht in der Gruppe) – gleiche Lage wie auf dem Runner, nur mit `-Language en`.
+  Hyper-V, Konto nicht in der Gruppe), mit `-Language en`.
   - Rechte-Fenster: Start mit `runas /trustlevel:0x20000` (ohne Administratorrechte). Ist das Konto in
     „Hyper-V-Administratoren“, erscheint es nicht – dann wird der Schritt übersprungen.
   - Ohne Sandbox lehnt „Neues Sandbox-Profil“ bewusst mit einer Meldung ab. Angelegt wird das Profil dann über
     „Vorhandenes Profil hinzufügen“ mit dem **echten** Windows-Dateidialog (der Testzugang `ISOLARIUM_TEST_PICK_FILE`
     gibt es nur im Debug-Build) und mit „Bearbeiten“ geprüft. Feld „Dateiname“ hat die ID 1148; je nach Dialog Edit
     oder ComboBox mit Edit darin – notfalls Pfad tippen, der Fokus steht dort.
-  - Der Runner hat das Hyper-V-PowerShell-Modul, aber keinen laufenden Dienst `vmms`: Dort muss ein verständlicher
-    Hinweis erscheinen (wird ausgegeben). Der Weg „Modul fehlt“ (Hänger beim Beenden, s. u.) ist nur in der Sandbox
-    geprüft.
+  - Annahme korrigiert: Auf dem Runner (windows-latest) **läuft Hyper-V** (Modul und Dienst `vmms`). Der Weg „Modul
+    fehlt“ (Hinweis, Hänger beim Beenden, s. u.) ist deshalb nur in der Sandbox geprüft. Für „Modul da, `vmms` läuft
+    nicht“ verlangt das Skript einen sichtbaren Hinweis.
   - Fehlerhinweise (`ErrorBanner`) stehen in einer schreibgeschützten TextBox: Text über `ValuePattern`, nicht `Name`.
   - Bildschirmfotos nur vom Bereich der App-Fenster (lokal sonst private Fenster im Bild).
   - Stolperfalle: `„…“` in doppelt angeführten Zeichenketten bricht Windows PowerShell 5.1 (`“` gilt als

@@ -1,10 +1,10 @@
 ﻿<#
 .SYNOPSIS
-    Oberflächen-Smoke-Test ohne Hyper-V und ohne Windows Sandbox (CI-Runner, frisches Windows).
+    Oberflächen-Smoke-Test für den CI-Runner (englisches Windows) und die Windows Sandbox (frisches Windows ohne Hyper-V).
 
 .DESCRIPTION
     Startet die gebaute App und bedient sie über UI Automation – gedacht für den GitHub-Runner (englisches Windows
-    Server, Administrator, kein Hyper-V, keine Sandbox), läuft aber auch lokal oder in der Windows Sandbox:
+    Server, Administrator, Hyper-V läuft, keine Sandbox), läuft aber auch lokal oder in der Windows Sandbox:
 
       1. Rechte-Fenster: Die App wird ohne Administratorrechte gestartet (runas /trustlevel:0x20000). Ohne Rechte für
          Hyper-V muss das Fenster »Fehlende Berechtigung« mit seinen drei Knöpfen erscheinen; »Beenden« schließt die App.

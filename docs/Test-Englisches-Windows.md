@@ -3,9 +3,11 @@
 Zwei Stufen:
 
 1. **Automatisch in der CI** (`scripts\Test-UiSmoke.ps1`, Job „Release-Trockenlauf“): Der GitHub-Runner ist ein
-   englisches Windows Server ohne Hyper-V und ohne Windows Sandbox. Geprüft werden das Rechte-Fenster, der Hinweis
-   „Hyper-V fehlt“, ein Sandbox-Profil (Hinzufügen über den echten Dateidialog, Prüfung, Speichern), sauberes Beenden
+   englisches Windows Server; Hyper-V läuft dort, die Windows Sandbox fehlt, das Konto ist nicht in
+   „Hyper-V-Administratoren“. Geprüft werden das Rechte-Fenster, die Übersicht, ein Sandbox-Profil (Hinzufügen über den echten Dateidialog, Prüfung, Speichern), sauberes Beenden
    und dass kein Fehlerprotokoll entsteht. Bei Fehlern liegen Bilder und Texte im Artefakt `ui-smoke`.
+   Den Fall „Hyper-V fehlt“ (Hinweis in der Übersicht, sauberes Beenden) prüft derselbe Test in der Windows Sandbox
+   (Paket und Skript schreibgeschützt einbinden, Aufruf mit `-Language en`, siehe `docs\Entscheidungen.md`).
    Lokal: `.\scripts\Test-UiSmoke.ps1 -Language en` (mit Hyper-V entfällt das Rechte-Fenster, wenn das Konto in der
    Gruppe „Hyper-V-Administratoren“ ist).
 2. **Von Hand in einer TEST-VM** mit englischem Windows 11 und verschachtelter Virtualisierung – für alles, was echtes
