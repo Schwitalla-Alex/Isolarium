@@ -1,0 +1,20 @@
+{
+  "language": "ro-RO",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Manual de utilizare",
+  "title": "Isolarium {version} – Manual de utilizare",
+  "versionLine": "Versiunea {version}",
+  "dateLine": "Actualizat la: {date}",
+  "dateFormat": "d MMMM yyyy",
+  "coverImageAlt": "Pictograma Isolarium",
+  "contents": "Cuprins",
+  "contentsPlaceholder": "Cuprinsul se completează la generarea manualului.",
+  "page": "Pagina ",
+  "figure": "Figura",
+  "quotes": "„”",
+  "nestedQuotes": "«»",
+  "imagesNotice": "Imaginile prezintă interfața în limba engleză, cu tema luminoasă (nu există încă imagini în limba română); numerele roșii din imagini ajută la asocierea elementelor cu descrierile din text.",
+  "machineNotice": "Acest manual a fost tradus automat din originalul în limba germană și nu a fost verificat de vorbitori nativi. Dacă ceva este greșit sau greu de înțeles, [propuneți o traducere mai bună]({url})."
+}
