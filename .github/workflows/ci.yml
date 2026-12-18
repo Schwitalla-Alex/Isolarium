@@ -80,7 +80,7 @@ jobs:
             git cat-file -e "$base^{commit}" 2>$null
             if ($LASTEXITCODE -eq 0) {
               $changed = @(git diff --name-only $base HEAD -- docs/handbuch scripts/New-Handbuch.ps1 scripts/Handbuch-Export.py `
-                scripts/Install-HandbuchWerkzeuge.ps1 scripts/New-HandbuchBilder.ps1 scripts/HandbuchBilder-Sandbox.ps1 scripts/PngTool .github/workflows)
+                scripts/Install-HandbuchWerkzeuge.ps1 scripts/Install-HandbuchWoerterbuecher.ps1 scripts/New-HandbuchBilder.ps1 scripts/HandbuchBilder-Sandbox.ps1 scripts/PngTool .github/workflows)
               $bauen = $changed.Count -gt 0
               if ($bauen) { "Geändert: $($changed -join ', ')" }
             }

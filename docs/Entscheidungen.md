@@ -1573,3 +1573,43 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   vor und nach „**“.
 - **TEST-Daten in der Sprache des Bildlaufs:** Checkpoint, Freigabeordner und neue VM tragen in ar/zh/ja übersetzte
   Namen (immer mit „TEST-“ davor); Datei- und Arbeitsordner bleiben lateinisch.
+
+## Handbuch: Silbentrennung, Typografie, englische Bilder (Dezember 2026)
+
+- **Befund:** Bis 0.2.3 trennte kein Handbuch Silben. Die Vorlage setzt Flattersatz, und LibreOffice importiert die
+  `.docx` mit `fo:hyphenate="false"`; im deutschen PDF standen am Zeilenende nur echte Bindestriche. Entscheidung:
+  Silbentrennung für jede Sprache mit freiem Trennmuster, überall weiter linksbündig (kein Blocksatz).
+- **Trennmuster:** `scripts\Install-HandbuchWoerterbuecher.ps1` lädt `libreoffice-dictionaries-26.8.3.1.tar.xz` von
+  download.documentfoundation.org (feste Version zu LibreOffice 26.8.3, SHA-256 geprüft) und entpackt nur
+  `hyph_*.dic` samt Lizenz-/README-Dateien nach `artifacts\handbuch-woerterbuecher\` (nicht versioniert, nicht im
+  Release). Lokal waren nur de/en/fr/it installiert, auf dem Runner hängt es von choco ab – deshalb für alle
+  Sprachen dieselbe Quelle. `Handbuch-Export.py` meldet das Muster der Sprache im eigenen Profil an
+  (`registrymodifications.xcu`, Knoten wie in der `dictionaries.xcu` einer Erweiterung) – kein `unopkg`, keine
+  Administratorrechte, das installierte LibreOffice bleibt unverändert. Auswahl: `hyph_<sprache>_<REGION>.dic`, sonst
+  `hyph_<sprache>.dic` (pt-PT nimmt nie `pt_BR`). Das französische Muster liegt im Archiv in einem Unterordner.
+- **Ohne Trennung** (`"hyphenation": false`): Finnisch – das Archiv hat kein finnisches Muster, Voikko ist kein reines
+  Trennmuster und bleibt außen vor (Entscheidung des Benutzers) –, dazu Arabisch, Chinesisch, Japanisch. Dort Flattersatz
+  ohne Trennung; damit entstehen keine Lücken. Die Prüfung verlangt mit Muster mindestens eine Trennung, ohne Muster
+  keine.
+- **Nie getrennt:** Überschriften, Titelblatt, Verzeichnis, Code (Absatz- und Zeichenvorlagen) und Wörter mit Ziffer
+  oder Binnenmajuskel (`no_hyphenation` im Filter, Zeichenvorlage „No Hyphenation“): Aus „Disk2vhd“ wurde sonst
+  „Dis-k2vhd“.
+- **Stolperfalle Lua unter Windows:** `%a`, `%l`, `%u` hängen von der Codepage ab; Bytes von „ż“ galten als
+  Großbuchstabe, „zależności“ als Produktname. Nur ASCII-Klassen (`[a-z][A-Z]`) verwenden. Folge des Fehlers: Das
+  geschützte Leerzeichen nach „w“ stand am Ende eines Textlaufs, das Wort danach in einer eigenen Zeichenvorlage –
+  LibreOffice brach dort trotzdem um.
+- **„Kein Wort über den Rand“:** `pdftotext` aus Git ist xpdf 4.00 und kennt kein `-bbox`. LibreOffice lässt aber kein
+  Wort über den Rand laufen, sondern bricht es hart mitten im Wort um. Die vorhandene Prüfung auf Umbrüche mitten im
+  Wort gilt deshalb jetzt für alle Schriften mit Wortabständen (Latein, Kyrillisch, Griechisch, Arabisch). Zwei
+  echte Wörter („com“ / „o“) zählen nicht als Umbruch.
+- **Typografie** in `sprache.json`, umgesetzt von `vorlage\abbildungen.lua`, die Quellen schreiben normale
+  Leerzeichen: `frenchSpacing` (U+202F vor ; : ! ? % » und nach «), `nbspAfter` (U+00A0 nach einbuchstabigen Wörtern,
+  cs/sk/pl). `New-Handbuch.ps1` prüft das Ergebnis (`.docx` ohne normales Leerzeichen an diesen Stellen, PDF ohne
+  einbuchstabiges Wort am Zeilenende); `HandbookTests` prüft die Quellen (Leerzeichen vor dem Satzzeichen vorhanden,
+  nur Anführungszeichen aus `quotes`/`nestedQuotes`, die dem Glossar der Sprache folgen – „›“ ist Menütrenner, „’“
+  Apostroph). Der Vergleich der fetten Begriffe behandelt U+202F/U+00A0 der `.resx` wie Leerzeichen.
+- **Englische Bilder:** Sprachen ohne eigenen Bildordner haben `"images": "en"` und den Satz `imagesNotice` im
+  Abschnitt `{#about-this-manual}`; ein Test verlangt beides. Beim ersten Oberflächenbegriff in Listen, die die roten
+  Nummern eines Bilds erklären, steht der englische Text in Klammern („**Nouveau** (New)“).
+- **Sprachenzahl:** Der alte Test kennt nur „Sprachen/languages“; neu verlangt ein Test die Zahl in „Sprachen“ und in
+  den häufigen Fragen jeder Fassung.

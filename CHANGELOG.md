@@ -9,6 +9,11 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Geändert
+- **Benutzerhandbücher mit Silbentrennung:** Alle Handbücher trennen jetzt lange Wörter am Zeilenende (Trennmuster der
+  Sprache aus den offiziellen LibreOffice-Wörterbüchern) und bleiben linksbündig; Überschriften, Befehle, Pfade und
+  Produktnamen wie Disk2vhd werden nie getrennt. Arabisch, Chinesisch und Japanisch bleiben ohne Trennung.
+
 ## [0.2.3] – 2026-12-18
 
 Benutzerhandbuch auf Arabisch, Chinesisch und Japanisch; Pfade immer links nach rechts und in der Mitte gekürzt; Korrekturen der chinesischen Oberfläche und der Handbücher.

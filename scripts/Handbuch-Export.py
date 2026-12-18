@@ -3,7 +3,9 @@
 # Felder (Seitenzahlen, Nummern der Abbildungen) und speichert .docx, .odt und .pdf.
 #
 # Aufruf: python.exe Handbuch-Export.py <soffice.exe> <Profilordner> <Quelle.docx> <Ziel ohne Endung> <Titel> <Sprache>
-#        (Sprache als BCP-47-Kennung wie in sprache.json, z. B. de-DE oder en-US)
+#        <Trennmuster>
+#        (Sprache als BCP-47-Kennung wie in sprache.json, z. B. de-DE oder en-US; Trennmuster hyph_*.dic oder „-“ für
+#        keine Silbentrennung)
 
 import os
 import subprocess
@@ -22,8 +24,59 @@ def prop(name, value):
     return p
 
 
+def register_hyphenation(profile, language, pattern):
+    """Meldet ein Trennmuster (hyph_*.dic aus Install-HandbuchWoerterbuecher.ps1) im eigenen Profil an – wie die
+    dictionaries.xcu einer Wörterbuch-Erweiterung, aber ohne Installation in LibreOffice selbst."""
+    user = os.path.join(profile, "user")
+    os.makedirs(user, exist_ok=True)
+    url = uno.systemPathToFileUrl(os.path.abspath(pattern))
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<oor:items xmlns:oor="http://openoffice.org/2001/registry" xmlns:xs="http://www.w3.org/2001/XMLSchema" '
+        'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">\n'
+        '<item oor:path="/org.openoffice.Office.Linguistic/ServiceManager/Dictionaries">'
+        '<node oor:name="HyphDic_Isolarium_%(lang)s" oor:op="replace">'
+        '<prop oor:name="Locations" oor:op="fuse"><value>%(url)s</value></prop>'
+        '<prop oor:name="Format" oor:op="fuse"><value>DICT_HYPH</value></prop>'
+        '<prop oor:name="Locales" oor:op="fuse"><value>%(lang)s</value></prop>'
+        '</node></item>\n'
+        '</oor:items>\n') % {"lang": language, "url": url}
+    with open(os.path.join(user, "registrymodifications.xcu"), "w", encoding="utf-8") as f:
+        f.write(xml)
+
+
+# Absatzvorlagen ohne Silbentrennung: Überschriften, Titelblatt, Verzeichnis und Code (ein getrennter Befehl oder Pfad
+# ließe sich nicht mehr kopieren). Namen wie LibreOffice sie beim Import der .docx vergibt (styles.xml).
+NO_HYPHENATION = ("Heading", "Title", "Subtitle", "Cover", "Contents", "TOC", "Source Code", "Index")
+
+
+def set_hyphenation(doc, enabled):
+    paragraphs = doc.getStyleFamilies().getByName("ParagraphStyles")
+    for i in range(paragraphs.getCount()):
+        style = paragraphs.getByIndex(i)
+        info = style.getPropertySetInfo()
+        if not info.hasPropertyByName("ParaIsHyphenation"):
+            continue
+        names = (style.getName(), style.getPropertyValue("DisplayName"))
+        on = enabled and not any(s.startswith(n) for s in names for n in NO_HYPHENATION)
+        style.setPropertyValue("ParaIsHyphenation", on)
+        if on:
+            # höchstens zwei Trennungen hintereinander, mindestens drei Buchstaben vor und nach der Trennstelle
+            style.setPropertyValue("ParaHyphenationMaxHyphens", 2)
+            style.setPropertyValue("ParaHyphenationMaxLeadingChars", 3)
+            style.setPropertyValue("ParaHyphenationMaxTrailingChars", 3)
+    # Code im Fließtext und Produktnamen wie „Disk2vhd“ (abbildungen.lua: „No Hyphenation“) nie trennen
+    characters = doc.getStyleFamilies().getByName("CharacterStyles")
+    for name in ("Verbatim Char", "VerbatimChar", "No Hyphenation", "NoHyphenation"):
+        if characters.hasByName(name):
+            characters.getByName(name).setPropertyValue("CharNoHyphenation", True)
+
+
 def main():
     soffice, profile, source, target, title, language = sys.argv[1:7]
+    pattern = sys.argv[7] if len(sys.argv) > 7 and sys.argv[7] != "-" else ""
+    if pattern:
+        register_hyphenation(profile, language, pattern)
     pipe = "isolarium_handbuch_%d" % os.getpid()
     # Eigenes Profil: berührt die LibreOffice-Einstellungen des Benutzers nicht und stört kein offenes LibreOffice.
     office = subprocess.Popen([
@@ -59,6 +112,10 @@ def main():
             style = styles.getByIndex(i)
             if style.getPropertySetInfo().hasPropertyByName("ParaIsCharacterDistance"):
                 style.setPropertyValue("ParaIsCharacterDistance", False)
+
+        # Silbentrennung nur, wenn ein Trennmuster angemeldet ist (sprache.json „hyphenation“); sonst ausdrücklich aus
+        # (Flattersatz ohne Trennung, z. B. Finnisch).
+        set_hyphenation(doc, bool(pattern))
 
         # Verzeichnis und Seitenzahlen: zweimal, weil das gefüllte Verzeichnis die Seiten danach verschieben kann.
         indexes = doc.getDocumentIndexes()

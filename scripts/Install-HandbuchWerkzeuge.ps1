@@ -1,6 +1,7 @@
 ﻿<#
 .SYNOPSIS
-    Installiert pandoc und LibreOffice für scripts\New-Handbuch.ps1 per Chocolatey – nur auf dem GitHub-Runner.
+    Installiert pandoc und LibreOffice für scripts\New-Handbuch.ps1 per Chocolatey – nur auf dem GitHub-Runner – und holt
+    die Trennmuster (Install-HandbuchWoerterbuecher.ps1).
 .DESCRIPTION
     Feste Versionen, damit das Handbuch beim Tag genauso aussieht wie im letzten Trockenlauf. Neue Versionen hier
     anheben (und vorher lokal mit denselben Versionen erzeugen). Bis zu drei Versuche, weil Downloads gelegentlich
@@ -22,3 +23,6 @@ foreach ($package in @(@('pandoc', $PandocVersion), @('libreoffice-fresh', $Libr
     }
     if (-not $ok) { throw "$($package[0]) $($package[1]) ließ sich nicht installieren." }
 }
+
+# Trennmuster für die Silbentrennung (lokal genauso: scripts\Install-HandbuchWoerterbuecher.ps1)
+& (Join-Path $PSScriptRoot 'Install-HandbuchWoerterbuecher.ps1')

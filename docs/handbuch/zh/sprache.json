@@ -2,6 +2,7 @@
   "language": "zh-CN",
   "pandocLanguage": "zh-Hans",
   "direction": "ltr",
+  "hyphenation": false,
   "machineTranslated": true,
   "italic": false,
   "eastAsiaFont": "Microsoft YaHei",

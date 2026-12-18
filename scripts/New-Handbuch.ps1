@@ -81,10 +81,26 @@ function Read-LanguageSettings([string]$lang) {
     # Vorgaben für Angaben, die nur manche Sprachen brauchen
     foreach ($d in @(@('eastAsiaFont', 'Microsoft YaHei'), @('eastAsiaLanguage', 'zh-CN'), @('italic', $true),
             @('figureSeparator', ':'), @('pageSuffix', ''), @('pandocLanguage', $cfg.language), @('lineSpacing', 1.2),
-            @('latinLanguage', $cfg.language))) {
+            @('latinLanguage', $cfg.language), @('hyphenation', $true), @('images', $lang))) {
         if ($null -eq $cfg.($d[0])) { $cfg | Add-Member -NotePropertyName $d[0] -NotePropertyValue $d[1] }
     }
+    if ($cfg.images -ne $lang -and -not $cfg.imagesNotice) { throw "docs\handbuch\$lang\sprache.json: 'imagesNotice' fehlt (Bilder aus '$($cfg.images)')." }
     $cfg
+}
+
+# Trennmuster der Sprache aus scripts\Install-HandbuchWoerterbuecher.ps1: hyph_<sprache>_<REGION>.dic, sonst
+# hyph_<sprache>.dic, sonst irgendein hyph_<sprache>_*.dic (pt-PT nimmt nie pt_BR, weil die genaue Region zuerst kommt).
+$dictionaryRoot = Join-Path $root 'artifacts\handbuch-woerterbuecher'
+function Find-HyphenationPattern([string]$culture) {
+    $dir = Get-ChildItem $dictionaryRoot -Directory -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1
+    if (-not $dir) { return $null }
+    $all = @(Get-ChildItem $dir.FullName -Recurse -Filter 'hyph_*.dic')
+    $parts = $culture -split '-'
+    foreach ($name in @("hyph_$($parts[0])_$($parts[1]).dic", "hyph_$($parts[0]).dic")) {
+        $hit = $all | Where-Object Name -eq $name | Select-Object -First 1
+        if ($hit) { return $hit.FullName }
+    }
+    $all | Where-Object Name -like "hyph_$($parts[0])_*.dic" | Select-Object -First 1 -ExpandProperty FullName
 }
 
 # Datum auf dem Titelblatt: Format aus sprache.json, immer gregorianisch und mit lateinischen Ziffern. Monatsnamen aus
@@ -166,12 +182,15 @@ function Test-HandbookStructure([string[]]$languages) {
         foreach ($n in $reference | Where-Object { $_ -notin $names }) { $problems.Add("${lang}: Kapitel $n fehlt.") }
         foreach ($n in $names | Where-Object { $_ -notin $reference }) { $problems.Add("${lang}: Kapitel $n gibt es im deutschen Handbuch nicht.") }
         $anchors = @(); $links = @(); $images = @()
+        # Bilder der Sprache bzw. der Sprache aus „images“ (englische Bilder für Sprachen ohne eigene) oder images\alle
+        $imageDir = (Read-LanguageSettings $lang).images
         foreach ($n in $names) {
             $c = Read-Chapter (Join-Path $dir $n)
             $anchors += $c.Anchors; $links += $c.Links
             foreach ($img in $c.Images) {
                 $images += Split-Path $img -Leaf
                 if (-not (Test-Path (Join-Path $dir $img))) { $problems.Add("${lang}\${n}: Bild $img fehlt.") }
+                if ($img -notmatch "^\.\./images/($([regex]::Escape($imageDir))|alle)/") { $problems.Add("${lang}\${n}: Bild $img liegt nicht in images/$imageDir.") }
             }
         }
         foreach ($l in $links | Sort-Object -Unique | Where-Object { $_ -notin $anchors }) { $problems.Add("${lang}: Verweis #$l hat kein Ziel (keine passende Überschrift).") }
@@ -181,7 +200,6 @@ function Test-HandbookStructure([string[]]$languages) {
             foreach ($i in $referenceImages | Where-Object { $_ -notin $images }) { $problems.Add("${lang}: Bild $i fehlt (im deutschen Handbuch verwendet).") }
             foreach ($i in $images | Where-Object { $_ -notin $referenceImages }) { $problems.Add("${lang}: Bild $i gibt es im deutschen Handbuch nicht.") }
         }
-        Read-LanguageSettings $lang | Out-Null
     }
     if ($problems.Count) { throw "Prüfung des Handbuchs fehlgeschlagen:`n - " + ($problems -join "`n - ") }
     Write-Host "Prüfung: $($languages -join ', ') – $($reference.Count) Kapitel, $($referenceImages.Count) Bilder, Verweise in Ordnung."
@@ -306,19 +324,54 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
     $pdfText = [IO.File]::ReadAllText("$base.txt", [Text.Encoding]::UTF8) -replace '[\u202A-\u202E]', ''
     foreach ($m in [regex]::Matches($pdfText, $invisible)) { $problems.Add("PDF: unsichtbares Zeichen U+$('{0:X4}' -f [int]$m.Value[0]) im Textauszug."); break }
 
-    # Lateinische Wörter dürfen nicht mitten im Wort umbrechen (LibreOffice tat das mit Japanisch als Sprache für
-    # lateinischen Text: „D“ / „isk2vhd“). Gesucht: Zeilenende + Zeilenanfang, die zusammen ein Wort der Quellen ergeben.
+    # Kein Wort darf ohne Trennstrich mitten im Wort umbrechen. So bricht LibreOffice ein Wort um, das über den rechten
+    # Rand liefe (länger als die Zeile), und so brach es lateinische Wörter mit Japanisch als Sprache für lateinischen
+    # Text um („D“ / „isk2vhd“). Gesucht: Zeilenende + Zeilenanfang, die zusammen ein Wort der Quellen ergeben – in allen
+    # Schriften mit Wortabständen (Lateinisch, Kyrillisch, Griechisch, Arabisch), nicht in Chinesisch/Japanisch.
     $sourceText = (Get-ChildItem (Join-Path $book $lang) -Filter '*.md' | ForEach-Object { [IO.File]::ReadAllText($_.FullName, [Text.Encoding]::UTF8) }) -join "`n"
     $sourceText += "`n" + $cfg.machineNotice + "`n" + (Read-LanguageSettings 'en').machineNotice
+    $wordChar = '[\p{L}\p{Nd}-[\p{IsCJKUnifiedIdeographs}\p{IsHiragana}\p{IsKatakana}]]'
     $words = New-Object 'System.Collections.Generic.HashSet[string]'
-    foreach ($m in [regex]::Matches($sourceText, '[A-Za-z][A-Za-z0-9]{3,}')) { [void]$words.Add($m.Value) }
+    foreach ($m in [regex]::Matches($sourceText, "(?=\p{L})$wordChar{4,}")) { [void]$words.Add($m.Value) }
+    $allWords = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    foreach ($m in [regex]::Matches($sourceText, '\p{L}+')) { [void]$allWords.Add($m.Value) }
     $lines = $pdfText -split "`r?`n"
     for ($i = 0; $i -lt $lines.Count - 1; $i++) {
-        $tail = [regex]::Match($lines[$i].TrimEnd(), '[A-Za-z0-9]+$').Value
-        $head = [regex]::Match($lines[$i + 1].TrimStart(), '^[a-z0-9][A-Za-z0-9]*').Value
-        if ($tail -and $head -and $words.Contains($tail + $head) -and -not $words.Contains($tail)) {
+        $tail = [regex]::Match($lines[$i].TrimEnd(), "$wordChar+$").Value
+        $head = [regex]::Match($lines[$i + 1].TrimStart(), "^(?=[\p{Ll}0-9])$wordChar+").Value
+        if ($tail -and $head -and $words.Contains($tail + $head) -and -not $allWords.Contains($tail) -and -not $allWords.Contains($head)) {
             $problems.Add(('PDF: Wort „{0}{1}“ mitten im Wort umbrochen („{0}“ / „{1}“).' -f $tail, $head))
         }
+    }
+
+    # Silbentrennung: Zeile endet auf „Silbe-“, die nächste beginnt klein, und beides zusammen ohne Bindestrich ist ein
+    # Wort der Quellen (echte Bindestriche wie „Hyper-V-“ zählen so nicht). Mit Trennmuster muss es mindestens eine
+    # Trennung geben (sonst wirkt das Muster nicht), ohne keine.
+    $hyphenated = @()
+    for ($i = 0; $i -lt $lines.Count - 1; $i++) {
+        $tail = [regex]::Match($lines[$i].TrimEnd(), '(\p{L}+)-$')
+        $head = [regex]::Match($lines[$i + 1].TrimStart(), '^\p{Ll}\p{L}*')
+        if ($tail.Success -and $head.Success -and $allWords.Contains($tail.Groups[1].Value + $head.Value) -and
+            -not $sourceText.Contains($tail.Groups[1].Value + '-' + $head.Value)) {
+            $hyphenated += "$($tail.Groups[1].Value)-$($head.Value)"
+        }
+    }
+    if ($cfg.hyphenation -and -not $hyphenated) { $problems.Add('PDF: keine einzige Silbentrennung, obwohl ein Trennmuster angemeldet ist.') }
+    if (-not $cfg.hyphenation -and $hyphenated) { $problems.Add("PDF: Silbentrennung trotz `"hyphenation`": false ($($hyphenated[0]))." ) }
+
+    # Typografie aus sprache.json (vorlage\abbildungen.lua): Französisch mit schmalem geschütztem Leerzeichen vor ; : ! ?
+    # und in « », nie mit normalem; einbuchstabige Wörter (cs, sk, pl) nie am Zeilenende der PDF. Code zählt nicht mit.
+    $prose = $docxText
+    foreach ($s in $snippets) { $prose = $prose.Replace($s, ' ') }
+    if ($cfg.frenchSpacing) {
+        $m = [regex]::Match($prose, '.{0,20}(?: [;:!?»]|« ).{0,10}')
+        if ($m.Success) { $problems.Add("docx: normales statt schmales geschütztes Leerzeichen: [$($m.Value)]") }
+        if (-not $prose.Contains([string][char]0x202F)) { $problems.Add('docx: kein schmales geschütztes Leerzeichen (U+202F) im Text.') }
+    }
+    if ($cfg.nbspAfter) {
+        $letters = [regex]::Escape($cfg.nbspAfter)
+        $m = [regex]::Matches($pdfText, "(?m)(?<=^|\s)[$letters]\s*$") | Select-Object -First 1
+        if ($m) { $problems.Add(('PDF: einbuchstabiges Wort „{0}“ am Zeilenende.' -f $m.Value.Trim())) }
     }
 
     # Jeder Code muss als genau diese Zeichenfolge im Text stehen (Leerraum und Zeilenumbrüche zählen nicht: ein langer
@@ -333,7 +386,7 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
         }
     }
     if ($problems.Count) { throw "Prüfung des Handbuchs $lang fehlgeschlagen:`n - " + ($problems -join "`n - ") }
-    Write-Host "  Prüfung: Schriften $($fonts -join ', '); $($snippets.Count) Codestellen kopierbar."
+    Write-Host "  Prüfung: Schriften $($fonts -join ', '); $($snippets.Count) Codestellen kopierbar; $($hyphenated.Count) Silbentrennungen; kein Wort über den Rand."
 }
 
 # ------------------------------------------------------------------ 1.–3. je Sprache
@@ -444,7 +497,8 @@ $notice
         & $pandocExe $coverFile @chapters -f markdown-smart -t docx -o $raw --reference-doc $reference --number-sections `
             --resource-path (Join-Path $book $lang) --lua-filter (Join-Path $book 'vorlage\abbildungen.lua') `
             -M "lang=$($cfg.pandocLanguage)" -M "handbook-dir=$($cfg.direction)" -M "figure-label=$($cfg.figure)" -M "figure-separator=$($cfg.figureSeparator)" `
-            -M "italic=$($cfg.italic.ToString().ToLowerInvariant())" --fail-if-warnings
+            -M "italic=$($cfg.italic.ToString().ToLowerInvariant())" -M "french-spacing=$(([bool]$cfg.frenchSpacing).ToString().ToLowerInvariant())" `
+            -M "nbsp-after=$($cfg.nbspAfter)" --fail-if-warnings
         if ($LASTEXITCODE) { throw "pandoc ist fehlgeschlagen (Code $LASTEXITCODE)." }
         Set-TableRowsKeepTogether $raw
         if ($cfg.direction -eq 'rtl') { Set-RightToLeftTables $raw }
@@ -466,7 +520,16 @@ $notice
         # -------------------------------------------------------------- 3. LibreOffice: Verzeichnis, Formate
         $base = Join-Path $work 'export'
         $profile = Join-Path $work 'libreoffice-profil'
-        & $python (Join-Path $PSScriptRoot 'Handbuch-Export.py') $sofficeExe $profile $raw $base $title $cfg.language
+        # Silbentrennung mit dem Trennmuster der Sprache (nur im eigenen Profil angemeldet); ohne („hyphenation“: false,
+        # z. B. Finnisch – LibreOffice liefert kein freies Muster) Flattersatz ohne Trennung. Python bekommt dann ein
+        # leeres Argument – in Windows PowerShell 5.1 käme "" gar nicht an, deshalb „-“.
+        $pattern = '-'
+        if ($cfg.hyphenation) {
+            $pattern = Find-HyphenationPattern $cfg.language
+            if (-not $pattern) { throw "Kein Trennmuster für $($cfg.language). Zuerst scripts\Install-HandbuchWoerterbuecher.ps1 ausführen – oder in sprache.json `"hyphenation`": false." }
+            Write-Host "  Silbentrennung: $(Split-Path $pattern -Leaf)"
+        }
+        & $python (Join-Path $PSScriptRoot 'Handbuch-Export.py') $sofficeExe $profile $raw $base $title $cfg.language $pattern
         if ($LASTEXITCODE) { throw "LibreOffice-Export ist fehlgeschlagen (Code $LASTEXITCODE)." }
         Test-ManualOutput $lang $cfg $base
         $pdf = Join-Path $OutputDirectory "Isolarium-Manual-$lang.pdf"

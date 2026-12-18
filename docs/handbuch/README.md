@@ -11,6 +11,7 @@ Dokumente liegen nicht im Repository.
 | `en\` | englische Fassung (von Hand übersetzt), dieselben Dateinamen wie `de\` |
 | `ar\` | arabische Fassung (maschinell übersetzt, rechts nach links), Kapitel mit englischen Kennungen (`{#installation}`) |
 | `zh\`, `ja\` | chinesische (vereinfacht) und japanische Fassung (maschinell übersetzt), Schrift Microsoft YaHei bzw. Yu Gothic, ohne Kursivschrift, Kennungen wie `ar\` |
+| `fr\`, `es\`, `it\`, `pt\`, `nl\`, `pl\` … | übrige Sprachen der App (maschinell übersetzt) mit den englischen Bildern (`../images/en/…`, `"images": "en"`), Kennungen wie `ar\`. Beim ersten Oberflächenbegriff in Listen zu den roten Nummern eines Bilds steht der englische Text in Klammern: **Nouveau** (New) |
 | `<Sprache>\sprache.json` | Texte und Formate der Sprache für Titelblatt, Inhaltsverzeichnis, Fußzeile („Seite“) und Bildunterschriften („Abbildung“), Sprachkennung (`de-DE`, `en-US`) und Schreibrichtung |
 | `images\<Sprache>\` | Bildschirmfotos der Sprache, erzeugt mit `scripts\New-HandbuchBilder.ps1 -Language <Sprache>` – nicht von Hand bearbeiten |
 | `images\alle\` | Bilder für alle Sprachen gleich (die arabische Übersicht) |
@@ -74,7 +75,17 @@ eigenen Python über `scripts\Handbuch-Export.py`) Inhaltsverzeichnis, Abbildung
 speichert die drei Formate. Schriften: Arial und Courier New (sehen in Word und LibreOffice gleich aus), dazu
 Segoe UI Symbol (❤), Microsoft YaHei (Chinesisch) und Yu Gothic (Japanisch). Fehlt eine davon, bricht das Skript ab.
 
-Nach dem Export prüft das Skript jedes Handbuch: nur erlaubte Schriften in der PDF (keine Ersatzschrift), jede
+**Silbentrennung:** Die Trennmuster (`hyph_*.dic`) holt `scripts\Install-HandbuchWoerterbuecher.ps1` aus dem
+offiziellen Quellarchiv der Wörterbücher von The Document Foundation (feste Version passend zu LibreOffice, mit
+SHA-256-Prüfung) nach `artifacts\handbuch-woerterbuecher\` – einmal lokal ausführen; auf dem Runner ruft
+`Install-HandbuchWerkzeuge.ps1` es auf. Angemeldet werden sie nur im eigenen LibreOffice-Profil des Baus. Text ist
+linksbündig (Flattersatz); Überschriften, Verzeichnis, Code und Produktnamen mit Ziffer oder Binnenmajuskel
+(Disk2vhd, VirtualBox) werden nie getrennt. Sprachen ohne freies Muster (`"hyphenation": false`: Finnisch, Arabisch,
+Chinesisch, Japanisch) bleiben ohne Trennung.
+
+Nach dem Export prüft das Skript jedes Handbuch: Silbentrennung wirkt (mindestens eine Trennung bzw. keine bei
+`"hyphenation": false`), kein Wort ist ohne Trennstrich mitten im Wort umbrochen (so bricht LibreOffice ein Wort, das
+über den Rand liefe), die Typografie aus `sprache.json` steht im Ergebnis, nur erlaubte Schriften in der PDF (keine Ersatzschrift), jede
 Codestelle der Quellen (Pfade, Befehle, Code-Blöcke) steht unverändert im Text von PDF, `.docx` und `.odt` – so lässt
 sie sich kopieren und direkt verwenden –, und nirgends stecken unsichtbare Zeichen. `-KeepWork` behält den
 Arbeitsordner (`%TEMP%\Isolarium-Handbuchbau-<Sprache>`) zur Fehlersuche.
@@ -86,7 +97,12 @@ Chinesisch, Japanisch `false`), `monthNames` (Arabisch: wie die App, gregorianis
 vollbreit „：“) und `pageSuffix` (Text nach der Seitenzahl in der Fußzeile, Chinesisch „第 3 页“: `page` = „第 “,
 `pageSuffix` = „ 页“)), `pandocLanguage` (nur für die eingebauten Begriffe von pandoc, wenn es die Sprachkennung nicht
 kennt: Chinesisch `zh-Hans` statt `zh-CN`; die Datei behält `zh-CN`)), `lineSpacing` (Zeilenabstand des Fließtexts als Vielfaches, Standard 1.2; Japanisch 1.0, weil Yu Gothic
-schon sehr hohe Zeilen hat – mit 1.2 lägen sie bei etwa 2 em) und `latinLanguage` (Sprache für lateinischen Text, Standard
+schon sehr hohe Zeilen hat – mit 1.2 lägen sie bei etwa 2 em) und `hyphenation` (Silbentrennung, Standard `true`), `images` (Ordner der Bilder, Standard die Sprache selbst; Sprachen
+ohne eigene Bilder `"en"`) mit `imagesNotice` (Satz in „Über dieses Handbuch“: englische Oberfläche, rote Nummern helfen
+beim Zuordnen – ein Test verlangt ihn), `quotes` und `nestedQuotes` (erlaubte Anführungszeichen, wie im Glossar der
+Sprache – ein Test prüft die Quellen), `frenchSpacing` (Französisch: der Filter setzt U+202F vor ; : ! ? und innen in
+« », die Quellen schreiben normale Leerzeichen), `nbspAfter` (Buchstaben, die als Wort nicht am Zeilenende stehen
+dürfen, z. B. Polnisch „aiouwzAIOUWZ“ – der Filter setzt U+00A0 dahinter), `latinLanguage` (Sprache für lateinischen Text, Standard
 `language`; Japanisch `en-US`: Mit `ja-JP` bricht LibreOffice lateinische Wörter mitten im Wort um, etwa
 „D“/„isk2vhd“).
 

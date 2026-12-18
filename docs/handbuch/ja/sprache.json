@@ -2,6 +2,7 @@
   "language": "ja-JP",
   "latinLanguage": "en-US",
   "direction": "ltr",
+  "hyphenation": false,
   "machineTranslated": true,
   "italic": false,
   "eastAsiaFont": "Yu Gothic",

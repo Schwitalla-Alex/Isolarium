@@ -105,6 +105,98 @@ public class HandbookTests
         Assert.True(wrong.Count == 0, $"Erwartet {count} Sprachen: " + string.Join(", ", wrong));
     }
 
+    /// <summary>
+    /// Die Gesamtzahl der Sprachen steht in jeder Fassung in „Sprachen“ und in den häufigen Fragen – auch in Sprachen,
+    /// deren Wort für „Sprachen“ der Test oben nicht kennt.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_NenntDieZahlDerSprachenInSprachenUndFaq(string lang)
+    {
+        var count = Isolarium.Core.Localization.UiLanguage.AvailableCultures(AppContext.BaseDirectory, "Isolarium").Count;
+        foreach (var name in new[] { "11-sprachen.md", "15-faq.md" })
+            Assert.True(Regex.IsMatch(string.Join("\n", ProseLines(ReadChapter(lang, name))), $@"(?<!\d){count}(?!\d)"),
+                $"{lang}/{name}: Die Zahl der Sprachen ({count}) fehlt.");
+    }
+
+    private static JsonElement Settings(string lang) =>
+        JsonDocument.Parse(File.ReadAllText(Path.Combine(Book, lang, "sprache.json"))).RootElement.Clone();
+
+    private static string? Setting(string lang, string key) =>
+        Settings(lang).TryGetProperty(key, out var v) && v.ValueKind == JsonValueKind.String ? v.GetString() : null;
+
+    /// <summary>
+    /// Sprachen ohne eigene Bilder (kein Ordner images/&lt;Sprache&gt;) nehmen die Bilder einer anderen Sprache
+    /// („images“ in sprache.json, die englischen) und sagen das am Anfang von Kapitel 1 im Abschnitt „Über dieses
+    /// Handbuch“ mit dem Satz aus „imagesNotice“ (englische Oberfläche, rote Nummern helfen beim Zuordnen). Alle
+    /// Bildverweise zeigen in den Ordner dieser Sprache oder nach images/alle.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_OhneEigeneBilder_NimmtEnglischeBilderUndSagtDas(string lang)
+    {
+        var ownImages = Directory.Exists(Path.Combine(Book, "images", lang));
+        var images = Setting(lang, "images") ?? lang;
+        if (!ownImages)
+            Assert.True(images != lang, $"{lang}: Es gibt keine eigenen Bilder – in sprache.json fehlt \"images\" (z. B. \"en\").");
+        foreach (var name in ChapterNames(lang))
+            foreach (Match m in ImageLink.Matches(ReadChapter(lang, name)))
+                Assert.Matches($@"^\.\./images/({Regex.Escape(images)}|alle)/", m.Groups[1].Value);
+        if (images == lang)
+            return;
+
+        var notice = Setting(lang, "imagesNotice");
+        Assert.False(string.IsNullOrWhiteSpace(notice), $"{lang}/sprache.json: \"imagesNotice\" fehlt.");
+        // Abschnitt „Über dieses Handbuch“: von der Überschrift {#about-this-manual} bis zur nächsten Überschrift
+        var chapter = ReadChapter(lang, "01-einfuehrung.md").Replace("\r", "");
+        var section = Regex.Match(chapter, @"(?ms)^#+ [^\n]*\{#about-this-manual\}\s*\n(.*?)(?=^#|\z)");
+        Assert.True(section.Success, $"{lang}/01-einfuehrung.md: Abschnitt {{#about-this-manual}} fehlt.");
+        Assert.Contains(notice!, section.Groups[1].Value);
+    }
+
+    /// <summary>
+    /// Anführungszeichen „quotes“ und „nestedQuotes“ aus sprache.json, außerhalb von Code. Nicht dabei: „›“ (trennt
+    /// Menüschritte) und „’“ (Apostroph).
+    /// </summary>
+    private const string QuoteChars = "\"„“”«»‚‘";
+
+    /// <summary>Text ohne Code und Linkziele (dort sind gerade Anführungszeichen und Doppelpunkte richtig).</summary>
+    private static string ProseText(string text) =>
+        Regex.Replace(Regex.Replace(string.Join("\n", ProseLines(text)), "`[^`]*`", " "), @"\]\([^)]*\)", "]");
+
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_NurAnfuehrungszeichenDerSprache(string lang)
+    {
+        if (Setting(lang, "quotes") is not { } quotes)
+            return;
+        var allowed = quotes + (Setting(lang, "nestedQuotes") ?? "");
+        var wrong = ChapterNames(lang)
+            .SelectMany(n => ProseText(ReadChapter(lang, n)).Select((c, i) => (Name: n, Char: c, Index: i)))
+            .Where(x => QuoteChars.Contains(x.Char) && !allowed.Contains(x.Char))
+            .Select(x => $"{x.Name}: „{x.Char}“ (U+{(int)x.Char:X4})")
+            .Distinct()
+            .ToList();
+        Assert.True(wrong.Count == 0, $"{lang}: erlaubt sind nur {allowed}:\n" + string.Join("\n", wrong));
+    }
+
+    /// <summary>
+    /// Französisch („frenchSpacing“): Vor ; : ! ? und innerhalb « » steht in den Quellen ein Leerzeichen, aus dem
+    /// vorlage\abbildungen.lua ein schmales geschütztes macht. Fehlt es, setzt der Filter auch keins.
+    /// </summary>
+    [Theory]
+    [MemberData(nameof(Languages))]
+    public void Sprache_FranzoesischeLeerzeichenVorSatzzeichen(string lang)
+    {
+        if (!(Settings(lang).TryGetProperty("frenchSpacing", out var f) && f.GetBoolean()))
+            return;
+        var wrong = ChapterNames(lang)
+            .SelectMany(n => Regex.Matches(ProseText(ReadChapter(lang, n)), @"[\p{L}\p{N}\)»*][;!?]|\p{L}\**:(?!//)|«[^\s]|[^\s]»")
+                .Select(m => $"{n}: „{m.Value}“"))
+            .ToList();
+        Assert.True(wrong.Count == 0, $"{lang}: Leerzeichen vor ; : ! ? bzw. innerhalb « » fehlt:\n" + string.Join("\n", wrong));
+    }
+
     [Theory]
     [MemberData(nameof(Languages))]
     public void Sprache_HatAlleAngabenInSpracheJson(string lang)
@@ -228,6 +320,9 @@ public class HandbookTests
         // Richtungsmarken und geschützter Bindestrich der RTL-Texte in den .resx (siehe RtlLatinRuns) zählen nicht: Das
         // Handbuch schreibt sie nicht (Sprache_QuellenOhneUnsichtbareZeichen).
         s = s.Replace("‑", "-").Replace("‎", "").Replace("‏", "").Replace("؜", "");
+        // Französisch: Die .resx schreibt « » und „ :“ mit schmalem geschütztem Leerzeichen (U+202F), das Handbuch mit
+        // normalem – vorlage\abbildungen.lua setzt es beim Bauen.
+        s = s.Replace('\u202F', ' ').Replace('\u00A0', ' ');
         // Chinesisch/Japanisch: Zugriffstaste hinter dem Text in Klammern („新規作成(_C)…“) – Handbücher nennen sie nicht
         s = Regex.Replace(s, @"\(_[A-Za-z0-9]\)", "");
         var t = Regex.Replace(s.Replace("__", "\u0001"), @"_(?=\S)", "").Replace("\u0001", "_");

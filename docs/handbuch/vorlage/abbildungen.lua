@@ -186,6 +186,15 @@ local function mark_latin_edges(text)
   return text
 end
 
+-- Produktnamen mit Ziffer oder Großbuchstaben im Wort (Disk2vhd, VirtualBox, PowerShell) nicht trennen: Die
+-- Silbentrennung machte aus „Disk2vhd“ „Dis-k2vhd“. Zeichenvorlage „No Hyphenation“ (Handbuch-Export.py schaltet dort
+-- die Trennung ab).
+-- Nur ASCII-Klassen: %a/%l/%u hängen unter Windows von der Codepage ab und hielten Bytes von „ż“ für Buchstaben
+-- bzw. Großbuchstaben („zależności“ galt als Produktname).
+local function no_hyphenation(text)
+  return text:find("[A-Za-z][0-9]") or text:find("[0-9][A-Za-z]") or text:find("[a-z][A-Z]")
+end
+
 function Str(str)
   if rtl then
     str.text = mark_latin_edges(str.text)
@@ -193,7 +202,97 @@ function Str(str)
   if str.text:find("Hyper-V", 1, true) then
     str.text = str.text:gsub("Hyper%-V", "Hyper" .. WJ .. "-" .. WJ .. "V")
   end
-  return symbols(str) or str
+  local result = symbols(str)
+  if result then
+    return result
+  end
+  if no_hyphenation(str.text) then
+    return pandoc.Span({ str }, { ["custom-style"] = "No Hyphenation" })
+  end
+  return str
+end
+
+-- Typografie der Sprache (sprache.json): „french-spacing“ – schmales geschütztes Leerzeichen (U+202F) vor ; : ! ? %
+-- und » sowie nach « (Französisch); „nbsp-after“ – Buchstaben, die als Wort allein nicht am Zeilenende stehen dürfen
+-- (Tschechisch, Slowakisch, Polnisch: v, z, a, i, w …), geschütztes Leerzeichen (U+00A0) dahinter. Die Quellen
+-- schreiben normale Leerzeichen; so bleiben sie frei von unsichtbaren Zeichen und lesbar.
+local NNBSP = utf8.char(0x202F)
+local NBSP = utf8.char(0x00A0)
+local french_spacing = false
+local nbsp_after = {}
+
+local function is_space(el)
+  return el ~= nil and (el.t == "Space" or el.t == "SoftBreak")
+end
+
+local function first_text(el)
+  if el == nil then
+    return nil
+  end
+  if el.t == "Str" then
+    return el.text
+  end
+  if el.content ~= nil and pandoc.utils.type(el.content) == "Inlines" and #el.content > 0 then
+    return first_text(el.content[1])
+  end
+  return nil
+end
+
+local function last_text(el)
+  if el == nil then
+    return nil
+  end
+  if el.t == "Str" then
+    return el.text
+  end
+  if el.content ~= nil and pandoc.utils.type(el.content) == "Inlines" and #el.content > 0 then
+    return last_text(el.content[#el.content])
+  end
+  return nil
+end
+
+local GUILLEMET_OPEN = utf8.char(0x00AB)
+local GUILLEMET_CLOSE = utf8.char(0x00BB)
+
+local function single_letter(text)
+  if text == nil then
+    return false
+  end
+  -- ein Buchstabe, davor höchstens Satzzeichen wie „(“ oder „„“
+  local letter = text:match("^[^%w]*(%a)$")
+  return letter ~= nil and nbsp_after[letter] == true
+end
+
+function Inlines(inlines)
+  if not french_spacing and next(nbsp_after) == nil then
+    return nil
+  end
+  for i = 2, #inlines - 1 do
+    if is_space(inlines[i]) then
+      local before = last_text(inlines[i - 1])
+      local after = first_text(inlines[i + 1])
+      local replace = nil
+      if french_spacing and ((after and (after:find("^[;:!?%%]") or after:sub(1, #GUILLEMET_CLOSE) == GUILLEMET_CLOSE))
+          or (before and before:sub(-#GUILLEMET_OPEN) == GUILLEMET_OPEN)) then
+        replace = NNBSP
+      elseif single_letter(before) then
+        replace = NBSP
+      end
+      if replace then
+        inlines[i] = pandoc.Str(replace)
+      end
+    end
+  end
+  return inlines
+end
+
+local function read_typography(meta)
+  french_spacing = meta["french-spacing"] ~= nil and pandoc.utils.stringify(meta["french-spacing"]) == "true"
+  if meta["nbsp-after"] then
+    for _, c in utf8.codes(pandoc.utils.stringify(meta["nbsp-after"])) do
+      nbsp_after[utf8.char(c)] = true
+    end
+  end
 end
 
 -- Nach einer Tabelle 6 pt Abstand (leerer, niedriger Absatz): Sonst klebt der folgende Absatz am unteren Tabellenrand.
@@ -202,6 +301,8 @@ function Table(tbl)
     '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="120" w:lineRule="exact"/></w:pPr></w:p>') }
 end
 
--- Zuerst die Metadaten lesen, dann die Abbildungen, Umbrüche, Tabellen und Hinweise
-return { { Meta = Meta }, { Figure = Figure, Code = Code, Str = Str, Span = Span, Emph = Emph, Table = Table },
+-- Zuerst die Metadaten lesen, dann Typografie (vor Str, das Wörter in Spans legt), Abbildungen, Umbrüche, Tabellen
+-- und Hinweise
+return { { Meta = function(meta) Meta(meta); read_typography(meta) end }, { Inlines = Inlines },
+  { Figure = Figure, Code = Code, Str = Str, Span = Span, Emph = Emph, Table = Table },
   { Pandoc = add_notice } }
