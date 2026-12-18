@@ -20,7 +20,7 @@ Zvolte **Nový** › **Bitová kopie systému** › **Vytvořit od začátku …
 1. **Cílová složka** (Target folder) – tlačítkem **Procházet …** (Browse …) vyberte složku s dostatkem volného místa, nejlépe na jiné jednotce nebo na externím pevném disku. **Název souboru** (File name) je předvyplněn názvem počítače a datem.
 2. **Kontroly před spuštěním** (Checks before starting) – Isolarium zkontroluje, zda je Disk2vhd k dispozici a má pravý podpis, které svazky patří do bitové kopie, zda je aktivní BitLocker, zda je cílová složka vhodná (systém souborů, volné místo) a jaká práva jsou potřeba. Tlačítkem **Zkontrolovat znovu** (Check again) kontrolu zopakujete, například po instalaci Disk2vhd.
 
-Pokud Disk2vhd chybí, máte tři možnosti: **Nainstalovat Disk2vhd (winget)** nainstaluje balík „Sysinternals Suite“ od Microsoftu; **Otevřít stránku pro stažení** vás zavede na stránku Microsoftu; pomocí **Zvolit cestu k Disk2vhd …** zadáte již existující soubor.
+Pokud Disk2vhd chybí, máte tři možnosti: **Nainstalovat Disk2vhd (winget)** nainstaluje balík „Sysinternals Suite“ od Microsoftu; **Otevřít stránku pro stažení** vás zavede na stránku Microsoftu; pomocí tlačítka **Zvolit cestu k Disk2vhd …** zadáte již existující soubor.
 
 V části **Výběr v Disk2vhd** Isolarium ukáže, které svazky máte v Disk2vhd zaškrtnout a které ne. Potom klikněte na **Spustit** a potvrďte bezpečnostní upozornění. Po výzvě nástroje Řízení uživatelských účtů se otevře Disk2vhd:
 
@@ -34,6 +34,6 @@ Isolarium mezitím zobrazuje odhadovaný průběh; přesný stav ukazuje Disk2vh
 
 Hotové bitové kopie se zobrazí v přehledu s typem **Bitová kopie**. Vyberte jednu z nich a klikněte na **Vytvořit VM z bitové kopie** (nebo v dialogovém okně na **Vytvořit VM z této bitové kopie**). Otevře se dialogové okno „Nový virtuální počítač“ s vhodnými výchozími hodnotami: generace 2, soubor VHDX jako pevný disk, zabezpečené spouštění, TPM a **bez sítě**.
 
-Bitovou kopii, kterou jste vytvořili jinde, přidáte do seznamu pomocí **Nový** › **Bitová kopie systému** › **Přidat existující bitovou kopii …**.
+Bitovou kopii, kterou jste vytvořili jinde, přidáte do seznamu pomocí nabídky **Nový** › **Bitová kopie systému** › **Přidat existující bitovou kopii …**.
 
 > **Poznámka:** Pokud se virtuální počítač z bitové kopie nespustí, je váš počítač možná ještě nainstalován ve starém režimu BIOS. Vytvořte pak virtuální počítač s volbou **Generace 1**.

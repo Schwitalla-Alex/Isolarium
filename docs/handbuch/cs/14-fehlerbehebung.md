@@ -14,7 +14,7 @@ Neočekávané chyby Isolarium navíc zapisuje do souboru protokolu ve složce `
 | V přehledu se nezobrazují žádné virtuální počítače. | Hyper-V není zapnuté nebo Isolarium běží bez potřebných práv („Přesto pokračovat“). Zkontrolujte stavový řádek vlevo dole a kapitolu [Systémové požadavky](#system-requirements). |
 | Virtuální počítač se nespustí: „nedostatek paměti“. | Snižte paměť virtuálního počítače, zastavte jiné virtuální počítače nebo sandbox, nebo zavřete programy náročné na paměť. |
 | Virtuální počítač se spustí, ale zobrazí jen „No operating system was loaded“ nebo se nespustí systém. | Není vloženo instalační médium, nebo zabezpečené spouštění neodpovídá hostovanému operačnímu systému. Pro Linux zvolte šablonu „Microsoft UEFI Certificate Authority“ nebo zabezpečené spouštění vypněte. |
-| Windows 11 nelze ve virtuálním počítači nainstalovat („Tento počítač nesplňuje požadavky“). | Virtuální počítač potřebuje generaci 2, zabezpečené spouštění, virtuální TPM a nejméně 4 GB paměti. Nejjednodušší je vytvořit ho pomocí **Výchozí hodnoty pro Windows 11**. |
+| Windows 11 nelze ve virtuálním počítači nainstalovat („Tento počítač nesplňuje požadavky“). | Virtuální počítač potřebuje generaci 2, zabezpečené spouštění, virtuální TPM a nejméně 4 GB paměti. Nejjednodušší je vytvořit ho pomocí tlačítka **Výchozí hodnoty pro Windows 11**. |
 | Virtuální počítač nemá internet. | Není mu přiřazen žádný přepínač. Ve Správci technologie Hyper-V nebo při vytváření zvolte v části **Síť** přepínač „Default Switch“. |
 | Sandbox se nespustí, profil ukazuje chybu. | Přečtěte si výsledek kontroly v profilu: většinou chybí sdílená složka, síťová jednotka je odpojená nebo je nastaveno příliš mnoho paměti. Chybu odstraňte a klikněte na **Zkontrolovat znovu**. |
 | „Sandbox už běží (…) – nejprve ho zastavte.“ | Windows dovoluje jen jeden sandbox současně. Běžící sandbox zastavte tlačítkem **Zastavit** na stavovém řádku. |
@@ -27,7 +27,7 @@ Neočekávané chyby Isolarium navíc zapisuje do souboru protokolu ve složce `
 
 Pokud nic z toho nepomůže, nahlaste prosím chybu prostřednictvím *Issues* projektu na GitHubu (viz kapitola [Licence, ochrana osobních údajů a kontakt](#license-privacy-and-contact)). Užitečné jsou:
 
-- verze z **Nápověda** › **O aplikaci Isolarium**,
+- verze z nabídky **Nápověda** › **O aplikaci Isolarium**,
 - co jste udělali a co se stalo místo toho,
 - text chybové zprávy (tlačítko **Kopírovat**).
 

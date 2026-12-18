@@ -54,4 +54,4 @@ Instalační program se spustí v jazyce systému Windows; na první stránce m�
 
 ## Nahlášení chyby v překladu {#reporting-translation-errors}
 
-Chyby a neobratné formulace v překladu nahlásíte pomocí **Nápověda** › **Nahlásit chybu v překladu** nebo pomocí upozornění úplně dole v nabídce jazyků. Isolarium pak v prohlížeči otevře připravený formulář na GitHubu, ve kterém jsou jazyk a verze už vyplněny. K odeslání potřebujete bezplatný účet GitHub. Opravy jsou velmi vítány!
+Chyby a neobratné formulace v překladu nahlásíte pomocí nabídky **Nápověda** › **Nahlásit chybu v překladu** nebo pomocí upozornění úplně dole v nabídce jazyků. Isolarium pak v prohlížeči otevře připravený formulář na GitHubu, ve kterém jsou jazyk a verze už vyplněny. K odeslání potřebujete bezplatný účet GitHub. Opravy jsou velmi vítány!

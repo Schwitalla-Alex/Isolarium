@@ -10,7 +10,7 @@ Ne. Windows 11 Home neobsahuje Hyper-V ani Windows Sandbox. Isolarium sice lze n
 Pro instalaci ne. Pro práci s virtuálními počítači potřebujete buď práva správce, nebo členství ve skupině „Správci technologie Hyper-V“ (doporučeno). Sandbox funguje bez obojího.
 
 **Mění Isolarium mé existující virtuální počítače?**
-Jen když to výslovně zadáte, například pomocí **Spustit**, **Použít kontrolní bod** nebo **Odstranit**. Před každým krokem, který něco odstraní nebo přepíše, se Isolarium zeptá.
+Jen když to výslovně zadáte, například pomocí příkazů **Spustit**, **Použít kontrolní bod** nebo **Odstranit**. Před každým krokem, který něco odstraní nebo přepíše, se Isolarium zeptá.
 
 **Mohu dál používat Správce technologie Hyper-V?**
 Ano. Isolarium pracuje se stejnými virtuálními počítači jako Správce technologie Hyper-V. Změny v jednom z obou programů jsou ve druhém vidět po příští aktualizaci.

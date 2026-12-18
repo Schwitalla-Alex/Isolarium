@@ -20,7 +20,7 @@ Další části dialogového okna:
 | **Generace** | **Generace 2 (UEFI, doporučeno)** pro všechny aktuální systémy; **Generace 1** jen pro velmi staré operační systémy. Generaci už později nelze změnit. |
 | **Paměť a procesor** | Paměť při spuštění v MB a počet procesorů. S možností **Použít dynamickou paměť** vrací virtuální počítač nevyužitou paměť počítači. |
 | **Pevný disk** | vytvořit nový soubor VHDX (roste až s obsahem), použít existující nebo zatím žádný |
-| **Kontrolní body** | **Automatické kontrolní body** vytvoří při každém spuštění kontrolní bod (výchozí: vypnuto). |
+| **Kontrolní body** | Možnost **Automatické kontrolní body** vytvoří při každém spuštění kontrolní bod (výchozí: vypnuto). |
 | **Síť a instalace** | virtuální *přepínač* pro síť a **Instalační médium**, většinou soubor ISO se systémem Windows nebo Linux |
 | **Zabezpečení** | **Zabezpečené spouštění** se šablonou „Microsoft Windows“ nebo – pro mnoho systémů Linux – „Microsoft UEFI Certificate Authority“ a k tomu **Povolit virtuální TPM** (vyžaduje Windows 11) |
 
@@ -65,7 +65,7 @@ Isolarium odstraní virtuální počítač a jeho kontrolní body z Hyper-V. **V
 
 ## Import exportu Hyper-V {#importing-a-hyper-v-export}
 
-Virtuální počítač, který byl zálohován příkazem **Exportovat** ve Správci technologie Hyper-V (například v jiném počítači), získáte zpět pomocí **Nový** › **Virtuální počítač** › **Importovat export Hyper-V …**. Nejprve vyberte složku exportu.
+Virtuální počítač, který byl zálohován příkazem **Exportovat** ve Správci technologie Hyper-V (například v jiném počítači), získáte zpět pomocí nabídky **Nový** › **Virtuální počítač** › **Importovat export Hyper-V …**. Nejprve vyberte složku exportu.
 
 ![Import exportu Hyper-V s kopií, novým názvem a volbou sítě.](../images/en/11-hyperv-import.png){width=13cm}
 

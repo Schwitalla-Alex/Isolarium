@@ -12,7 +12,7 @@ Co Isolarium umí:
 - vytvářet, spouštět, ukončovat a odstraňovat virtuální počítače a připojovat se k nim,
 - vytvářet, obnovovat a odstraňovat *kontrolní body* (body obnovení) virtuálního počítače,
 - vytvářet profily pro funkci Windows Sandbox – se sdílenými složkami, přístupem k internetu a dalšími nastaveními,
-- převzít virtuální počítače z **VirtualBox** nebo **VMware** a importovat existující **exporty Hyper-V**,
+- převzít virtuální počítače z programů **VirtualBox** nebo **VMware** a importovat existující **exporty Hyper-V**,
 - vytvořit kopii běžícího systému Windows (**bitová kopie systému**), která později poběží dál jako virtuální počítač.
 
 > **Poznámka:** Isolarium nic nemění na vašich virtuálních počítačích, discích ani nastaveních, aniž byste to výslovně potvrdili. Před každým krokem, který něco odstraní nebo přepíše, se program zeptá.

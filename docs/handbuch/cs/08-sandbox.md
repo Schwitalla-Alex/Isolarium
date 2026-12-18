@@ -58,7 +58,7 @@ Současně může běžet vždy jen **jeden** sandbox. Stavový řádek Isolariu
 
 ## Přidání existujícího profilu {#adding-an-existing-profile}
 
-Pokud už máte soubor `.wsb` (například od kolegy), převezmete ho pomocí **Nový** › **Sandbox** › **Přidat existující profil (.wsb) …**.
+Pokud už máte soubor `.wsb` (například od kolegy), převezmete ho pomocí nabídky **Nový** › **Sandbox** › **Přidat existující profil (.wsb) …**.
 
 ![Existující soubor .wsb se před převzetím zkontroluje.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 
