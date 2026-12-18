@@ -47,8 +47,8 @@ A párbeszédpanel alján látható az **Ellenőrzés eredménye** (a képen a 2
 
 Az Isolarium minden módosításkor, egy meghajtó csatlakoztatásakor vagy eltávolításakor, valamint tízmásodpercenként ellenőrzi a profilt – anélkül, hogy az ablak eközben megakadna.
 
-- A **Hiba** megakadályozza az indítást, például egy már nem létező megosztott mappa, egy leválasztott hálózati meghajtó, egy nem elérhető kiszolgáló, a beépítettnél több memória vagy egy csoportházirend által tiltott beállítás esetén. Minden üzenet megmondja, hogyan javíthatja ki a hibát.
-- A **Figyelmeztetés** megerősítés után engedélyezi az indítást, például írási hozzáférés esetén egy megosztott mappához, hálózati meghajtóhoz vagy USB-meghajtóhoz.
+- A **Hiba** típusú üzenetek megakadályozzák az indítást, például egy már nem létező megosztott mappa, egy leválasztott hálózati meghajtó, egy nem elérhető kiszolgáló, a beépítettnél több memória vagy egy csoportházirend által tiltott beállítás esetén. Minden üzenet megmondja, hogyan javíthatja ki a hibát.
+- A **Figyelmeztetés** típusú üzenetek megerősítés után engedélyezik az indítást, például írási hozzáférés esetén egy megosztott mappához, hálózati meghajtóhoz vagy USB-meghajtóhoz.
 
 ## Amíg a homokozó fut {#while-the-sandbox-is-running}
 

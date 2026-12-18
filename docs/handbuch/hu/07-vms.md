@@ -16,11 +16,11 @@ A párbeszédpanel további szakaszai:
 
 | Szakasz | Jelentés |
 |---|---|
-| **Hely** | Ahová a Hyper-V a virtuális gép fájljait menti. Az **Alapértelmezett** a Hyper-V beállításaiban megadott mappát használja. Az Isolarium azonnal ellenőrzi, hogy a fiókja írhat-e oda. |
+| **Hely** | Ahová a Hyper-V a virtuális gép fájljait menti. Az **Alapértelmezett** lehetőség a Hyper-V beállításaiban megadott mappát használja. Az Isolarium azonnal ellenőrzi, hogy a fiókja írhat-e oda. |
 | **Generáció** | **2. generáció (UEFI, ajánlott)** minden mai rendszerhez; **1. generáció** csak nagyon régi operációs rendszerekhez. A generáció később már nem módosítható. |
 | **Memória és processzor** | Indítási memória MB-ban és a processzorok száma. A **Dinamikus memória használata** beállítással a virtuális gép visszaadja a nem használt memóriát a számítógépnek. |
 | **Merevlemez** | új VHDX létrehozása (csak a tartalommal együtt nő), egy meglévő használata, vagy egyelőre egyik sem |
-| **Ellenőrzőpontok** | Az **Automatikus ellenőrzőpontok** minden indításkor létrehoz egy mentési pontot (alapértelmezés: ki). |
+| **Ellenőrzőpontok** | Az **Automatikus ellenőrzőpontok** beállítás minden indításkor létrehoz egy mentési pontot (alapértelmezés: ki). |
 | **Hálózat és telepítés** | a hálózathoz használt virtuális *kapcsoló* és a **Telepítési adathordozó**, többnyire egy Windows vagy Linux ISO-fájl |
 | **Biztonság** | **Biztonságos rendszerindítás** a „Microsoft Windows” sablonnal vagy – sok Linux rendszerhez – a „Microsoft UEFI Certificate Authority” sablonnal, továbbá a **Virtuális TPM** (Windows 11 esetén szükséges) |
 
