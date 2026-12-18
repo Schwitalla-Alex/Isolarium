@@ -58,7 +58,7 @@ Jednocześnie może działać zawsze tylko **jedna** piaskownica. Pasek stanu Is
 
 ## Dodawanie istniejącego profilu {#adding-an-existing-profile}
 
-Jeśli masz już plik `.wsb` (na przykład od współpracownika), przejmiesz go za pomocą **Nowy** › **Piaskownica** › **Dodaj istniejący profil (.wsb) …**.
+Jeśli masz już plik `.wsb` (na przykład od współpracownika), przejmiesz go za pomocą polecenia **Nowy** › **Piaskownica** › **Dodaj istniejący profil (.wsb) …**.
 
 ![Istniejący plik .wsb jest sprawdzany przed przejęciem.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

@@ -14,7 +14,7 @@ Nieoczekiwane błędy Isolarium zapisuje ponadto w pliku dziennika w folderze `%
 | W przeglądzie nie pojawiają się żadne maszyny wirtualne. | Funkcja Hyper-V nie jest włączona albo Isolarium działa bez potrzebnych uprawnień („Kontynuuj mimo to”). Sprawdź pasek stanu w lewym dolnym rogu i rozdział [Wymagania systemowe](#system-requirements). |
 | Maszyna wirtualna się nie uruchamia: „za mało pamięci”. | Zmniejsz pamięć maszyny wirtualnej, zatrzymaj inne maszyny wirtualne lub piaskownicę albo zamknij programy zużywające dużo pamięci. |
 | Maszyna wirtualna się uruchamia, ale pokazuje tylko „No operating system was loaded” lub nie startuje. | Nie włożono nośnika instalacyjnego albo bezpieczny rozruch nie pasuje do systemu gościa. Dla systemu Linux wybierz szablon „Microsoft UEFI Certificate Authority” lub wyłącz bezpieczny rozruch. |
-| Nie można zainstalować Windows 11 w maszynie wirtualnej („Ten komputer nie spełnia wymagań”). | Maszyna wirtualna potrzebuje generacji 2, bezpiecznego rozruchu, wirtualnego modułu TPM i co najmniej 4 GB pamięci. Najprościej utworzyć ją za pomocą **Ustawienia dla Windows 11**. |
+| Nie można zainstalować Windows 11 w maszynie wirtualnej („Ten komputer nie spełnia wymagań”). | Maszyna wirtualna potrzebuje generacji 2, bezpiecznego rozruchu, wirtualnego modułu TPM i co najmniej 4 GB pamięci. Najprościej utworzyć ją za pomocą przycisku **Ustawienia dla Windows 11**. |
 | Maszyna wirtualna nie ma dostępu do internetu. | Nie przypisano jej przełącznika. W Menedżerze funkcji Hyper-V lub podczas tworzenia wybierz w polu **Sieć** przełącznik „Default Switch”. |
 | Piaskownica się nie uruchamia, profil pokazuje błąd. | Przeczytaj wynik sprawdzenia w profilu: zwykle brakuje folderu udostępnionego, dysk sieciowy jest odłączony lub ustawiono za dużo pamięci. Usuń błąd i kliknij **Sprawdź ponownie**. |
 | „Piaskownica już działa (…) – najpierw ją zatrzymaj.” | System Windows pozwala na uruchomienie tylko jednej piaskownicy naraz. Zatrzymaj działającą za pomocą przycisku **Zatrzymaj** na pasku stanu. |
@@ -27,7 +27,7 @@ Nieoczekiwane błędy Isolarium zapisuje ponadto w pliku dziennika w folderze `%
 
 Jeśli nic z tego nie pomaga, zgłoś błąd za pośrednictwem *Issues* projektu w serwisie GitHub (zobacz rozdział [Licencja, ochrona danych i kontakt](#license-privacy-and-contact)). Pomocne są:
 
-- wersja z **Pomoc** › **Informacje o Isolarium**,
+- wersja z menu **Pomoc** › **Informacje o Isolarium**,
 - co zrobiono i co się stało zamiast oczekiwanego wyniku,
 - tekst komunikatu o błędzie (przycisk **Kopiuj**).
 

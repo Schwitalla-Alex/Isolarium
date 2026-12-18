@@ -10,7 +10,7 @@ Nie. Windows 11 Home nie zawiera ani funkcji Hyper-V, ani Piaskownicy systemu Wi
 Do instalacji nie. Do pracy z maszynami wirtualnymi potrzebujesz albo uprawnień administratora, albo członkostwa w grupie „Administratorzy funkcji Hyper-V” (zalecane). Piaskownica działa bez jednego i drugiego.
 
 **Czy Isolarium zmienia moje istniejące maszyny wirtualne?**
-Tylko wtedy, gdy wyraźnie to polecisz, na przykład za pomocą **Uruchom**, **Zastosuj punkt kontrolny** lub **Usuń**. Przed każdym krokiem, który coś usuwa lub nadpisuje, Isolarium prosi o potwierdzenie.
+Tylko wtedy, gdy wyraźnie to polecisz, na przykład za pomocą poleceń **Uruchom**, **Zastosuj punkt kontrolny** lub **Usuń**. Przed każdym krokiem, który coś usuwa lub nadpisuje, Isolarium prosi o potwierdzenie.
 
 **Czy mogę nadal korzystać z Menedżera funkcji Hyper-V?**
 Tak. Isolarium pracuje z tymi samymi maszynami wirtualnymi co Menedżer funkcji Hyper-V. Zmiany wprowadzone w jednym z tych programów są widoczne w drugim po następnym odświeżeniu.
@@ -31,7 +31,7 @@ W folderze `%LOCALAPPDATA%\Isolarium`. Zobacz rozdział [Dezinstalacja i folder 
 Wersja przenośna (ZIP) działa bez instalacji. Ustawienia są jednak zawsze przechowywane w profilu użytkownika na danym komputerze.
 
 **Czy Isolarium wysyła dane do internetu?**
-Nie. Isolarium nie zawiera telemetrii. Łączy się z internetem tylko wtedy, gdy samodzielnie coś zainicjujesz – na przykład **Zgłoś błąd tłumaczenia** (otwiera przeglądarkę) lub instalację Disk2vhd albo qemu-img za pomocą winget.
+Nie. Isolarium nie zawiera telemetrii. Łączy się z internetem tylko wtedy, gdy samodzielnie coś zainicjujesz – na przykład polecenie **Zgłoś błąd tłumaczenia** (otwiera przeglądarkę) lub instalację Disk2vhd albo qemu-img za pomocą winget.
 
 **Czy Isolarium jest dostępne również po polsku?**
 Tak – Isolarium jest dostępne w 25 językach, w tym po polsku (tłumaczenie maszynowe) i po angielsku (sprawdzone ręcznie). Język możesz zmienić w prawym dolnym rogu paska stanu (zobacz rozdział [Języki](#languages)).

@@ -65,7 +65,7 @@ Isolarium usuwa maszynę wirtualną i jej punkty kontrolne z funkcji Hyper-V. **
 
 ## Importowanie eksportu Hyper-V {#importing-a-hyper-v-export}
 
-Maszynę wirtualną, którą zapisano poleceniem **Eksportuj** w Menedżerze funkcji Hyper-V (na przykład na innym komputerze), przywrócisz za pomocą **Nowy** › **Maszyna wirtualna** › **Importuj eksport Hyper-V …**. Najpierw wybierz folder eksportu.
+Maszynę wirtualną, którą zapisano poleceniem **Eksportuj** w Menedżerze funkcji Hyper-V (na przykład na innym komputerze), przywrócisz za pomocą polecenia **Nowy** › **Maszyna wirtualna** › **Importuj eksport Hyper-V …**. Najpierw wybierz folder eksportu.
 
 ![Import eksportu Hyper-V z kopiowaniem, nową nazwą i wyborem sieci.](../images/en/11-hyperv-import.png){width=13cm}
 

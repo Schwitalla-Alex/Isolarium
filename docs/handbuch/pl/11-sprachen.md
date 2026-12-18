@@ -54,4 +54,4 @@ Instalator uruchamia się w języku systemu Windows; na pierwszej stronie możes
 
 ## Zgłaszanie błędów tłumaczenia {#reporting-translation-errors}
 
-Błędy i niezręczne sformułowania w tłumaczeniu zgłosisz za pomocą **Pomoc** › **Zgłoś błąd tłumaczenia** lub za pomocą wskazówki na samym dole menu języka. Isolarium otworzy wtedy w przeglądarce przygotowany formularz w serwisie GitHub, w którym język i wersja są już wpisane. Do wysłania formularza potrzebne jest bezpłatne konto GitHub. Poprawki są bardzo mile widziane!
+Błędy i niezręczne sformułowania w tłumaczeniu zgłosisz za pomocą polecenia **Pomoc** › **Zgłoś błąd tłumaczenia** lub za pomocą wskazówki na samym dole menu języka. Isolarium otworzy wtedy w przeglądarce przygotowany formularz w serwisie GitHub, w którym język i wersja są już wpisane. Do wysłania formularza potrzebne jest bezpłatne konto GitHub. Poprawki są bardzo mile widziane!

@@ -20,7 +20,7 @@ Wybierz **Nowy** › **Obraz systemu** › **Utwórz od podstaw …**.
 1. **Folder docelowy** (Target folder) – za pomocą przycisku **Przeglądaj …** (Browse …) wybierz folder z wystarczającą ilością wolnego miejsca, najlepiej na innym dysku lub na dysku zewnętrznym. Pole **Nazwa pliku** (File name) jest wstępnie wypełnione nazwą komputera i datą.
 2. **Sprawdzenia przed rozpoczęciem** (Checks before starting) – Isolarium sprawdza, czy Disk2vhd jest dostępny i ma autentyczny podpis, które woluminy należą do obrazu, czy funkcja BitLocker jest aktywna, czy folder docelowy się nadaje (system plików, wolne miejsce) i jakie uprawnienia są potrzebne. Przyciskiem **Sprawdź ponownie** (Check again) powtórzysz sprawdzenie, na przykład po zainstalowaniu Disk2vhd.
 
-Jeśli brakuje Disk2vhd, masz trzy możliwości: **Zainstaluj Disk2vhd (winget)** instaluje pakiet „Sysinternals Suite” firmy Microsoft; **Otwórz stronę pobierania** prowadzi do strony firmy Microsoft; za pomocą **Wybierz ścieżkę Disk2vhd …** wskażesz już istniejący plik.
+Jeśli brakuje Disk2vhd, masz trzy możliwości: **Zainstaluj Disk2vhd (winget)** instaluje pakiet „Sysinternals Suite” firmy Microsoft; **Otwórz stronę pobierania** prowadzi do strony firmy Microsoft; za pomocą przycisku **Wybierz ścieżkę Disk2vhd …** wskażesz już istniejący plik.
 
 W sekcji **Zaznacz w Disk2vhd** Isolarium pokazuje, które woluminy należy zaznaczyć w Disk2vhd, a których nie. Następnie kliknij **Uruchom** i potwierdź ostrzeżenie dotyczące bezpieczeństwa. Po monicie funkcji Kontrola konta użytkownika otworzy się Disk2vhd:
 
@@ -34,6 +34,6 @@ W tym czasie Isolarium pokazuje szacowany postęp; dokładny stan pokazuje Disk2
 
 Gotowe obrazy pojawiają się w przeglądzie z typem **Obraz**. Wybierz jeden z nich i kliknij **Utwórz VM z obrazu** (lub w oknie dialogowym **Utwórz VM z tego obrazu**). Otworzy się okno dialogowe „Nowa maszyna wirtualna” z odpowiednimi ustawieniami: generacja 2, plik VHDX jako dysk twardy, bezpieczny rozruch, moduł TPM i **brak sieci**.
 
-Obraz utworzony w innym miejscu dodasz do listy za pomocą **Nowy** › **Obraz systemu** › **Dodaj istniejący obraz …**.
+Obraz utworzony w innym miejscu dodasz do listy za pomocą polecenia **Nowy** › **Obraz systemu** › **Dodaj istniejący obraz …**.
 
 > **Uwaga:** Jeśli maszyna wirtualna utworzona z obrazu się nie uruchamia, twój komputer jest być może nadal zainstalowany w starym trybie BIOS. Utwórz wtedy maszynę wirtualną z ustawieniem **Generacja 1**.
