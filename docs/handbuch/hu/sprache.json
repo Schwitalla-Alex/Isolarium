@@ -1,0 +1,22 @@
+{
+  "language": "hu-HU",
+  "direction": "ltr",
+  "machineTranslated": true,
+  "images": "en",
+  "subtitle": "Felhasználói kézikönyv",
+  "title": "Isolarium {version} – Felhasználói kézikönyv",
+  "versionLine": "Verzió: {version}",
+  "dateLine": "Állapot: {date}",
+  "dateFormat": "yyyy. MMMM d.",
+  "coverImageAlt": "Az Isolarium ikonja",
+  "contents": "Tartalom",
+  "contentsPlaceholder": "A tartalomjegyzék a kézikönyv elkészítésekor töltődik ki.",
+  "page": "",
+  "pageSuffix": ". oldal",
+  "figure": "ábra",
+  "figureNumberFirst": true,
+  "quotes": "„”",
+  "nestedQuotes": "»«",
+  "imagesNotice": "A képek az angol felhasználói felületet mutatják világos témában (magyar nyelvű képek még nincsenek); a képeken látható piros számok segítenek az elemeket a szöveg leírásaihoz rendelni.",
+  "machineNotice": "Ezt a kézikönyvet gépi fordítással készítettük a német eredetiből, és anyanyelvi beszélők nem ellenőrizték. Ha valami hibás vagy nehezen érthető, [javasoljon jobb fordítást]({url})."
+}
