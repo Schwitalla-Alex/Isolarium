@@ -84,6 +84,10 @@ public partial class HyperVView : UserControl
             var header = column.Header as string ?? "";
             var headerWidth = header.Length > 0 ? Measure(header, headerFace) + HeaderExtraWidth : 0;
             column.MinWidth = Math.Max(_designMinWidths.GetValueOrDefault(column), headerWidth);
+            // Typ: nach dem längsten Typnamen der Sprache, nicht nur den angezeigten Einträgen – sonst stieß z. B.
+            // japanisch „サンドボックス“ an den Namen, wenn die Sandbox erst nach dem ersten Anordnen dazukam.
+            if (column.SortMemberPath == "Kind")
+                column.MinWidth = Math.Max(column.MinWidth, KindColumnMinWidth(text => Measure(text, cellFace)));
             double width;
             if (header.Length == 0)
                 width = needsButtons ? column.Width.DisplayValue : 0;
@@ -110,6 +114,11 @@ public partial class HyperVView : UserControl
             column.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
         }
     }
+
+    /// <summary>Mindestbreite der Spalte „Typ“: längster der drei Typnamen der aktuellen Sprache samt Symbol und Innenabstand.</summary>
+    public static double KindColumnMinWidth(Func<string, double> measure) =>
+        new[] { AppStrings.Entry_Kind_Vm, AppStrings.Entry_Kind_Sandbox, AppStrings.Entry_Kind_Image }
+            .Max(measure) + KindIconWidth + CellExtraWidth;
 
     /// <summary>Spalten neu anpassen, gesammelt einmal je Durchlauf der Oberfläche.</summary>
     private void ScheduleColumnUpdate()

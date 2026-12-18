@@ -46,7 +46,7 @@
     <value>报告翻译错误</value>
   </data>
   <data name="Help_Support" xml:space="preserve">
-    <value>支持 Isolarium ❤</value>
+    <value>支持 Isolarium</value>
   </data>
   <data name="Help_OpenFailed" xml:space="preserve">
     <value>无法打开浏览器。</value>
@@ -187,7 +187,7 @@
     <value>没有 Hyper-V 权限</value>
   </data>
   <data name="Privilege_Text" xml:space="preserve">
-    <value>要显示和控制虚拟机，Isolarium 需要&lt;b&gt;管理员权限&lt;/b&gt;，或者你的用户账户必须是&lt;b&gt;“Hyper-V Administrators”&lt;/b&gt;组的成员。</value>
+    <value>要显示和控制虚拟机，Isolarium 需要&lt;b&gt;管理员权限&lt;/b&gt;，或者你的用户帐户必须是&lt;b&gt;“Hyper-V Administrators”&lt;/b&gt;组的成员。</value>
   </data>
   <data name="Privilege_RestartHint" xml:space="preserve">
     <value>你现在可以以管理员身份重新启动应用。Windows 随后会请求你的同意。</value>
@@ -277,7 +277,7 @@
     <value>状态</value>
   </data>
   <data name="Overview_Detail_Generation" xml:space="preserve">
-    <value>代数</value>
+    <value>代</value>
   </data>
   <data name="Overview_Detail_Processors" xml:space="preserve">
     <value>处理器</value>
@@ -598,7 +598,7 @@
     <value>状态</value>
   </data>
   <data name="Overview_Column_Generation" xml:space="preserve">
-    <value>代数</value>
+    <value>代</value>
   </data>
   <data name="Overview_Column_Cpus" xml:space="preserve">
     <value>CPU</value>
@@ -822,7 +822,7 @@
     <value>使用 Hyper-V 默认位置</value>
   </data>
   <data name="NewVm_Generation" xml:space="preserve">
-    <value>代数</value>
+    <value>代</value>
   </data>
   <data name="NewVm_Generation1" xml:space="preserve">
     <value>第 1 代（BIOS，较旧的系统）</value>
@@ -1415,7 +1415,7 @@
     <value>建议：第 {generation} 代（源中为 {firmware}）。</value>
   </data>
   <data name="Adopt_GenerationHint_Unknown" xml:space="preserve">
-    <value>源的固件未知，请选择。代数选择错误是虚拟机无法启动的最常见原因。</value>
+    <value>源的固件未知，请选择。选错代是虚拟机无法启动的最常见原因。</value>
   </data>
   <data name="Adopt_Checking" xml:space="preserve">
     <value>正在检查…</value>

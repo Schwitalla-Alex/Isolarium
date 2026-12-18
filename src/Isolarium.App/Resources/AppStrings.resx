@@ -52,7 +52,7 @@
     <comment>Menüeintrag; öffnet ein neues GitHub-Issue</comment>
   </data>
   <data name="Help_Support" xml:space="preserve">
-    <value>Isolarium unterstützen ❤</value>
+    <value>Isolarium unterstützen</value>
     <comment>Menüeintrag</comment>
   </data>
   <data name="Help_OpenFailed" xml:space="preserve">

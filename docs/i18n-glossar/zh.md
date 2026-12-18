@@ -26,7 +26,7 @@ lässt sich von Hand wählen.
 | Pfeile, Menüpfade | „→“ in Menüpfaden des Originals wird zu „›“ („帮助 › …“). Symbole ✓ ⚠ ❤ • · ▸ an derselben Stelle wie im Original. |
 | Platzhalter, ICU | Namen und Anzahl unverändert, Reihenfolge frei; `select`/`plural`-Struktur erhalten. Namen (`{name}`, `{file}`, `{path}`, `{switch}`, `{vm}`) in “…” oder nach Doppelpunkt. |
 | Steuerzeichen | Keine Bidi- oder Steuerzeichen, keine geschützten Leerzeichen oder Bindestriche (Microsoft YaHei UI hat U+2011 nicht). |
-| Länge | Chinesisch ist meist kürzer als Englisch; Knöpfe und Spalten knapp („代数“, „处理器“, „CPU 使用率“). |
+| Länge | Chinesisch ist meist kürzer als Englisch; Knöpfe und Spalten knapp („代“, „处理器“, „CPU 使用率“). |
 | Schrift | Die App schreibt in Segoe UI; chinesische Zeichen kommen über den Schriftersatz von WPF aus Microsoft YaHei UI (siehe `docs/Entscheidungen.md`, „Welle 4“). |
 
 ### Tasten
@@ -78,7 +78,7 @@ lässt sich von Hand wählen.
 | Volume | volume | 卷 | |
 | Laufwerk | drive | 驱动器 | optisch „光驱“, USB „USB 驱动器“ |
 | Netzlaufwerk | network drive | 网络驱动器 | „映射的网络驱动器“ |
-| Generation 1/2 | generation | 代 | „第 1 代“, „第 2 代虚拟机“; Spalte „代数“ |
+| Generation 1/2 | generation | 代 | „第 1 代“, „第 2 代虚拟机“; Spalte und Feld „代“ wie Hyper-V (nicht „代数“ = Algebra) |
 | Arbeitsspeicher | memory | 内存 | |
 | Arbeitsspeicher beim Start | startup memory | 启动内存 | |
 | dynamischer Arbeitsspeicher | dynamic memory | 动态内存 | |
@@ -136,6 +136,6 @@ Weitere feste Formen:
 | Fehler / Warnung / Info | Error / Warning / Info | 错误 / 警告 / 信息 | |
 | Tag (Laufzeit) | day | 天 | |
 | Datei / Ordner | file / folder | 文件 / 文件夹 | |
-| Konto | account | 账户 | wie Windows 11 (nicht „帐户“) |
+| Konto | account | 帐户 | wie Windows („用户帐户控制“); nur Bank- und PayPal-Konto „账户“ |
 | Pfad | path | 路径 | |
 | Spende / spenden | donation / donate | 捐赠 | |

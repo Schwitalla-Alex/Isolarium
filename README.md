@@ -147,7 +147,7 @@ Installer and ZIP use the same data folder, so you can switch between them.
   (unsupported languages fall back to English).
 - **Help menu** in the action bar: *About Isolarium* (version with commit hash, license,
   source, contact), *Report a translation error* (opens a prefilled GitHub issue) and
-  *Support Isolarium ❤*.
+  *Support Isolarium*.
 
 ## 🌐 Languages
 
@@ -287,7 +287,7 @@ helps you with Hyper-V and Windows Sandbox, I would appreciate a voluntary contr
 
 **[☕ Donate via Ko-fi](https://ko-fi.com/alexforchheimgmail)** – one-time or monthly.
 
-In the app, **Help › Support Isolarium ❤** shows the same links plus the bank details for a
+In the app, **Help › Support Isolarium** shows the same links plus the bank details for a
 SEPA transfer (account holder Alexander Schwitalla, reference "Spende Isolarium", with copy
 buttons). I cannot issue donation receipts; Isolarium is not a registered charity. Bug reports
 and ideas via the [issues](https://github.com/Schwitalla-Alex/Isolarium/issues) are just as welcome.

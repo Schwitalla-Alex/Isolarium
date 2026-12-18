@@ -58,7 +58,7 @@
     <value>只有创建映像的进程会以管理员权限启动——为此会出现 UAC 提示。</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>你的账户不是管理员。UAC 提示会要求输入管理员的用户名和密码。</value>
+    <value>你的帐户不是管理员。UAC 提示会要求输入管理员的用户名和密码。</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>映像的卷</value>

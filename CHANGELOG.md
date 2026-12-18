@@ -15,6 +15,11 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ### Behoben
 - **Lange Pfade, arabische Oberfläche:** Im Sandbox-Profil wurden lange Freigabepfade am Anfang abgeschnitten („C:“ fehlte). Pfade stehen jetzt in allen Sprachen immer links nach rechts in einer Zeile und werden bei Platzmangel in der Mitte gekürzt („C:\…\Projekte\Bericht“), notfalls am Ende – der Anfang bleibt immer sichtbar. Der vollständige Pfad erscheint als Tooltip (Profilfenster, Sandbox-Details, Neue VM, Übernahme).
+- **Übersicht, Spalte „Typ“:** Die Spalte ist jetzt mindestens so breit wie der längste Typname der Sprache samt Abstand; vorher stieß z. B. japanisch „サンドボックス“ ohne Abstand an den Namen.
+- **Chinesische Oberfläche:** „Generation“ heißt wie in Hyper-V „代“ (Spalte, Feld, „第 2 代“) statt „代数“ (Algebra); „Konto“ wie in Windows „帐户“ statt „账户“ (z. B. „用户帐户控制“).
+- **Hilfemenü „Isolarium unterstützen“:** Nur noch das rote Herzsymbol; das zusätzliche Textherz „❤“ erschien je nach Sprache und Schrift grau oder farbig.
+- **Arabisches Handbuch:** Code im Text (z. B. `.vdi`, `.vmdk`) steht nicht mehr mit vertauschtem Punkt da; die Tabelle der Downloads ohne verrutschte Klammer; die SmartScreen-Meldung überall gleich.
+- **Chinesisches und japanisches Handbuch:** Keine doppelt gelesenen Zeichen mehr an fetten Begriffen („使用使用动态内存“), Begriffe dort in Anführungszeichen; SmartScreen-Meldung einheitlich; ja „概要“ einheitlich; zh „台湾、香港“ neutral wie im Original.
 - **Handbuch – Tabellen:** Eine Tabellenzeile wird nicht mehr über zwei Seiten geteilt; bisher konnte oben auf der nächsten Seite eine leere Zeile unter der wiederholten Kopfzeile stehen.
 - **Screenshot-Modus, arabische Oberfläche:** Der Standardordner für virtuelle Festplatten wurde nicht durch den neutralen Ordner ersetzt, wenn ihm eine Richtungsmarke folgte.
 - **Handbuch – Pfade und Befehle kopieren:** In den bearbeitbaren Fassungen (`.docx`, `.odt`) steckten unsichtbare Zeichen in Pfaden, Befehlen und „Hyper-V“ (Hilfen für den Zeilenumbruch). Ein kopierter Pfad wie `%LOCALAPPDATA%\Isolarium` funktionierte dann nicht im Explorer oder in PowerShell. Jetzt lassen sich Code, Pfade und Befehle aus PDF, `.docx` und `.odt` unverändert kopieren; Befehle wie `Get-FileHash` brechen in der PDF nicht mehr am Bindestrich um. Beim Erzeugen prüft das Skript das für jedes Handbuch.

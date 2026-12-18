@@ -34,7 +34,7 @@
     <value>在虚拟机的当前状态下无法执行此操作。</value>
   </data>
   <data name="Error_FileAccessDenied" xml:space="preserve">
-    <value>Hyper-V 被拒绝访问某个文件或文件夹。请选择你的用户账户具有写入权限的位置（或默认位置），或者以管理员身份启动应用。详细信息中显示了受影响的文件。</value>
+    <value>Hyper-V 被拒绝访问某个文件或文件夹。请选择你的用户帐户具有写入权限的位置（或默认位置），或者以管理员身份启动应用。详细信息中显示了受影响的文件。</value>
   </data>
   <data name="Error_HyperVReports" xml:space="preserve">
     <value>Hyper-V 报告：{message}</value>

@@ -12,7 +12,7 @@ using Isolarium.Core.Localization;
 
 namespace Isolarium.App.Features.Help.Views;
 
-/// <summary>„Isolarium unterstützen ❤“: Kacheln wie eine Optionsgruppe (Pfeiltasten mit Umlauf, Pos1/Ende, Enter = Weiter).</summary>
+/// <summary>„Isolarium unterstützen“: Kacheln wie eine Optionsgruppe (Pfeiltasten mit Umlauf, Pos1/Ende, Enter = Weiter).</summary>
 public partial class SupportWindow : Window
 {
     private readonly SupportViewModel _vm;

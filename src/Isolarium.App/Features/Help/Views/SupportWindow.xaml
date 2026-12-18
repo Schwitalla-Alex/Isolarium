@@ -8,7 +8,7 @@
         Title="{x:Static res:AppStrings.Support_Title}"
         Width="560" SizeToContent="Height" MaxHeight="760"
         ResizeMode="NoResize" WindowStartupLocation="CenterOwner" ShowInTaskbar="False">
-    <!-- Hilfe › „Isolarium unterstützen ❤“ (wie in StudyScope): Spendenwege als Kacheln. Link-Spendenwege öffnen den
+    <!-- Hilfe › „Isolarium unterstützen“ (wie in StudyScope): Spendenwege als Kacheln. Link-Spendenwege öffnen den
          Browser, die Überweisung zeigt nur die Bankverbindung – Isolarium verarbeitet keine Zahlungsdaten. -->
     <Window.Resources>
         <!-- Kachel: Optionsfeld mit Symbol, Name und Hinweis; Rahmen in Akzentfarbe, wenn ausgewählt -->

@@ -92,7 +92,7 @@ public sealed partial class HyperVAreaViewModel : ObservableObject, IFeatureArea
     private readonly DisplayIdentity _identity;
     private readonly IHelpService? _help;
 
-    /// <summary>„Isolarium unterstützen ❤“ nur, wenn es einen Spendenweg gibt.</summary>
+    /// <summary>„Isolarium unterstützen“ nur, wenn es einen Spendenweg gibt.</summary>
     public bool CanSupport => _help?.CanSupport == true;
 
     [RelayCommand]

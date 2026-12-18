@@ -121,7 +121,7 @@
     <value>磁盘空间</value>
   </data>
   <data name="Check_Title_Generation" xml:space="preserve">
-    <value>代数</value>
+    <value>代</value>
   </data>
   <data name="Check_Title_Guest" xml:space="preserve">
     <value>来宾操作系统</value>
@@ -130,7 +130,7 @@
     <value>仅有磁盘“{file}”——同一文件夹中没有匹配的配置（.vbox、.vmx、.ovf）。</value>
   </data>
   <data name="Check_Source_DiskOnly_Action" xml:space="preserve">
-    <value>请自行选择内存、处理器和代数。</value>
+    <value>请自行选择内存、处理器和代。</value>
   </data>
   <data name="Check_Source_Read" xml:space="preserve">
     <value>已读取{kind, select, virtualbox { VirtualBox 配置} vmware { VMware 配置} other { OVF 描述符}}“{file}”：{details}。</value>
@@ -217,7 +217,7 @@
     <value>无法访问“{folder}”所在的驱动器。</value>
   </data>
   <data name="Check_Target_NotWritable" xml:space="preserve">
-    <value>此账户无权写入“{folder}”。</value>
+    <value>此帐户无权写入“{folder}”。</value>
   </data>
   <data name="Check_Target_NotWritable_Action" xml:space="preserve">
     <value>请选择其他文件夹，例如 Hyper-V 虚拟硬盘的默认文件夹。</value>
@@ -241,13 +241,13 @@
     <value>可用 {free}，约需要 {required}。</value>
   </data>
   <data name="Check_Generation_Why" xml:space="preserve">
-    <value>代数选择错误是迁移后的虚拟机无法启动的最常见原因：第 1 代只能启动使用 BIOS（MBR 磁盘）的系统，第 2 代只能启动使用 UEFI（GPT 磁盘）的系统。</value>
+    <value>选错代是迁移后的虚拟机无法启动的最常见原因：第 1 代只能启动使用 BIOS（MBR 磁盘）的系统，第 2 代只能启动使用 UEFI（GPT 磁盘）的系统。</value>
   </data>
   <data name="Check_Generation_Unknown" xml:space="preserve">
     <value>源的固件（BIOS 或 UEFI）未知。{why}</value>
   </data>
   <data name="Check_Generation_Unknown_Action" xml:space="preserve">
-    <value>请在下方选择代数。如果不确定：较旧的虚拟机或 Linux 虚拟机大多为第 1 代，Windows 11 始终为第 2 代。</value>
+    <value>请在下方选择代。如果不确定：较旧的虚拟机或 Linux 虚拟机大多为第 1 代，Windows 11 始终为第 2 代。</value>
   </data>
   <data name="Check_Generation_UnknownChosen" xml:space="preserve">
     <value>固件未知——已选择：第 {chosen} 代。{why}</value>

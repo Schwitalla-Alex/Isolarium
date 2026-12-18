@@ -85,7 +85,7 @@
     <value>此文件不包含安装包。请从发布页面重新下载安装程序。</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>仅为你的用户账户安装，无需管理员权限。</value>
+    <value>仅为你的用户帐户安装，无需管理员权限。</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>更新时将保留设置和沙盒配置文件。</value>
@@ -154,28 +154,28 @@
     <value>“Hyper-V Administrators”组</value>
   </data>
   <data name="Check_Group_Member" xml:space="preserve">
-    <value>你的账户是成员，Isolarium 无需管理员权限即可管理虚拟机。</value>
+    <value>你的帐户是成员，Isolarium 无需管理员权限即可管理虚拟机。</value>
   </data>
   <data name="Check_Group_Relogon" xml:space="preserve">
-    <value>你的账户是成员，但 Windows 要在你注销并重新登录后才会应用。</value>
+    <value>你的帐户是成员，但 Windows 要在你注销并重新登录后才会应用。</value>
   </data>
   <data name="Check_Group_NotMember" xml:space="preserve">
-    <value>你的账户不是成员。如果不是成员，Isolarium 需要管理员权限才能管理虚拟机（每次启动时都会出现 UAC 提示）。</value>
+    <value>你的帐户不是成员。如果不是成员，Isolarium 需要管理员权限才能管理虚拟机（每次启动时都会出现 UAC 提示）。</value>
   </data>
   <data name="Check_Group_NoGroup" xml:space="preserve">
     <value>只有启用 Hyper-V 后才会有该组。</value>
   </data>
   <data name="Check_JoinGroup" xml:space="preserve">
-    <value>将我的账户添加到“Hyper-V Administrators”组</value>
+    <value>将我的帐户添加到“Hyper-V Administrators”组</value>
   </data>
   <data name="Check_JoinGroupHint" xml:space="preserve">
-    <value>需要一次管理员权限：安装后，用户账户控制（UAC）会请求该权限。注销并重新登录后生效。该组的成员可以控制此计算机上的所有虚拟机。</value>
+    <value>需要一次管理员权限：安装后，用户帐户控制（UAC）会请求该权限。注销并重新登录后生效。该组的成员可以控制此计算机上的所有虚拟机。</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
     <value>安装文件夹</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium 将为你的用户账户安装。默认文件夹无需管理员权限。</value>
+    <value>Isolarium 将为你的用户帐户安装。默认文件夹无需管理员权限。</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>文件夹</value>
@@ -244,7 +244,7 @@
     <value>“Hyper-V Administrators”组</value>
   </data>
   <data name="Options_GroupYes" xml:space="preserve">
-    <value>添加账户（会出现 UAC 提示）</value>
+    <value>添加帐户（会出现 UAC 提示）</value>
   </data>
   <data name="Options_GroupNo" xml:space="preserve">
     <value>不更改</value>
@@ -277,7 +277,7 @@
     <value>更新完成。</value>
   </data>
   <data name="Progress_JoiningGroup" xml:space="preserve">
-    <value>正在将你的账户添加到“Hyper-V Administrators”组…</value>
+    <value>正在将你的帐户添加到“Hyper-V Administrators”组…</value>
   </data>
   <data name="Progress_RemovingShortcuts" xml:space="preserve">
     <value>正在删除快捷方式…</value>
@@ -304,13 +304,13 @@
     <value>立即启动 Isolarium</value>
   </data>
   <data name="Finish_GroupJoined" xml:space="preserve">
-    <value>你的账户现在是“Hyper-V Administrators”组的成员。请注销并重新登录一次，以便 Windows 应用此更改。</value>
+    <value>你的帐户现在是“Hyper-V Administrators”组的成员。请注销并重新登录一次，以便 Windows 应用此更改。</value>
   </data>
   <data name="Finish_GroupCancelled" xml:space="preserve">
-    <value>已取消将你的账户添加到“Hyper-V Administrators”组。Isolarium 会在需要时请求管理员权限。</value>
+    <value>已取消将你的帐户添加到“Hyper-V Administrators”组。Isolarium 会在需要时请求管理员权限。</value>
   </data>
   <data name="Finish_GroupFailed" xml:space="preserve">
-    <value>无法将你的账户添加到“Hyper-V Administrators”组。Isolarium 会在需要时请求管理员权限。</value>
+    <value>无法将你的帐户添加到“Hyper-V Administrators”组。Isolarium 会在需要时请求管理员权限。</value>
   </data>
   <data name="Install_NoPayload" xml:space="preserve">
     <value>此文件中缺少安装包。</value>

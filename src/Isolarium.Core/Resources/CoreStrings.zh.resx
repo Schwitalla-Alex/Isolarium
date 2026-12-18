@@ -67,7 +67,7 @@
     <value>用户</value>
   </data>
   <data name="NewVm_Error_Generation" xml:space="preserve">
-    <value>代数必须为 1 或 2。</value>
+    <value>代必须为 1 或 2。</value>
   </data>
   <data name="NewVm_Error_ProcessorCount" xml:space="preserve">
     <value>处理器数量必须介于 1 和 {max} 之间（此计算机的逻辑处理器数）。</value>
@@ -103,7 +103,7 @@
     <value>驱动器“{drive}”不存在。</value>
   </data>
   <data name="NewVm_Error_NoWriteAccess" xml:space="preserve">
-    <value>你的用户账户无法在“{folder}”中创建任何内容。请选择其他文件夹（例如“D:\Hyper-V”）或默认位置，或者以管理员身份启动应用。</value>
+    <value>你的用户帐户无法在“{folder}”中创建任何内容。请选择其他文件夹（例如“D:\Hyper-V”）或默认位置，或者以管理员身份启动应用。</value>
   </data>
   <data name="NewVm_Error_MemoryRange" xml:space="preserve">
     <value>{field, select, startup {内存} minimum {最小值} other {最大值}}必须介于 {min} MB 和 {max} MB 之间。</value>
