@@ -9,6 +9,8 @@ local label = "Figure"
 -- Trenner nach der Nummer: „:“ mit Leerzeichen, im Chinesischen vollbreit „：“ ohne Leerzeichen (sprache.json)
 local separator = ": "
 local count = 0
+-- Nummer vor dem Wort („1. ábra:“, sprache.json „figureNumberFirst“)
+local number_first = false
 local rtl = false
 local italic = true
 local notice = nil
@@ -28,6 +30,7 @@ function Meta(meta)
   if meta["figure-label"] then
     label = pandoc.utils.stringify(meta["figure-label"])
   end
+  number_first = meta["figure-number-first"] ~= nil and pandoc.utils.stringify(meta["figure-number-first"]) == "true"
   rtl = meta["handbook-dir"] ~= nil and pandoc.utils.stringify(meta["handbook-dir"]) == "rtl"
   italic = meta["italic"] == nil or pandoc.utils.stringify(meta["italic"]) ~= "false"
   notice = meta["machine-notice"]
@@ -45,10 +48,17 @@ function Figure(fig)
   if french_spacing and separator:find("^[;:!?]") then
     separator = utf8.char(0x202F) .. separator
   end
-  local prefix = pandoc.RawInline("openxml",
-    '<w:r><w:t xml:space="preserve">' .. escape(label) .. ' </w:t></w:r>' ..
-    '<w:fldSimple w:instr=" SEQ Figure \\* ARABIC "><w:r><w:t>' .. count .. '</w:t></w:r></w:fldSimple>' ..
-    '<w:r><w:t xml:space="preserve">' .. escape(separator) .. '</w:t></w:r>')
+  local number = '<w:fldSimple w:instr=" SEQ Figure \\* ARABIC "><w:r><w:t>' .. count .. '</w:t></w:r></w:fldSimple>'
+  local prefix
+  if number_first then
+    -- Ungarisch: „1. ábra: …“ (Nummer mit Punkt vor dem Wort)
+    prefix = pandoc.RawInline("openxml", number ..
+      '<w:r><w:t xml:space="preserve">. ' .. escape(label) .. escape(separator) .. '</w:t></w:r>')
+  else
+    prefix = pandoc.RawInline("openxml",
+      '<w:r><w:t xml:space="preserve">' .. escape(label) .. ' </w:t></w:r>' .. number ..
+      '<w:r><w:t xml:space="preserve">' .. escape(separator) .. '</w:t></w:r>')
+  end
   blocks[1].content:insert(1, prefix)
   return fig
 end

@@ -98,7 +98,8 @@ Titelblatt und am Anfang von Kapitel 1, dazu der englische Hinweis aus `en\sprac
 Chinesisch, Japanisch `false`), `monthNames` (Arabisch: wie die App, gregorianisch), `eastAsiaFont` und
 `eastAsiaLanguage` (Chinesisch/Japanisch), `figureSeparator` (Trenner nach der Bildnummer, Standard „:“; Chinesisch
 vollbreit „：“) und `pageSuffix` (Text nach der Seitenzahl in der Fußzeile, Chinesisch „第 3 页“: `page` = „第 “,
-`pageSuffix` = „ 页“)), `pandocLanguage` (nur für die eingebauten Begriffe von pandoc, wenn es die Sprachkennung nicht
+`pageSuffix` = „ 页“; Ungarisch „5. oldal“: `page` leer, `pageSuffix` = „. oldal“), `figureNumberFirst` (Nummer vor dem
+Wort, Ungarisch „1. ábra:“)), `pandocLanguage` (nur für die eingebauten Begriffe von pandoc, wenn es die Sprachkennung nicht
 kennt: Chinesisch `zh-Hans` statt `zh-CN`; die Datei behält `zh-CN`)), `lineSpacing` (Zeilenabstand des Fließtexts als Vielfaches, Standard 1.2; Japanisch 1.0, weil Yu Gothic
 schon sehr hohe Zeilen hat – mit 1.2 lägen sie bei etwa 2 em) und `hyphenation` (Silbentrennung, Standard `true`), `images` (Ordner der Bilder, Standard die Sprache selbst; Sprachen
 ohne eigene Bilder `"en"`) mit `imagesNotice` (Satz in „Über dieses Handbuch“: englische Oberfläche, rote Nummern helfen

@@ -72,9 +72,11 @@ foreach ($l in $Language) { if ($l -notin $allLanguages) { throw "Sprache '$l' g
 function Read-LanguageSettings([string]$lang) {
     $cfg = [IO.File]::ReadAllText((Join-Path $book "$lang\sprache.json"), [Text.Encoding]::UTF8) | ConvertFrom-Json
     foreach ($key in 'language', 'direction', 'subtitle', 'title', 'versionLine', 'dateLine', 'dateFormat', 'coverImageAlt',
-                     'contents', 'contentsPlaceholder', 'page', 'figure') {
+                     'contents', 'contentsPlaceholder', 'figure') {
         if (-not $cfg.$key) { throw "docs\handbuch\$lang\sprache.json: '$key' fehlt." }
     }
+    # Text vor der Seitenzahl; leer erlaubt, wenn der Text dahinter steht (Ungarisch „5. oldal“: pageSuffix „. oldal“)
+    if ($null -eq $cfg.page -or (-not $cfg.page -and -not $cfg.pageSuffix)) { throw "docs\handbuch\$lang\sprache.json: 'page' fehlt." }
     if ($cfg.direction -notin 'ltr', 'rtl') { throw "docs\handbuch\$lang\sprache.json: 'direction' muss ltr oder rtl sein." }
     if ($cfg.machineTranslated -and -not $cfg.machineNotice) { throw "docs\handbuch\$lang\sprache.json: 'machineNotice' fehlt (maschinell übersetzt)." }
     if ($cfg.monthNames -and @($cfg.monthNames).Count -ne 12) { throw "docs\handbuch\$lang\sprache.json: 'monthNames' braucht 12 Namen." }
@@ -522,7 +524,7 @@ $notice
         # Wörter. Die Richtung der Absätze kommt aus styles.xml ({{BIDI}}), Code bleibt dort links nach rechts.
         & $pandocExe $coverFile @chapters -f markdown-smart -t docx -o $raw --reference-doc $reference --number-sections `
             --resource-path (Join-Path $book $lang) --lua-filter (Join-Path $book 'vorlage\abbildungen.lua') `
-            -M "lang=$($cfg.pandocLanguage)" -M "handbook-dir=$($cfg.direction)" -M "figure-label=$($cfg.figure)" -M "figure-separator=$($cfg.figureSeparator)" `
+            -M "lang=$($cfg.pandocLanguage)" -M "handbook-dir=$($cfg.direction)" -M "figure-label=$($cfg.figure)" -M "figure-separator=$($cfg.figureSeparator)" -M "figure-number-first=$(([bool]$cfg.figureNumberFirst).ToString().ToLowerInvariant())" `
             -M "italic=$($cfg.italic.ToString().ToLowerInvariant())" -M "french-spacing=$(([bool]$cfg.frenchSpacing).ToString().ToLowerInvariant())" `
             -M "nbsp-after=$($cfg.nbspAfter)" --fail-if-warnings
         if ($LASTEXITCODE) { throw "pandoc ist fehlgeschlagen (Code $LASTEXITCODE)." }

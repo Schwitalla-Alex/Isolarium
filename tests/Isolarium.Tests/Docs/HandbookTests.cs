@@ -203,8 +203,12 @@ public class HandbookTests
     {
         using var json = JsonDocument.Parse(File.ReadAllText(Path.Combine(Book, lang, "sprache.json")));
         foreach (var key in new[] { "language", "direction", "subtitle", "title", "versionLine", "dateLine", "dateFormat",
-                     "coverImageAlt", "contents", "contentsPlaceholder", "page", "figure" })
+                     "coverImageAlt", "contents", "contentsPlaceholder", "figure" })
             Assert.True(json.RootElement.TryGetProperty(key, out var v) && v.GetString() is { Length: > 0 }, $"{lang}/sprache.json: '{key}' fehlt.");
+        // Text vor der Seitenzahl darf leer sein, wenn er dahinter steht (Ungarisch „5. oldal“)
+        var page = json.RootElement.TryGetProperty("page", out var p) ? p.GetString() : null;
+        var suffix = json.RootElement.TryGetProperty("pageSuffix", out var s) ? s.GetString() : null;
+        Assert.True(page is not null && (page.Length > 0 || suffix is { Length: > 0 }), $"{lang}/sprache.json: 'page' fehlt.");
         Assert.StartsWith(lang, json.RootElement.GetProperty("language").GetString());
     }
 
@@ -296,7 +300,8 @@ public class HandbookTests
         foreach (var name in ChapterNames("de").Where(n => !n.EndsWith("-glossar.md")))
         {
             var targetBold = BoldTerms(ReadChapter(lang, name)).Select(Normalize).ToHashSet(StringComparer.OrdinalIgnoreCase);
-            foreach (var term in BoldTerms(ReadChapter("de", name)).Select(Normalize).Distinct().Where(t => !Emphasis.Contains(t)))
+            var windows = WindowsTerms.TryGetValue(name, out var w) ? w : [];
+            foreach (var term in BoldTerms(ReadChapter("de", name)).Select(Normalize).Distinct().Where(t => !Emphasis.Contains(t) && !windows.Contains(t)))
             {
                 var keys = german.Where(kv => Normalize(kv.Value) == term).Select(kv => kv.Key).ToList();
                 if (keys.Count == 0)
@@ -311,6 +316,15 @@ public class HandbookTests
 
     /// <summary>Deutsche Hervorhebungen, die keine Beschriftung meinen (z. B. „sammelt **keine** Nutzungsdaten“).</summary>
     private static readonly HashSet<string> Emphasis = ["keine"];
+
+    /// <summary>
+    /// Begriffe aus Windows, nicht aus der App, je Kapitel: Sie stehen so, wie Windows der Sprache sie zeigt (Ukrainisch
+    /// „Настройки“, die App sagt für ihre Optionen „Параметри“). Gleiche deutsche Wörter in der .resx sind Zufall.
+    /// </summary>
+    private static readonly Dictionary<string, HashSet<string>> WindowsTerms = new()
+    {
+        ["13-deinstallation.md"] = ["Einstellungen", "Apps", "Installierte Apps", "Deinstallieren"],
+    };
 
     private static IEnumerable<string> BoldTerms(string text) =>
         ProseLines(text).SelectMany(line => Regex.Matches(line, @"\*\*([^*]+)\*\*").Select(m => m.Groups[1].Value));
