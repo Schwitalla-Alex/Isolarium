@@ -115,6 +115,9 @@ Entwickelt wird auf echten Rechnern mit aktivem Hyper-V.
   `wsb stop --id <ID>` beenden.
 - Für Übernahme-Tests nur winzige TEST-Platten erzeugen (`qemu-img create -f vdi … 64M`),
   keine großen VMs herunterladen.
+- Bei Änderungen an der Plattenumwandlung (`DiskConversionRunner`) oder der Pfadbrücke (`AsciiPathBridge`) vor dem
+  Push den echten Test mit qemu-img ausführen, einschließlich Gegenprobe:
+  `$env:ISOLARIUM_QEMU_TEST=1; dotnet test --filter "FullyQualifiedName~QemuNonAscii"` (ohne die Variable endet er still).
 
 ## Stolperfallen der Werkzeuge
 

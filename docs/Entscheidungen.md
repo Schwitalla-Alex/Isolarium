@@ -825,7 +825,7 @@ Weitere Stellen:
 - Import und Übernahme auf Arabisch über den Testzugang geprüft (Ordner mit arabischen Namen unter `%TEMP%`): Ziele,
   Namen und Prüfungen in Ordnung. Dabei aufgefallen: `qemu-img.exe` liest seine Argumente in der ANSI-Codepage, Pfade mit
   arabischen (oder chinesischen/japanischen) Zeichen kommen als „?“ an – eine Übernahme aus bzw. in solche Ordner
-  scheitert (offen, eigene Aufgabe).
+  scheiterte (gelöst nach 0.2.4, siehe „qemu-img und Pfade mit Sonderzeichen“).
 - Oberflächenprüfung (UI Automation + PrintWindow, mit `--screenshot`): Übersicht, Details, Checkpoints, Menüs, neue VM,
   Checkpoint, Sandbox-Profil mit Laufwerksauswahl, Systemabbild, „Über“. Befunde (Ziffern, Klammern, Laufwerks-
   buchstaben, Größen, abgeschnittene Spaltenüberschrift in der Laufwerksauswahl, Pfeil ▸) sind behoben. Übernahme und
@@ -878,7 +878,7 @@ Weitere Stellen:
   „Apple Pay“-Umbruch, zh „账户“ statt „帐户“ (später zurückgenommen: Windows schreibt „帐户“, siehe Handbuch zh/ja). „Netzwerkkarte“ im Import ist der Adaptername aus der
   exportierten VM (Daten, keine Übersetzung).
 - `qemu-img.exe` liest Argumente in der ANSI-Codepage (siehe Welle 3) – betrifft auch Pfade mit chinesischen oder
-  japanischen Zeichen (offen).
+  japanischen Zeichen (gelöst nach 0.2.4).
 - Prüf-Stolperfalle: PrintWindow-Skripte müssen DPI-bewusst sein (`SetProcessDPIAware`), sonst ist das Bild bei 125 %
   auf 80 % der Fenstergröße abgeschnitten.
 
@@ -1701,3 +1701,25 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   rückübersetzt; einzige Unklarheit: bg „Каретата“ (auch „Kutschen“) → „Кутиите“ (Kästen).
 - Für neue Übersetzungen: Bezugswort gleich mitschreiben (Schaltfläche, Menü, Option, Feld, Ansicht, Kontrollkästchen),
   wie Windows es in der Sprache nennt.
+
+## qemu-img und Pfade mit Sonderzeichen (nach 0.2.4)
+
+- **Ursache:** `qemu-img.exe` (MinGW-Build) liest seine Befehlszeile in der ANSI-Codepage. Zeichen, die dort fehlen
+  (Arabisch, Chinesisch, Japanisch, Kyrillisch auf westeuropäischem Windows), kommen als „?“ an → „Invalid argument“.
+- **Lösung `AsciiPathBridge`:** Ist ein Pfad nicht darstellbar (`WideCharToMultiByte` mit `WC_NO_BEST_FIT_CHARS`),
+  entsteht ein Ordner je Lauf `q-…` unter `%TEMP%\Isolarium\qemu` (Ersatz: `%ProgramData%\Isolarium\tmp`, auch als
+  8.3-Kurzname) mit Junctions `s`/`t` auf Quell- und Zielordner. Junctions brauchen keine Adminrechte, gehen aber nur
+  auf lokale Laufwerke; für Netzpfade bleibt der 8.3-Kurzname, sonst eine klare Meldung.
+  - Nicht darstellbarer **Quelldateiname:** 8.3-Kurzname, sonst Hardlink `src.<ext>` im Ordner je Lauf (nur gleiches
+    Volume, nie bei VMDK – Deskriptoren verweisen auf Extent-Dateien mit ihrem Namen).
+  - Nicht darstellbarer **Zieldateiname:** qemu-img schreibt `isolarium-<lauf>.vhdx` im Zielordner, nach Erfolg
+    `File.Move` auf den echten Namen; bei Abbruch löscht `DiskConversionRunner` die Teildatei (steht in `created`).
+- **Sicherheit:** Der Ordner je Lauf bekommt eine geschützte ACL nur für den aktuellen Benutzer (wichtig in
+  `%ProgramData%`, wo andere Benutzer schreiben dürfen). Direkt vor dem Start prüft `Verify()`, dass jede Junction
+  noch eine Junction ist und auf das erwartete Ziel zeigt, sonst Abbruch (`Convert_BridgeChanged`).
+- **Aufräumen:** Junctions nur mit `RemoveDirectory` lösen, **nie rekursiv löschen** (sonst wären die Daten dahinter
+  weg). Ein Lauf hält eine Sperrdatei `lock` offen; `CleanupLeftovers()` beim App-Start räumt nur Ordner auf, deren
+  Sperre frei ist.
+- **Test:** `QemuNonAsciiPathTests` wandelt echte 64-MB-Platten (vdi, vmdk) aus/in Ordner mit ar/zh/ja/ru-Namen um,
+  dazu eine Gegenprobe ohne Brücke. Läuft nur mit `ISOLARIUM_QEMU_TEST=1` und installiertem qemu-img (nicht in der
+  CI). Stolperfalle: Ohne die Variable endet der Test still grün – bei Änderungen bewusst mit Variable laufen lassen.
