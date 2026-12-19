@@ -64,7 +64,24 @@ unexpected prompt is a warning sign – the program is not code-signed, so the p
 verified publisher). The only setup step that requests elevation – adding your account to
 “Hyper-V Administrators” – runs only when you tick it, and accepts nothing but a user account SID.
 
-A possible later option is **“Install for all users”** into `C:\Program Files\Isolarium`, which
-only administrators can modify. Until then, extract or install Isolarium only on machines where
-you trust the software running under your account, and prefer membership in “Hyper-V
+Since 0.3.0 the setup offers **“For all users”**: Isolarium goes to `C:\Program Files\Isolarium`, which
+only administrators can modify – this closes the gap described above. Details:
+
+- The setup itself still runs without administrator rights. Only the all-users work runs in a second,
+  elevated instance of the same setup file. Its command line accepts **fixed actions only**
+  (`--alle-benutzer installieren|entfernen` plus two shortcut flags) – no paths; the folder is fixed and the
+  package is extracted from the elevated process's **own** file, never copied from a user-writable folder.
+  User-specific steps (app language, “Hyper-V Administrators” membership, removing the per-user installation,
+  the data folder) stay in the non-elevated process.
+- Uninstalling for all users runs elevated from `C:\Program Files\Isolarium`. Files that are still in use are
+  removed by Windows PowerShell from `System32` with a script passed on the command line
+  (`-EncodedCommand`, never a file in `%TEMP%`); the list of files lies in the program folder itself.
+- **Remaining risk:** during *installation*, the elevated instance is the setup file you downloaded, usually in
+  a user-writable folder (e.g. *Downloads*). Malware running under your account could replace that file before
+  you start it, and Windows may load some DLLs from the folder of the executable. The setup is not code-signed,
+  so the UAC prompt shows “Unknown publisher” either way. Check the SHA-256 checksum and start the setup right
+  after downloading it.
+
+Users who keep the per-user installation or the portable ZIP should extract or install Isolarium only on
+machines where they trust the software running under their account, and prefer membership in “Hyper-V
 Administrators” over running Isolarium as administrator.

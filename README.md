@@ -47,7 +47,7 @@ Both downloads are on the [latest release](https://github.com/Schwitalla-Alex/Is
 
 | Download | What it is |
 |---|---|
-| `Isolarium-<version>-Setup.exe` (also as `Isolarium-Setup.exe`) | **Installer (recommended).** One file, installs for your user account. |
+| `Isolarium-<version>-Setup.exe` (also as `Isolarium-Setup.exe`) | **Installer (recommended).** One file, installs for your user account or for all users. |
 | `Isolarium-<version>-win-x64.zip` | **Portable.** Extract and run, no installation. |
 | `Isolarium-Manual-<language>.pdf` (e.g. `Isolarium-Manual-en.pdf`) | **User manual** (with screenshots) in English, German, Arabic (right to left), Chinese (Simplified), Japanese, French, Spanish, Italian, Portuguese (Portugal), Dutch, Polish, Swedish, Danish, Norwegian (Bokmål), Finnish, Czech, Slovak, Hungarian, Romanian, Greek, Bulgarian, Croatian, Slovenian, Ukrainian and Russian – all but English and German machine translated; all but the first five show the English screenshots (the red numbers help to match them): installation, VMs, checkpoints, sandbox, system image, import, languages, troubleshooting, FAQ. Editable `.docx`/`.odt` files are in `Isolarium-Manual-<version>-docx-odt.zip`. Direct links to the latest version: [English](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-en.pdf), [German](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-de.pdf), [Arabic](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-ar.pdf), [Chinese](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-zh.pdf), [Japanese](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-ja.pdf), [French](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-fr.pdf), [Spanish](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-es.pdf), [Italian](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-it.pdf), [Portuguese](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-pt.pdf), [Dutch](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-nl.pdf), [Polish](https://github.com/Schwitalla-Alex/Isolarium/releases/latest/download/Isolarium-Manual-pl.pdf), and likewise `-sv`, `-da`, `-nb`, `-fi`, `-cs`, `-sk`, `-hu`, `-ro`, `-el`, `-bg`, `-hr`, `-sl`, `-uk`, `-ru` (Arabic, Chinese and Japanese since 0.2.3; all other languages since 0.2.4). Since 0.2.2 (0.2.1: German only, as `Isolarium-Handbuch-0.2.1-de.pdf`). |
 
@@ -66,19 +66,39 @@ Both downloads are on the [latest release](https://github.com/Schwitalla-Alex/Is
      “Hyper-V Administrators”. It only reports; installing is always possible. If you are not a member of
      the group, a check box offers to add your account (one UAC prompt, only if you tick it; takes effect
      after signing out and in again);
-   - the **folder** – default `%LOCALAPPDATA%\Programs\Isolarium`;
+   - the **installation type and folder** – **Just for me** (default, no administrator rights, folder
+     `%LOCALAPPDATA%\Programs\Isolarium` or one of your choice) or **For all users** (fixed folder
+     `C:\Program Files\Isolarium`, one UAC prompt; only administrators can change the program files,
+     Start menu and *Installed apps* entries apply to every user);
    - **shortcuts** in the Start menu and on the desktop.
-3. The setup needs **no administrator rights**: Isolarium is installed **for your user account only**
-   and appears under *Settings › Apps › Installed apps*.
+3. Isolarium appears under *Settings › Apps › Installed apps*. Switching from “Just for me” to “For all
+   users” offers to remove your own installation (settings and sandbox profiles stay).
 
 **Update:** run the setup of the newer version. It finds the installed version, replaces the program
-files and keeps your settings and sandbox profiles. Close Isolarium first – the setup asks you to.
+files and keeps your settings and sandbox profiles. Close Isolarium first – the setup checks this, also for
+other signed-in users, and changes nothing while Isolarium is running. The new version is extracted completely
+before any file is replaced; if replacing fails, the previous version is restored.
 
 **Uninstall:** *Settings › Apps › Installed apps › Isolarium › Uninstall*. Your data in
 `%LOCALAPPDATA%\Isolarium` is kept unless you tick “Also delete Isolarium data” and confirm a second
 time. Even then, virtual hard disks and VM files (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) are never
 deleted, and the uninstaller never touches Hyper-V – your VMs, checkpoints, switches and system images
-stay as they are. Membership in “Hyper-V Administrators” is kept.
+stay as they are. Membership in “Hyper-V Administrators” is kept. Uninstalling an installation for all users
+asks for administrator rights; it deletes only your own data, never that of other users.
+
+**Silent installation (IT departments):** no windows, result as exit code.
+
+```powershell
+Isolarium-Setup.exe --silent [--all-users] [--no-start-menu-shortcut] [--no-desktop-shortcut] [--language de] [--log C:\Logs\isolarium.log]
+"C:\Program Files\Isolarium\Isolarium.Setup.exe" --uninstall --silent --all-users
+```
+
+`--all-users` needs an elevated prompt (or SYSTEM) – there is no UAC prompt in silent mode. `--language` sets
+the app language for the current account only (not with `--all-users`). Silent uninstalling never deletes user
+data. Exit codes: `0` success, `10` Isolarium is running, `11` running for another signed-in user, `12` not
+installed, `13` package missing or damaged, `14` no write access, `15` invalid folder, `87` invalid arguments,
+`740` administrator rights required, `1223` UAC prompt declined, `1603` other error, `1618` another setup is
+running. The uninstall entry also provides a `QuietUninstallString`.
 
 ### Portable ZIP
 
@@ -140,7 +160,7 @@ Installer and ZIP use the same data folder, so you can switch between them.
 - **Privilege check at startup** – without administrator rights or membership in
   "Hyper-V Administrators" the app offers to restart elevated. If its program folder is
   writable without administrator rights (per-user install, portable ZIP), it recommends
-  joining "Hyper-V Administrators" instead (see [SECURITY.md](SECURITY.md)).
+  joining "Hyper-V Administrators" or installing for all users instead (see [SECURITY.md](SECURITY.md)).
 - Light and dark Windows theme (WPF Fluent).
 - **Language** – German, English and 23 machine-translated languages, including Arabic with a
   right-to-left layout, Chinese (Simplified) and Japanese; the language button in the status bar switches immediately, "As system" follows Windows
@@ -215,6 +235,11 @@ notice. For a manual test on English Windows 11 with Hyper-V and Sandbox inside 
 with nested virtualization, `scripts\New-TestVmEnglish.ps1` creates `TEST-Win11-EN`; the checklist is in
 `docs\Test-Englisches-Windows.md` (German).
 
+`scripts\Test-SetupSandbox.ps1 -ProbeVersion 0.3.0 -PreviousVersion 0.2.5` tests the installer for real in a Windows
+Sandbox (where it may write to `C:\Program Files` and `HKLM`): update from the previous release, both installation
+types, switching between them, running instances (including a second local test user), silent install and uninstall
+with their exit codes, and no crash reports in the event log.
+
 The release package (self-contained, win-x64, ZIP with SHA-256 checksum in `artifacts\`) is
 built by the same script the release workflow uses:
 
@@ -264,8 +289,9 @@ All app data lives in `%LOCALAPPDATA%\Isolarium`: sandbox profiles (`Sandbox\Pro
 `Sandbox\laufend.json`, the app settings `einstellungen.json` (language), the image list `systemabbilder.json`, the settings `systemabbild.json`
 and `uebernahme.json`, the system image run folders and the error logs (`Logs`). Temporary
 files go to `%TEMP%\Isolarium`. Delete the folder to reset the app.
-The program files of the installer live separately in `%LOCALAPPDATA%\Programs\Isolarium`
-(with `install.json`, the list of installed files); updates and uninstalling change only that folder.
+The program files of the installer live separately in `%LOCALAPPDATA%\Programs\Isolarium` (“Just for me”)
+or `C:\Program Files\Isolarium` (“For all users”), each with `install.json`, the list of installed files;
+updates and uninstalling change only that folder. Each user keeps their own data folder in both cases.
 
 ## Project structure
 

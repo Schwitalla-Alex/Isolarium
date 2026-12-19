@@ -1047,7 +1047,7 @@ Systemabbild-Helfer (`Isolarium.exe --systemabbild-helfer`, `UacElevatedLauncher
 austauschen und so beim nächsten bestätigten UAC-Dialog erhöht laufen. Dasselbe gilt schon für die ZIP in einem
 Benutzerordner. Festgehalten auch in `SECURITY.md`. **Möglicher späterer Punkt:** Option „Für alle Benutzer
 installieren“ nach `C:\Program Files\Isolarium` (Setup dann mit UAC, Eintrag unter HKLM, Verknüpfungen für alle;
-nur Administratoren können den Ordner ändern).
+nur Administratoren können den Ordner ändern). **Umgesetzt in 0.3.0**, siehe „Installation für alle Benutzer“ am Ende.
 
 **Geprüft, nicht umgesetzt – lässt sich das Risiko schon jetzt verkleinern?**
 - *Der erhöhte Prozess prüft seine eigene Prüfsumme oder Signatur:* **wirkt nicht.** Wer den Ordner ändern kann,
@@ -1764,3 +1764,83 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
 - **TEST-VM:** `scripts\New-TestVmEnglish.ps1` legt `TEST-Win11-EN` an (Gen 2, Secure Boot, vTPM, 4 CPUs, 8 GB fest
   wegen verschachtelter Virtualisierung, 80 GB dynamisch, Default Switch nur verbunden, MAC-Spoofing), `-Remove` entfernt
   sie samt VHDX. Prüfliste: `docs\Test-Englisches-Windows.md` (Sandbox und innere TEST-VM mit höchstens 1 GB nacheinander).
+
+## Installation für alle Benutzer, stille Installation (0.3.0)
+
+**Aufbau:** Das Setup läuft weiter ohne Administratorrechte (Standard „Nur für mich“). Nur die Arbeit für alle Benutzer
+macht eine zweite, erhöhte Instanz desselben Setups (`Verb = runas`, `AllUsersHelper`). Was dem Benutzer gehört,
+bleibt in der ersten Instanz: Spracheinstellung der App, Gruppe „Hyper-V-Administratoren“ (SID des Benutzers), Entfernen
+der eigenen Installation, Datenordner. Ein erhöhter Prozess mit `HKCU` und `%LOCALAPPDATA%` träfe bei einem
+Standardbenutzer mit fremdem Administratorkonto das **falsche** Profil.
+- Ordner fest `%ProgramFiles%\Isolarium`, Eintrag unter `HKLM\…\Uninstall\Isolarium` (`UninstallString` mit
+  `--all-users`, `QuietUninstallString` mit `--silent`), Verknüpfungen in `CommonPrograms`/`CommonDesktopDirectory`.
+- **Befehlszeile des Helfers nur mit festen Aktionen:** `--alle-benutzer installieren [--startmenue] [--desktop]` bzw.
+  `--alle-benutzer entfernen`, streng geprüft (genaue Schreibweise, keine Wiederholung, keine Pfade; sonst Code 87).
+  Den Ordner bestimmt der Helfer selbst. Das Paket entpackt er aus **seiner eigenen** Exe – er kopiert nichts aus
+  Ordnern, die der Benutzer ändern kann. Ohne Administratorrechte: Code 740.
+- `Program.Main` statt WPF-Einstieg: Helfer und stille Installation laufen, bevor WPF startet. So lädt der erhöhte
+  Prozess keine nativen WPF-Bibliotheken (das Einzeldatei-Setup entpackt sie sonst nach `%TEMP%`), und still geht
+  auch ohne Desktop (Softwareverteilung als SYSTEM). `StartupHookSupport=false` im Release.
+- **Nie beide Installationen zugleich ändern.** Wechsel auf „für alle“ bietet an, die eigene zu entfernen (Daten
+  bleiben; Häkchen standardmäßig an). Gibt es nur die für alle, wird sie aktualisiert („Nur für mich“ gesperrt, mit
+  Hinweis). Gibt es beide, arbeiten sie getrennt; die eigene Verknüpfung heißt dann „Isolarium (nur für mich)“
+  (`Shortcut_PersonalName`, als Dateiname geprüft: `SafeFileName`). Die Prüfung, ob die eigene noch läuft, kommt **vor**
+  der UAC-Abfrage.
+- Rechte-Fenster: `Privilege_FolderWritable` nennt jetzt auch „Für alle Benutzer“ als sicheren Weg.
+
+**Laufende Instanzen:** `ProcessService.FindRunning` liest Pfad (`QueryFullProcessImageName` mit
+`PROCESS_QUERY_LIMITED_INFORMATION`) und Besitzer (`OpenProcessToken`) aller Isolarium-Prozesse → `NotRunning`,
+`CurrentUser`, `OtherUser`, `Unknown`. Ohne Administratorrechte sind Prozesse anderer Benutzer oft nicht lesbar
+(`Unknown`): Für „nur für mich“ stört das nicht (der Ordner gehört dem Benutzer), für „für alle“ gilt es vorsichtshalber
+als anderer Benutzer. Zweite Absicherung: Dateien zum Schreiben öffnen (`FileShare.ReadWrite | Delete`, drei Versuche)
+– ein laufendes Image lässt sich umbenennen, aber nicht zum Schreiben öffnen. Ein Virenscanner, der mit
+`FileShare.ReadWrite` liest, gilt nicht als Sperre. Meldung bei anderem Benutzer: Code 11 und Text
+„… bei einem anderen angemeldeten Benutzer …“.
+
+**Update ohne halben Zustand:** erst alles nach `.setup-neu` entpacken (Paketeinträge dorthin oder nach `.setup-alt`
+werden abgelehnt), dann tauschen: alte Dateien nach `.setup-alt` schieben, neue hineinschieben. Bei jedem Fehler
+kommt alles zurück (`FileSwap.Rollback`), auch das alte Manifest; Reste eines abgebrochenen Laufs räumt der nächste
+weg. Verknüpfungen: erst die neuen anlegen, dann nur die alten entfernen, die nicht mehr dazugehören.
+
+**Zwei Setups gleichzeitig:** benannter Mutex `Global\Isolarium.Setup` (still: Code 1618, sonst Meldung). Ein Mutex
+eines anderen Benutzers ohne Zugriff (`UnauthorizedAccessException`) zählt als belegt.
+
+**Stille Installation:** `--silent` mit `--all-users`, `--no-start-menu-shortcut`, `--no-desktop-shortcut`,
+`--language <Code>`, `--log <Datei>`; `--uninstall --silent [--all-users]`. Rückgabecodes (`SetupExitCodes`): 0, 10
+läuft, 11 läuft bei anderem Benutzer, 12 nicht installiert, 13 Paket fehlt/defekt, 14 kein Schreibzugriff, 15
+ungültiger Ordner, 87 ungültige Argumente, 740 Administratorrechte nötig, 1223 UAC abgelehnt, 1603 sonstiger Fehler,
+1618 anderes Setup läuft. Still gibt es keine UAC-Abfrage: `--all-users` braucht schon Administratorrechte und läuft
+im selben Prozess. `--language` nur für das eigene Konto (bei `--all-users` Code 87 – der erhöhte Prozess kennt das
+Profil des Benutzers nicht); sie gilt wie im Assistenten auch für das Setup selbst (Name der Verknüpfung, Protokoll).
+Daten werden still nie gelöscht. Ungültige Argumente landen trotzdem im Protokoll, wenn `--log` zu finden ist.
+
+**Deinstallation aus dem eigenen Ordner (Befund im Sandbox-Test, Fehler seit jeher):** Das installierte
+`Isolarium.Setup.exe` läuft auf der Laufzeit der App **aus dem Ordner, den es entfernt**, und lädt Teile davon erst
+später nach – WPF z. B. `System.Diagnostics.Tracing` beim Beenden (`ControlsTraceLogger`). Es löschte diese Dateien
+vorher, stürzte beim Schließen ab (`FileNotFoundException`, Ereignisprotokoll „.NET Runtime“), still sogar vor dem
+Start des verzögerten Löschens (Ordner blieb liegen). Jetzt: Läuft das Deinstallationsprogramm aus dem Ordner, entfernt
+es sofort nur Verknüpfungen, Eintrag und Manifest; alle Programmdateien löscht das Skript nach seinem Ende.
+- Für alle Benutzer läuft das Skript erhöht und darf deshalb nie als Datei in `%TEMP%` liegen: Windows PowerShell aus
+  System32 mit `-EncodedCommand`, wartet bis zu 5 Minuten, bis kein Prozess mehr aus dem Ordner läuft (Fenster ohne
+  Administratorrechte und Helfer nutzen dieselben Dateien), und merkt Reste mit `MoveFileEx` für den Neustart vor.
+  Die Dateiliste steht in `.setup-entfernen.txt` **im Programmordner** (nur Administratoren können ihn ändern) – mit
+  rund 330 Dateien wäre die Befehlszeile (32 767 Zeichen) zu kurz. Das Skript nimmt nur relative Pfade ohne `..`.
+
+**Restrisiken (bewusst):**
+- Der erhöhte Helfer der **Installation** läuft aus dem heruntergeladenen Setup im Download-Ordner. Schadsoftware
+  unter demselben Konto könnte dieses Setup vorher austauschen; ohne Code-Signatur ist das im UAC-Dialog nicht zu
+  erkennen (dort steht „Unbekannter Herausgeber“). Die Deinstallation für alle läuft dagegen aus Program Files.
+- DLL-Suchreihenfolge: Windows lädt manche DLLs auch aus dem Ordner der Exe (Download-Ordner). Gleiches Risiko wie oben.
+- Die echte UAC-Abfrage (Standardbenutzer mit Administratorkonto) gibt es in der Sandbox nicht – Prüfliste für eine VM.
+
+**Tests:** Unit-Tests mit Attrappen (`AllUsersSetupTests`, `SetupViewModelTests`: Helfer-Argumente, stille Optionen,
+Rückgabecodes, Tausch mit Rückfall, Sperren, Wechsel, UAC abgelehnt). Echt in der Windows Sandbox:
+`scripts\Test-SetupSandbox.ps1 -ProbeVersion x.y.z -PreviousVersion <Vorversion>` (lädt die Vorversion mit `gh`, prüft
+SHA256; Ablauf in `SetupTest-Sandbox.ps1`, Ergebnis OK/FEHL). Geprüft: Update von 0.2.5, beide Installationsarten,
+Wechsel, laufende App (10) und App eines zweiten lokalen TEST-Benutzers (11), zwei Setups (1618), 87, 740, stille
+Installation und Deinstallation, keine Absturzmeldung im Ereignisprotokoll.
+- **Stolperfallen:** Das Sandbox-Konto läuft erhöht; „Standardbenutzer“ mit `runas /trustlevel:0x20000`. `net user …
+  /add` fragt bei Kennwörtern über 14 Zeichen nach (und legt dann nichts an). `Start-Process -Credential` braucht
+  `RECHNER\Name`. Isolarium startet sich nach `Start-Process` unter anderer PID neu – zum Beenden nach Namen suchen.
+  `wsb exec` gibt keine Ausgabe zurück: in den Ausgabeordner schreiben; Skripte mit Umlauten für Windows PowerShell 5.1
+  mit BOM speichern, sonst startet der `LogonCommand` still gar nicht.
