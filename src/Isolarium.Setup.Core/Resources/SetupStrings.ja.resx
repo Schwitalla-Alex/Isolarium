@@ -457,7 +457,7 @@
     <value>Isolarium (自分のみ)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>サインインしている別のユーザーのもとで Isolarium がまだ実行中です。そのユーザーに Isolarium を閉じてもらってから、もう一度お試しください。何も変更されていません。</value>
+    <value>サインインしている別のユーザー アカウントで Isolarium がまだ実行中です。先にそちらで Isolarium を閉じる必要があります。その後、もう一度お試しください。何も変更されていません。</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>管理者権限への同意が得られませんでした。何も変更されていません。</value>

@@ -1779,7 +1779,7 @@ Apoi alegeți aici „Verificare din nou”.</value>
 
 • Imaginea conține TOATE datele acestui computer – documente, parole salvate, certificate – necriptate. Protejați fișierul VHDX în consecință și nu îl dați mai departe.
 
-• Pe un computer de serviciu, o astfel de copie poate necesita acordul angajatorului.
+• Pe un computer de serviciu, o astfel de copie poate trebui convenită în cadrul companiei (de exemplu, cu departamentul IT).
 
 • O mașină virtuală creată din această imagine are același nume de computer și aceeași apartenență la domeniu ca acest computer. Prin urmare, nu trebuie conectată la aceeași rețea ca acest computer – aplicația o creează fără rețea.
 

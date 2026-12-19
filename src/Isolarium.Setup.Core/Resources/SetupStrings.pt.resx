@@ -457,7 +457,7 @@
     <value>Isolarium (apenas para mim)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>O Isolarium ainda está em execução para outro utilizador com sessão iniciada. Peça-lhe que feche o Isolarium e tente novamente. Nada foi alterado.</value>
+    <value>O Isolarium ainda está em execução noutra conta de utilizador com sessão iniciada. Tem de ser fechado primeiro nessa conta; depois tente novamente. Nada foi alterado.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>O consentimento para direitos de administrador não foi dado. Nada foi alterado.</value>

@@ -1779,7 +1779,7 @@ Zatim ovdje odaberite „Ponovno provjeri“.</value>
 
 • Slika sadrži SVE podatke ovog računala – dokumente, spremljene lozinke, certifikate – nešifrirano. Datoteku VHDX zaštitite u skladu s tim i nemojte je prosljeđivati.
 
-• Na poslovnom računalu takvu kopiju možda treba dogovoriti s poslodavcem.
+• Na poslovnom računalu takvu kopiju možda treba dogovoriti unutar tvrtke (na primjer s IT odjelom).
 
 • Virtualni stroj iz ove slike ima isti naziv računala i isto članstvo u domeni kao ovo računalo. Stoga se ne smije povezati s istom mrežom kao ovo računalo – aplikacija ga stvara bez mreže.
 

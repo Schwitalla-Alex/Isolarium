@@ -58,7 +58,7 @@
     <value>Csak a lemezképkészítő folyamat indul rendszergazdai jogosultsággal – ehhez megjelenik egy UAC-megerősítés.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Az Ön fiókja nem rendszergazdai fiók. Az UAC-megerősítés egy rendszergazda nevét és jelszavát kéri.</value>
+    <value>Az Ön fiókja nem rendszergazdai fiók. Az UAC-megerősítés egy rendszergazdai fiók nevét és jelszavát kéri.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Kötetek a lemezképhez</value>

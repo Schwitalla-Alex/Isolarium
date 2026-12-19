@@ -457,7 +457,7 @@
     <value>Isolarium (samo za mene)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium je još pokrenut kod drugog prijavljenog korisnika. Zamolite tog korisnika da zatvori Isolarium i pokušajte ponovno. Ništa nije promijenjeno.</value>
+    <value>Isolarium je još pokrenut na drugom prijavljenom korisničkom računu. Najprije ga ondje treba zatvoriti; zatim pokušajte ponovno. Ništa nije promijenjeno.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Pristanak za administratorska prava nije dan. Ništa nije promijenjeno.</value>

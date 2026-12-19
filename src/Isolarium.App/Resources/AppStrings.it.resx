@@ -1779,7 +1779,7 @@ Al termine scegli qui “Controlla di nuovo”.</value>
 
 • L’immagine contiene TUTTI i dati di questo computer (documenti, password salvate, certificati) non crittografati. Proteggi adeguatamente il file VHDX e non cederlo ad altri.
 
-• Su un computer di lavoro, una copia di questo tipo potrebbe dover essere concordata con il datore di lavoro.
+• Su un computer di lavoro, una copia di questo tipo potrebbe dover essere concordata all’interno dell’azienda (ad esempio con il reparto IT).
 
 • Una VM creata da questa immagine ha lo stesso nome computer e la stessa appartenenza al dominio di questo computer. Per questo non deve essere collegata alla stessa rete di questo computer: l’app la crea senza rete.
 
@@ -1948,6 +1948,6 @@ L’operazione non può essere annullata.</value>
     <value>{message} Questi file di destinazione non sono stati eliminati e devono essere rimossi manualmente: {files}. L'origine è invariata.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Consiglio: il gruppo invece dei diritti di amministratore.&lt;/b&gt; Isolarium si trova in una cartella che i programmi senza diritti di amministratore possono modificare. Avviato come amministratore, un file modificato in quella cartella verrebbe eseguito con tutti i diritti. È più sicuro il gruppo “Amministratori Hyper-V”: eseguire di nuovo l'installazione di Isolarium e scegliere l'aggiunta al gruppo; quindi disconnettersi una volta da Windows e accedere di nuovo. Oppure installare Isolarium con l'installazione “Per tutti gli utenti” – così solo gli amministratori possono modificare i file del programma.</value>
+    <value>&lt;b&gt;Consiglio: il gruppo invece dei diritti di amministratore.&lt;/b&gt; Isolarium si trova in una cartella che i programmi senza diritti di amministratore possono modificare. Avviato come amministratore, un file modificato in quella cartella verrebbe eseguito con tutti i diritti. È più sicuro il gruppo “Amministratori Hyper-V”: eseguire di nuovo l’installazione di Isolarium e scegliere l’aggiunta al gruppo; quindi disconnettersi una volta da Windows e accedere di nuovo. Oppure installare Isolarium con l’installazione “Per tutti gli utenti” – così solo gli amministratori possono modificare i file del programma.</value>
   </data>
 </root>

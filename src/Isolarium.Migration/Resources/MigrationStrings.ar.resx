@@ -283,7 +283,7 @@
     <value>نظام التشغيل الضيف غير معروف («{os}»). بالنسبة للجيل 2، يرجى التحقق من قالب التمهيد الآمن في الخطوة التالية.</value>
   </data>
   <data name="Convert_PathNotSupported" xml:space="preserve">
-    <value>لا يستطيع qemu‑img قراءة المسارات التي تحتوي على هذه الأحرف. أعد تسمية المجلد أو الملف أو اختر مجلدًا آخر: {path}</value>
+    <value>لا يستطيع qemu‑img قراءة المسارات التي تحتوي على هذه الأحرف. يرجى إعادة تسمية المجلد أو الملف أو اختيار مجلد آخر: {path}</value>
   </data>
   <data name="Convert_NoAsciiFolder" xml:space="preserve">
     <value>تعذّر إنشاء مجلد مؤقت لـ qemu‑img بمسار خالٍ من الأحرف الخاصة.</value>

@@ -1815,7 +1815,7 @@ Danach hier „Erneut prüfen“ wählen.</value>
 
 • Das Abbild enthält ALLE Daten dieses Rechners – Dokumente, gespeicherte Kennwörter, Zertifikate – und zwar unverschlüsselt. Die VHDX-Datei entsprechend schützen und nicht weitergeben.
 
-• Auf einem Arbeitsrechner ist eine solche Kopie gegebenenfalls mit dem Arbeitgeber abzustimmen.
+• Auf einem Arbeitsrechner ist eine solche Kopie gegebenenfalls im Unternehmen abzustimmen (zum Beispiel mit der IT-Abteilung).
 
 • Eine VM aus diesem Abbild hat denselben Computernamen und dieselbe Domänenmitgliedschaft wie dieser Rechner. Sie darf deshalb nicht ins selbe Netzwerk wie dieser Rechner – die App legt sie ohne Netzwerk an.
 

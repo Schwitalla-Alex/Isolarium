@@ -28,7 +28,7 @@
     <value>Język interfejsu</value>
   </data>
   <data name="Language_MachineTranslated" xml:space="preserve">
-    <value>Języki inne niż niemiecki i angielski są tłumaczone maszynowo. Znalazłeś błąd? Zgłoś błąd tłumaczenia …</value>
+    <value>Języki inne niż niemiecki i angielski są tłumaczone maszynowo. Widzisz błąd? Zgłoś błąd tłumaczenia …</value>
   </data>
   <data name="Common_Back" xml:space="preserve">
     <value>Wstecz</value>
@@ -1779,7 +1779,7 @@ Następnie wybierz tutaj „Sprawdź ponownie”.</value>
 
 • Obraz zawiera WSZYSTKIE dane tego komputera – dokumenty, zapisane hasła, certyfikaty – w postaci niezaszyfrowanej. Odpowiednio chroń plik VHDX i nie przekazuj go dalej.
 
-• Na komputerze służbowym taką kopię może być trzeba uzgodnić z pracodawcą.
+• Na komputerze służbowym taką kopię może być trzeba uzgodnić w firmie (na przykład z działem IT).
 
 • Maszyna wirtualna z tego obrazu ma tę samą nazwę komputera i to samo członkostwo w domenie co ten komputer. Dlatego nie wolno jej podłączać do tej samej sieci co ten komputer – aplikacja tworzy ją bez sieci.
 

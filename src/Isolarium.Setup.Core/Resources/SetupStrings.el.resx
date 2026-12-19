@@ -457,7 +457,7 @@
     <value>Isolarium (μόνο για εμένα)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Το Isolarium εκτελείται ακόμα για έναν άλλο συνδεδεμένο χρήστη. Ζητήστε του να κλείσει το Isolarium και δοκιμάστε ξανά. Δεν άλλαξε τίποτα.</value>
+    <value>Το Isolarium εκτελείται ακόμα σε έναν άλλο συνδεδεμένο λογαριασμό χρήστη. Πρέπει πρώτα να κλείσει εκεί· στη συνέχεια δοκιμάστε ξανά. Δεν άλλαξε τίποτα.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Δεν δόθηκε συγκατάθεση για δικαιώματα διαχειριστή. Δεν άλλαξε τίποτα.</value>

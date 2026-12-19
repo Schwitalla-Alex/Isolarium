@@ -175,7 +175,7 @@
     <value>نوع التثبيت والمجلد</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>اختر لمن سيتم تثبيت Isolarium.</value>
+    <value>يرجى تحديد نطاق تثبيت Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>المجلد</value>
@@ -400,7 +400,7 @@
     <value>تعذّرت إزالة بعض ملفات Isolarium. توجد قائمتها في «{log}»؛ يمكنك حذف الملفات يدويًا.</value>
   </data>
   <data name="Folder_IsAllUsersFolder" xml:space="preserve">
-    <value>المجلد «{folder}» مخصص للتثبيت لجميع المستخدمين. اختر «لجميع المستخدمين» في الأعلى أو مجلدًا آخر.</value>
+    <value>المجلد «{folder}» مخصص للتثبيت لجميع المستخدمين. يرجى اختيار «لجميع المستخدمين» في الأعلى أو مجلد آخر.</value>
   </data>
   <data name="Scope_CurrentUser" xml:space="preserve">
     <value>لي فقط</value>
@@ -457,7 +457,7 @@
     <value>Isolarium (لي فقط)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>لا يزال Isolarium قيد التشغيل لدى مستخدم آخر مسجّل الدخول. اطلب منه إغلاق Isolarium ثم حاول مرة أخرى. لم يتم تغيير أي شيء.</value>
+    <value>لا يزال Isolarium قيد التشغيل في حساب مستخدم آخر مسجّل الدخول. يجب إغلاقه هناك أولًا؛ ثم يرجى المحاولة مرة أخرى. لم يتم تغيير أي شيء.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>لم تتم الموافقة على حقوق المسؤول. لم يتم تغيير أي شيء.</value>

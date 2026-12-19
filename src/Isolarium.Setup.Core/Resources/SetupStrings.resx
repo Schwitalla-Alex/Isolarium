@@ -461,7 +461,7 @@
     <value>Isolarium (nur für mich)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium läuft noch bei einem anderen angemeldeten Benutzer. Bitten Sie ihn, Isolarium zu schließen, und versuchen Sie es erneut. Es wurde nichts verändert.</value>
+    <value>Isolarium läuft noch in einem anderen angemeldeten Benutzerkonto. Es muss dort zuerst geschlossen werden; versuchen Sie es danach erneut. Es wurde nichts verändert.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Die Zustimmung für Administratorrechte wurde nicht erteilt. Es wurde nichts verändert.</value>

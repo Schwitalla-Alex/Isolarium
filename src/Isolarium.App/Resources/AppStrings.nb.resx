@@ -1779,7 +1779,7 @@ Velg deretter «Kontroller på nytt» her.</value>
 
 • Bildet inneholder ALLE data på denne datamaskinen – dokumenter, lagrede passord, sertifikater – ukryptert. Beskytt VHDX-filen tilsvarende, og ikke gi den videre.
 
-• På en jobbdatamaskin må en slik kopi kanskje avtales med arbeidsgiveren din.
+• På en jobbdatamaskin må en slik kopi kanskje avtales internt i virksomheten (for eksempel med IT-avdelingen).
 
 • En VM fra dette bildet har samme datamaskinnavn og samme domenemedlemskap som denne datamaskinen. Den må derfor ikke kobles til samme nettverk som denne datamaskinen – appen oppretter den uten nettverk.
 

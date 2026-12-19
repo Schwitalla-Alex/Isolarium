@@ -58,7 +58,7 @@
     <value>S skrbniškimi pravicami se zažene samo postopek ustvarjanja slike – za to se prikaže poziv UAC.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Vaš račun ni skrbniški. Poziv UAC zahteva ime in geslo skrbnika.</value>
+    <value>Vaš račun ni skrbniški. Poziv UAC zahteva ime in geslo skrbniškega računa.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Nosilci za sliko</value>

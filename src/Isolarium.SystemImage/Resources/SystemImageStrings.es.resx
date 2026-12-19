@@ -58,7 +58,7 @@
     <value>Solo el proceso de creación de la imagen se inicia con derechos de administrador; para ello aparece una solicitud del Control de cuentas de usuario.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Tu cuenta no es de administrador. La solicitud del Control de cuentas de usuario pide el nombre y la contraseña de un administrador.</value>
+    <value>Tu cuenta no es de administrador. La solicitud del Control de cuentas de usuario pide el nombre y la contraseña de una cuenta de administrador.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volúmenes para la imagen</value>
@@ -259,7 +259,7 @@
     <value>No se ha iniciado el proceso.</value>
   </data>
   <data name="Runner_StatusWriteFailed" xml:space="preserve">
-    <value>El proceso auxiliar con derechos de administrador no pudo informar de su estado de forma fiable: {details} Compruebe si Disk2vhd sigue en ejecución y si el archivo {target} está completo. Registro: {log}</value>
+    <value>El proceso auxiliar con derechos de administrador no pudo informar de su estado de forma fiable: {details} Comprueba si Disk2vhd sigue en ejecución y si el archivo {target} está completo. Registro: {log}</value>
   </data>
   <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
     <value>Cancelado. No se pudo eliminar el archivo incompleto: {error}</value>

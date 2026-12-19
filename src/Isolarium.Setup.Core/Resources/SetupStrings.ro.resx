@@ -457,7 +457,7 @@
     <value>Isolarium (doar pentru mine)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium încă rulează pentru un alt utilizator conectat. Rugați-l să închidă Isolarium și încercați din nou. Nu s-a modificat nimic.</value>
+    <value>Isolarium încă rulează într-un alt cont de utilizator conectat. Mai întâi trebuie închis acolo; apoi încercați din nou. Nu s-a modificat nimic.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Acordul pentru drepturile de administrator nu a fost dat. Nu s-a modificat nimic.</value>

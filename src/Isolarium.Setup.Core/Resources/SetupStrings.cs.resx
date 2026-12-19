@@ -457,7 +457,7 @@
     <value>Isolarium (jen pro mě)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium stále běží u jiného přihlášeného uživatele. Požádejte tohoto uživatele o zavření Isolarium a zkuste to znovu. Nic nebylo změněno.</value>
+    <value>Isolarium stále běží v jiném přihlášeném uživatelském účtu. Nejprve je nutné ho tam zavřít; potom to zkuste znovu. Nic nebylo změněno.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Souhlas s oprávněními správce nebyl udělen. Nic nebylo změněno.</value>

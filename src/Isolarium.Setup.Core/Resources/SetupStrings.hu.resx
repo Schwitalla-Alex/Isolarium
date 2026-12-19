@@ -457,7 +457,7 @@
     <value>Isolarium (csak nekem)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Az Isolarium még fut egy másik bejelentkezett felhasználónál. Kérje meg, hogy zárja be az Isolarium alkalmazást, majd próbálja újra. Semmi sem változott.</value>
+    <value>Az Isolarium még fut egy másik bejelentkezett felhasználói fiókban. Előbb ott be kell zárni; ezután próbálja újra. Semmi sem változott.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>A rendszergazdai jogosultság jóváhagyása elmaradt. Semmi sem változott.</value>

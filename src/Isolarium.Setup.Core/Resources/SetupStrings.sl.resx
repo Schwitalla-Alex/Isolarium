@@ -457,7 +457,7 @@
     <value>Isolarium (samo zame)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium se še izvaja pri drugem prijavljenem uporabniku. Prosite tega uporabnika, naj zapre Isolarium, in poskusite znova. Nič ni bilo spremenjeno.</value>
+    <value>Isolarium se še izvaja v drugem prijavljenem uporabniškem računu. Najprej ga je treba tam zapreti; nato poskusite znova. Nič ni bilo spremenjeno.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Soglasje za skrbniške pravice ni bilo dano. Nič ni bilo spremenjeno.</value>

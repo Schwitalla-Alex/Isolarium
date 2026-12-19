@@ -397,7 +397,7 @@
     <value>Licencia</value>
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
-    <value>No se pudieron quitar algunos archivos de Isolarium. La lista está en {log}; puede eliminarlos manualmente.</value>
+    <value>No se pudieron quitar algunos archivos de Isolarium. La lista está en {log}; puedes eliminarlos manualmente.</value>
   </data>
   <data name="Folder_IsAllUsersFolder" xml:space="preserve">
     <value>La carpeta {folder} pertenece a la instalación para todos los usuarios. Elige «Para todos los usuarios» arriba u otra carpeta.</value>
@@ -457,7 +457,7 @@
     <value>Isolarium (solo para mí)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium sigue en ejecución en la sesión de otro usuario. Pídele que cierre Isolarium y vuelve a intentarlo. No se ha modificado nada.</value>
+    <value>Isolarium sigue en ejecución en otra cuenta de usuario con la sesión iniciada. Primero hay que cerrarlo allí; después vuelve a intentarlo. No se ha modificado nada.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>No se ha dado el consentimiento para los derechos de administrador. No se ha modificado nada.</value>

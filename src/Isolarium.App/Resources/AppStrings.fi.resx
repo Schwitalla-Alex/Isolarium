@@ -1779,7 +1779,7 @@ Valitse sen jälkeen tässä ”Tarkista uudelleen”.</value>
 
 • Näköistiedosto sisältää KAIKKI tämän tietokoneen tiedot – asiakirjat, tallennetut salasanat, varmenteet – salaamattomina. Suojaa VHDX-tiedosto vastaavasti, äläkä anna sitä eteenpäin.
 
-• Työtietokoneella tällaisesta kopiosta on ehkä sovittava työnantajan kanssa.
+• Työtietokoneella tällaisesta kopiosta on ehkä sovittava yrityksen sisällä (esimerkiksi IT-osaston kanssa).
 
 • Tästä näköistiedostosta luodulla virtuaalikoneella on sama tietokoneen nimi ja sama toimialueen jäsenyys kuin tällä tietokoneella. Siksi sitä ei saa yhdistää samaan verkkoon kuin tätä tietokonetta – sovellus luo sen ilman verkkoa.
 

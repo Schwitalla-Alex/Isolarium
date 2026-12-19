@@ -256,7 +256,7 @@ public sealed class SetupViewModelTests : IDisposable
         var vm = Wizard();
         vm.IsAllUsers = true;
         await RunToEnd(vm);
-        Assert.Contains("anderen angemeldeten Benutzer", vm.ErrorMessage);
+        Assert.Contains("anderen angemeldeten Benutzerkonto", vm.ErrorMessage);
     }
 
     [Fact]

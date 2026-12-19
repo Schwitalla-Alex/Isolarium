@@ -58,7 +58,7 @@
     <value>Alleen het imageproces wordt gestart met administratorrechten – daarvoor verschijnt een UAC-venster.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Je account is geen administrator. Het UAC-venster vraagt om de naam en het wachtwoord van een administrator.</value>
+    <value>Je account is geen administratoraccount. Het UAC-venster vraagt om de naam en het wachtwoord van een administratoraccount.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volumes voor de image</value>

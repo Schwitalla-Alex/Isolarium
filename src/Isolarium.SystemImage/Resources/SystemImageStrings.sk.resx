@@ -58,7 +58,7 @@
     <value>S právami správcu sa spustí iba proces vytvárania obrazu – zobrazí sa pri tom výzva UAC.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Vaše konto nie je správca. Výzva UAC si vyžiada meno a heslo správcu.</value>
+    <value>Vaše konto nie je kontom správcu. Výzva UAC si vyžiada meno a heslo konta správcu.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Zväzky pre obraz</value>

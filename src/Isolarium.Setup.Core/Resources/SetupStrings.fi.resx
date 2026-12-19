@@ -457,7 +457,7 @@
     <value>Isolarium (vain minulle)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium on yhä käynnissä toisella sisäänkirjautuneella käyttäjällä. Pyydä häntä sulkemaan Isolarium ja yritä uudelleen. Mitään ei muutettu.</value>
+    <value>Isolarium on yhä käynnissä toisella sisäänkirjautuneella käyttäjätilillä. Se on ensin suljettava siellä; yritä sitten uudelleen. Mitään ei muutettu.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Suostumusta järjestelmänvalvojan oikeuksiin ei annettu. Mitään ei muutettu.</value>

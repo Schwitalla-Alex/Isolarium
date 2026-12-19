@@ -58,7 +58,7 @@
     <value>Vain näköistiedoston luontiprosessi käynnistetään järjestelmänvalvojan oikeuksin – sitä varten tulee näkyviin UAC-kehote.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Tilisi ei ole järjestelmänvalvoja. UAC-kehote kysyy järjestelmänvalvojan nimeä ja salasanaa.</value>
+    <value>Tilisi ei ole järjestelmänvalvojan tili. UAC-kehote kysyy järjestelmänvalvojan tilin nimeä ja salasanaa.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Näköistiedoston taltiot</value>

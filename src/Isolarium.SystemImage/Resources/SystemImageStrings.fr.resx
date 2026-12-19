@@ -58,7 +58,7 @@
     <value>Seul le processus de création de l’image est lancé avec des droits d’administrateur – une invite UAC s’affiche à cet effet.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Votre compte n’est pas administrateur. L’invite UAC demande le nom et le mot de passe d’un administrateur.</value>
+    <value>Votre compte n’est pas un compte administrateur. L’invite UAC demande le nom et le mot de passe d’un compte administrateur.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volumes pour l’image</value>
@@ -259,9 +259,9 @@
     <value>Le processus n’a pas été démarré.</value>
   </data>
   <data name="Runner_StatusWriteFailed" xml:space="preserve">
-    <value>Le processus auxiliaire disposant des droits d&apos;administrateur n&apos;a pas pu signaler son état de manière fiable : {details} Vérifiez si Disk2vhd est toujours en cours d&apos;exécution et si le fichier {target} est complet. Journal : {log}</value>
+    <value>Le processus auxiliaire disposant des droits d'administrateur n'a pas pu signaler son état de manière fiable : {details} Vérifiez si Disk2vhd est toujours en cours d'exécution et si le fichier {target} est complet. Journal : {log}</value>
   </data>
   <data name="Helper_CancelledDeleteFailed" xml:space="preserve">
-    <value>Annulé. Le fichier incomplet n&apos;a pas pu être supprimé : {error}</value>
+    <value>Annulé. Le fichier incomplet n'a pas pu être supprimé : {error}</value>
   </data>
 </root>

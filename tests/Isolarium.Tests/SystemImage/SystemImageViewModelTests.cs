@@ -185,7 +185,7 @@ public class SystemImageViewModelTests
     public void Bestaetigung_EnthaeltAlleHinweise()
     {
         Assert.Contains("unverschlüsselt", SystemImageViewModel.ConfirmMessage);
-        Assert.Contains("mit dem Arbeitgeber abzustimmen", SystemImageViewModel.ConfirmMessage);
+        Assert.Contains("im Unternehmen abzustimmen", SystemImageViewModel.ConfirmMessage);
         Assert.Contains("denselben Computernamen", SystemImageViewModel.ConfirmMessage);
         Assert.Contains("nicht ins selbe Netzwerk", SystemImageViewModel.ConfirmMessage);
     }

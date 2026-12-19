@@ -1779,7 +1779,7 @@ Después elige aquí «Volver a comprobar».</value>
 
 • La imagen contiene TODOS los datos de este equipo (documentos, contraseñas guardadas, certificados) sin cifrar. Protege el archivo VHDX en consecuencia y no lo compartas.
 
-• En un equipo de trabajo, puede que tengas que acordar una copia así con tu empresa.
+• En un equipo de trabajo, puede que tengas que acordar una copia así dentro de la empresa (por ejemplo, con el departamento de TI).
 
 • Una VM creada desde esta imagen tiene el mismo nombre de equipo y la misma pertenencia a dominio que este equipo. Por tanto, no debe conectarse a la misma red que este equipo; la aplicación la crea sin red.
 
@@ -1948,6 +1948,6 @@ Esta acción no se puede deshacer.</value>
     <value>{message} Estos archivos de destino no se pudieron eliminar y deben quitarse manualmente: {files}. El origen no ha cambiado.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Recomendación: el grupo en lugar de derechos de administrador.&lt;/b&gt; Isolarium está en una carpeta que los programas sin derechos de administrador pueden modificar. Si se inicia como administrador, un archivo modificado allí se ejecutaría con todos los derechos. Es más seguro el grupo «Administradores de Hyper-V»: vuelva a ejecutar el instalador de Isolarium y elija allí unirse al grupo; después cierre sesión en Windows una vez y vuelva a iniciarla. O instale Isolarium con el instalador «Para todos los usuarios» – así solo los administradores podrán modificar los archivos del programa.</value>
+    <value>&lt;b&gt;Recomendación: el grupo en lugar de derechos de administrador.&lt;/b&gt; Isolarium está en una carpeta que los programas sin derechos de administrador pueden modificar. Si se inicia como administrador, un archivo modificado allí se ejecutaría con todos los derechos. Es más seguro el grupo «Administradores de Hyper-V»: vuelve a ejecutar el instalador de Isolarium y elige allí unirte al grupo; después cierra sesión en Windows una vez y vuelve a iniciarla. O instala Isolarium con el instalador «Para todos los usuarios» – así solo los administradores podrán modificar los archivos del programa.</value>
   </data>
 </root>

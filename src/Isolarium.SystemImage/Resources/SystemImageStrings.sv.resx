@@ -58,7 +58,7 @@
     <value>Bara avbildningsprocessen startas med administratörsbehörighet – en UAC-fråga visas för detta.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Ditt konto är inte administratör. UAC-frågan ber om namn och lösenord för en administratör.</value>
+    <value>Ditt konto är inte ett administratörskonto. UAC-frågan ber om namn och lösenord för ett administratörskonto.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volymer för avbildningen</value>

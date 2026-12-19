@@ -457,7 +457,7 @@
     <value>Isolarium (только для меня)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium все еще работает у другого пользователя, вошедшего в систему. Попросите его закрыть Isolarium и повторите попытку. Ничего не изменено.</value>
+    <value>Isolarium все еще работает в другой учетной записи пользователя, в которой выполнен вход. Сначала его нужно закрыть там; затем повторите попытку. Ничего не изменено.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Согласие на права администратора не получено. Ничего не изменено.</value>

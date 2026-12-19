@@ -60,7 +60,7 @@
     <value>Nur der Abbild-Vorgang wird mit Administratorrechten gestartet – dafür erscheint eine UAC-Abfrage.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Ihr Konto ist kein Administrator. Die UAC-Abfrage verlangt Name und Kennwort eines Administrators.</value>
+    <value>Ihr Konto ist kein Administratorkonto. Die UAC-Abfrage verlangt Name und Kennwort eines Administratorkontos.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volumes für das Abbild</value>

@@ -397,7 +397,7 @@
     <value>许可证</value>
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
-    <value>无法删除部分 Isolarium 文件。列表位于 {log}；您可以手动删除这些文件。</value>
+    <value>无法删除部分 Isolarium 文件。列表位于 {log}；你可以手动删除这些文件。</value>
   </data>
   <data name="Folder_IsAllUsersFolder" xml:space="preserve">
     <value>文件夹 {folder} 属于为所有用户的安装。请在上方选择“为所有用户”或选择其他文件夹。</value>
@@ -457,7 +457,7 @@
     <value>Isolarium（仅为我）</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium 仍在另一位已登录用户的会话中运行。请让该用户关闭 Isolarium，然后重试。未进行任何更改。</value>
+    <value>Isolarium 仍在另一个已登录的用户帐户中运行。必须先在那里将其关闭；然后请重试。未进行任何更改。</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>未同意授予管理员权限。未进行任何更改。</value>

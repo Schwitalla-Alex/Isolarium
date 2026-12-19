@@ -397,7 +397,7 @@
     <value>Licenza</value>
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
-    <value>Alcuni file di Isolarium non sono stati rimossi. L'elenco si trova in {log}; è possibile eliminarli manualmente.</value>
+    <value>Alcuni file di Isolarium non sono stati rimossi. L’elenco si trova in {log}; è possibile eliminarli manualmente.</value>
   </data>
   <data name="Folder_IsAllUsersFolder" xml:space="preserve">
     <value>La cartella {folder} appartiene all’installazione per tutti gli utenti. Scegli “Per tutti gli utenti” qui sopra oppure un’altra cartella.</value>
@@ -457,7 +457,7 @@
     <value>Isolarium (solo per me)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium è ancora in esecuzione per un altro utente connesso. Chiedigli di chiudere Isolarium e riprova. Non è stato modificato nulla.</value>
+    <value>Isolarium è ancora in esecuzione in un altro account utente connesso. Deve prima essere chiuso lì; poi riprova. Non è stato modificato nulla.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Il consenso per i diritti di amministratore non è stato concesso. Non è stato modificato nulla.</value>

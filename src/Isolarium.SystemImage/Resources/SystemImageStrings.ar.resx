@@ -58,7 +58,7 @@
     <value>يتم بدء عملية إنشاء الصورة وحدها بصلاحيات المسؤول – وتظهر لذلك مطالبة UAC للتأكيد.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>الحساب الحالي ليس حساب مسؤول. تطلب مطالبة UAC اسم مستخدم مسؤول وكلمة مروره.</value>
+    <value>الحساب الحالي ليس حساب مسؤول. تطلب مطالبة UAC اسم المستخدم وكلمة المرور لحساب مسؤول.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>وحدات التخزين للصورة</value>
@@ -70,7 +70,7 @@
     <value>لم يتم العثور على قسم نظام EFI. على الأرجح لن يتمكن جهاز ظاهري من الجيل 2 من بدء التشغيل من هذه الصورة.</value>
   </data>
   <data name="Check_Volumes_Ok" xml:space="preserve">
-    <value>يرجى تحديد {include, plural, zero {لا شيء من وحدات التخزين} one {وحدة تخزين واحدة} two {وحدتي تخزين} few {# وحدات تخزين} many {# وحدة تخزين} other {# وحدة تخزين}}{exclude, plural, =0 {} zero {} one {، مع استبعاد الوحدة الأخرى} two {، مع استبعاد الوحدتين الأخريين} few {، مع استبعاد # وحدات أخرى} many {، مع استبعاد # وحدة أخرى} other {، مع استبعاد # وحدة أخرى}} – انظر القائمة. يطلب برنامج Disk2vhd التحديد بنفسه.</value>
+    <value>يرجى تحديد {include, plural, zero {لا شيء من وحدات التخزين} one {وحدة تخزين واحدة} two {وحدتي تخزين} few {# وحدات تخزين} many {# وحدة تخزين} other {# وحدة تخزين}}{exclude, plural, =0 {} zero {} one {، مع استبعاد الوحدة الأخرى} two {، مع استبعاد الوحدتين الأخريين} few {، مع استبعاد # وحدات أخرى} many {، مع استبعاد # وحدة أخرى} other {، مع استبعاد # وحدة أخرى}} – التفاصيل في القائمة. يطلب برنامج Disk2vhd التحديد بنفسه.</value>
   </data>
   <data name="Check_BitLocker_Title" xml:space="preserve">
     <value>حالة BitLocker على {drive}</value>

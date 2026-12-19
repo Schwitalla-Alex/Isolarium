@@ -397,7 +397,7 @@
     <value>Licentie</value>
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
-    <value>Sommige bestanden van Isolarium konden niet worden verwijderd. De lijst staat in {log}; u kunt de bestanden handmatig verwijderen.</value>
+    <value>Sommige bestanden van Isolarium konden niet worden verwijderd. De lijst staat in {log}; je kunt de bestanden handmatig verwijderen.</value>
   </data>
   <data name="Folder_IsAllUsersFolder" xml:space="preserve">
     <value>De map {folder} hoort bij de installatie voor alle gebruikers. Kies hierboven “Voor alle gebruikers” of een andere map.</value>
@@ -457,7 +457,7 @@
     <value>Isolarium (alleen voor mij)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium is nog actief bij een andere aangemelde gebruiker. Vraag die gebruiker Isolarium te sluiten en probeer het opnieuw. Er is niets gewijzigd.</value>
+    <value>Isolarium is nog actief in een ander aangemeld gebruikersaccount. Het moet daar eerst worden gesloten; probeer het daarna opnieuw. Er is niets gewijzigd.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Er is geen toestemming gegeven voor administratorrechten. Er is niets gewijzigd.</value>

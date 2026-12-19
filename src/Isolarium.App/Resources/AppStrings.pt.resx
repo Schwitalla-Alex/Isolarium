@@ -1779,7 +1779,7 @@ Em seguida, escolha aqui «Verificar novamente».</value>
 
 • A imagem contém TODOS os dados deste computador – documentos, palavras-passe guardadas, certificados – sem encriptação. Proteja o ficheiro VHDX em conformidade e não o partilhe.
 
-• Num computador de trabalho, uma cópia deste tipo poderá ter de ser acordada com a sua entidade patronal.
+• Num computador de trabalho, uma cópia deste tipo poderá ter de ser acordada dentro da empresa (por exemplo, com o departamento de TI).
 
 • Uma VM criada a partir desta imagem tem o mesmo nome de computador e a mesma associação ao domínio que este computador. Por isso, não pode ser ligada à mesma rede que este computador – a aplicação cria-a sem rede.
 

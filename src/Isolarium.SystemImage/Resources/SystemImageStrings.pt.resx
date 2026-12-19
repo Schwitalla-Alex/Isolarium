@@ -58,7 +58,7 @@
     <value>Apenas o processo de criação da imagem é iniciado com direitos de administrador – para isso, aparece um pedido do UAC.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>A sua conta não é de administrador. O pedido do UAC solicita o nome e a palavra-passe de um administrador.</value>
+    <value>A sua conta não é de administrador. O pedido do UAC solicita o nome e a palavra-passe de uma conta de administrador.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volumes para a imagem</value>

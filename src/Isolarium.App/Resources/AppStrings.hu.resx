@@ -1779,7 +1779,7 @@ Ezután válassza itt az „Újraellenőrzés” gombot.</value>
 
 • A lemezkép a számítógép ÖSSZES adatát tartalmazza – dokumentumokat, mentett jelszavakat, tanúsítványokat – titkosítatlanul. Ennek megfelelően védje a VHDX-fájlt, és ne adja tovább.
 
-• Munkahelyi számítógépen egy ilyen másolatot esetleg egyeztetni kell a munkáltatóval.
+• Munkahelyi számítógépen egy ilyen másolatot esetleg egyeztetni kell a vállalaton belül (például az informatikai részleggel).
 
 • Az ebből a lemezképből létrehozott virtuális gépnek ugyanaz a számítógépneve és tartományi tagsága, mint ennek a számítógépnek. Ezért nem szabad ugyanarra a hálózatra csatlakoztatni, mint ezt a számítógépet – az alkalmazás hálózat nélkül hozza létre.
 

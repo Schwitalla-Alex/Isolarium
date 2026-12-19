@@ -457,7 +457,7 @@
     <value>Isolarium (tylko dla mnie)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium nadal działa na koncie innego zalogowanego użytkownika. Poproś tę osobę o zamknięcie Isolarium i spróbuj ponownie. Nic nie zostało zmienione.</value>
+    <value>Isolarium nadal działa na innym zalogowanym koncie użytkownika. Najpierw trzeba je tam zamknąć; potem spróbuj ponownie. Nic nie zostało zmienione.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Nie udzielono zgody na uprawnienia administratora. Nic nie zostało zmienione.</value>

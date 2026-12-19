@@ -1779,7 +1779,7 @@ Välj sedan ”Kontrollera igen” här.</value>
 
 • Avbildningen innehåller ALLA data på den här datorn – dokument, sparade lösenord, certifikat – okrypterade. Skydda VHDX-filen därefter och lämna inte ut den.
 
-• På en arbetsdator kan en sådan kopia behöva godkännas av din arbetsgivare.
+• På en arbetsdator kan en sådan kopia behöva godkännas inom företaget (till exempel av IT-avdelningen).
 
 • En virtuell dator från den här avbildningen har samma datornamn och samma domänmedlemskap som den här datorn. Den får därför inte anslutas till samma nätverk som den här datorn – appen skapar den utan nätverk.
 

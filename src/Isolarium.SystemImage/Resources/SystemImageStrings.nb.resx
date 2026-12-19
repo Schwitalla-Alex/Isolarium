@@ -58,7 +58,7 @@
     <value>Bare avbildingsprosessen startes med administratorrettigheter – det vises en UAC-forespørsel for dette.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Kontoen din er ikke administrator. UAC-forespørselen ber om navnet og passordet til en administrator.</value>
+    <value>Kontoen din er ikke en administratorkonto. UAC-forespørselen ber om navnet og passordet til en administratorkonto.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volumer for bildet</value>

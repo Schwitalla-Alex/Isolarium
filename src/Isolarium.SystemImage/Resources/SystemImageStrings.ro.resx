@@ -58,7 +58,7 @@
     <value>Doar procesul de creare a imaginii este pornit cu drepturi de administrator – pentru aceasta apare o solicitare UAC.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Contul dvs. nu este de administrator. Solicitarea UAC cere numele și parola unui administrator.</value>
+    <value>Contul dvs. nu este de administrator. Solicitarea UAC cere numele și parola unui cont de administrator.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volume pentru imagine</value>

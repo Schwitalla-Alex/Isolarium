@@ -457,7 +457,7 @@
     <value>Isolarium (iba pre mňa)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium je stále spustené u iného prihláseného používateľa. Požiadajte tohto používateľa o zatvorenie Isolarium a skúste to znova. Nič sa nezmenilo.</value>
+    <value>Isolarium je stále spustené v inom prihlásenom používateľskom konte. Najprv ho tam treba zatvoriť; potom to skúste znova. Nič sa nezmenilo.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Súhlas s oprávneniami správcu nebol udelený. Nič sa nezmenilo.</value>

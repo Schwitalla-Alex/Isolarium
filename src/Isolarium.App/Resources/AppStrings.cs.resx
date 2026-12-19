@@ -1779,7 +1779,7 @@ Potom zde zvolte „Zkontrolovat znovu“.</value>
 
 • Bitová kopie obsahuje VŠECHNA data tohoto počítače – dokumenty, uložená hesla, certifikáty – nešifrovaně. Soubor VHDX odpovídajícím způsobem chraňte a nepředávejte ho dál.
 
-• Na pracovním počítači může být nutné takovou kopii dohodnout se zaměstnavatelem.
+• Na pracovním počítači může být nutné takovou kopii odsouhlasit ve firmě (například s oddělením IT).
 
 • Virtuální počítač z této bitové kopie má stejný název počítače a stejné členství v doméně jako tento počítač. Proto nesmí být připojen ke stejné síti jako tento počítač – aplikace ho vytvoří bez sítě.
 

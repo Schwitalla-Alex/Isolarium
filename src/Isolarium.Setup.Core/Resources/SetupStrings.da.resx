@@ -457,7 +457,7 @@
     <value>Isolarium (kun for mig)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium kører stadig for en anden bruger, der er logget på. Bed vedkommende om at lukke Isolarium, og prøv igen. Intet er blevet ændret.</value>
+    <value>Isolarium kører stadig i en anden brugerkonto, der er logget på. Det skal først lukkes der; prøv derefter igen. Intet er blevet ændret.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Der blev ikke givet samtykke til administratorrettigheder. Intet er blevet ændret.</value>

@@ -1779,7 +1779,7 @@ Vælg derefter »Kontrollér igen« her.</value>
 
 • Billedet indeholder ALLE data på denne computer – dokumenter, gemte adgangskoder, certifikater – ukrypteret. Beskyt VHDX-filen tilsvarende, og giv den ikke videre.
 
-• På en arbejdscomputer skal en sådan kopi muligvis aftales med din arbejdsgiver.
+• På en arbejdscomputer skal en sådan kopi muligvis aftales internt i virksomheden (for eksempel med it-afdelingen).
 
 • En VM fra dette billede har samme computernavn og samme domænemedlemskab som denne computer. Den må derfor ikke tilsluttes samme netværk som denne computer – appen opretter den uden netværk.
 

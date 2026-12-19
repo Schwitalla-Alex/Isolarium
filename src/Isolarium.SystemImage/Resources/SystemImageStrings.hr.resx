@@ -58,7 +58,7 @@
     <value>S administratorskim pravima pokreće se samo postupak izrade slike – za to se pojavljuje upit UAC-a.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Vaš račun nije administratorski. Upit UAC-a traži korisničko ime i lozinku administratora.</value>
+    <value>Vaš račun nije administratorski. Upit UAC-a traži korisničko ime i lozinku administratorskog računa.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Volumeni za sliku</value>

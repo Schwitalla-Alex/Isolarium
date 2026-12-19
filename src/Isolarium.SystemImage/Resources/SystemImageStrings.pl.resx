@@ -58,7 +58,7 @@
     <value>Tylko proces tworzenia obrazu jest uruchamiany z uprawnieniami administratora – pojawi się w tym celu monit UAC.</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>Twoje konto nie jest kontem administratora. Monit UAC poprosi o nazwę i hasło administratora.</value>
+    <value>Twoje konto nie jest kontem administratora. Monit UAC poprosi o nazwę i hasło konta administratora.</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>Woluminy do obrazu</value>

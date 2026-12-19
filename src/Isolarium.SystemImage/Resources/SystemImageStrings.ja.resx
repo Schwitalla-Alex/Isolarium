@@ -58,7 +58,7 @@
     <value>管理者権限で起動されるのはイメージの作成処理のみです。そのため UAC のプロンプトが表示されます。</value>
   </data>
   <data name="Check_Admin_Credentials" xml:space="preserve">
-    <value>お使いのアカウントは管理者ではありません。UAC のプロンプトで管理者の名前とパスワードの入力を求められます。</value>
+    <value>お使いのアカウントは管理者アカウントではありません。UAC のプロンプトで管理者アカウントの名前とパスワードの入力を求められます。</value>
   </data>
   <data name="Check_Volumes_Title" xml:space="preserve">
     <value>イメージに含めるボリューム</value>

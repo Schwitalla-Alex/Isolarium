@@ -457,7 +457,7 @@
     <value>Isolarium (just for me)</value>
   </data>
   <data name="Install_AppRunningOtherUser" xml:space="preserve">
-    <value>Isolarium is still running for another signed-in user. Ask them to close Isolarium and try again. Nothing has been changed.</value>
+    <value>Isolarium is still running in another signed-in user account. It has to be closed there first; then try again. Nothing has been changed.</value>
   </data>
   <data name="Error_ElevationCancelled" xml:space="preserve">
     <value>Consent to administrator rights was not given. Nothing has been changed.</value>
