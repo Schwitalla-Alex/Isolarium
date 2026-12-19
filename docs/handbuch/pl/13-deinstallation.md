@@ -11,6 +11,8 @@ Jeśli Isolarium zainstalowano za pomocą instalatora, usuniesz je jak każdy in
 
 Twoje dane w folderze danych zostają zachowane, chyba że zaznaczysz pole **Usuń również dane Isolarium** i potwierdzisz to po raz drugi.
 
+Jeśli Isolarium jest zainstalowane **dla wszystkich użytkowników**, podczas dezinstalacji system Windows prosi o uprawnienia administratora. Isolarium znika wtedy dla wszystkich kont użytkowników. Zaznaczenie pola powoduje usunięcie tylko twoich własnych danych; dane innych użytkowników zostają zachowane. Jeśli Isolarium nadal działa – także na innym zalogowanym koncie użytkownika – dezinstalacja niczego nie zmienia i podaje przyczynę.
+
 > **Uwaga:** Nawet wtedy dezinstalacja **nigdy** nie usuwa wirtualnych dysków twardych ani plików maszyn wirtualnych (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) i niczego nie zmienia w funkcji Hyper-V. Twoje maszyny wirtualne, punkty kontrolne, przełączniki i obrazy systemu pozostają bez zmian. Członkostwo w grupie „Administratorzy funkcji Hyper-V” również zostaje zachowane.
 
 Wersję przenośną (ZIP) usuniesz, usuwając jej folder – oraz, jeśli chcesz, folder danych.
@@ -31,6 +33,6 @@ Otworzysz go, wpisując ten wiersz w pasku adresu Eksploratora plików. Znajduj�
 | `systemabbild.json`, `uebernahme.json` | ostatnio używane ustawienia okien dialogowych |
 | `Logs` | dzienniki do diagnozowania błędów |
 
-Pliki tymczasowe znajdują się w `%TEMP%\Isolarium`. Pliki programu z instalacji znajdują się oddzielnie w `%LOCALAPPDATA%\Programs\Isolarium`.
+Pliki tymczasowe znajdują się w `%TEMP%\Isolarium`. Pliki programu z instalacji znajdują się oddzielnie w `%LOCALAPPDATA%\Programs\Isolarium` (tylko dla mnie) lub w `C:\Program Files\Isolarium` (dla wszystkich użytkowników). Każde konto użytkownika ma własny folder danych.
 
 > **Porada:** Usuń folder danych, jeśli chcesz przywrócić Isolarium do stanu początkowego. Jeśli chcesz zachować swoje profile, najpierw utwórz kopię zapasową folderu `Sandbox\Profile`.

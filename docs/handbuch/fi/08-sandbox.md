@@ -58,7 +58,7 @@ Käynnissä voi olla vain **yksi** hiekkalaatikko kerrallaan. Isolariumin tilari
 
 ## Aiemmin luodun profiilin lisääminen {#adding-an-existing-profile}
 
-Jos sinulla on jo `.wsb`-tiedosto (esimerkiksi kollegalta), lisää se valitsemalla **Uusi** › **Hiekkalaatikko** › **Lisää aiemmin luotu profiili (.wsb) …**.
+Jos sinulla on jo `.wsb`-tiedosto (esimerkiksi tiimiltäsi), lisää se valitsemalla **Uusi** › **Hiekkalaatikko** › **Lisää aiemmin luotu profiili (.wsb) …**.
 
 ![Aiemmin luotu .wsb-tiedosto tarkistetaan ennen lisäämistä.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

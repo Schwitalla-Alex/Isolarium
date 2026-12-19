@@ -21,7 +21,7 @@ Du har tre muligheder:
 - **Fortsæt alligevel** – Isolarium åbnes uden adgang til Hyper-V. Du kan stadig bruge sandkasseprofiler og systembilleder; VM’er vises ikke.
 - **Afslut** – Isolarium lukkes.
 
-> **Anbefaling:** Hvis Isolarium er installeret til din brugerkonto (installationsprogram eller ZIP i en separat mappe), anbefaler bemærkningen gruppen frem for administratorrettigheder. Årsagen: Programmappen kan også ændres af andre programmer uden administratorrettigheder – hvis Isolarium blev startet med administratorrettigheder, ville en sådan ændring køre med fulde rettigheder. Kør i så fald installationsprogrammet igen, og markér afkrydsningsfeltet for gruppen der.
+> **Anbefaling:** Hvis Isolarium kun er installeret til din brugerkonto (installationsprogrammet »Kun for mig« eller ZIP i en separat mappe), anbefaler bemærkningen gruppen frem for administratorrettigheder. Årsagen: Programmappen kan også ændres af andre programmer uden administratorrettigheder – hvis Isolarium blev startet med administratorrettigheder, ville en sådan ændring køre med fulde rettigheder. Kør i så fald installationsprogrammet igen, og markér afkrydsningsfeltet for gruppen der. Eller installer Isolarium med installationsprogrammet **For alle brugere**: Så kan kun administratorer ændre programfilerne (se kapitlet [Installation](#installation)).
 
 > **Tip:** Hvis du lige er blevet føjet til gruppen, og bemærkningen alligevel vises, skal du logge af Windows én gang og logge på igen. Først derefter gælder medlemskabet.
 

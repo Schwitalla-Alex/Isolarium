@@ -7,7 +7,7 @@ Non. Isolarium est un logiciel libre sous Apache License 2.0 et reste gratuit �
 Non. Windows 11 Famille ne contient ni Hyper-V ni le Bac à sable Windows. Isolarium peut certes être installé, mais ne peut rien y gérer.
 
 **Ai-je besoin de droits d’administrateur ?**
-Pas pour l’installation. Pour travailler avec des VM, vous avez besoin soit de droits d’administrateur, soit de l’appartenance au groupe « Administrateurs Hyper-V » (recommandé). Le bac à sable fonctionne sans l’un ni l’autre.
+Pas pour l’installation « Pour moi uniquement » ; l’installation « Pour tous les utilisateurs » les demande une fois. Pour travailler avec des VM, vous avez besoin soit de droits d’administrateur, soit de l’appartenance au groupe « Administrateurs Hyper-V » (recommandé). Le bac à sable fonctionne sans l’un ni l’autre.
 
 **Isolarium modifie-t-il mes VM existantes ?**
 Seulement si vous le demandez explicitement, par exemple avec **Démarrer**, **Appliquer le point de contrôle** ou **Supprimer**. Avant chaque étape qui supprime ou écrase quelque chose, Isolarium vous le demande.

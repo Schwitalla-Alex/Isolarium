@@ -7,7 +7,7 @@ Isolarium używa do tego bezpłatnego programu **Disk2vhd** firmy Microsoft (Sys
 > **Ważne – przeczytaj przed utworzeniem pierwszego obrazu:**
 >
 > - Obraz zawiera **wszystkie dane** tego komputera – dokumenty, zapisane hasła, certyfikaty – i to **w postaci niezaszyfrowanej**. Odpowiednio chroń plik VHDX i nie przekazuj go innym.
-> - Na komputerze służbowym wykonanie takiej kopii może wymagać uzgodnienia z pracodawcą.
+> - Na komputerze służbowym wykonanie takiej kopii może wymagać uzgodnienia w firmie (na przykład z działem IT).
 > - Maszyna wirtualna utworzona z obrazu ma tę samą nazwę komputera i to samo członkostwo w domenie co twój komputer. Dlatego **nie może trafić do tej samej sieci** – Isolarium tworzy ją bez sieci.
 > - Przed pierwszym uruchomieniem maszyny wirtualnej nie otwieraj pliku VHDX dwukrotnym kliknięciem na swoim komputerze. Spowoduje to zamontowanie go jako dysku i może zmienić konfigurację rozruchu.
 

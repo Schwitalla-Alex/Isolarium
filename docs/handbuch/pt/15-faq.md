@@ -7,7 +7,7 @@ Não. O Isolarium é software livre ao abrigo da Apache License 2.0 e continuar�
 Não. O Windows 11 Home não inclui o Hyper-V nem o Sandbox do Windows. É possível instalar o Isolarium, mas nessa edição não tem nada para gerir.
 
 **Preciso de direitos de administrador?**
-Para a instalação, não. Para trabalhar com VMs, precisa de direitos de administrador ou de pertencer ao grupo «Administradores do Hyper-V» (recomendado). A sandbox funciona sem nenhum dos dois.
+Para a instalação «Apenas para mim», não; a instalação «Para todos os utilizadores» pede-os uma vez. Para trabalhar com VMs, precisa de direitos de administrador ou de pertencer ao grupo «Administradores do Hyper-V» (recomendado). A sandbox funciona sem nenhum dos dois.
 
 **O Isolarium altera as minhas VMs existentes?**
 Só se o indicar expressamente, por exemplo com **Iniciar**, **Aplicar o ponto de verificação** ou **Eliminar**. Antes de qualquer passo que elimine ou substitua algo, o Isolarium pede confirmação.
@@ -31,7 +31,7 @@ Na pasta `%LOCALAPPDATA%\Isolarium`. Consulte o capítulo [Desinstalação e pas
 A versão portátil (ZIP) funciona sem instalação. No entanto, as definições ficam sempre no perfil de utilizador do respetivo computador.
 
 **O Isolarium envia dados para a Internet?**
-Não. O Isolarium não contém telemetria. Só acede à Internet quando o próprio utilizador inicia uma ação – por exemplo **Comunicar um erro de tradução** (abre o browser) ou a instalação do Disk2vhd ou do qemu-img com o winget.
+Não. O Isolarium não contém telemetria. Só acede à Internet quando inicia uma ação – por exemplo **Comunicar um erro de tradução** (abre o browser) ou a instalação do Disk2vhd ou do qemu-img com o winget.
 
 **O Isolarium também está disponível em português?**
 Sim. O Isolarium está disponível em 25 idiomas, incluindo o português (tradução automática) e o inglês (verificado manualmente). Pode mudar o idioma no canto inferior direito da barra de estado (consulte o capítulo [Idiomas](#languages)).

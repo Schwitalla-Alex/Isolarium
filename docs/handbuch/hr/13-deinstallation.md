@@ -11,6 +11,8 @@ Ako ste Isolarium instalirali pomoću instalacijskog programa, uklanjate ga kao 
 
 Vaši podaci u mapi podataka zadržavaju se, osim ako potvrdite okvir **Izbriši i podatke programa Isolarium** i potvrdite još jednom.
 
+Ako je Isolarium instaliran **za sve korisnike**, Windows pri deinstalaciji traži administratorska prava. Isolarium tada nestaje za sve korisničke račune. Okvir briše samo vaše vlastite podatke; podaci drugih korisnika ostaju sačuvani. Ako je Isolarium još pokrenut – čak i u drugom prijavljenom korisničkom računu –, deinstalacija ništa ne mijenja i javlja u čemu je problem.
+
 > **Napomena:** Ni tada deinstalacija **nikada** ne briše virtualne tvrde diskove ni datoteke virtualnih strojeva (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) i ništa ne mijenja u sustavu Hyper-V. Vaši virtualni strojevi, kontrolne točke, prekidači i slike sustava ostaju kakvi jesu. I članstvo u grupi „Hyper-V administratori“ ostaje.
 
 Prijenosnu verziju (ZIP) uklanjate brisanjem njezine mape – i, po želji, mape podataka.
@@ -31,6 +33,6 @@ Otvarate je tako da taj redak unesete u adresnu traku Eksplorera za datoteke. U 
 | `systemabbild.json`, `uebernahme.json` | posljednje korištene postavke dijaloških okvira |
 | `Logs` | zapisnici za otklanjanje pogrešaka |
 
-Privremene datoteke nalaze se pod `%TEMP%\Isolarium`. Programske datoteke instalacije nalaze se odvojeno od toga pod `%LOCALAPPDATA%\Programs\Isolarium`.
+Privremene datoteke nalaze se pod `%TEMP%\Isolarium`. Programske datoteke instalacije nalaze se odvojeno od toga pod `%LOCALAPPDATA%\Programs\Isolarium` (samo za mene) odnosno `C:\Program Files\Isolarium` (za sve korisnike). Svaki korisnički račun ima vlastitu mapu podataka.
 
 > **Savjet:** Izbrišite mapu podataka ako Isolarium želite vratiti u početno stanje. Prethodno spremite mapu `Sandbox\Profile` ako želite zadržati svoje profile.

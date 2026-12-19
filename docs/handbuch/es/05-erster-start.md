@@ -21,7 +21,7 @@ Tienes tres opciones:
 - **Continuar de todos modos**: Isolarium se abre sin acceso a Hyper-V. Puedes seguir usando los perfiles de espacio aislado y las imágenes del sistema; las VM no se muestran.
 - **Salir**: Isolarium se cierra.
 
-> **Recomendación:** Si Isolarium está instalado para tu cuenta de usuario (programa de instalación o ZIP en una carpeta propia), el aviso recomienda el grupo en lugar de los derechos de administrador. El motivo: otros programas podrían modificar la carpeta del programa sin derechos de administrador; si Isolarium se iniciara con derechos de administrador, esa modificación se ejecutaría con todos los derechos. En ese caso, vuelve a ejecutar el programa de instalación y marca allí la casilla del grupo.
+> **Recomendación:** Si Isolarium está instalado solo para tu cuenta de usuario (programa de instalación «Solo para mí» o ZIP en una carpeta propia), el aviso recomienda el grupo en lugar de los derechos de administrador. El motivo: otros programas podrían modificar la carpeta del programa sin derechos de administrador; si Isolarium se iniciara con derechos de administrador, esa modificación se ejecutaría con todos los derechos. En ese caso, vuelve a ejecutar el programa de instalación y marca allí la casilla del grupo. O instala Isolarium con el programa de instalación **Para todos los usuarios**: así, solo los administradores pueden modificar los archivos del programa (consulta el capítulo [Instalación](#installation)).
 
 > **Consejo:** Si te acaban de agregar al grupo y el aviso sigue apareciendo, cierra la sesión de Windows una vez y vuelve a iniciarla. Solo entonces surte efecto la pertenencia.
 

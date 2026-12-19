@@ -21,7 +21,7 @@ Na voljo so tri možnosti:
 - **Vseeno nadaljuj** – Isolarium se odpre brez dostopa do Hyper-V. Profile peskovnika in slike sistema lahko kljub temu uporabljate; navidezni računalniki niso prikazani.
 - **Izhod** – Isolarium se zapre.
 
-> **Priporočilo:** Če je Isolarium nameščen za vaš uporabniški račun (namestitveni program ali ZIP v lastni mapi), sporočilo namesto skrbniških pravic priporoči skupino. Razlog: programsko mapo bi lahko spremenili tudi drugi programi brez skrbniških pravic – pri zagonu s skrbniškimi pravicami bi se taka sprememba izvajala s polnimi pravicami. V tem primeru znova zaženite namestitveni program in v njem potrdite polje za skupino.
+> **Priporočilo:** Če je Isolarium nameščen samo za vaš uporabniški račun (namestitveni program z možnostjo „Samo zame“ ali ZIP v lastni mapi), sporočilo namesto skrbniških pravic priporoči skupino. Razlog: programsko mapo bi lahko spremenili tudi drugi programi brez skrbniških pravic – pri zagonu s skrbniškimi pravicami bi se taka sprememba izvajala s polnimi pravicami. V tem primeru znova zaženite namestitveni program in v njem potrdite polje za skupino. Ali pa Isolarium namestite z namestitvenim programom z možnostjo **Za vse uporabnike**: takrat lahko programske datoteke spreminjajo samo skrbniki (glejte poglavje [Namestitev](#installation)).
 
 > **Namig:** Če je bil vaš račun pravkar dodan v skupino in se sporočilo kljub temu prikaže, se enkrat odjavite iz sistema Windows in se znova prijavite. Šele takrat začne veljati članstvo.
 

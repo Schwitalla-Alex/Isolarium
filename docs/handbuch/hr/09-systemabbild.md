@@ -7,7 +7,7 @@ Isolarium za to koristi besplatni program **Disk2vhd** tvrtke Microsoft (Sysinte
 > **Važno – pročitajte prije prve slike:**
 >
 > - Slika sadrži **sve podatke** ovog računala – dokumente, spremljene lozinke, certifikate – i to **nešifrirano**. U skladu s tim zaštitite datoteku VHDX i ne prosljeđujte je.
-> - Na poslovnom računalu takvu kopiju po potrebi treba dogovoriti s poslodavcem.
+> - Na poslovnom računalu takvu kopiju po potrebi treba dogovoriti unutar tvrtke (npr. s IT odjelom).
 > - Virtualni stroj iz slike ima isti naziv računala i isto članstvo u domeni kao vaše računalo. Zato **ne smije u istu mrežu** – Isolarium ga stvara bez mreže.
 > - Prije prvog pokretanja virtualnog stroja ne otvarajte VHDX dvostrukim klikom na svojem računalu. Time se priključuje kao pogon i može promijeniti konfiguraciju pokretanja.
 

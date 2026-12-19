@@ -58,7 +58,7 @@ Der kan kun køre **én** sandkasse ad gangen. Statuslinjen i Isolarium viser de
 
 ## Tilføj en eksisterende profil {#adding-an-existing-profile}
 
-Hvis du allerede har en `.wsb`-fil (f.eks. fra en kollega), overfører du den med **Ny** › **Sandkasse** › **Tilføj eksisterende profil (.wsb) …**.
+Hvis du allerede har en `.wsb`-fil (f.eks. fra dit team), overfører du den med **Ny** › **Sandkasse** › **Tilføj eksisterende profil (.wsb) …**.
 
 ![En eksisterende .wsb-fil kontrolleres før overførslen.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

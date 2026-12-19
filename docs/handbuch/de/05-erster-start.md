@@ -21,7 +21,7 @@ Sie haben drei Möglichkeiten:
 - **Trotzdem fortfahren** – Isolarium öffnet sich ohne Zugriff auf Hyper-V. Sandbox-Profile und Systemabbilder können Sie trotzdem nutzen; VMs werden nicht angezeigt.
 - **Beenden** – Isolarium wird geschlossen.
 
-> **Empfehlung:** Ist Isolarium für Ihr Benutzerkonto installiert (Setup oder ZIP in einem eigenen Ordner), empfiehlt der Hinweis die Gruppe statt Administratorrechten. Der Grund: Den Programmordner könnten auch andere Programme ohne Administratorrechte verändern – mit Administratorrechten gestartet, liefe eine solche Änderung mit vollen Rechten. Führen Sie in diesem Fall das Setup erneut aus und setzen Sie dort das Häkchen für die Gruppe.
+> **Empfehlung:** Ist Isolarium nur für Ihr Benutzerkonto installiert (Setup „Nur für mich“ oder ZIP in einem eigenen Ordner), empfiehlt der Hinweis die Gruppe statt Administratorrechten. Der Grund: Den Programmordner könnten auch andere Programme ohne Administratorrechte verändern – mit Administratorrechten gestartet, liefe eine solche Änderung mit vollen Rechten. Führen Sie in diesem Fall das Setup erneut aus und setzen Sie dort das Häkchen für die Gruppe. Oder installieren Sie Isolarium mit dem Setup **Für alle Benutzer**: Dann können nur Administratoren die Programmdateien ändern (siehe Kapitel [Installation](#installation)).
 
 > **Tipp:** Sind Sie gerade erst in die Gruppe aufgenommen worden und erscheint der Hinweis trotzdem, melden Sie sich einmal bei Windows ab und wieder an. Erst dann gilt die Mitgliedschaft.
 

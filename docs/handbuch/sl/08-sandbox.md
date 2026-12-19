@@ -58,7 +58,7 @@ Hkrati se lahko izvaja samo **en** peskovnik. Vrstica stanja programa Isolarium 
 
 ## Dodajanje obstoječega profila {#adding-an-existing-profile}
 
-Če že imate datoteko `.wsb` (na primer od sodelavca), jo prevzamete prek menija **Novo** › **Peskovnik** › **Dodaj obstoječi profil (.wsb) …**.
+Če že imate datoteko `.wsb` (na primer od nekoga iz vaše ekipe), jo prevzamete prek menija **Novo** › **Peskovnik** › **Dodaj obstoječi profil (.wsb) …**.
 
 ![Obstoječa datoteka .wsb se pred prevzemom preveri.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

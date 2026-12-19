@@ -11,6 +11,8 @@ Hvis du har installert Isolarium med installasjonsprogrammet, fjerner du det som
 
 Dataene dine i datamappen beholdes, med mindre du merker av for **Slett også Isolarium-data** og bekrefter en gang til.
 
+Hvis Isolarium er installert **for alle brukere**, ber Windows om administratorrettigheter ved avinstalleringen. Isolarium forsvinner da for alle brukerkontoer. Med avmerkingsboksen slettes bare dine egne data; dataene til andre brukere beholdes. Hvis Isolarium fortsatt kjører – også i en annen pålogget brukerkonto –, endrer avinstalleringen ingenting og forteller hva som er årsaken.
+
 > **Merknad:** Selv da sletter avinstalleringen **aldri** virtuelle harddisker og VM-filer (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) og endrer ingenting i Hyper-V. VM-ene, kontrollpunktene, svitsjene og systembildene dine forblir som de er. Medlemskapet i gruppen «Hyper-V-administratorer» består også.
 
 Den bærbare versjonen (ZIP) fjerner du ved å slette mappen – og, om ønskelig, datamappen.
@@ -31,6 +33,6 @@ Du åpner den ved å skrive inn denne linjen i adresselinjen i Filutforsker. Der
 | `systemabbild.json`, `uebernahme.json` | sist brukte innstillinger i dialogboksene |
 | `Logs` | logger for feilsøking |
 
-Midlertidige filer ligger under `%TEMP%\Isolarium`. Programfilene fra installasjonen ligger atskilt fra dette under `%LOCALAPPDATA%\Programs\Isolarium`.
+Midlertidige filer ligger under `%TEMP%\Isolarium`. Programfilene fra installasjonen ligger atskilt fra dette under `%LOCALAPPDATA%\Programs\Isolarium` (bare for meg) eller `C:\Program Files\Isolarium` (for alle brukere). Hver brukerkonto har sin egen datamappe.
 
 > **Tips:** Slett datamappen hvis du vil tilbakestille Isolarium til utgangstilstanden. Sikkerhetskopier mappen `Sandbox\Profile` først hvis du vil beholde profilene dine.

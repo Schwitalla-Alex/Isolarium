@@ -7,7 +7,7 @@ Isolarium nutzt dafür das kostenlose Programm **Disk2vhd** von Microsoft (Sysin
 > **Wichtig – bitte vor dem ersten Abbild lesen:**
 >
 > - Das Abbild enthält **alle Daten** dieses Rechners – Dokumente, gespeicherte Kennwörter, Zertifikate – und zwar **unverschlüsselt**. Schützen Sie die VHDX-Datei entsprechend und geben Sie sie nicht weiter.
-> - Auf einem Arbeitsrechner ist eine solche Kopie gegebenenfalls mit dem Arbeitgeber abzustimmen.
+> - Auf einem Arbeitsrechner ist eine solche Kopie gegebenenfalls im Unternehmen abzustimmen (zum Beispiel mit der IT-Abteilung).
 > - Eine VM aus dem Abbild hat denselben Computernamen und dieselbe Domänenmitgliedschaft wie Ihr Rechner. Sie darf deshalb **nicht ins selbe Netzwerk** – Isolarium legt sie ohne Netzwerk an.
 > - Öffnen Sie die VHDX vor dem ersten Start der VM nicht per Doppelklick auf Ihrem Rechner. Das bindet sie als Laufwerk ein und kann die Startkonfiguration verändern.
 

@@ -11,6 +11,8 @@ Ak ste Isolarium nainštalovali pomocou inštalátora, odstránite ho ako každ�
 
 Vaše údaje v priečinku s údajmi sa zachovajú, pokiaľ nezačiarknete políčko **Odstrániť aj údaje Isolarium** a nepotvrdíte to druhýkrát.
 
+Ak je Isolarium nainštalované **pre všetkých používateľov**, Windows si pri odinštalovaní vyžiada práva správcu. Isolarium potom zmizne pre všetky používateľské kontá. Políčko odstráni iba vaše vlastné údaje; údaje ostatných používateľov sa zachovajú. Ak je Isolarium ešte spustené – aj v inom prihlásenom používateľskom konte –, odinštalovanie nič nezmení a oznámi, čím to je.
+
 > **Poznámka:** Ani vtedy odinštalovanie **nikdy** neodstráni virtuálne pevné disky a súbory virtuálnych počítačov (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) a nič nezmení na Hyper-V. Vaše virtuálne počítače, kontrolné body, prepínače a obrazy systému zostanú, aké sú. Zachová sa aj členstvo v skupine „Správcovia technológie Hyper-V“.
 
 Prenosnú verziu (ZIP) odstránite tak, že odstránite jej priečinok – a ak chcete, aj priečinok s údajmi.
@@ -31,6 +33,6 @@ Otvoríte ho tak, že tento riadok zadáte do panela s adresou v Prieskumníkovi
 | `systemabbild.json`, `uebernahme.json` | naposledy použité nastavenia dialógových okien |
 | `Logs` | denníky na hľadanie chýb |
 
-Dočasné súbory sú v `%TEMP%\Isolarium`. Súbory programu z inštalácie sú oddelene v `%LOCALAPPDATA%\Programs\Isolarium`.
+Dočasné súbory sú v `%TEMP%\Isolarium`. Súbory programu z inštalácie sú oddelene v `%LOCALAPPDATA%\Programs\Isolarium` (iba pre mňa), resp. v `C:\Program Files\Isolarium` (pre všetkých používateľov). Každé používateľské konto má vlastný priečinok s údajmi.
 
 > **Tip:** Ak chcete Isolarium vrátiť do počiatočného stavu, odstráňte priečinok s údajmi. Ak si chcete ponechať profily, najprv si zálohujte priečinok `Sandbox\Profile`.

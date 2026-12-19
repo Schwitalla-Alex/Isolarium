@@ -58,7 +58,7 @@ Naraz môže bežať vždy iba **jeden** sandbox. Stavový riadok aplikácie Iso
 
 ## Pridanie existujúceho profilu {#adding-an-existing-profile}
 
-Ak už máte súbor `.wsb` (napríklad od kolegu), prevezmete ho pomocou ponuky **Nový** › **Sandbox** › **Pridať existujúci profil (.wsb) …**.
+Ak už máte súbor `.wsb` (napríklad od niekoho z vášho tímu), prevezmete ho pomocou ponuky **Nový** › **Sandbox** › **Pridať existujúci profil (.wsb) …**.
 
 ![Existujúci súbor .wsb sa pred prevzatím skontroluje.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

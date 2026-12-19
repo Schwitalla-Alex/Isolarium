@@ -7,7 +7,7 @@ Nie. Isolarium je slobodný softvér pod licenciou Apache 2.0 a zostane bezplatn
 Nie. Windows 11 Home neobsahuje Hyper-V ani Windows Sandbox. Isolarium sa síce dá nainštalovať, ale nemôže tam nič spravovať.
 
 **Potrebujem práva správcu?**
-Na inštaláciu nie. Na prácu s virtuálnymi počítačmi potrebujete buď práva správcu, alebo členstvo v skupine „Správcovia technológie Hyper-V“ (odporúča sa). Sandbox funguje bez oboch.
+Na inštaláciu „Iba pre mňa“ nie; inštalácia „Pre všetkých používateľov“ si o ne raz vypýta. Na prácu s virtuálnymi počítačmi potrebujete buď práva správcu, alebo členstvo v skupine „Správcovia technológie Hyper-V“ (odporúča sa). Sandbox funguje bez oboch.
 
 **Mení Isolarium moje existujúce virtuálne počítače?**
 Iba ak to výslovne pokynete, napríklad tlačidlom **Spustiť**, **Použiť kontrolný bod** alebo **Odstrániť**. Pred každým krokom, ktorý niečo odstráni alebo prepíše, sa Isolarium opýta.

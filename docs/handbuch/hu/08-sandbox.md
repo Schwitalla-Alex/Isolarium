@@ -58,7 +58,7 @@ Egyszerre mindig csak **egy** homokozó futhat. Az Isolarium állapotsora megjel
 
 ## Meglévő profil hozzáadása {#adding-an-existing-profile}
 
-Ha már van egy `.wsb` kiterjesztésű fájlja (például egy kollégától), az **Új** › **Homokozó** › **Meglévő profil hozzáadása (.wsb) …** paranccsal veheti át.
+Ha már van egy `.wsb` kiterjesztésű fájlja (például valakitől a csapatából), az **Új** › **Homokozó** › **Meglévő profil hozzáadása (.wsb) …** paranccsal veheti át.
 
 ![Egy meglévő .wsb-fájl ellenőrzése átvétel előtt.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

@@ -7,7 +7,7 @@ Isolarium bruker til dette det gratis programmet **Disk2vhd** fra Microsoft (Sys
 > **Viktig – les dette før det første bildet:**
 >
 > - Bildet inneholder **alle data** på denne datamaskinen – dokumenter, lagrede passord, sertifikater – og det **ukryptert**. Beskytt VHDX-filen godt, og ikke gi den videre.
-> - På en jobbdatamaskin må en slik kopi eventuelt avtales med arbeidsgiveren.
+> - På en jobbdatamaskin må en slik kopi eventuelt avklares internt i virksomheten (for eksempel med IT-avdelingen).
 > - En VM fra bildet har samme datamaskinnavn og samme domenemedlemskap som datamaskinen din. Den må derfor **ikke kobles til samme nettverk** – Isolarium oppretter den uten nettverk.
 > - Ikke åpne VHDX-filen med et dobbeltklikk på datamaskinen din før VM-en startes første gang. Det kobler den til som stasjon og kan endre oppstartskonfigurasjonen.
 

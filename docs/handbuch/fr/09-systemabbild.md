@@ -7,7 +7,7 @@ Isolarium utilise pour cela le programme gratuit **Disk2vhd** de Microsoft (Sysi
 > **Important – à lire avant la première image :**
 >
 > - L’image contient **toutes les données** de cet ordinateur – documents, mots de passe enregistrés, certificats – et ce **sans chiffrement**. Protégez le fichier VHDX en conséquence et ne le transmettez pas.
-> - Sur un ordinateur professionnel, une telle copie doit le cas échéant être convenue avec l’employeur.
+> - Sur un ordinateur professionnel, une telle copie doit le cas échéant être convenue au sein de l’entreprise (par exemple avec le service informatique).
 > - Une VM créée à partir de l’image a le même nom d’ordinateur et la même appartenance au domaine que votre ordinateur. Elle ne doit donc **pas être connectée au même réseau** – Isolarium la crée sans réseau.
 > - N’ouvrez pas le VHDX par un double-clic sur votre ordinateur avant le premier démarrage de la VM. Cela le monte comme lecteur et peut modifier la configuration de démarrage.
 

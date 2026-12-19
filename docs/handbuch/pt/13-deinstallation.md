@@ -11,6 +11,8 @@ Se instalou o Isolarium com a configuração, remova-o como qualquer outro progr
 
 Os seus dados na pasta de dados são mantidos, a não ser que selecione **Eliminar também os dados do Isolarium** e confirme uma segunda vez.
 
+Se o Isolarium estiver instalado **para todos os utilizadores**, o Windows pede direitos de administrador durante a desinstalação. O Isolarium desaparece então para todas as contas de utilizador. Com a opção selecionada, são eliminados apenas os seus próprios dados; os dados dos outros utilizadores são mantidos. Se o Isolarium ainda estiver em execução – mesmo noutra conta de utilizador com sessão iniciada –, a desinstalação não altera nada e indica o motivo.
+
 > **Nota:** Mesmo nesse caso, a desinstalação **nunca** elimina discos rígidos virtuais nem ficheiros de VMs (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) e não altera nada no Hyper-V. As suas VMs, pontos de verificação, comutadores e imagens do sistema ficam como estão. A pertença ao grupo «Administradores do Hyper-V» também se mantém.
 
 Para remover a versão portátil (ZIP), elimine a respetiva pasta – e, se pretender, a pasta de dados.
@@ -31,6 +33,6 @@ Para a abrir, introduza esta linha na barra de endereço do Explorador de Fichei
 | `systemabbild.json`, `uebernahme.json` | as definições utilizadas por último nas caixas de diálogo |
 | `Logs` | registos para a resolução de problemas |
 
-Os ficheiros temporários ficam em `%TEMP%\Isolarium`. Os ficheiros do programa instalado ficam separadamente em `%LOCALAPPDATA%\Programs\Isolarium`.
+Os ficheiros temporários ficam em `%TEMP%\Isolarium`. Os ficheiros do programa instalado ficam separadamente em `%LOCALAPPDATA%\Programs\Isolarium` (apenas para mim) ou em `C:\Program Files\Isolarium` (para todos os utilizadores). Cada conta de utilizador tem a sua própria pasta de dados.
 
 > **Dica:** Elimine a pasta de dados se pretender repor o Isolarium no estado inicial. Antes, faça uma cópia de segurança da pasta `Sandbox\Profile` se pretender manter os seus perfis.

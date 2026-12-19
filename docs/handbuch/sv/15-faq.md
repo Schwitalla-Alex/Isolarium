@@ -7,7 +7,7 @@ Nej. Isolarium är fri programvara under Apache License 2.0 och förblir kostnad
 Nej. Windows 11 Home innehåller varken Hyper-V eller Windows-sandlåda. Isolarium kan visserligen installeras, men kan inte hantera något där.
 
 **Behöver jag administratörsbehörighet?**
-Inte för installationen. För att arbeta med virtuella datorer behöver du antingen administratörsbehörighet eller medlemskap i gruppen ”Hyper-V-administratörer” (rekommenderas). Sandlådan fungerar utan båda.
+Inte för installationen ”Endast för mig”; installationen ”För alla användare” frågar efter det en gång. För att arbeta med virtuella datorer behöver du antingen administratörsbehörighet eller medlemskap i gruppen ”Hyper-V-administratörer” (rekommenderas). Sandlådan fungerar utan båda.
 
 **Ändrar Isolarium mina befintliga virtuella datorer?**
 Bara när du uttryckligen ber om det, till exempel med **Starta**, **Tillämpa kontrollpunkt** eller **Ta bort**. Före varje steg som tar bort eller skriver över något frågar Isolarium först.

@@ -58,7 +58,7 @@ Es kann immer nur **eine** Sandbox gleichzeitig laufen. Die Statusleiste von Iso
 
 ## Vorhandenes Profil hinzufügen
 
-Haben Sie schon eine `.wsb`-Datei (zum Beispiel von einem Kollegen), übernehmen Sie sie mit **Neu** › **Sandbox** › **Vorhandenes Profil hinzufügen (.wsb) …**.
+Haben Sie schon eine `.wsb`-Datei (zum Beispiel aus Ihrem Team), übernehmen Sie sie mit **Neu** › **Sandbox** › **Vorhandenes Profil hinzufügen (.wsb) …**.
 
 ![Eine vorhandene .wsb-Datei wird vor der Übernahme geprüft.](../images/de/09-sandbox-hinzufuegen.png){width=12cm}
 

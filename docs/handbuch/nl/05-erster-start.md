@@ -21,7 +21,7 @@ Je hebt drie mogelijkheden:
 - **Toch doorgaan** – Isolarium opent zonder toegang tot Hyper-V. Sandboxprofielen en systeemimages kun je toch gebruiken; VM’s worden niet weergegeven.
 - **Afsluiten** – Isolarium wordt gesloten.
 
-> **Aanbeveling:** Is Isolarium voor je gebruikersaccount geïnstalleerd (setup of ZIP in een eigen map), dan raadt de melding de groep aan in plaats van administratorrechten. De reden: de programmamap kan ook door andere programma’s zonder administratorrechten worden gewijzigd – als Isolarium met administratorrechten wordt gestart, zou zo’n wijziging met volledige rechten draaien. Voer in dat geval de setup opnieuw uit en vink daar het selectievakje voor de groep aan.
+> **Aanbeveling:** Is Isolarium alleen voor je gebruikersaccount geïnstalleerd (setup “Alleen voor mij” of ZIP in een eigen map), dan raadt de melding de groep aan in plaats van administratorrechten. De reden: de programmamap kan ook door andere programma’s zonder administratorrechten worden gewijzigd – als Isolarium met administratorrechten wordt gestart, zou zo’n wijziging met volledige rechten draaien. Voer in dat geval de setup opnieuw uit en vink daar het selectievakje voor de groep aan. Of installeer Isolarium met de setup **Voor alle gebruikers**: dan kunnen alleen administrators de programmabestanden wijzigen (zie het hoofdstuk [Installatie](#installation)).
 
 > **Tip:** Ben je net aan de groep toegevoegd en verschijnt de melding toch, meld je dan één keer af bij Windows en weer aan. Pas dan geldt het lidmaatschap.
 

@@ -58,7 +58,7 @@ Un **seul** bac à sable peut s’exécuter à la fois. La barre d’état d’I
 
 ## Ajouter un profil existant {#adding-an-existing-profile}
 
-Si vous avez déjà un fichier `.wsb` (par exemple d’un collègue), ajoutez-le avec **Nouveau** › **Bac à sable** › **Ajouter un profil existant (.wsb) …**.
+Si vous avez déjà un fichier `.wsb` (par exemple de votre équipe), ajoutez-le avec **Nouveau** › **Bac à sable** › **Ajouter un profil existant (.wsb) …**.
 
 ![Un fichier .wsb existant est vérifié avant d’être ajouté.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

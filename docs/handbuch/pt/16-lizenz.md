@@ -12,7 +12,7 @@ Hyper-V, Windows e Windows Sandbox são marcas comerciais da Microsoft. VirtualB
 
 - O Isolarium **não** recolhe dados de utilização e não envia nada ao programador nem a terceiros.
 - Todas as definições ficam no seu computador, na pasta de dados `%LOCALAPPDATA%\Isolarium`.
-- O Isolarium só acede à Internet quando o próprio utilizador o desencadeia: por exemplo, ao abrir uma página no browser ou numa instalação com o winget.
+- O Isolarium só acede à Internet quando o desencadeia: por exemplo, ao abrir uma página no browser ou numa instalação com o winget.
 - Uma **imagem do sistema** contém todos os dados do seu computador sem encriptação. Guarde-a em segurança e não a partilhe (consulte o capítulo [Imagem do sistema](#system-image)).
 
 ## Contacto e código-fonte {#contact-and-source-code}

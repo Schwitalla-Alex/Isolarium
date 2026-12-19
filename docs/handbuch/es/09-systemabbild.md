@@ -7,7 +7,7 @@ Para ello, Isolarium usa el programa gratuito **Disk2vhd** de Microsoft (Sysinte
 > **Importante: léelo antes de crear la primera imagen:**
 >
 > - La imagen contiene **todos los datos** de este equipo (documentos, contraseñas guardadas, certificados) y además **sin cifrar**. Protege el archivo VHDX en consecuencia y no lo compartas.
-> - En un equipo de trabajo, es posible que tengas que acordar una copia así con tu empresa.
+> - En un equipo de trabajo, es posible que tengas que acordar una copia así dentro de la empresa (por ejemplo, con el departamento de TI).
 > - Una VM creada a partir de la imagen tiene el mismo nombre de equipo y la misma pertenencia a dominio que tu equipo. Por eso **no debe conectarse a la misma red**: Isolarium la crea sin red.
 > - No abras el VHDX en tu equipo con un doble clic antes del primer inicio de la VM. Eso lo monta como unidad y puede modificar la configuración de arranque.
 

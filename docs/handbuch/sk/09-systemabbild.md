@@ -7,7 +7,7 @@ Isolarium na to používa bezplatný program **Disk2vhd** od spoločnosti Micros
 > **Dôležité – prečítajte si pred prvým obrazom:**
 >
 > - Obraz obsahuje **všetky údaje** tohto počítača – dokumenty, uložené heslá, certifikáty – a to **nešifrované**. Súbor VHDX primerane chráňte a neposkytujte ho ďalej.
-> - Na pracovnom počítači je takúto kópiu prípadne potrebné dohodnúť so zamestnávateľom.
+> - Na pracovnom počítači je takúto kópiu prípadne potrebné dohodnúť v rámci firmy (napríklad s oddelením IT).
 > - Virtuálny počítač z obrazu má rovnaký názov počítača a rovnaké členstvo v doméne ako váš počítač. Preto **nesmie byť v tej istej sieti** – Isolarium ho vytvorí bez siete.
 > - Pred prvým spustením virtuálneho počítača neotvárajte VHDX dvojitým kliknutím na svojom počítači. Tým sa pripojí ako jednotka a môže zmeniť konfiguráciu spúšťania.
 

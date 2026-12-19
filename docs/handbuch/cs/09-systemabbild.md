@@ -7,7 +7,7 @@ Isolarium k tomu používá bezplatný program **Disk2vhd** od Microsoftu (Sysin
 > **Důležité – přečtěte si před vytvořením první bitové kopie:**
 >
 > - Bitová kopie obsahuje **všechna data** tohoto počítače – dokumenty, uložená hesla, certifikáty – a to **nešifrovaně**. Soubor VHDX proto náležitě chraňte a nepředávejte ho dál.
-> - Na pracovním počítači je třeba takovou kopii případně odsouhlasit se zaměstnavatelem.
+> - Na pracovním počítači je třeba takovou kopii případně odsouhlasit v rámci firmy (například s oddělením IT).
 > - Virtuální počítač z bitové kopie má stejný název počítače a stejné členství v doméně jako váš počítač. Proto **nesmí do stejné sítě** – Isolarium ho vytvoří bez sítě.
 > - Před prvním spuštěním virtuálního počítače neotevírejte soubor VHDX ve svém počítači poklikáním. Tím se připojí jako jednotka a může se změnit konfigurace spouštění.
 

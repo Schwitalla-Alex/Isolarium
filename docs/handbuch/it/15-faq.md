@@ -7,7 +7,7 @@ No. Isolarium è software libero con licenza Apache 2.0 e resta gratuito – sen
 No. Windows 11 Home non include né Hyper-V né Sandbox di Windows. Isolarium si può installare, ma lì non può gestire nulla.
 
 **Mi servono diritti di amministratore?**
-Per l’installazione no. Per lavorare con le VM ti servono i diritti di amministratore oppure l’appartenenza al gruppo “Amministratori Hyper-V” (consigliata). La sandbox funziona senza nessuno dei due.
+Per l’installazione “Solo per me” no; l’installazione “Per tutti gli utenti” li chiede una volta. Per lavorare con le VM ti servono i diritti di amministratore oppure l’appartenenza al gruppo “Amministratori Hyper-V” (consigliata). La sandbox funziona senza nessuno dei due.
 
 **Isolarium modifica le mie VM esistenti?**
 Solo se glielo chiedi espressamente, ad esempio con **Avvia**, **Applica checkpoint** o **Elimina**. Prima di ogni passaggio che elimina o sovrascrive qualcosa, Isolarium chiede conferma.

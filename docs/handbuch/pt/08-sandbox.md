@@ -58,7 +58,7 @@ Só pode estar em execução **uma** sandbox de cada vez. A barra de estado do I
 
 ## Adicionar um perfil existente {#adding-an-existing-profile}
 
-Se já tiver um ficheiro `.wsb` (por exemplo, de um colega), adicione-o com **Novo** › **Sandbox** › **Adicionar perfil existente (.wsb) …**.
+Se já tiver um ficheiro `.wsb` (por exemplo, da sua equipa), adicione-o com **Novo** › **Sandbox** › **Adicionar perfil existente (.wsb) …**.
 
 ![Um ficheiro .wsb existente é verificado antes de ser adicionado.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

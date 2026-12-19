@@ -11,6 +11,8 @@ Si instalaste Isolarium con el programa de instalación, lo quitas como cualquie
 
 Tus datos de la carpeta de datos se conservan, a menos que marques la casilla **Eliminar también los datos de Isolarium** y lo confirmes una segunda vez.
 
+Si Isolarium está instalado **para todos los usuarios**, Windows pide derechos de administrador al desinstalarlo. Isolarium desaparece entonces para todas las cuentas de usuario. Con la casilla marcada, solo se eliminan tus propios datos; los datos de los demás usuarios se conservan. Si Isolarium sigue abierto (también en otra cuenta de usuario con la sesión iniciada), la desinstalación no cambia nada y te indica el motivo.
+
 > **Nota:** Incluso en ese caso, la desinstalación **nunca** elimina discos duros virtuales ni archivos de VM (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) ni cambia nada en Hyper-V. Tus VM, puntos de control, conmutadores e imágenes del sistema se quedan como están. También se mantiene la pertenencia al grupo «Administradores de Hyper-V».
 
 La versión portátil (ZIP) se quita eliminando su carpeta y, si quieres, la carpeta de datos.
@@ -31,6 +33,6 @@ Para abrirla, escribe esta línea en la barra de direcciones del Explorador de a
 | `systemabbild.json`, `uebernahme.json` | la última configuración usada en los cuadros de diálogo |
 | `Logs` | registros para la solución de problemas |
 
-Los archivos temporales están en `%TEMP%\Isolarium`. Los archivos de programa de la instalación están aparte, en `%LOCALAPPDATA%\Programs\Isolarium`.
+Los archivos temporales están en `%TEMP%\Isolarium`. Los archivos de programa de la instalación están aparte, en `%LOCALAPPDATA%\Programs\Isolarium` (solo para mí) o en `C:\Program Files\Isolarium` (para todos los usuarios). Cada cuenta de usuario tiene su propia carpeta de datos.
 
 > **Consejo:** Elimina la carpeta de datos si quieres devolver Isolarium a su estado inicial. Antes, haz una copia de la carpeta `Sandbox\Profile` si quieres conservar tus perfiles.

@@ -7,7 +7,7 @@ Isolarium folosește pentru aceasta programul gratuit **Disk2vhd** de la Microso
 > **Important – citiți înainte de prima imagine:**
 >
 > - Imaginea conține **toate datele** acestui computer – documente, parole salvate, certificate – și anume **necriptate**. Protejați fișierul VHDX în mod corespunzător și nu îl transmiteți altora.
-> - Pe un computer de serviciu, o astfel de copie trebuie, eventual, convenită cu angajatorul.
+> - Pe un computer de serviciu, o astfel de copie trebuie, eventual, convenită în cadrul companiei (de exemplu, cu departamentul IT).
 > - O mașină virtuală creată din imagine are același nume de computer și aceeași apartenență la domeniu ca și computerul dvs. De aceea, **nu are voie în aceeași rețea** – Isolarium o creează fără rețea.
 > - Nu deschideți fișierul VHDX printr-un dublu clic pe computerul dvs. înainte de prima pornire a mașinii virtuale. Astfel, acesta este montat ca unitate și poate modifica configurația de pornire.
 

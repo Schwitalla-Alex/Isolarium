@@ -21,7 +21,7 @@ Imate tri mogućnosti:
 - **Ipak nastavi** – Isolarium se otvara bez pristupa sustavu Hyper-V. Profile sandboxa i slike sustava ipak možete koristiti; virtualni strojevi se ne prikazuju.
 - **Izlaz** – Isolarium se zatvara.
 
-> **Preporuka:** Ako je Isolarium instaliran za vaš korisnički račun (instalacijski program ili ZIP u vlastitoj mapi), napomena umjesto administratorskih prava preporučuje grupu. Razlog: programsku mapu mogli bi mijenjati i drugi programi bez administratorskih prava – kad bi se Isolarium pokrenuo s administratorskim pravima, takva bi se promjena izvodila s punim pravima. U tom slučaju ponovno pokrenite instalacijski program i ondje potvrdite okvir za grupu.
+> **Preporuka:** Ako je Isolarium instaliran samo za vaš korisnički račun (instalacijski program s mogućnošću „Samo za mene“ ili ZIP u vlastitoj mapi), napomena umjesto administratorskih prava preporučuje grupu. Razlog: programsku mapu mogli bi mijenjati i drugi programi bez administratorskih prava – kad bi se Isolarium pokrenuo s administratorskim pravima, takva bi se promjena izvodila s punim pravima. U tom slučaju ponovno pokrenite instalacijski program i ondje potvrdite okvir za grupu. Ili instalirajte Isolarium instalacijskim programom s mogućnošću **Za sve korisnike**: tada programske datoteke mogu mijenjati samo administratori (pogledajte poglavlje [Instalacija](#installation)).
 
 > **Savjet:** Ako ste upravo dodani u grupu, a napomena se ipak prikazuje, jednom se odjavite iz sustava Windows i ponovno prijavite. Tek tada članstvo stupa na snagu.
 

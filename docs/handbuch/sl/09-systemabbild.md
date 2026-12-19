@@ -7,7 +7,7 @@ Isolarium za to uporablja brezplačni program **Disk2vhd** družbe Microsoft (Sy
 > **Pomembno – preberite pred prvo sliko:**
 >
 > - Slika vsebuje **vse podatke** tega računalnika – dokumente, shranjena gesla, potrdila – in to **nešifrirane**. Datoteko VHDX ustrezno zaščitite in je ne posredujte naprej.
-> - Na službenem računalniku je treba takšno kopijo morda uskladiti z delodajalcem.
+> - Na službenem računalniku je treba takšno kopijo morda uskladiti v podjetju (na primer z oddelkom IT).
 > - Navidezni računalnik iz slike ima enako ime računalnika in enako članstvo v domeni kot vaš računalnik. Zato **ne sme biti v istem omrežju** – Isolarium ga ustvari brez omrežja.
 > - Datoteke VHDX pred prvim zagonom navideznega računalnika ne odpirajte z dvoklikom v svojem računalniku. Dvoklik jo vpne kot pogon in lahko spremeni zagonsko konfiguracijo.
 

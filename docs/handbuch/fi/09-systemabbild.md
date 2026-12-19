@@ -7,7 +7,7 @@ Isolarium käyttää tähän Microsoftin (Sysinternals) maksutonta **Disk2vhd**-
 > **Tärkeää – lue ennen ensimmäistä näköistiedostoa:**
 >
 > - Näköistiedosto sisältää tämän tietokoneen **kaikki tiedot** – asiakirjat, tallennetut salasanat, varmenteet – ja **salaamattomina**. Suojaa VHDX-tiedosto sen mukaisesti äläkä anna sitä eteenpäin.
-> - Työtietokoneessa tällaisesta kopiosta on tarvittaessa sovittava työnantajan kanssa.
+> - Työtietokoneessa tällaisesta kopiosta on tarvittaessa sovittava yrityksen sisällä (esimerkiksi IT-osaston kanssa).
 > - Näköistiedostosta luodulla virtuaalikoneella on sama tietokoneen nimi ja sama toimialuejäsenyys kuin tietokoneellasi. Siksi se **ei saa olla samassa verkossa** – Isolarium luo sen ilman verkkoa.
 > - Älä avaa VHDX-tiedostoa kaksoisnapsauttamalla tietokoneessasi ennen virtuaalikoneen ensimmäistä käynnistystä. Se liittää tiedoston asemaksi ja voi muuttaa käynnistysmääritystä.
 

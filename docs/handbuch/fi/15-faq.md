@@ -7,7 +7,7 @@ Ei. Isolarium on vapaa ohjelmisto Apache-lisenssin 2.0 alaisena ja pysyy maksutt
 Ei. Windows 11 Home ei sisällä Hyper-V:tä eikä Windows Sandboxia. Isolariumin voi kyllä asentaa, mutta se ei voi hallita siellä mitään.
 
 **Tarvitsenko järjestelmänvalvojan oikeudet?**
-Asennukseen et. Virtuaalikoneiden käyttöön tarvitset joko järjestelmänvalvojan oikeudet tai jäsenyyden ryhmässä ”Hyper-V-järjestelmänvalvojat” (suositus). Hiekkalaatikko toimii ilman kumpaakaan.
+Asennukseen ”Vain minulle” et; asennus ”Kaikille käyttäjille” pyytää niitä kerran. Virtuaalikoneiden käyttöön tarvitset joko järjestelmänvalvojan oikeudet tai jäsenyyden ryhmässä ”Hyper-V-järjestelmänvalvojat” (suositus). Hiekkalaatikko toimii ilman kumpaakaan.
 
 **Muuttaako Isolarium olemassa olevia virtuaalikoneitani?**
 Vain, jos käsket sitä nimenomaisesti, esimerkiksi komennoilla **Käynnistä**, **Käytä tarkistuspistettä** tai **Poista**. Ennen jokaista vaihetta, joka poistaa tai korvaa jotain, Isolarium kysyy vahvistusta.

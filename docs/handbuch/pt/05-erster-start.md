@@ -21,7 +21,7 @@ Tem três opções:
 - **Continuar mesmo assim** – o Isolarium abre sem acesso ao Hyper-V. Pode utilizar na mesma os perfis de sandbox e as imagens do sistema; as VMs não são apresentadas.
 - **Sair** – o Isolarium é fechado.
 
-> **Recomendação:** Se o Isolarium estiver instalado para a sua conta de utilizador (configuração ou ZIP numa pasta própria), a mensagem recomenda o grupo em vez de direitos de administrador. O motivo: outros programas poderiam alterar a pasta do programa sem direitos de administrador – se o Isolarium fosse iniciado com direitos de administrador, essa alteração seria executada com todos os direitos. Neste caso, execute novamente a configuração e selecione aí a opção do grupo.
+> **Recomendação:** Se o Isolarium estiver instalado apenas para a sua conta de utilizador (configuração «Apenas para mim» ou ZIP numa pasta própria), a mensagem recomenda o grupo em vez de direitos de administrador. O motivo: outros programas poderiam alterar a pasta do programa sem direitos de administrador – se o Isolarium fosse iniciado com direitos de administrador, essa alteração seria executada com todos os direitos. Neste caso, execute novamente a configuração e selecione aí a opção do grupo. Ou instale o Isolarium com a configuração **Para todos os utilizadores**: assim, apenas os administradores podem alterar os ficheiros do programa (consulte o capítulo [Instalação](#installation)).
 
 > **Dica:** Se a sua conta acabou de ser adicionada ao grupo e a mensagem continua a aparecer, termine sessão no Windows uma vez e volte a iniciar sessão. Só então a pertença produz efeito.
 

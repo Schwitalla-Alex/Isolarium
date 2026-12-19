@@ -7,7 +7,7 @@ Ne. Isolarium je prosta programska oprema z licenco Apache 2.0 in ostane brezpla
 Ne. Windows 11 Home ne vsebuje niti Hyper-V niti Peskovnika Windows. Isolarium je sicer mogoče namestiti, vendar tam ne more ničesar upravljati.
 
 **Ali potrebujem skrbniške pravice?**
-Za namestitev ne. Za delo z navideznimi računalniki potrebujete skrbniške pravice ali članstvo v skupini „Skrbniki za Hyper-V“ (priporočeno). Peskovnik deluje brez obojega.
+Za namestitev „Samo zame“ ne; namestitev „Za vse uporabnike“ jih enkrat zahteva. Za delo z navideznimi računalniki potrebujete skrbniške pravice ali članstvo v skupini „Skrbniki za Hyper-V“ (priporočeno). Peskovnik deluje brez obojega.
 
 **Ali Isolarium spremeni moje obstoječe navidezne računalnike?**
 Samo, če to izrecno naročite, na primer z ukazi **Zaženi**, **Uveljavi kontrolno točko** ali **Izbriši**. Pred vsakim korakom, ki kaj izbriše ali prepiše, Isolarium vpraša za potrditev.

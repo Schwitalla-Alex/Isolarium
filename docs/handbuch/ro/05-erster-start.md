@@ -21,8 +21,8 @@ Aveți trei posibilități:
 - **Continuare oricum** – Isolarium se deschide fără acces la Hyper-V. Profilurile de sandbox și imaginile de sistem le puteți folosi totuși; mașinile virtuale nu sunt afișate.
 - **Ieșire** – Isolarium se închide.
 
-> **Recomandare:** Dacă Isolarium este instalat pentru contul dvs. de utilizator (programul de instalare sau ZIP într-un folder propriu), nota recomandă grupul în locul drepturilor de administrator. Motivul: folderul programului ar putea fi modificat și de alte programe fără drepturi de administrator – pornită cu drepturi de administrator, o astfel de modificare ar rula cu drepturi depline. În acest caz, rulați din nou programul de instalare și bifați acolo opțiunea pentru grup.
+> **Recomandare:** Dacă Isolarium este instalat doar pentru contul dvs. de utilizator (programul de instalare „Doar pentru mine” sau ZIP într-un folder propriu), nota recomandă grupul în locul drepturilor de administrator. Motivul: folderul programului ar putea fi modificat și de alte programe fără drepturi de administrator – pornită cu drepturi de administrator, o astfel de modificare ar rula cu drepturi depline. În acest caz, rulați din nou programul de instalare și bifați acolo opțiunea pentru grup. Sau instalați Isolarium cu programul de instalare **Pentru toți utilizatorii**: atunci doar administratorii pot modifica fișierele programului (vedeți capitolul [Instalare](#installation)).
 
-> **Sfat:** Dacă tocmai ați fost adăugat în grup și nota apare totuși, deconectați-vă o dată de la Windows și conectați-vă din nou. Abia atunci apartenența are efect.
+> **Sfat:** Dacă contul dvs. tocmai a fost adăugat în grup și nota apare totuși, deconectați-vă o dată de la Windows și conectați-vă din nou. Abia atunci apartenența are efect.
 
 Pe computerele de firmă, de regulă departamentul IT decide cine devine membru al grupului.

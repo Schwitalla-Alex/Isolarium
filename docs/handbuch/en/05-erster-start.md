@@ -21,7 +21,7 @@ You have three options:
 - **Continue anyway** – Isolarium opens without access to Hyper-V. You can still use sandbox profiles and system images; VMs are not shown.
 - **Exit** – Isolarium closes.
 
-> **Recommendation:** If Isolarium is installed for your user account (setup, or ZIP in a folder of its own), the message recommends the group instead of administrator rights. The reason: other programs could change the program folder without administrator rights – if Isolarium were started with administrator rights, such a change would run with full rights. In this case, run the setup again and select the option for the group there.
+> **Recommendation:** If Isolarium is installed just for your user account (setup “Just for me”, or ZIP in a folder of its own), the message recommends the group instead of administrator rights. The reason: other programs could change the program folder without administrator rights – if Isolarium were started with administrator rights, such a change would run with full rights. In this case, run the setup again and select the option for the group there. Or install Isolarium with the setup option **For all users**: then only administrators can change the program files (see chapter [Installation](#installation)).
 
 > **Tip:** If you were just added to the group and the message still appears, sign out of Windows once and sign in again. Only then does the membership take effect.
 

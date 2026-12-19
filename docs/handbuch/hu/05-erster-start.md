@@ -21,7 +21,7 @@ Három lehetősége van:
 - **Folytatás mégis** – az Isolarium a Hyper-V elérése nélkül nyílik meg. A homokozóprofilokat és a rendszerképeket így is használhatja; a virtuális gépek nem jelennek meg.
 - **Kilépés** – az Isolarium bezárul.
 
-> **Javaslat:** Ha az Isolarium az Ön felhasználói fiókjára van telepítve (telepítővel vagy ZIP-ből egy saját mappába), az üzenet a csoportot javasolja a rendszergazdai jogok helyett. Az ok: a programmappát más programok is módosíthatnák rendszergazdai jogok nélkül – rendszergazdai jogokkal indítva egy ilyen módosítás teljes jogokkal futna. Ebben az esetben futtassa újra a telepítőt, és ott jelölje be a csoporthoz tartozó jelölőnégyzetet.
+> **Javaslat:** Ha az Isolarium csak az Ön felhasználói fiókjára van telepítve (a telepítővel „Csak nekem” módon vagy ZIP-ből egy saját mappába), az üzenet a csoportot javasolja a rendszergazdai jogok helyett. Az ok: a programmappát más programok is módosíthatnák rendszergazdai jogok nélkül – rendszergazdai jogokkal indítva egy ilyen módosítás teljes jogokkal futna. Ebben az esetben futtassa újra a telepítőt, és ott jelölje be a csoporthoz tartozó jelölőnégyzetet. Vagy telepítse az Isolarium programot a telepítő **Minden felhasználónak** lehetőségével: ekkor a programfájlokat csak rendszergazdák módosíthatják (lásd a következő fejezetet: [Telepítés](#installation)).
 
 > **Tipp:** Ha most vették fel a csoportba, és az üzenet mégis megjelenik, jelentkezzen ki egyszer a Windows rendszerből, majd jelentkezzen be újra. A tagság csak ezután érvényes.
 

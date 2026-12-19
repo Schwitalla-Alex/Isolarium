@@ -21,7 +21,7 @@ Masz trzy możliwości:
 - **Kontynuuj mimo to** – Isolarium otwiera się bez dostępu do funkcji Hyper-V. Z profili piaskownicy i obrazów systemu możesz mimo to korzystać; maszyny wirtualne nie są wyświetlane.
 - **Zakończ** – Isolarium zostaje zamknięte.
 
-> **Zalecenie:** Jeśli Isolarium jest zainstalowane dla twojego konta użytkownika (instalator lub wersja ZIP we własnym folderze), komunikat zaleca grupę zamiast uprawnień administratora. Powód: folder programu mogłyby zmienić również inne programy bez uprawnień administratora – po uruchomieniu z uprawnieniami administratora taka zmiana działałaby z pełnymi uprawnieniami. W takim przypadku uruchom ponownie instalator i zaznacz w nim pole wyboru dla grupy.
+> **Zalecenie:** Jeśli Isolarium jest zainstalowane tylko dla twojego konta użytkownika (instalator z opcją „Tylko dla mnie” lub wersja ZIP we własnym folderze), komunikat zaleca grupę zamiast uprawnień administratora. Powód: folder programu mogłyby zmienić również inne programy bez uprawnień administratora – po uruchomieniu z uprawnieniami administratora taka zmiana działałaby z pełnymi uprawnieniami. W takim przypadku uruchom ponownie instalator i zaznacz w nim pole wyboru dla grupy. Możesz też zainstalować Isolarium za pomocą instalatora z opcją **Dla wszystkich użytkowników**: wtedy tylko administratorzy mogą zmieniać pliki programu (zobacz rozdział [Instalacja](#installation)).
 
 > **Porada:** Jeśli właśnie dodano cię do grupy, a komunikat mimo to się pojawia, raz wyloguj się z systemu Windows i zaloguj ponownie. Dopiero wtedy członkostwo zaczyna obowiązywać.
 

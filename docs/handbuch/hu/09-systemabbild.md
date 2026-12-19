@@ -7,7 +7,7 @@ Ehhez az Isolarium a Microsoft (Sysinternals) ingyenes **Disk2vhd** programját 
 > **Fontos – kérjük, olvassa el az első lemezkép előtt:**
 >
 > - A lemezkép a számítógép **összes adatát** tartalmazza – dokumentumokat, mentett jelszavakat, tanúsítványokat –, mégpedig **titkosítatlanul**. Ennek megfelelően védje a VHDX-fájlt, és ne adja tovább.
-> - Munkahelyi számítógépen egy ilyen másolatot adott esetben egyeztetni kell a munkáltatóval.
+> - Munkahelyi számítógépen egy ilyen másolatot adott esetben egyeztetni kell a vállalaton belül (például az informatikai részleggel).
 > - A lemezképből létrehozott virtuális gépnek ugyanaz a számítógépneve és tartományi tagsága, mint az Ön számítógépének. Ezért **nem kerülhet ugyanarra a hálózatra** – az Isolarium hálózat nélkül hozza létre.
 > - A virtuális gép első indítása előtt ne nyissa meg a VHDX-fájlt dupla kattintással a számítógépén. Ez meghajtóként csatolja, és módosíthatja a rendszerindítási konfigurációt.
 

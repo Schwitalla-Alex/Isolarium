@@ -21,7 +21,7 @@ Máte tři možnosti:
 - **Přesto pokračovat** – Isolarium se otevře bez přístupu k Hyper-V. Profily sandboxu a bitové kopie systému můžete přesto používat; virtuální počítače se nezobrazí.
 - **Ukončit** – Isolarium se zavře.
 
-> **Doporučení:** Pokud je Isolarium nainstalováno pro váš uživatelský účet (instalační program nebo ZIP ve vlastní složce), doporučí upozornění místo práv správce skupinu. Důvod: Složku programu by mohly změnit i jiné programy bez práv správce – při spuštění s právy správce by taková změna běžela s plnými právy. V tomto případě spusťte instalační program znovu a zaškrtněte v něm políčko pro skupinu.
+> **Doporučení:** Pokud je Isolarium nainstalováno jen pro váš uživatelský účet (instalační program s volbou „Jen pro mě“ nebo ZIP ve vlastní složce), doporučí upozornění místo práv správce skupinu. Důvod: Složku programu by mohly změnit i jiné programy bez práv správce – při spuštění s právy správce by taková změna běžela s plnými právy. V tomto případě spusťte instalační program znovu a zaškrtněte v něm políčko pro skupinu. Nebo nainstalujte Isolarium instalačním programem s volbou **Pro všechny uživatele**: programové soubory pak mohou měnit jen správci (viz kapitola [Instalace](#installation)).
 
 > **Tip:** Pokud jste byli právě přidáni do skupiny a upozornění se přesto zobrazí, jednou se odhlaste ze systému Windows a znovu se přihlaste. Teprve potom členství platí.
 

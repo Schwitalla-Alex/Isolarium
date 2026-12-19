@@ -58,7 +58,7 @@ Poate rula întotdeauna doar **un singur** sandbox la un moment dat. Bara de sta
 
 ## Adăugarea unui profil existent {#adding-an-existing-profile}
 
-Dacă aveți deja un fișier `.wsb` (de exemplu de la un coleg), îl preluați cu **Nou** › **Sandbox** › **Adăugare profil existent (.wsb) …**.
+Dacă aveți deja un fișier `.wsb` (de exemplu din echipa dvs.), îl preluați cu **Nou** › **Sandbox** › **Adăugare profil existent (.wsb) …**.
 
 ![Un fișier .wsb existent este verificat înainte de preluare.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

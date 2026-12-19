@@ -58,7 +58,7 @@ Er kan altijd maar **één** sandbox tegelijk actief zijn. De statusbalk van Iso
 
 ## Bestaand profiel toevoegen {#adding-an-existing-profile}
 
-Heb je al een `.wsb`-bestand (bijvoorbeeld van een collega), neem het dan over met **Nieuw** › **Sandbox** › **Bestaand profiel toevoegen (.wsb) …**.
+Heb je al een `.wsb`-bestand (bijvoorbeeld uit je team), neem het dan over met **Nieuw** › **Sandbox** › **Bestaand profiel toevoegen (.wsb) …**.
 
 ![Een bestaand .wsb-bestand wordt vóór de overname gecontroleerd.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

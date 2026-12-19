@@ -11,6 +11,8 @@ If you installed Isolarium with the setup, remove it like any other program:
 
 Your data in the data folder is kept unless you select **Also delete Isolarium data** and confirm a second time.
 
+If Isolarium is installed **for all users**, Windows asks for administrator rights when you uninstall. Isolarium is then removed for all user accounts. With the option selected, only your own data is deleted; other users' data is kept. If Isolarium is still running – even in another signed-in user account –, the uninstall changes nothing and tells you why.
+
 > **Note:** Even then, uninstalling **never** deletes virtual hard disks and VM files (`.vhdx`, `.vhd`, `.avhdx`, `.vmcx` …) and changes nothing in Hyper-V. Your VMs, checkpoints, switches and system images stay as they are. Membership in the “Hyper-V Administrators” group is kept as well.
 
 To remove the portable version (ZIP), delete its folder – and, if you wish, the data folder.
@@ -31,6 +33,6 @@ To open it, type this line into the address bar of File Explorer. It contains:
 | `systemabbild.json`, `uebernahme.json` | the most recently used settings of the dialogs |
 | `Logs` | logs for troubleshooting |
 
-Temporary files are stored under `%TEMP%\Isolarium`. The program files of the installation are kept separately under `%LOCALAPPDATA%\Programs\Isolarium`.
+Temporary files are stored under `%TEMP%\Isolarium`. The program files of the installation are kept separately under `%LOCALAPPDATA%\Programs\Isolarium` (just for me) or `C:\Program Files\Isolarium` (for all users). Every user account has its own data folder.
 
 > **Tip:** Delete the data folder if you want to reset Isolarium to its initial state. Back up the `Sandbox\Profile` folder first if you want to keep your profiles.

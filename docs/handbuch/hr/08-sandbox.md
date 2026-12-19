@@ -58,7 +58,7 @@ Istodobno se uvijek može izvoditi samo **jedan** sandbox. Traka stanja programa
 
 ## Dodavanje postojećeg profila {#adding-an-existing-profile}
 
-Ako već imate datoteku `.wsb` (npr. od kolege), preuzmite je putem izbornika **Novo** › **Sandbox** › **Dodaj postojeći profil (.wsb) …**.
+Ako već imate datoteku `.wsb` (npr. od nekoga iz vašeg tima), preuzmite je putem izbornika **Novo** › **Sandbox** › **Dodaj postojeći profil (.wsb) …**.
 
 ![Postojeća datoteka .wsb provjerava se prije preuzimanja.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

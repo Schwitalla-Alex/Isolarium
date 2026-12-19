@@ -7,7 +7,7 @@ Isolarium gebruikt daarvoor het gratis programma **Disk2vhd** van Microsoft (Sys
 > **Belangrijk – lees dit vóór de eerste image:**
 >
 > - De image bevat **alle gegevens** van deze computer – documenten, opgeslagen wachtwoorden, certificaten – en wel **onversleuteld**. Bescherm het VHDX-bestand daarom goed en geef het niet door.
-> - Op een werkcomputer moet je zo’n kopie zo nodig afstemmen met je werkgever.
+> - Op een werkcomputer moet je zo’n kopie zo nodig binnen het bedrijf afstemmen (bijvoorbeeld met de IT-afdeling).
 > - Een VM uit de image heeft dezelfde computernaam en hetzelfde domeinlidmaatschap als je computer. Hij mag daarom **niet op hetzelfde netwerk** – Isolarium maakt hem zonder netwerk.
 > - Open de VHDX vóór de eerste start van de VM niet met een dubbelklik op je computer. Dat koppelt hem als station en kan de opstartconfiguratie wijzigen.
 

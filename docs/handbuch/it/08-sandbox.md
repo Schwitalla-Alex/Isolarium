@@ -58,7 +58,7 @@ Può essere in esecuzione **una sola** sandbox alla volta. La barra di stato di 
 
 ## Aggiungere un profilo esistente {#adding-an-existing-profile}
 
-Se hai già un file `.wsb` (ad esempio da un collega), lo aggiungi con **Nuovo** › **Sandbox** › **Aggiungi profilo esistente (.wsb) …**.
+Se hai già un file `.wsb` (ad esempio dal tuo team), lo aggiungi con **Nuovo** › **Sandbox** › **Aggiungi profilo esistente (.wsb) …**.
 
 ![Un file .wsb esistente viene controllato prima di essere aggiunto.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

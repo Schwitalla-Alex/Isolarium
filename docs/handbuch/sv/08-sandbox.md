@@ -58,7 +58,7 @@ Det kan bara köras **en** sandlåda åt gången. Statusfältet i Isolarium visa
 
 ## Lägga till en befintlig profil {#adding-an-existing-profile}
 
-Om du redan har en `.wsb`-fil (till exempel från en kollega) lägger du till den med **Ny** › **Sandlåda** › **Lägg till befintlig profil (.wsb) …**.
+Om du redan har en `.wsb`-fil (till exempel från ditt team) lägger du till den med **Ny** › **Sandlåda** › **Lägg till befintlig profil (.wsb) …**.
 
 ![En befintlig .wsb-fil kontrolleras innan den läggs till.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 

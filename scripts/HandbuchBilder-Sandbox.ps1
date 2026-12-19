@@ -3,7 +3,7 @@
   Sandbox-Benutzers: PrintWindow und UI Automation gehen nur dort, nicht über „wsb exec“).
   Eingang (schreibgeschützt): dieser Ordner mit Isolarium-Setup.exe. Ausgang: ..\out mit je Bild einer .png und einer
   .txt (alle Texte des Fensters, für die Prüfung auf dem Rechner), protokoll.txt und zuletzt fertig.txt.
-  Bilder: Setup (Willkommen, Systemprüfung), Rechte-Fenster der App (ohne Administratorrechte gestartet, die Sandbox hat
+  Bilder: Setup (Willkommen, Systemprüfung, Installationsart), Rechte-Fenster der App (ohne Administratorrechte gestartet, die Sandbox hat
   kein Hyper-V), Deinstallation (nur das erste Fenster, es wird nichts deinstalliert).
 #>
 param([string]$Language = 'de')
@@ -89,7 +89,9 @@ if ($w) {
     Save-Shot $w '15-setup-willkommen'
     Invoke-Id $w 'NextButton'; Start-Sleep -Seconds 2
     Save-Shot $w '16-setup-systempruefung'
-    Invoke-Id $w 'NextButton'; Invoke-Id $w 'NextButton'; Invoke-Id $w 'NextButton'
+    Invoke-Id $w 'NextButton'; Start-Sleep -Seconds 1
+    Save-Shot $w '20-setup-installationsart'   # „Nur für mich“ / „Für alle Benutzer“ (installiert wird nur für mich)
+    Invoke-Id $w 'NextButton'; Invoke-Id $w 'NextButton'
     for ($i = 0; $i -lt 240 -and -not (Test-Path (Join-Path $installDir 'Isolarium.Setup.exe')); $i++) { Start-Sleep -Milliseconds 500 }
     Start-Sleep -Seconds 5
     $boxes = $w.FindAll($TS::Descendants, (New-Object System.Windows.Automation.PropertyCondition($AE::ControlTypeProperty, [System.Windows.Automation.ControlType]::CheckBox)))

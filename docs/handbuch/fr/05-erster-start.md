@@ -21,8 +21,8 @@ Vous avez trois possibilités :
 - **Continuer quand même** – Isolarium s’ouvre sans accès à Hyper-V. Vous pouvez quand même utiliser les profils de bac à sable et les images système ; les VM ne sont pas affichées.
 - **Quitter** – Isolarium se ferme.
 
-> **Recommandation :** Si Isolarium est installé pour votre compte d’utilisateur (programme d’installation ou ZIP dans un dossier à part), le message recommande le groupe plutôt que les droits d’administrateur. La raison : d’autres programmes sans droits d’administrateur pourraient aussi modifier le dossier du programme – lancée avec des droits d’administrateur, une telle modification s’exécuterait avec tous les droits. Dans ce cas, relancez le programme d’installation et cochez-y la case pour le groupe.
+> **Recommandation :** Si Isolarium est installé uniquement pour votre compte d’utilisateur (programme d’installation « Pour moi uniquement » ou ZIP dans un dossier à part), le message recommande le groupe plutôt que les droits d’administrateur. La raison : d’autres programmes sans droits d’administrateur pourraient aussi modifier le dossier du programme – lancée avec des droits d’administrateur, une telle modification s’exécuterait avec tous les droits. Dans ce cas, relancez le programme d’installation et cochez-y la case pour le groupe. Ou installez Isolarium avec le programme d’installation **Pour tous les utilisateurs** : seuls les administrateurs peuvent alors modifier les fichiers du programme (voir le chapitre [Installation](#installation)).
 
-> **Conseil :** Si vous venez d’être ajouté au groupe et que le message s’affiche quand même, déconnectez-vous une fois de Windows et reconnectez-vous. Ce n’est qu’alors que l’appartenance prend effet.
+> **Conseil :** Si votre compte vient d’être ajouté au groupe et que le message s’affiche quand même, déconnectez-vous une fois de Windows et reconnectez-vous. Ce n’est qu’alors que l’appartenance prend effet.
 
 Sur les ordinateurs d’entreprise, c’est en général le service informatique qui décide qui devient membre du groupe.

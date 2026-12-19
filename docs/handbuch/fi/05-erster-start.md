@@ -21,7 +21,7 @@ Vaihtoehtoja on kolme:
 - **Jatka silti** – Isolarium avautuu ilman pääsyä Hyper-V:hen. Hiekkalaatikkoprofiileja ja järjestelmän näköistiedostoja voit silti käyttää; virtuaalikoneita ei näytetä.
 - **Lopeta** – Isolarium suljetaan.
 
-> **Suositus:** Jos Isolarium on asennettu käyttäjätilillesi (asennusohjelma tai ZIP omassa kansiossa), ilmoitus suosittelee ryhmää järjestelmänvalvojan oikeuksien sijaan. Syy: myös muut ohjelmat voisivat muuttaa ohjelmakansiota ilman järjestelmänvalvojan oikeuksia – järjestelmänvalvojan oikeuksin käynnistettynä tällainen muutos suoritettaisiin täysin oikeuksin. Suorita tässä tapauksessa asennusohjelma uudelleen ja valitse siinä ryhmän valintaruutu.
+> **Suositus:** Jos Isolarium on asennettu vain käyttäjätilillesi (asennusohjelma vaihtoehdolla ”Vain minulle” tai ZIP omassa kansiossa), ilmoitus suosittelee ryhmää järjestelmänvalvojan oikeuksien sijaan. Syy: myös muut ohjelmat voisivat muuttaa ohjelmakansiota ilman järjestelmänvalvojan oikeuksia – järjestelmänvalvojan oikeuksin käynnistettynä tällainen muutos suoritettaisiin täysin oikeuksin. Suorita tässä tapauksessa asennusohjelma uudelleen ja valitse siinä ryhmän valintaruutu. Tai asenna Isolarium asennusohjelmalla vaihtoehdolla **Kaikille käyttäjille**: silloin vain järjestelmänvalvojat voivat muuttaa ohjelmatiedostoja (katso luku [Asennus](#installation)).
 
 > **Vinkki:** Jos sinut on juuri lisätty ryhmään ja ilmoitus tulee silti näkyviin, kirjaudu kerran ulos Windowsista ja takaisin sisään. Vasta silloin jäsenyys tulee voimaan.
 

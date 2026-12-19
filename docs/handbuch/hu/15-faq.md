@@ -7,7 +7,7 @@ Nem. Az Isolarium szabad szoftver az Apache License 2.0 licenc alatt, és ingyen
 Nem. A Windows 11 Home sem a Hyper-V szolgáltatást, sem a Windows-homokozót nem tartalmazza. Az Isolarium ugyan telepíthető, de ott semmit sem tud kezelni.
 
 **Szükségem van rendszergazdai jogokra?**
-A telepítéshez nem. A virtuális gépekkel végzett munkához vagy rendszergazdai jogokra, vagy a „Hyper-V-rendszergazdák” csoportbeli tagságra van szüksége (ajánlott). A homokozó egyik nélkül is működik.
+A „Csak nekem” telepítéshez nem; a „Minden felhasználónak” telepítés egyszer rákérdez. A virtuális gépekkel végzett munkához vagy rendszergazdai jogokra, vagy a „Hyper-V-rendszergazdák” csoportbeli tagságra van szüksége (ajánlott). A homokozó egyik nélkül is működik.
 
 **Módosítja az Isolarium a meglévő virtuális gépeimet?**
 Csak akkor, ha kifejezetten utasítja rá, például az **Indítás**, az **Ellenőrzőpont alkalmazása** vagy a **Törlés** paranccsal. Minden olyan lépés előtt, amely töröl vagy felülír valamit, az Isolarium rákérdez.

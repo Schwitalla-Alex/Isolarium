@@ -7,7 +7,7 @@ Isolarium använder för detta det kostnadsfria programmet **Disk2vhd** från Mi
 > **Viktigt – läs detta före den första avbildningen:**
 >
 > - Avbildningen innehåller **alla data** på den här datorn – dokument, sparade lösenord, certifikat – och dessutom **okrypterat**. Skydda VHDX-filen väl och lämna inte ut den.
-> - På en arbetsdator kan en sådan kopia behöva stämmas av med arbetsgivaren.
+> - På en arbetsdator kan en sådan kopia behöva stämmas av inom företaget (till exempel med IT-avdelningen).
 > - En virtuell dator som skapas från avbildningen har samma datornamn och samma domänmedlemskap som din dator. Den får därför **inte anslutas till samma nätverk** – Isolarium skapar den utan nätverk.
 > - Öppna inte VHDX-filen med ett dubbelklick på din dator innan den virtuella datorn har startats första gången. Då monteras den som en enhet, vilket kan ändra startkonfigurationen.
 

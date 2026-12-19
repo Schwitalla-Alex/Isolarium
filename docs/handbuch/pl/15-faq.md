@@ -7,7 +7,7 @@ Nie. Isolarium to wolne oprogramowanie na licencji Apache 2.0 i pozostanie bezp�
 Nie. Windows 11 Home nie zawiera ani funkcji Hyper-V, ani Piaskownicy systemu Windows. Isolarium można wprawdzie zainstalować, ale nie może ono tam niczym zarządzać.
 
 **Czy potrzebuję uprawnień administratora?**
-Do instalacji nie. Do pracy z maszynami wirtualnymi potrzebujesz albo uprawnień administratora, albo członkostwa w grupie „Administratorzy funkcji Hyper-V” (zalecane). Piaskownica działa bez jednego i drugiego.
+Do instalacji „Tylko dla mnie” nie; instalacja „Dla wszystkich użytkowników” jednorazowo o nie prosi. Do pracy z maszynami wirtualnymi potrzebujesz albo uprawnień administratora, albo członkostwa w grupie „Administratorzy funkcji Hyper-V” (zalecane). Piaskownica działa bez jednego i drugiego.
 
 **Czy Isolarium zmienia moje istniejące maszyny wirtualne?**
 Tylko wtedy, gdy wyraźnie to polecisz, na przykład za pomocą poleceń **Uruchom**, **Zastosuj punkt kontrolny** lub **Usuń**. Przed każdym krokiem, który coś usuwa lub nadpisuje, Isolarium prosi o potwierdzenie.

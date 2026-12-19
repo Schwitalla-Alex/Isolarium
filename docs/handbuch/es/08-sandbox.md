@@ -58,7 +58,7 @@ Solo puede ejecutarse **un** espacio aislado a la vez. La barra de estado de Iso
 
 ## Agregar un perfil existente {#adding-an-existing-profile}
 
-Si ya tienes un archivo `.wsb` (por ejemplo, de un compañero), agrégalo con **Nuevo** › **Espacio aislado** › **Agregar perfil existente (.wsb) …**.
+Si ya tienes un archivo `.wsb` (por ejemplo, de tu equipo), agrégalo con **Nuevo** › **Espacio aislado** › **Agregar perfil existente (.wsb) …**.
 
 ![Un archivo .wsb existente se comprueba antes de agregarlo.](../images/en/09-sandbox-hinzufuegen.png){width=12cm}
 
