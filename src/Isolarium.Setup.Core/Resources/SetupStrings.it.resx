@@ -85,7 +85,7 @@
     <value>Questo file non contiene un pacchetto di installazione. Scarica di nuovo il programma di installazione dalla pagina delle versioni.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Installazione solo per il tuo account utente, senza diritti di amministratore.</value>
+    <value>Per impostazione predefinita solo per il tuo account utente, senza diritti di amministratore – su richiesta per tutti gli utenti.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Impostazioni e profili sandbox vengono mantenuti durante un aggiornamento.</value>
@@ -172,10 +172,10 @@
     <value>Richiede una sola volta i diritti di amministratore: dopo l’installazione li chiede Controllo account utente. Ha effetto dopo la disconnessione e un nuovo accesso. I membri del gruppo possono controllare tutte le VM di questo computer.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Cartella di installazione</value>
+    <value>Tipo di installazione e cartella</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium viene installato per il tuo account utente. La cartella predefinita non richiede diritti di amministratore.</value>
+    <value>Scegli per chi installare Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Cartella</value>
@@ -397,6 +397,87 @@
     <value>Licenza</value>
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
-    <value>Alcuni file di Isolarium non sono stati rimossi. L&apos;elenco si trova in {log}; è possibile eliminarli manualmente.</value>
+    <value>Alcuni file di Isolarium non sono stati rimossi. L'elenco si trova in {log}; è possibile eliminarli manualmente.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>La cartella {folder} appartiene all’installazione per tutti gli utenti. Scegli “Per tutti gli utenti” qui sopra oppure un’altra cartella.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Solo per me</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Senza diritti di amministratore. Isolarium è disponibile solo per il tuo account utente.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Per tutti gli utenti</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Per tutti gli utenti di questo computer, sempre nella cartella {folder}. Solo gli amministratori possono modificare i file del programma in quella cartella; durante l’installazione Windows chiede il tuo consenso.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium è già installato per tutti gli utenti. Il programma di installazione aggiorna questa installazione.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Rimuovi la mia installazione precedente in {folder} – impostazioni e profili sandbox vengono mantenuti</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Installato per</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Solo per te</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Tutti gli utenti (Windows chiede i diritti di amministratore)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Installazione precedente</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Verrà rimossa; le tue impostazioni e i profili sandbox vengono mantenuti.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Viene mantenuta, nel menu Start come “Isolarium (solo per me)”.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>In attesa del consenso per i diritti di amministratore …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Rimozione della tua installazione precedente …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} è installato per tutti gli utenti in {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium è stato aggiornato alla versione {version} per tutti gli utenti ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Non è stato possibile rimuovere la tua installazione precedente solo per te: {error} Puoi rimuoverla da “Impostazioni” › “App”.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (solo per me)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium è ancora in esecuzione per un altro utente connesso. Chiedigli di chiudere Isolarium e riprova. Non è stato modificato nulla.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Il consenso per i diritti di amministratore non è stato concesso. Non è stato modificato nulla.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>È già in esecuzione un altro programma di installazione di Isolarium. Attendi che sia terminato.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Il passaggio con diritti di amministratore non è riuscito (codice {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} verrà rimosso da {folder} per tutti gli utenti, insieme ai collegamenti e alla voce in “App”. Per questo Windows chiede i diritti di amministratore.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Vengono eliminati solo i tuoi dati; i dati degli altri utenti vengono mantenuti.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Opzioni della riga di comando sconosciute o non valide.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>L’installazione per tutti gli utenti richiede i diritti di amministratore (esegui come amministratore).</value>
   </data>
 </root>

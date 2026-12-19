@@ -85,7 +85,7 @@
     <value>لا يحتوي هذا الملف على حزمة تثبيت. يرجى تنزيل برنامج الإعداد مرة أخرى من صفحة الإصدار.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>التثبيت لحساب المستخدم الخاص بك فقط، دون حقوق المسؤول.</value>
+    <value>افتراضيًا لحساب المستخدم الخاص بك فقط، دون حقوق المسؤول – ولجميع المستخدمين إذا رغبت في ذلك.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>يتم الاحتفاظ بالإعدادات وملفات تعريف البيئة المعزولة عند التحديث.</value>
@@ -172,10 +172,10 @@
     <value>يتطلب ذلك حقوق المسؤول مرة واحدة: بعد التثبيت يطلبها التحكم في حساب المستخدم (UAC). يسري مفعوله بعد تسجيل الخروج وتسجيل الدخول مرة أخرى. يمكن لأعضاء المجموعة التحكم في جميع الأجهزة الظاهرية على هذا الكمبيوتر.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>مجلد التثبيت</value>
+    <value>نوع التثبيت والمجلد</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>يتم تثبيت Isolarium لحساب المستخدم الخاص بك. لا يحتاج المجلد الافتراضي إلى حقوق المسؤول.</value>
+    <value>اختر لمن سيتم تثبيت Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>المجلد</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>تعذّرت إزالة بعض ملفات Isolarium. توجد قائمتها في «{log}»؛ يمكنك حذف الملفات يدويًا.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>المجلد «{folder}» مخصص للتثبيت لجميع المستخدمين. اختر «لجميع المستخدمين» في الأعلى أو مجلدًا آخر.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>لي فقط</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>دون حقوق المسؤول. يتوفر Isolarium لحساب المستخدم الخاص بك فقط.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>لجميع المستخدمين</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>لجميع مستخدمي هذا الكمبيوتر، دائمًا في المجلد «{folder}». يمكن للمسؤولين فقط تغيير ملفات البرنامج هناك؛ سيطلب Windows موافقتك أثناء التثبيت.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium مثبّت بالفعل لجميع المستخدمين. سيقوم برنامج الإعداد بتحديث هذا التثبيت.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>إزالة تثبيتي السابق في «{folder}» – مع الاحتفاظ بالإعدادات وملفات تعريف البيئة المعزولة</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>التثبيت لـ</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>لك فقط</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>جميع المستخدمين (سيطلب Windows حقوق المسؤول)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>التثبيت السابق</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>ستتم إزالته؛ ويتم الاحتفاظ بإعداداتك وملفات تعريف البيئة المعزولة.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>سيتم الاحتفاظ به، ويظهر في قائمة «ابدأ» باسم «Isolarium (لي فقط)».</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>جارٍ انتظار الموافقة على حقوق المسؤول …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>جارٍ إزالة تثبيتك السابق …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>تم تثبيت Isolarium {version} لجميع المستخدمين في «{folder}».</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>تم تحديث Isolarium إلى الإصدار {version} لجميع المستخدمين في «{folder}».</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>تعذّرت إزالة تثبيتك السابق الخاص بك وحدك: {error} يمكنك إزالته من «الإعدادات» › «التطبيقات».</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (لي فقط)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>لا يزال Isolarium قيد التشغيل لدى مستخدم آخر مسجّل الدخول. اطلب منه إغلاق Isolarium ثم حاول مرة أخرى. لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>لم تتم الموافقة على حقوق المسؤول. لم يتم تغيير أي شيء.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>يعمل برنامج إعداد آخر لـ Isolarium بالفعل. يرجى الانتظار حتى ينتهي.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>فشلت الخطوة التي تتطلب حقوق المسؤول (الرمز {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>ستتم إزالة Isolarium {version} لجميع المستخدمين من «{folder}»، مع اختصاراته وإدخاله في «التطبيقات». سيطلب Windows حقوق المسؤول لذلك.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>يتم حذف بياناتك أنت فقط؛ ويتم الاحتفاظ ببيانات المستخدمين الآخرين.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>خيارات سطر أوامر غير معروفة أو غير صالحة.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>يتطلب التثبيت لجميع المستخدمين حقوق المسؤول (التشغيل كمسؤول).</value>
   </data>
 </root>

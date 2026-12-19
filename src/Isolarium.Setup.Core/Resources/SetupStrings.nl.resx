@@ -85,7 +85,7 @@
     <value>Dit bestand bevat geen installatiepakket. Download het installatieprogramma opnieuw van de releasepagina.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Installatie alleen voor je gebruikersaccount, zonder administratorrechten.</value>
+    <value>Standaard alleen voor je gebruikersaccount, zonder administratorrechten – desgewenst voor alle gebruikers.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Instellingen en sandboxprofielen blijven bij een update behouden.</value>
@@ -172,10 +172,10 @@
     <value>Vereist eenmalig administratorrechten: na de installatie vraagt Gebruikersaccountbeheer erom. Werkt pas nadat je je hebt afgemeld en opnieuw hebt aangemeld. Leden van de groep kunnen alle VM’s op deze computer beheren.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Installatiemap</value>
+    <value>Installatietype en map</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium wordt geïnstalleerd voor je gebruikersaccount. Voor de standaardmap zijn geen administratorrechten nodig.</value>
+    <value>Kies voor wie Isolarium wordt geïnstalleerd.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Map</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Sommige bestanden van Isolarium konden niet worden verwijderd. De lijst staat in {log}; u kunt de bestanden handmatig verwijderen.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>De map {folder} hoort bij de installatie voor alle gebruikers. Kies hierboven “Voor alle gebruikers” of een andere map.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Alleen voor mij</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Zonder administratorrechten. Isolarium is alleen beschikbaar voor je gebruikersaccount.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Voor alle gebruikers</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Voor alle gebruikers van deze computer, altijd in de map {folder}. Alleen administrators kunnen de programmabestanden daar wijzigen; Windows vraagt tijdens de installatie om je toestemming.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium is al geïnstalleerd voor alle gebruikers. Het installatieprogramma werkt deze installatie bij.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Mijn vorige installatie in {folder} verwijderen – instellingen en sandboxprofielen blijven behouden</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Geïnstalleerd voor</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Alleen voor jou</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Alle gebruikers (Windows vraagt om administratorrechten)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Vorige installatie</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Wordt verwijderd; je instellingen en sandboxprofielen blijven behouden.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Blijft behouden, in het menu Start als “Isolarium (alleen voor mij)”.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Wachten op toestemming voor administratorrechten …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Je vorige installatie verwijderen …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} is voor alle gebruikers geïnstalleerd in {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium is voor alle gebruikers bijgewerkt naar versie {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Je vorige installatie alleen voor jou kon niet worden verwijderd: {error} Je kunt deze verwijderen via “Instellingen” › “Apps”.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (alleen voor mij)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium is nog actief bij een andere aangemelde gebruiker. Vraag die gebruiker Isolarium te sluiten en probeer het opnieuw. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Er is geen toestemming gegeven voor administratorrechten. Er is niets gewijzigd.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Er is al een ander installatieprogramma van Isolarium actief. Wacht tot het klaar is.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>De stap met administratorrechten is mislukt (code {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} wordt voor alle gebruikers verwijderd uit {folder}, samen met de snelkoppelingen en de vermelding in “Apps”. Windows vraagt hiervoor om administratorrechten.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Alleen je eigen gegevens worden verwijderd; de gegevens van andere gebruikers blijven behouden.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Onbekende of ongeldige opdrachtregelopties.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Voor installatie voor alle gebruikers zijn administratorrechten nodig (als administrator uitvoeren).</value>
   </data>
 </root>

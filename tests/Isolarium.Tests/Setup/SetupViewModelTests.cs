@@ -13,16 +13,31 @@ public sealed class SetupViewModelTests : IDisposable
     private readonly FakeProbe _probe = new();
     private readonly FakeElevation _elevation = new();
     private readonly List<string> _applied = [];
+    private readonly FakeAllUsers _allUsers;
+
+    public SetupViewModelTests() => _allUsers = new FakeAllUsers(_box.CreateAllUsersService());
 
     public void Dispose() => _box.Dispose();
 
     private SetupWizardViewModel Wizard(string startCulture = "de-DE")
     {
         var vm = new SetupWizardViewModel(_box.CreateService(), _box.Paths, _box.Payload, _box.Processes, _probe, _elevation,
-            new FakeFolderPicker(), new FakeLicense(), SetupLanguage.Cultures, CultureInfo.GetCultureInfo(startCulture),
+            _allUsers, new FakeFolderPicker(), new FakeLicense(), SetupLanguage.Cultures, CultureInfo.GetCultureInfo(startCulture),
             c => _applied.Add(c.Name));
         vm.Initialize();
         return vm;
+    }
+
+    private Task InstallPersonal(string version = "0.2.5")
+    {
+        _box.Payload.Version = version;
+        return _box.CreateService().InstallAsync(new InstallOptions { InstallDirectory = _box.Paths.DefaultInstallDirectory });
+    }
+
+    private void InstallShared(string version = "0.2.5")
+    {
+        _box.Payload.Version = version;
+        AllUsersHelper.Execute(_box.CreateAllUsersService(), new AllUsersRequest(Install: true, MenuShortcut: true));
     }
 
     private static async Task RunToEnd(SetupWizardViewModel vm)
@@ -185,6 +200,182 @@ public sealed class SetupViewModelTests : IDisposable
         await RunToEnd(vm2);
         vm2.Finish();
         Assert.Single(_box.Processes.Started);
+    }
+
+    // ------------------------------------------------------------ Für alle Benutzer
+
+    [Fact]
+    public void Installationsart_Standard_NurFuerMich()
+    {
+        var vm = Wizard();
+        Assert.True(vm.IsCurrentUser);
+        Assert.True(vm.CanChooseCurrentUser);
+        Assert.Equal(_box.Paths.DefaultInstallDirectory, vm.InstallDirectory);
+        Assert.False(vm.ShowRemovePersonal);
+    }
+
+    [Fact]
+    public async Task FuerAlle_Neuinstallation_UeberDenHelfer_OrdnerFest()
+    {
+        var vm = Wizard("de-DE");
+        vm.IsAllUsers = true;
+        Assert.Equal(_box.AllUsersDirectory, vm.InstallDirectory);
+        Assert.False(vm.CanChangeFolder);
+        Assert.Null(vm.FolderError);
+
+        vm.SelectedLanguage = vm.Languages.Single(l => l.Culture == "fr");
+        await RunToEnd(vm);
+
+        Assert.Equal(WizardStep.Finished, vm.CurrentStep);
+        Assert.Equal([new AllUsersRequest(true, true, true)], _allUsers.Calls);
+        Assert.True(File.Exists(Path.Combine(_box.AllUsersDirectory, "Isolarium.exe")));
+        Assert.False(Directory.Exists(_box.Paths.DefaultInstallDirectory));
+        // Die Sprache gilt für das eigene Konto – geschrieben ohne Administratorrechte
+        Assert.Contains("\"fr\"", File.ReadAllText(Path.Combine(_box.Paths.UserDataDirectory, "einstellungen.json")));
+    }
+
+    [Fact]
+    public async Task FuerAlle_UacAbgelehnt_MeldungUndNichtsVeraendert()
+    {
+        await InstallPersonal();
+        _allUsers.Code = SetupExitCodes.Cancelled;
+        var vm = Wizard();
+        vm.IsAllUsers = true;
+        Assert.True(vm.ShowRemovePersonal);
+        await RunToEnd(vm);
+
+        Assert.True(vm.HasError);
+        Assert.Contains("nicht erteilt", vm.ErrorMessage);
+        Assert.NotNull(InstallService.TryReadManifest(_box.Paths.DefaultInstallDirectory));   // eigene bleibt
+    }
+
+    [Fact]
+    public async Task FuerAlle_LaeuftBeiAnderemBenutzer_VerstaendlicheMeldung()
+    {
+        _allUsers.Code = SetupExitCodes.AppRunningOtherUser;
+        var vm = Wizard();
+        vm.IsAllUsers = true;
+        await RunToEnd(vm);
+        Assert.Contains("anderen angemeldeten Benutzer", vm.ErrorMessage);
+    }
+
+    [Fact]
+    public async Task Wechsel_VonNurFuerMich_AufFuerAlle_EntferntDieEigene_DatenBleiben()
+    {
+        await InstallPersonal();
+        Directory.CreateDirectory(_box.Paths.UserDataDirectory);
+        File.WriteAllText(Path.Combine(_box.Paths.UserDataDirectory, "einstellungen.json"), "{\"Language\":\"de\"}");
+        _box.Payload.Version = "0.3.0";
+
+        var vm = Wizard();
+        Assert.True(vm.IsCurrentUser);
+        Assert.True(vm.IsUpdate);
+        vm.IsAllUsers = true;
+        Assert.False(vm.IsUpdate);                       // für alle ist es eine Neuinstallation
+        Assert.True(vm.RemovePersonalInstallation);      // standardmäßig an
+        await RunToEnd(vm);
+
+        Assert.Equal(WizardStep.Finished, vm.CurrentStep);
+        Assert.Null(InstallService.TryReadManifest(_box.Paths.DefaultInstallDirectory));
+        Assert.False(File.Exists(Path.Combine(_box.Paths.DefaultInstallDirectory, "Isolarium.exe")));
+        Assert.Equal("0.3.0", InstallService.TryReadManifest(_box.AllUsersDirectory)!.Version);
+        Assert.True(File.Exists(Path.Combine(_box.Paths.UserDataDirectory, "einstellungen.json")));
+        Assert.False(vm.HasFinishNote);
+    }
+
+    [Fact]
+    public async Task Wechsel_EigeneLaeuftNoch_KeineUacAbfrage()
+    {
+        await InstallPersonal();
+        var vm = Wizard();
+        vm.IsAllUsers = true;
+        _box.Processes.Running = true;
+        await RunToEnd(vm);
+
+        Assert.True(vm.HasError);
+        Assert.Empty(_allUsers.Calls);
+    }
+
+    [Fact]
+    public void NurFuerAlleVorhanden_WirdAktualisiert_NurFuerMichNichtWaehlbar()
+    {
+        InstallShared();
+        _box.Payload.Version = "0.3.0";
+        var vm = Wizard();
+
+        Assert.True(vm.IsAllUsers);
+        Assert.True(vm.IsUpdate);
+        Assert.False(vm.CanChooseCurrentUser);
+        Assert.True(vm.ShowSharedOnlyHint);
+        vm.IsCurrentUser = true;                          // wird ignoriert
+        Assert.True(vm.IsAllUsers);
+    }
+
+    [Fact]
+    public async Task BeideVorhanden_EigeneAktualisieren_ErhaeltEigenenNamen()
+    {
+        InstallShared();
+        await InstallPersonal();
+        _box.Payload.Version = "0.3.0";
+
+        var vm = Wizard();
+        Assert.True(vm.IsAllUsers);                       // Vorschlag: die für alle
+        Assert.True(vm.CanChooseCurrentUser);
+        vm.IsCurrentUser = true;
+        Assert.True(vm.IsUpdate);
+        Assert.Equal(_box.Paths.DefaultInstallDirectory, vm.InstallDirectory);
+        await RunToEnd(vm);
+
+        Assert.Empty(_allUsers.Calls);                    // nur eine Installation geändert
+        var manifest = InstallService.TryReadManifest(_box.Paths.DefaultInstallDirectory)!;
+        Assert.Equal("0.3.0", manifest.Version);
+        Assert.All(manifest.Shortcuts, s => Assert.EndsWith("Isolarium (nur für mich).lnk", s));
+        Assert.Equal("0.2.5", InstallService.TryReadManifest(_box.AllUsersDirectory)!.Version);
+    }
+
+    [Fact]
+    public void NurFuerMich_OrdnerFuerAlle_WirdAbgelehnt()
+    {
+        var vm = Wizard();
+        vm.InstallDirectory = Path.Combine(_box.AllUsersDirectory, "Unter");
+        Assert.Contains("gehört zur Installation für alle Benutzer", vm.FolderError);
+    }
+
+    [Fact]
+    public async Task Deinstallation_FuerAlle_ProgrammUeberHelfer_EigeneDatenOhne()
+    {
+        InstallShared();
+        Directory.CreateDirectory(_box.Paths.UserDataDirectory);
+        File.WriteAllText(Path.Combine(_box.Paths.UserDataDirectory, "einstellungen.json"), "{}");
+
+        var vm = new UninstallViewModel(_box.CreateService(), _box.Paths, _allUsers, forAllUsers: true);
+        vm.Initialize();
+        Assert.True(vm.IsAllUsers);
+        Assert.True(vm.IsInstalled);
+        Assert.Contains("für alle Benutzer", vm.ConfirmText);
+
+        vm.DeleteUserData = true;
+        await vm.UninstallCommand.ExecuteAsync(null);
+        await vm.ConfirmDeleteCommand.ExecuteAsync(null);
+
+        Assert.Equal(UninstallStep.Finished, vm.CurrentStep);
+        Assert.Equal([new AllUsersRequest(false)], _allUsers.Calls);
+        Assert.Null(InstallService.TryReadManifest(_box.AllUsersDirectory));
+        Assert.False(File.Exists(Path.Combine(_box.Paths.UserDataDirectory, "einstellungen.json")));
+    }
+
+    [Fact]
+    public async Task Deinstallation_FuerAlle_UacAbgelehnt_BleibtStehen()
+    {
+        InstallShared();
+        _allUsers.Code = SetupExitCodes.Cancelled;
+        var vm = new UninstallViewModel(_box.CreateService(), _box.Paths, _allUsers, forAllUsers: true);
+        vm.Initialize();
+        await vm.UninstallCommand.ExecuteAsync(null);
+
+        Assert.Equal(UninstallStep.Confirm, vm.CurrentStep);
+        Assert.True(vm.HasError);
+        Assert.NotNull(InstallService.TryReadManifest(_box.AllUsersDirectory));
     }
 
     // ------------------------------------------------------------ Deinstallation

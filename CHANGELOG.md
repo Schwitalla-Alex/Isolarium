@@ -9,6 +9,22 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+### Neu
+- **Für alle Benutzer installieren:** Das Setup bietet neben „Nur für mich“ (Standard, ohne Administratorrechte) die
+  Installation für alle Benutzer nach `C:\Program Files\Isolarium` an – nur Administratoren können die
+  Programmdateien dort ändern. Windows fragt dafür einmal nach Administratorrechten; Einträge unter „Apps“ und im
+  Startmenü gelten dann für alle. Eine vorhandene Installation „nur für mich“ entfernt das Setup auf Wunsch
+  (Einstellungen und Sandbox-Profile bleiben). Update und Deinstallation erkennen die Installationsart selbst.
+- **Stille Installation für IT-Abteilungen:** `--silent` mit `--all-users`, `--no-start-menu-shortcut`,
+  `--no-desktop-shortcut`, `--language` und `--log`, auch `--uninstall --silent`; Ergebnis als Rückgabecode.
+
+### Geändert
+- **Update ohne halben Zustand:** Das Setup entpackt die neue Version erst vollständig und tauscht dann die Dateien;
+  scheitert der Tausch, ist die alte Version unverändert wieder da.
+- **Läuft Isolarium noch** – auch bei einem anderen angemeldeten Benutzer –, ändern Update und Deinstallation nichts
+  und sagen, woran es liegt. Zwei Setups gleichzeitig sind nicht mehr möglich.
+- Der Hinweis im Rechte-Fenster nennt jetzt auch die Installation für alle Benutzer als sicheren Weg.
+
 ## [0.2.5] – 2026-12-18
 
 Fehlerbehebungen: Isolarium beendet sich ohne Hyper-V wieder sauber; Übernahme aus und in Ordner mit arabischen, chinesischen, japanischen oder kyrillischen Namen; flüssigere Handbücher in elf Sprachen.

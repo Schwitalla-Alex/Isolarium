@@ -85,7 +85,7 @@
     <value>Ez a fájl nem tartalmaz telepítőcsomagot. Töltse le újra a telepítőt a kiadási oldalról.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Telepítés csak az Ön felhasználói fiókjára, rendszergazdai jogosultság nélkül.</value>
+    <value>Alapértelmezés szerint csak az Ön felhasználói fiókjára, rendszergazdai jogosultság nélkül – igény szerint minden felhasználónak.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>A beállítások és a homokozóprofilok frissítéskor megmaradnak.</value>
@@ -172,10 +172,10 @@
     <value>Egyszer rendszergazdai jogosultság kell hozzá: a telepítés után a Felhasználói fiókok felügyelete (UAC) kéri. Kijelentkezés és újbóli bejelentkezés után lép érvénybe. A csoport tagjai a számítógép összes virtuális gépét vezérelhetik.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Telepítési mappa</value>
+    <value>Telepítés típusa és mappája</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Az Isolarium az Ön felhasználói fiókjára települ. Az alapértelmezett mappához nem kell rendszergazdai jogosultság.</value>
+    <value>Válassza ki, kinek a számára települjön az Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Mappa</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Az Isolarium néhány fájlját nem sikerült eltávolítani. A lista itt található: {log}; a fájlokat kézzel törölheti.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Ez a mappa a minden felhasználónak szóló telepítéshez tartozik: {folder}. Válassza fent a „Minden felhasználónak” lehetőséget, vagy egy másik mappát.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Csak nekem</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Rendszergazdai jogosultság nélkül. Az Isolarium csak az Ön felhasználói fiókja számára lesz elérhető.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Minden felhasználónak</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>A számítógép minden felhasználójának, mindig ebben a mappában: {folder}. Az ottani programfájlokat csak rendszergazdák módosíthatják; telepítéskor a Windows kéri az Ön jóváhagyását.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Az Isolarium már telepítve van minden felhasználónak. A telepítő ezt a telepítést frissíti.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Korábbi telepítésem eltávolítása innen: {folder} – a beállítások és a homokozóprofilok megmaradnak</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Kinek települ</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Csak Önnek</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Minden felhasználónak (a Windows rendszergazdai jogosultságot kér)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Korábbi telepítés</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Eltávolításra kerül; a beállításai és a homokozóprofiljai megmaradnak.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Megmarad, a Start menüben „Isolarium (csak nekem)” néven.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Várakozás a rendszergazdai jogosultság jóváhagyására …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>A korábbi telepítés eltávolítása …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Az Isolarium {version} verziója minden felhasználónak telepítve lett ide: {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Az Isolarium frissítése minden felhasználónak megtörtént, új verzió: {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>A korábbi, csak az Ön számára szóló telepítést nem sikerült eltávolítani: {error} Eltávolíthatja itt: „Gépház” › „Alkalmazások”.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (csak nekem)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Az Isolarium még fut egy másik bejelentkezett felhasználónál. Kérje meg, hogy zárja be az Isolarium alkalmazást, majd próbálja újra. Semmi sem változott.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>A rendszergazdai jogosultság jóváhagyása elmaradt. Semmi sem változott.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Már fut az Isolarium egy másik telepítője. Várjon, amíg befejeződik.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>A rendszergazdai jogosultságot igénylő lépés nem sikerült (kód: {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Az Isolarium {version} verziója minden felhasználó számára eltávolításra kerül a parancsikonokkal és az „Alkalmazások” alatti bejegyzéssel együtt innen: {folder}. Ehhez a Windows rendszergazdai jogosultságot kér.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Csak az Ön saját adatai törlődnek; a többi felhasználó adatai megmaradnak.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Ismeretlen vagy érvénytelen parancssori kapcsolók.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>A minden felhasználónak szóló telepítéshez rendszergazdai jogosultság kell (futtatás rendszergazdaként).</value>
   </data>
 </root>

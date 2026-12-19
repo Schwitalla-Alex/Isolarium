@@ -85,7 +85,7 @@
     <value>Acest fișier nu conține un pachet de instalare. Descărcați din nou programul de instalare de pe pagina versiunii.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Instalare doar pentru contul dvs. de utilizator, fără drepturi de administrator.</value>
+    <value>Implicit doar pentru contul dvs. de utilizator, fără drepturi de administrator – la cerere, pentru toți utilizatorii.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Setările și profilurile de sandbox se păstrează la actualizare.</value>
@@ -172,10 +172,10 @@
     <value>Necesită o singură dată drepturi de administrator: după instalare, Controlul contului de utilizator (UAC) le solicită. Are efect după ce vă deconectați și vă conectați din nou. Membrii grupului pot controla toate mașinile virtuale de pe acest computer.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Folder de instalare</value>
+    <value>Tip de instalare și folder</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium se instalează pentru contul dvs. de utilizator. Folderul implicit nu necesită drepturi de administrator.</value>
+    <value>Alegeți pentru cine se instalează Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Folder</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Unele fișiere Isolarium nu au putut fi eliminate. Lista se află în {log}; puteți șterge fișierele manual.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Folderul {folder} aparține instalării pentru toți utilizatorii. Alegeți mai sus „Pentru toți utilizatorii” sau alt folder.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Doar pentru mine</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Fără drepturi de administrator. Isolarium este disponibil doar pentru contul dvs. de utilizator.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Pentru toți utilizatorii</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Pentru toți utilizatorii acestui computer, întotdeauna în folderul {folder}. Doar administratorii pot modifica fișierele programului de acolo; Windows vă cere acordul la instalare.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium este deja instalat pentru toți utilizatorii. Programul de instalare actualizează această instalare.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Eliminați instalarea mea anterioară din {folder} – setările și profilurile de sandbox se păstrează</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Instalat pentru</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Doar pentru dvs.</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Toți utilizatorii (Windows solicită drepturi de administrator)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Instalare anterioară</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Va fi eliminată; setările și profilurile dvs. de sandbox se păstrează.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Se păstrează, în meniul Start ca „Isolarium (doar pentru mine)”.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Se așteaptă acordul pentru drepturile de administrator …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Se elimină instalarea dvs. anterioară …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} este instalat pentru toți utilizatorii în {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium a fost actualizat la versiunea {version} pentru toți utilizatorii ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Instalarea dvs. anterioară doar pentru dvs. nu a putut fi eliminată: {error} O puteți elimina din „Setări” › „Aplicații”.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (doar pentru mine)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium încă rulează pentru un alt utilizator conectat. Rugați-l să închidă Isolarium și încercați din nou. Nu s-a modificat nimic.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Acordul pentru drepturile de administrator nu a fost dat. Nu s-a modificat nimic.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Rulează deja un alt program de instalare Isolarium. Așteptați până se termină.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Pasul cu drepturi de administrator a eșuat (cod {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} va fi eliminat din {folder} pentru toți utilizatorii, împreună cu comenzile rapide și intrarea din „Aplicații”. Pentru aceasta, Windows solicită drepturi de administrator.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Se șterg doar datele dvs.; datele altor utilizatori se păstrează.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Opțiuni de linie de comandă necunoscute sau nepermise.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Instalarea pentru toți utilizatorii necesită drepturi de administrator (rulați ca administrator).</value>
   </data>
 </root>

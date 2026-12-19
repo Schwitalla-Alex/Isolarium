@@ -85,7 +85,7 @@
     <value>このファイルにはインストール パッケージが含まれていません。リリース ページからセットアップをもう一度ダウンロードしてください。</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>管理者権限なしで、ご使用のユーザー アカウントにのみインストールします。</value>
+    <value>既定では管理者権限なしで、ご使用のユーザー アカウントにのみインストールします。必要に応じて、すべてのユーザー用にインストールすることもできます。</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>更新しても、設定とサンドボックス プロファイルは保持されます。</value>
@@ -172,10 +172,10 @@
     <value>一度だけ管理者権限が必要です。インストール後にユーザー アカウント制御 (UAC) で確認されます。サインアウトして再度サインインすると有効になります。グループのメンバーは、このコンピューター上のすべての仮想マシンを操作できます。</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>インストール フォルダー</value>
+    <value>インストールの種類とフォルダー</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium はご使用のユーザー アカウント用にインストールされます。既定のフォルダーには管理者権限は必要ありません。</value>
+    <value>Isolarium をインストールする対象を選択してください。</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>フォルダー</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Isolarium の一部のファイルを削除できませんでした。一覧は {log} にあります。手動で削除できます。</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>フォルダー {folder} は、すべてのユーザー用のインストールに属しています。上で「すべてのユーザー」を選択するか、別のフォルダーを選択してください。</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>自分のみ</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>管理者権限は不要です。Isolarium はご使用のユーザー アカウントでのみ使用できます。</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>すべてのユーザー</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>このコンピューターのすべてのユーザー用に、常にフォルダー {folder} にインストールします。そこにあるプログラム ファイルを変更できるのは管理者だけです。インストール時に Windows から同意を求められます。</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium は既にすべてのユーザー用にインストールされています。セットアップはこのインストールを更新します。</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>{folder} にある以前のインストールを削除する (設定とサンドボックス プロファイルは保持されます)</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>インストール対象</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>ご自身のみ</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>すべてのユーザー (Windows から管理者権限を求められます)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>以前のインストール</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>削除されます。設定とサンドボックス プロファイルは保持されます。</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>保持され、スタート メニューに「Isolarium (自分のみ)」として表示されます。</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>管理者権限への同意を待機中…</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>以前のインストールを削除中…</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} をすべてのユーザー用に {folder} にインストールしました。</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>すべてのユーザー用の Isolarium をバージョン {version} に更新しました ({folder})。</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>ご自身のみ用の以前のインストールを削除できませんでした: {error} 「設定」›「アプリ」から削除できます。</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (自分のみ)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>サインインしている別のユーザーのもとで Isolarium がまだ実行中です。そのユーザーに Isolarium を閉じてもらってから、もう一度お試しください。何も変更されていません。</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>管理者権限への同意が得られませんでした。何も変更されていません。</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Isolarium の別のセットアップが既に実行中です。終了するまでお待ちください。</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>管理者権限での手順が失敗しました (コード {code})。</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>すべてのユーザー用の Isolarium {version} を、ショートカットおよび「アプリ」のエントリと共に {folder} から削除します。このため、Windows から管理者権限を求められます。</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>削除されるのはご自身のデータのみです。他のユーザーのデータは保持されます。</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>不明または無効なコマンド ライン オプションです。</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>すべてのユーザー用のインストールには管理者権限が必要です (管理者として実行してください)。</value>
   </data>
 </root>

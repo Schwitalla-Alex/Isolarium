@@ -9,55 +9,74 @@ using Microsoft.Win32;
 
 namespace Isolarium.Setup.Core;
 
-/// <summary>Pfade unter Windows: Installation nur für den eigenen Benutzer, ohne Administratorrechte.</summary>
-public sealed class WindowsPathProvider : IPathProvider
+/// <summary>
+/// Pfade unter Windows. Für das eigene Konto: %LOCALAPPDATA%\Programs\Isolarium (ohne Administratorrechte). Für alle
+/// Benutzer: fest %ProgramFiles%\Isolarium – nur Administratoren können dort etwas ändern.
+/// </summary>
+public sealed class WindowsPathProvider(InstallScope scope = InstallScope.CurrentUser) : IPathProvider
 {
     public const string AppExe = "Isolarium.exe";
     public const string UninstallerExe = "Isolarium.Setup.exe";
 
-    public string DefaultInstallDirectory { get; } = Path.Combine(
-        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", AppInfo.ProductName);
+    public static string ProgramFilesDirectory { get; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), AppInfo.ProductName);
 
+    public InstallScope Scope { get; } = scope;
+
+    public string DefaultInstallDirectory => Scope == InstallScope.AllUsers
+        ? AllUsersInstallDirectory
+        : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Programs", AppInfo.ProductName);
+
+    public string AllUsersInstallDirectory => ProgramFilesDirectory;
     public string UserDataDirectory => AppDataPaths.Root;
     public string AppExecutableName => AppExe;
     public string UninstallerExecutableName => UninstallerExe;
 }
 
 /// <summary>
-/// Eintrag unter „Apps“ (HKCU, keine Administratorrechte). Anzeigename und Herausgeber bleiben sprachneutral.
+/// Eintrag unter „Apps“: für das eigene Konto unter HKCU (keine Administratorrechte), für alle Benutzer unter HKLM.
+/// Anzeigename und Herausgeber bleiben sprachneutral.
 /// </summary>
-public sealed class RegistryUninstallEntry(string keyPath = RegistryUninstallEntry.DefaultKeyPath) : IUninstallEntry
+public sealed class RegistryUninstallEntry(string keyPath = RegistryUninstallEntry.DefaultKeyPath, InstallScope scope = InstallScope.CurrentUser) : IUninstallEntry
 {
     public const string DefaultKeyPath = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\Isolarium";
 
     public string KeyPath { get; } = keyPath;
+    public InstallScope Scope { get; } = scope;
+
+    private RegistryKey Hive => Scope == InstallScope.AllUsers ? Registry.LocalMachine : Registry.CurrentUser;
 
     public string? ReadInstallLocation()
     {
-        using var key = Registry.CurrentUser.OpenSubKey(KeyPath);
+        using var key = Hive.OpenSubKey(KeyPath);
         return key?.GetValue("InstallLocation") as string;
     }
 
     public void Write(InstallManifest manifest, long sizeBytes, string uninstallerPath, string iconPath)
     {
-        using var key = Registry.CurrentUser.CreateSubKey(KeyPath, writable: true);
+        var allUsers = Scope == InstallScope.AllUsers ? " " + SilentSetup.AllUsersSwitch : string.Empty;
+        using var key = Hive.CreateSubKey(KeyPath, writable: true);
         key.SetValue("DisplayName", AppInfo.ProductName);
         key.SetValue("DisplayVersion", manifest.Version);
         key.SetValue("Publisher", AppInfo.ProductName);
         key.SetValue("InstallLocation", manifest.InstallDirectory);
         key.SetValue("InstallDate", manifest.InstalledAtUtc.ToLocalTime().ToString("yyyyMMdd", System.Globalization.CultureInfo.InvariantCulture));
         key.SetValue("DisplayIcon", iconPath);
-        key.SetValue("UninstallString", $"\"{uninstallerPath}\" --uninstall");
+        key.SetValue("UninstallString", $"\"{uninstallerPath}\" {SilentSetup.UninstallSwitch}{allUsers}");
+        key.SetValue("QuietUninstallString", $"\"{uninstallerPath}\" {SilentSetup.UninstallSwitch} {SilentSetup.SilentSwitch}{allUsers}");
         key.SetValue("URLInfoAbout", AppInfo.RepositoryUrl);
         key.SetValue("EstimatedSize", (int)Math.Min(int.MaxValue, sizeBytes / 1024), RegistryValueKind.DWord);
         key.SetValue("NoModify", 1, RegistryValueKind.DWord);
         key.SetValue("NoRepair", 1, RegistryValueKind.DWord);
     }
 
-    public void Remove() => Registry.CurrentUser.DeleteSubKeyTree(KeyPath, throwOnMissingSubKey: false);
+    public void Remove() => Hive.DeleteSubKeyTree(KeyPath, throwOnMissingSubKey: false);
 }
 
-/// <summary>Verknüpfungen (.lnk) im Startmenü und auf dem Desktop über das COM-Objekt WScript.Shell.</summary>
+/// <summary>
+/// Verknüpfungen (.lnk) im Startmenü und auf dem Desktop über das COM-Objekt WScript.Shell – für das eigene Konto
+/// oder (Ordner „Alle Benutzer“) für alle.
+/// </summary>
 public sealed class WindowsShortcutService(string? startMenuDirectory = null, string? desktopDirectory = null) : IShortcutService
 {
     public const string ShortcutFileName = "Isolarium.lnk";
@@ -65,14 +84,28 @@ public sealed class WindowsShortcutService(string? startMenuDirectory = null, st
     private readonly string _startMenuDirectory = startMenuDirectory ?? Environment.GetFolderPath(Environment.SpecialFolder.Programs);
     private readonly string _desktopDirectory = desktopDirectory ?? Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory);
 
+    /// <summary>Startmenü und Desktop für alle Benutzer (nur mit Administratorrechten beschreibbar).</summary>
+    public static WindowsShortcutService ForAllUsers() => new(
+        Environment.GetFolderPath(Environment.SpecialFolder.CommonPrograms),
+        Environment.GetFolderPath(Environment.SpecialFolder.CommonDesktopDirectory));
+
     public IReadOnlyList<string> CreateShortcuts(ShortcutRequest request)
     {
+        var fileName = string.IsNullOrWhiteSpace(request.Name) ? ShortcutFileName : SafeFileName(request.Name) + ".lnk";
         var created = new List<string>();
         if (request.CreateMenuShortcut)
-            created.Add(CreateLink(Path.Combine(_startMenuDirectory, ShortcutFileName), request));
+            created.Add(CreateLink(Path.Combine(_startMenuDirectory, fileName), request));
         if (request.CreateDesktopShortcut)
-            created.Add(CreateLink(Path.Combine(_desktopDirectory, ShortcutFileName), request));
+            created.Add(CreateLink(Path.Combine(_desktopDirectory, fileName), request));
         return created;
+    }
+
+    /// <summary>Unzulässige Zeichen eines Dateinamens (aus Übersetzungen) durch Leerzeichen ersetzen.</summary>
+    internal static string SafeFileName(string name)
+    {
+        var invalid = Path.GetInvalidFileNameChars();
+        var cleaned = new string(name.Select(c => invalid.Contains(c) ? ' ' : c).ToArray()).Trim();
+        return cleaned.Length == 0 ? AppInfo.ProductName : cleaned;
     }
 
     public void RemoveShortcuts(IEnumerable<string> shortcutPaths)
@@ -108,14 +141,26 @@ public sealed class WindowsShortcutService(string? startMenuDirectory = null, st
     }
 }
 
-/// <summary>Prozesse prüfen und starten.</summary>
-public sealed class ProcessService : IProcessService
+/// <summary>
+/// Prozesse prüfen und starten. Pfad und Konto eines Prozesses werden mit den geringsten Rechten gelesen
+/// (PROCESS_QUERY_LIMITED_INFORMATION) – so auch bei Isolarium mit Administratorrechten. Prozesse anderer Benutzer sind
+/// nur mit Administratorrechten lesbar (im Helfer für alle Benutzer); ohne gelten sie als <see cref="RunningState.Unknown"/>.
+/// </summary>
+public sealed partial class ProcessService : IProcessService
 {
+    private const uint ProcessQueryLimitedInformation = 0x1000;
+    private const uint TokenQuery = 0x0008;
+
     public string? CurrentExecutablePath => Environment.ProcessPath;
 
-    public bool IsRunningFrom(string installDirectory, IEnumerable<string> executableNames)
+    public RunningState FindRunning(string installDirectory, IEnumerable<string> executableNames)
     {
         var self = Environment.ProcessId;
+        string? ownSid;
+        using (var identity = System.Security.Principal.WindowsIdentity.GetCurrent())
+            ownSid = identity.User?.Value;
+
+        var result = RunningState.NotRunning;
         foreach (var name in executableNames)
         {
             var expected = Path.GetFullPath(Path.Combine(installDirectory, name));
@@ -125,22 +170,73 @@ public sealed class ProcessService : IProcessService
                 {
                     if (process.Id == self)
                         continue;
-                    try
+                    var (path, sid) = ReadProcess(process.Id);
+                    if (path == null)
                     {
-                        var path = process.MainModule?.FileName;
-                        if (path == null || string.Equals(Path.GetFullPath(path), expected, StringComparison.OrdinalIgnoreCase))
-                            return true;
+                        if (result == RunningState.NotRunning)
+                            result = RunningState.Unknown;
+                        continue;
                     }
-                    catch (Exception ex) when (ex is Win32Exception or InvalidOperationException)
-                    {
-                        // Pfad nicht lesbar (z. B. Isolarium mit Administratorrechten) → vorsichtshalber als laufend werten
-                        return true;
-                    }
+                    if (!string.Equals(Path.GetFullPath(path), expected, StringComparison.OrdinalIgnoreCase))
+                        continue;
+                    // Das Konto eigener Prozesse ist immer lesbar (auch erhöhter); ein unlesbares gehört einem anderen
+                    if (ownSid == null || (sid != null && string.Equals(sid, ownSid, StringComparison.OrdinalIgnoreCase)))
+                        return RunningState.CurrentUser;
+                    result = RunningState.OtherUser;
                 }
             }
         }
-        return false;
+        return result;
     }
+
+    /// <summary>Programmpfad und Konto (SID) eines Prozesses; null, wo es sich nicht lesen lässt.</summary>
+    private static (string? Path, string? Sid) ReadProcess(int processId)
+    {
+        var handle = OpenProcess(ProcessQueryLimitedInformation, false, (uint)processId);
+        if (handle == IntPtr.Zero)
+            return (null, null);
+        try
+        {
+            var buffer = new StringBuilder(1024);
+            var size = (uint)buffer.Capacity;
+            var path = QueryFullProcessImageName(handle, 0, buffer, ref size) ? buffer.ToString(0, (int)size) : null;
+
+            string? sid = null;
+            if (OpenProcessToken(handle, TokenQuery, out var token))
+            {
+                try
+                {
+                    using var identity = new System.Security.Principal.WindowsIdentity(token);
+                    sid = identity.User?.Value;
+                }
+                catch (Exception ex) when (ex is ArgumentException or System.Security.SecurityException or UnauthorizedAccessException)
+                {
+                    sid = null;
+                }
+                finally
+                {
+                    CloseHandle(token);
+                }
+            }
+            return (path, sid);
+        }
+        finally
+        {
+            CloseHandle(handle);
+        }
+    }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    private static extern IntPtr OpenProcess(uint access, bool inheritHandle, uint processId);
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+    private static extern bool QueryFullProcessImageName(IntPtr process, uint flags, StringBuilder exeName, ref uint size);
+
+    [System.Runtime.InteropServices.DllImport("advapi32.dll", SetLastError = true)]
+    private static extern bool OpenProcessToken(IntPtr process, uint access, out IntPtr token);
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", SetLastError = true)]
+    private static extern bool CloseHandle(IntPtr handle);
 
     public void Start(string executablePath, string workingDirectory)
     {
@@ -261,5 +357,112 @@ public sealed class DeferredDeleter : IDeferredDeleter
         sb.AppendLine("}");
         sb.AppendLine("Remove-Item -LiteralPath $PSCommandPath -Force");
         return sb.ToString();
+    }
+}
+
+/// <summary>
+/// Wie <see cref="DeferredDeleter"/>, aber für die Deinstallation für alle Benutzer im erhöhten Helfer: Das Skript läuft
+/// mit Administratorrechten und darf deshalb nie als Datei in einem Ordner liegen, den der Benutzer ändern kann
+/// (%TEMP%). Es wird als <c>-EncodedCommand</c> an die Windows PowerShell aus System32 übergeben und wartet, bis kein
+/// Programm mehr aus dem Ordner läuft – das Deinstallationsfenster ohne Administratorrechte und der Helfer selbst nutzen
+/// dieselben Dateien. Ohne Meldungsfenster (der Helfer kann in einer Sitzung ohne Desktop laufen, z. B. als SYSTEM);
+/// was übrig bleibt, entfernt Windows beim nächsten Neustart.
+/// </summary>
+public sealed class ElevatedDeferredDeleter : IDeferredDeleter
+{
+    /// <summary>Obergrenze der Befehlszeile von Windows (32 767 Zeichen) mit Reserve.</summary>
+    internal const int MaxEncodedLength = 30000;
+
+    public void ScheduleAfterExit(IReadOnlyList<string> files, string directory)
+    {
+        var encoded = Encode(BuildScript(files, directory));
+        if (encoded.Length > MaxEncodedLength)
+        {
+            DeleteOnReboot(files, directory);
+            return;
+        }
+
+        var system = Environment.GetFolderPath(Environment.SpecialFolder.System);
+        var powershell = Path.Combine(system, "WindowsPowerShell", "v1.0", "powershell.exe");
+        Process.Start(new ProcessStartInfo(powershell)
+        {
+            ArgumentList = { "-NoProfile", "-NonInteractive", "-WindowStyle", "Hidden", "-EncodedCommand", encoded },
+            CreateNoWindow = true,
+            UseShellExecute = false,
+            WindowStyle = ProcessWindowStyle.Hidden,
+        })?.Dispose();
+    }
+
+    internal static string Encode(string script) => Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
+
+    /// <summary>
+    /// Skript: warten (höchstens 5 Minuten), bis kein Prozess mehr aus dem Ordner läuft; dann die Dateien, leere Ordner
+    /// und den Ordner löschen. Was sich nicht löschen lässt, wird für den nächsten Neustart vorgemerkt.
+    /// </summary>
+    public static string BuildScript(IReadOnlyList<string> files, string directory)
+    {
+        var root = Path.TrimEndingDirectorySeparator(directory);
+        var sb = new StringBuilder();
+        sb.AppendLine("$ErrorActionPreference = 'SilentlyContinue'");
+        sb.AppendLine($"$dir = {DeferredDeleter.Quote(root)}");
+        sb.AppendLine("$prefix = $dir + '\\'");
+        sb.AppendLine("$deadline = (Get-Date).AddMinutes(5)");
+        sb.AppendLine("do {");
+        sb.AppendLine("  Start-Sleep -Milliseconds 500");
+        sb.AppendLine("  $busy = @(Get-Process | Where-Object { $_.Id -ne $PID -and $_.Path -and $_.Path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })");
+        sb.AppendLine("} while ($busy.Count -gt 0 -and (Get-Date) -lt $deadline)");
+        sb.AppendLine("$files = @(");
+        sb.AppendLine(string.Join(",\r\n", files.Select(f => "  " + DeferredDeleter.Quote(RelativeTo(root, f)))));
+        sb.AppendLine(")");
+        sb.AppendLine("$sig = '[DllImport(\"kernel32.dll\", CharSet = CharSet.Unicode)] public static extern bool MoveFileEx(string a, string b, int f);'");
+        sb.AppendLine("foreach ($f in $files) {");
+        sb.AppendLine("  $p = Join-Path $dir $f");
+        sb.AppendLine("  for ($i = 0; $i -lt 20 -and (Test-Path -LiteralPath $p); $i++) {");
+        sb.AppendLine("    Remove-Item -LiteralPath $p -Force");
+        sb.AppendLine("    if (Test-Path -LiteralPath $p) { Start-Sleep -Milliseconds 500 }");
+        sb.AppendLine("  }");
+        sb.AppendLine("  if (Test-Path -LiteralPath $p) {");
+        sb.AppendLine("    if (-not ('Isolarium.Reboot' -as [type])) { Add-Type -Namespace Isolarium -Name Reboot -MemberDefinition $sig }");
+        sb.AppendLine("    [void][Isolarium.Reboot]::MoveFileEx($p, $null, 4)");
+        sb.AppendLine("  }");
+        sb.AppendLine("}");
+        sb.AppendLine("if (Test-Path -LiteralPath $dir) {");
+        sb.AppendLine("  Get-ChildItem -LiteralPath $dir -Directory -Recurse -Force | Sort-Object { $_.FullName.Length } -Descending | ForEach-Object {");
+        sb.AppendLine("    if (-not (Get-ChildItem -LiteralPath $_.FullName -Force)) { Remove-Item -LiteralPath $_.FullName -Force }");
+        sb.AppendLine("  }");
+        sb.AppendLine("  if (-not (Get-ChildItem -LiteralPath $dir -Force)) { Remove-Item -LiteralPath $dir -Force }");
+        sb.AppendLine("}");
+        return sb.ToString();
+    }
+
+    private static string RelativeTo(string root, string file)
+    {
+        var full = Path.GetFullPath(file);
+        return full.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase)
+            ? full[(root.Length + 1)..]
+            : full;
+    }
+
+    /// <summary>Ersatzweg bei sehr vielen Dateien: Windows löscht sie beim nächsten Neustart (MoveFileEx).</summary>
+    private static void DeleteOnReboot(IReadOnlyList<string> files, string directory)
+    {
+        foreach (var file in files)
+            MoveFileEx(file, null, MoveFileDelayUntilReboot);
+        MoveFileEx(directory, null, MoveFileDelayUntilReboot);
+    }
+
+    private const int MoveFileDelayUntilReboot = 4;
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode, SetLastError = true)]
+    private static extern bool MoveFileEx(string existingFileName, string? newFileName, int flags);
+}
+
+/// <summary>Läuft der eigene Prozess mit Administratorrechten?</summary>
+public static class ProcessElevation
+{
+    public static bool IsElevated()
+    {
+        using var identity = System.Security.Principal.WindowsIdentity.GetCurrent();
+        return new System.Security.Principal.WindowsPrincipal(identity).IsInRole(System.Security.Principal.WindowsBuiltInRole.Administrator);
     }
 }

@@ -1994,7 +1994,7 @@ Das lässt sich nicht rückgängig machen.</value>
     <comment>{message} = Fehlermeldung, {files} = Liste der Zieldateien, die sich nicht löschen ließen</comment>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Empfehlung: Gruppe statt Administratorrechte.&lt;/b&gt; Isolarium liegt in einem Ordner, den Programme ohne Administratorrechte ändern können. Als Administrator gestartet, liefe eine dort veränderte Datei mit vollen Rechten. Sicherer ist die Gruppe „Hyper-V-Administratoren“: Führen Sie das Setup von Isolarium erneut aus und wählen Sie dort die Aufnahme in die Gruppe; melden Sie sich danach einmal bei Windows ab und wieder an.</value>
+    <value>&lt;b&gt;Empfehlung: Gruppe statt Administratorrechte.&lt;/b&gt; Isolarium liegt in einem Ordner, den Programme ohne Administratorrechte ändern können. Als Administrator gestartet, liefe eine dort veränderte Datei mit vollen Rechten. Sicherer ist die Gruppe „Hyper-V-Administratoren“: Führen Sie das Setup von Isolarium erneut aus und wählen Sie dort die Aufnahme in die Gruppe; melden Sie sich danach einmal bei Windows ab und wieder an. Oder installieren Sie Isolarium mit dem Setup „Für alle Benutzer“ – dann können nur Administratoren die Programmdateien ändern.</value>
     <comment>Nur, wenn der Programmordner für normale Benutzer beschreibbar ist; &lt;b&gt;…&lt;/b&gt; = fett</comment>
   </data>
 </root>

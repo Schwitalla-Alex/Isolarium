@@ -14,11 +14,17 @@ internal sealed class SetupSandbox : IDisposable
     {
         Root = Path.Combine(Path.GetTempPath(), "Isolarium.Tests", "Setup-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(Root);
-        Paths = new FakePaths(Path.Combine(Root, "Programs", "Isolarium"), Path.Combine(Root, "Data", "Isolarium"));
+        Paths = new FakePaths(Path.Combine(Root, "Programs", "Isolarium"), Path.Combine(Root, "Data", "Isolarium"), AllUsersDirectory);
+        AllUsersPaths = new FakePaths(AllUsersDirectory, Path.Combine(Root, "Data", "Isolarium"), AllUsersDirectory, InstallScope.AllUsers);
     }
 
     public string Root { get; }
     public FakePaths Paths { get; }
+    public FakePaths AllUsersPaths { get; }
+    public string AllUsersDirectory => Path.Combine(Root, "ProgramFiles", "Isolarium");
+    public FakeShortcuts AllUsersShortcuts { get; } = new();
+    public FakeUninstallEntry AllUsersEntry { get; } = new();
+    public FakeDeferredDeleter AllUsersDeleter { get; } = new();
     public FakePayload Payload { get; } = new();
     public FakeShortcuts Shortcuts { get; } = new();
     public FakeProcesses Processes { get; } = new();
@@ -26,6 +32,9 @@ internal sealed class SetupSandbox : IDisposable
     public FakeDeferredDeleter Deleter { get; } = new();
 
     public InstallService CreateService() => new(Paths, Payload, Shortcuts, Processes, Entry, Deleter);
+
+    /// <summary>Dienst für alle Benutzer (wie im erhöhten Helfer), aber im Testordner.</summary>
+    public InstallService CreateAllUsersService() => new(AllUsersPaths, Payload, AllUsersShortcuts, Processes, AllUsersEntry, AllUsersDeleter);
 
     public void Dispose()
     {
@@ -35,9 +44,12 @@ internal sealed class SetupSandbox : IDisposable
     }
 }
 
-internal sealed class FakePaths(string defaultInstallDirectory, string userDataDirectory) : IPathProvider
+internal sealed class FakePaths(string defaultInstallDirectory, string userDataDirectory, string allUsersDirectory,
+    InstallScope scope = InstallScope.CurrentUser) : IPathProvider
 {
+    public InstallScope Scope { get; } = scope;
     public string DefaultInstallDirectory { get; } = defaultInstallDirectory;
+    public string AllUsersInstallDirectory { get; } = allUsersDirectory;
     public string UserDataDirectory { get; } = userDataDirectory;
     public string AppExecutableName => WindowsPathProvider.AppExe;
     public string UninstallerExecutableName => WindowsPathProvider.UninstallerExe;
@@ -83,9 +95,10 @@ internal sealed class FakeShortcuts : IShortcutService
         if (Fail)
             throw new IOException("Testfehler");
         var created = new List<string>();
-        if (request.CreateMenuShortcut) created.Add(@"X:\Startmenue\Isolarium.lnk");
-        if (request.CreateDesktopShortcut) created.Add(@"X:\Desktop\Isolarium.lnk");
-        Existing.AddRange(created);
+        var name = (request.Name ?? "Isolarium") + ".lnk";
+        if (request.CreateMenuShortcut) created.Add(@"X:\Startmenue\" + name);
+        if (request.CreateDesktopShortcut) created.Add(@"X:\Desktop\" + name);
+        Existing.AddRange(created.Where(c => !Existing.Contains(c)));   // gleicher Pfad wird überschrieben
         return created;
     }
 
@@ -97,11 +110,12 @@ internal sealed class FakeShortcuts : IShortcutService
 
 internal sealed class FakeProcesses : IProcessService
 {
-    public bool Running { get; set; }
+    public RunningState State { get; set; } = RunningState.NotRunning;
+    public bool Running { get => State == RunningState.CurrentUser; set => State = value ? RunningState.CurrentUser : RunningState.NotRunning; }
     public string? CurrentExecutablePath { get; set; }
     public List<string> Started { get; } = [];
 
-    public bool IsRunningFrom(string installDirectory, IEnumerable<string> executableNames) => Running;
+    public RunningState FindRunning(string installDirectory, IEnumerable<string> executableNames) => State;
     public void Start(string executablePath, string workingDirectory) => Started.Add(executablePath);
 }
 
@@ -168,4 +182,26 @@ internal sealed class FakeLicense : ILicenseViewer
 {
     public int Shown { get; private set; }
     public void Show() => Shown++;
+}
+
+/// <summary>
+/// „Für alle Benutzer“ ohne UAC: führt den Auftrag wie der erhöhte Helfer im selben Prozess aus (Testordner) und merkt
+/// sich die Aufrufe. Mit <see cref="Code"/> lässt sich ein Rückgabecode des Helfers vorgeben (z. B. abgelehnte UAC).
+/// </summary>
+internal sealed class FakeAllUsers(InstallService service) : IAllUsersSetup
+{
+    public List<AllUsersRequest> Calls { get; } = [];
+    public int? Code { get; set; }
+
+    public string InstallDirectory => service.DefaultInstallDirectory;
+    public ExistingInstallation? FindExisting() => service.FindExistingInstallation();
+
+    public int Install(bool menuShortcut, bool desktopShortcut) => Run(new AllUsersRequest(true, menuShortcut, desktopShortcut));
+    public int Uninstall() => Run(new AllUsersRequest(false));
+
+    private int Run(AllUsersRequest request)
+    {
+        Calls.Add(request);
+        return Code ?? AllUsersHelper.Execute(service, request);
+    }
 }

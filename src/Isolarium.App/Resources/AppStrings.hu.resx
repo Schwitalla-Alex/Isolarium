@@ -1948,6 +1948,6 @@ Ez nem vonható vissza.</value>
     <value>{message} Ezeket a célfájlokat nem sikerült törölni, kézzel kell eltávolítani őket: {files}. A forrás változatlan.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Javaslat: a csoport a rendszergazdai jogok helyett.&lt;/b&gt; Az Isolarium olyan mappában van, amelyet rendszergazdai jogok nélküli programok is módosíthatnak. Rendszergazdaként indítva az ott módosított fájl teljes jogokkal futna. Biztonságosabb a(z) „Hyper-V-rendszergazdák” csoport: futtassa újra az Isolarium telepítőjét, és válassza a csoporthoz való csatlakozást; ezután jelentkezzen ki egyszer a Windowsból, majd jelentkezzen be újra.</value>
+    <value>&lt;b&gt;Javaslat: a csoport a rendszergazdai jogok helyett.&lt;/b&gt; Az Isolarium olyan mappában van, amelyet rendszergazdai jogok nélküli programok is módosíthatnak. Rendszergazdaként indítva az ott módosított fájl teljes jogokkal futna. Biztonságosabb a(z) „Hyper-V-rendszergazdák” csoport: futtassa újra az Isolarium telepítőjét, és válassza a csoporthoz való csatlakozást; ezután jelentkezzen ki egyszer a Windowsból, majd jelentkezzen be újra. Vagy telepítse az Isolarium alkalmazást a telepítő „Minden felhasználónak” lehetőségével – így csak rendszergazdák módosíthatják a programfájlokat.</value>
   </data>
 </root>

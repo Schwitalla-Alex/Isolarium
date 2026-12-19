@@ -85,7 +85,7 @@
     <value>This file does not contain an installation package. Download the setup again from the release page.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Installs for your user account only, without administrator rights.</value>
+    <value>By default only for your user account, without administrator rights – for all users if you wish.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Settings and sandbox profiles are kept when you update.</value>
@@ -172,10 +172,10 @@
     <value>Needs administrator rights once: after the installation, User Account Control asks for them. Takes effect after you sign out and sign in again. Members of the group can control all VMs on this computer.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Installation folder</value>
+    <value>Installation type and folder</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium is installed for your user account. The default folder needs no administrator rights.</value>
+    <value>Choose who Isolarium is installed for.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Folder</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Some Isolarium files could not be removed. They are listed in {log}; you can delete them manually.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>The folder {folder} belongs to the installation for all users. Choose “For all users” above or a different folder.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Just for me</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>No administrator rights needed. Isolarium is available to your user account only.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>For all users</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>For all users of this computer, always in the folder {folder}. Only administrators can change the program files there; Windows asks for your consent during installation.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium is already installed for all users. Setup updates this installation.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Remove my previous installation in {folder} – settings and sandbox profiles are kept</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Installed for</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Just you</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>All users (Windows asks for administrator rights)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Previous installation</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Will be removed; your settings and sandbox profiles are kept.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Is kept, in the Start menu as “Isolarium (just for me)”.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Waiting for consent to administrator rights…</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Removing your previous installation…</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} is installed for all users in {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium has been updated to version {version} for all users ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Your previous installation just for you could not be removed: {error} You can remove it under “Settings” › “Apps”.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (just for me)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium is still running for another signed-in user. Ask them to close Isolarium and try again. Nothing has been changed.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Consent to administrator rights was not given. Nothing has been changed.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Another Isolarium setup is already running. Please wait until it has finished.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>The step with administrator rights failed (code {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} will be removed for all users from {folder}, including shortcuts and the entry under “Apps”. Windows asks for administrator rights to do this.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Only your own data is deleted; other users’ data is kept.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Unknown or invalid command-line options.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Installing for all users requires administrator rights (run as administrator).</value>
   </data>
 </root>

@@ -1948,6 +1948,6 @@ Esta ação não pode ser anulada.</value>
     <value>{message} Não foi possível eliminar estes ficheiros de destino; remova-os manualmente: {files}. A origem não foi alterada.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Recomendação: o grupo em vez de direitos de administrador.&lt;/b&gt; O Isolarium está numa pasta que programas sem direitos de administrador podem alterar. Iniciado como administrador, um ficheiro alterado nessa pasta seria executado com todos os direitos. O grupo «Administradores do Hyper-V» é mais seguro: execute novamente a instalação do Isolarium e escolha aí a adesão ao grupo; depois termine sessão no Windows uma vez e volte a iniciá-la.</value>
+    <value>&lt;b&gt;Recomendação: o grupo em vez de direitos de administrador.&lt;/b&gt; O Isolarium está numa pasta que programas sem direitos de administrador podem alterar. Iniciado como administrador, um ficheiro alterado nessa pasta seria executado com todos os direitos. O grupo «Administradores do Hyper-V» é mais seguro: execute novamente a instalação do Isolarium e escolha aí a adesão ao grupo; depois termine sessão no Windows uma vez e volte a iniciá-la. Ou instale o Isolarium com a instalação «Para todos os utilizadores» – assim apenas os administradores podem alterar os ficheiros do programa.</value>
   </data>
 </root>

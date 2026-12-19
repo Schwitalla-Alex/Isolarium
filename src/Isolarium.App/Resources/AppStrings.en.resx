@@ -1948,6 +1948,6 @@ This cannot be undone.</value>
     <value>{message} These destination files could not be deleted and must be removed manually: {files}. The source is unchanged.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Recommended: the group instead of administrator rights.&lt;/b&gt; Isolarium is in a folder that programs without administrator rights can change. Started as administrator, a file changed there would run with full rights. The “Hyper-V Administrators” group is safer: run the Isolarium setup again and choose to join the group there; then sign out of Windows once and sign in again.</value>
+    <value>&lt;b&gt;Recommended: the group instead of administrator rights.&lt;/b&gt; Isolarium is in a folder that programs without administrator rights can change. Started as administrator, a file changed there would run with full rights. The “Hyper-V Administrators” group is safer: run the Isolarium setup again and choose to join the group there; then sign out of Windows once and sign in again. Or install Isolarium with the setup “For all users” – then only administrators can change the program files.</value>
   </data>
 </root>

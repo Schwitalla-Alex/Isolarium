@@ -85,7 +85,7 @@
     <value>Ten plik nie zawiera pakietu instalacyjnego. Pobierz instalator ponownie ze strony wydań.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Instalacja tylko dla twojego konta użytkownika, bez uprawnień administratora.</value>
+    <value>Domyślnie tylko dla twojego konta użytkownika, bez uprawnień administratora – na życzenie dla wszystkich użytkowników.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Ustawienia i profile piaskownicy są zachowywane podczas aktualizacji.</value>
@@ -172,10 +172,10 @@
     <value>Jednorazowo wymaga uprawnień administratora: po instalacji poprosi o nie Kontrola konta użytkownika. Zaczyna działać po wylogowaniu się i ponownym zalogowaniu. Członkowie grupy mogą sterować wszystkimi maszynami wirtualnymi na tym komputerze.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Folder instalacji</value>
+    <value>Typ instalacji i folder</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium zostanie zainstalowane dla twojego konta użytkownika. Folder domyślny nie wymaga uprawnień administratora.</value>
+    <value>Wybierz, dla kogo ma zostać zainstalowane Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Folder</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Nie udało się usunąć niektórych plików Isolarium. Lista znajduje się w {log}; możesz usunąć pliki ręcznie.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Folder {folder} należy do instalacji dla wszystkich użytkowników. Wybierz powyżej opcję „Dla wszystkich użytkowników” lub inny folder.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Tylko dla mnie</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Bez uprawnień administratora. Isolarium będzie dostępne tylko dla twojego konta użytkownika.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Dla wszystkich użytkowników</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Dla wszystkich użytkowników tego komputera, zawsze w folderze {folder}. Tylko administratorzy mogą zmieniać znajdujące się tam pliki programu; podczas instalacji system Windows poprosi o twoją zgodę.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium jest już zainstalowane dla wszystkich użytkowników. Instalator zaktualizuje tę instalację.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Usuń moją dotychczasową instalację z folderu {folder} – ustawienia i profile piaskownicy zostaną zachowane</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Zainstalowane dla</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Tylko dla ciebie</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Wszystkich użytkowników (system Windows poprosi o uprawnienia administratora)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Dotychczasowa instalacja</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Zostanie usunięta; twoje ustawienia i profile piaskownicy zostaną zachowane.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Zostanie zachowana, w menu Start jako „Isolarium (tylko dla mnie)”.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Oczekiwanie na zgodę na uprawnienia administratora …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Usuwanie twojej dotychczasowej instalacji …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} zostało zainstalowane dla wszystkich użytkowników w folderze {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium zaktualizowano dla wszystkich użytkowników do wersji {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Nie można usunąć twojej dotychczasowej instalacji tylko dla ciebie: {error} Możesz ją usunąć w obszarze „Ustawienia” › „Aplikacje”.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (tylko dla mnie)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium nadal działa na koncie innego zalogowanego użytkownika. Poproś tę osobę o zamknięcie Isolarium i spróbuj ponownie. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Nie udzielono zgody na uprawnienia administratora. Nic nie zostało zmienione.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Inny instalator Isolarium jest już uruchomiony. Poczekaj, aż zakończy działanie.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Krok z uprawnieniami administratora nie powiódł się (kod {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} zostanie usunięte dla wszystkich użytkowników z folderu {folder} wraz ze skrótami i wpisem w obszarze „Aplikacje”. System Windows poprosi o uprawnienia administratora.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Usuwane są tylko twoje własne dane; dane innych użytkowników zostaną zachowane.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Nieznane lub niedozwolone opcje wiersza polecenia.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Instalacja dla wszystkich użytkowników wymaga uprawnień administratora (uruchom jako administrator).</value>
   </data>
 </root>

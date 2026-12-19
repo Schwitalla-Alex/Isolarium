@@ -85,7 +85,7 @@
     <value>Ova datoteka ne sadrži instalacijski paket. Ponovno preuzmite instalacijski program sa stranice izdanja.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Instalacija samo za vaš korisnički račun, bez administratorskih prava.</value>
+    <value>Prema zadanim postavkama samo za vaš korisnički račun, bez administratorskih prava – po želji za sve korisnike.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Postavke i profili sandboxa ostaju sačuvani pri ažuriranju.</value>
@@ -172,10 +172,10 @@
     <value>Jednom su potrebna administratorska prava: nakon instalacije zatražit će ih Kontrola korisničkog računa. Stupa na snagu nakon što se odjavite i ponovno prijavite. Članovi grupe mogu upravljati svim virtualnim strojevima na ovom računalu.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Instalacijska mapa</value>
+    <value>Vrsta instalacije i mapa</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium se instalira za vaš korisnički račun. Zadana mapa ne zahtijeva administratorska prava.</value>
+    <value>Odaberite za koga se instalira Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Mapa</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Neke datoteke programa Isolarium nije bilo moguće ukloniti. Popis se nalazi u {log}; datoteke možete izbrisati ručno.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Mapa {folder} pripada instalaciji za sve korisnike. Gore odaberite „Za sve korisnike“ ili drugu mapu.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Samo za mene</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Bez administratorskih prava. Isolarium je dostupan samo vašem korisničkom računu.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Za sve korisnike</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Za sve korisnike ovog računala, uvijek u mapi {folder}. Programske datoteke u njoj mogu mijenjati samo administratori; Windows tijekom instalacije traži vaš pristanak.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium je već instaliran za sve korisnike. Instalacijski program ažurira tu instalaciju.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Ukloni moju dosadašnju instalaciju iz mape {folder} – postavke i profili sandboxa ostaju sačuvani</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Instalirano za</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Samo za vas</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Sve korisnike (Windows traži administratorska prava)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Dosadašnja instalacija</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Bit će uklonjena; vaše postavke i profili sandboxa ostaju sačuvani.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Ostaje sačuvana, na izborniku Start kao „Isolarium (samo za mene)“.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Čekanje na pristanak za administratorska prava …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Uklanjanje vaše dosadašnje instalacije …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} instaliran je za sve korisnike u mapu {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium je za sve korisnike ažuriran na verziju {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Vašu dosadašnju instalaciju samo za vas nije bilo moguće ukloniti: {error} Možete je ukloniti putem „Postavke“ › „Aplikacije“.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (samo za mene)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium je još pokrenut kod drugog prijavljenog korisnika. Zamolite tog korisnika da zatvori Isolarium i pokušajte ponovno. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Pristanak za administratorska prava nije dan. Ništa nije promijenjeno.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Već se izvodi drugi instalacijski program za Isolarium. Pričekajte da završi.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Korak s administratorskim pravima nije uspio (kod {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} uklonit će se za sve korisnike iz mape {folder}, zajedno s prečacima i unosom u „Aplikacije“. Windows za to traži administratorska prava.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Brišu se samo vaši vlastiti podaci; podaci drugih korisnika ostaju sačuvani.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Nepoznate ili nedopuštene mogućnosti naredbenog retka.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Za instalaciju za sve korisnike potrebna su administratorska prava (pokrenite kao administrator).</value>
   </data>
 </root>

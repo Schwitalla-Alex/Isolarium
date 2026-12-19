@@ -1948,6 +1948,6 @@ Dette kan ikke fortrydes.</value>
     <value>{message} Disse destinationsfiler kunne ikke slettes og skal fjernes manuelt: {files}. Kilden er uændret.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Anbefaling: gruppen i stedet for administratorrettigheder.&lt;/b&gt; Isolarium ligger i en mappe, som programmer uden administratorrettigheder kan ændre. Startet som administrator ville en fil, der er ændret der, køre med fulde rettigheder. Gruppen »Hyper-V-administratorer« er sikrere: Kør installationsprogrammet til Isolarium igen, og vælg at blive medlem af gruppen; log derefter af Windows én gang, og log på igen.</value>
+    <value>&lt;b&gt;Anbefaling: gruppen i stedet for administratorrettigheder.&lt;/b&gt; Isolarium ligger i en mappe, som programmer uden administratorrettigheder kan ændre. Startet som administrator ville en fil, der er ændret der, køre med fulde rettigheder. Gruppen »Hyper-V-administratorer« er sikrere: Kør installationsprogrammet til Isolarium igen, og vælg at blive medlem af gruppen; log derefter af Windows én gang, og log på igen. Eller installer Isolarium med valget »For alle brugere« i installationsprogrammet – så kan kun administratorer ændre programfilerne.</value>
   </data>
 </root>

@@ -85,7 +85,7 @@
     <value>Tento súbor neobsahuje inštalačný balík. Stiahnite inštalačný program znova zo stránky vydania.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Inštalácia iba pre vaše používateľské konto, bez oprávnení správcu.</value>
+    <value>Predvolene iba pre vaše používateľské konto, bez oprávnení správcu – na želanie pre všetkých používateľov.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Nastavenia a profily sandboxu zostanú pri aktualizácii zachované.</value>
@@ -172,10 +172,10 @@
     <value>Raz sú potrebné oprávnenia správcu: po inštalácii o ne požiada Kontrola používateľských kont. Prejaví sa po odhlásení a opätovnom prihlásení. Členovia skupiny môžu ovládať všetky virtuálne počítače v tomto počítači.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Priečinok inštalácie</value>
+    <value>Typ inštalácie a priečinok</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium sa nainštaluje pre vaše používateľské konto. Predvolený priečinok nevyžaduje oprávnenia správcu.</value>
+    <value>Vyberte, pre koho sa Isolarium nainštaluje.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Priečinok</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Niektoré súbory aplikácie Isolarium sa nepodarilo odstrániť. Zoznam je v {log}; súbory môžete odstrániť ručne.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Priečinok {folder} patrí k inštalácii pre všetkých používateľov. Hore vyberte „Pre všetkých používateľov“ alebo iný priečinok.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Iba pre mňa</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Bez oprávnení správcu. Isolarium bude k dispozícii iba pre vaše používateľské konto.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Pre všetkých používateľov</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Pre všetkých používateľov tohto počítača, vždy v priečinku {folder}. Programové súbory v ňom môžu meniť iba správcovia; Windows si pri inštalácii vyžiada váš súhlas.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Aplikácia Isolarium je už nainštalovaná pre všetkých používateľov. Inštalačný program túto inštaláciu aktualizuje.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Odstrániť moju doterajšiu inštaláciu v priečinku {folder} – nastavenia a profily sandboxu zostanú zachované</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Nainštalované pre</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Iba pre vás</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Všetkých používateľov (Windows požiada o oprávnenia správcu)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Doterajšia inštalácia</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Odstráni sa; vaše nastavenia a profily sandboxu zostanú zachované.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Zostane zachovaná, v ponuke Štart ako „Isolarium (iba pre mňa)“.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Čaká sa na súhlas s oprávneniami správcu …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Odstraňuje sa vaša doterajšia inštalácia …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Aplikácia Isolarium {version} je nainštalovaná pre všetkých používateľov v priečinku {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Aplikácia Isolarium bola pre všetkých používateľov aktualizovaná na verziu {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Vašu doterajšiu inštaláciu iba pre vás sa nepodarilo odstrániť: {error} Môžete ju odstrániť v časti „Nastavenia“ › „Aplikácie“.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (iba pre mňa)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium je stále spustené u iného prihláseného používateľa. Požiadajte tohto používateľa o zatvorenie Isolarium a skúste to znova. Nič sa nezmenilo.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Súhlas s oprávneniami správcu nebol udelený. Nič sa nezmenilo.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Už je spustený iný inštalačný program Isolarium. Počkajte, kým sa dokončí.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Krok s oprávneniami správcu zlyhal (kód {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Aplikácia Isolarium {version} sa pre všetkých používateľov odstráni z priečinka {folder} spolu s odkazmi a položkou v zozname „Aplikácie“. Windows si na to vyžiada oprávnenia správcu.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Odstránia sa iba vaše vlastné údaje; údaje ostatných používateľov zostanú zachované.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Neznáme alebo neprípustné možnosti príkazového riadka.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Inštalácia pre všetkých používateľov vyžaduje oprávnenia správcu (spustite ako správca).</value>
   </data>
 </root>

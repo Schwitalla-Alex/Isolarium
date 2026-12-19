@@ -1948,6 +1948,6 @@ Dette kan ikke angres.</value>
     <value>{message} Disse målfilene kunne ikke slettes og må fjernes manuelt: {files}. Kilden er uendret.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Anbefaling: gruppen i stedet for administratorrettigheter.&lt;/b&gt; Isolarium ligger i en mappe som programmer uten administratorrettigheter kan endre. Startet som administrator ville en fil som er endret der, kjøre med fulle rettigheter. Gruppen «Hyper-V-administratorer» er tryggere: Kjør installasjonsprogrammet for Isolarium på nytt, og velg å bli med i gruppen; logg deretter av Windows én gang og logg på igjen.</value>
+    <value>&lt;b&gt;Anbefaling: gruppen i stedet for administratorrettigheter.&lt;/b&gt; Isolarium ligger i en mappe som programmer uten administratorrettigheter kan endre. Startet som administrator ville en fil som er endret der, kjøre med fulle rettigheter. Gruppen «Hyper-V-administratorer» er tryggere: Kjør installasjonsprogrammet for Isolarium på nytt, og velg å bli med i gruppen; logg deretter av Windows én gang og logg på igjen. Eller installer Isolarium med valget «For alle brukere» i installasjonsprogrammet – da kan bare administratorer endre programfilene.</value>
   </data>
 </root>

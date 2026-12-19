@@ -16,7 +16,19 @@
     <ApplicationIcon>..\..\assets\icon\Isolarium.ico</ApplicationIcon>
     <!-- Fluent-Design (ThemeMode) ist in WPF noch als experimentell markiert -->
     <NoWarn>$(NoWarn);WPF0001</NoWarn>
+    <!-- Eigener Einstieg (Program.Main): Helfer und stille Installation laufen ohne WPF -->
+    <StartupObject>Isolarium.Setup.Program</StartupObject>
   </PropertyGroup>
+
+  <!-- Das Setup läuft auch mit Administratorrechten: keine Startup-Hooks aus Umgebungsvariablen (DOTNET_STARTUP_HOOKS) -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <StartupHookSupport>false</StartupHookSupport>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ApplicationDefinition Remove="App.xaml" />
+    <Page Include="App.xaml" />
+  </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Isolarium.Core\Isolarium.Core.csproj" />

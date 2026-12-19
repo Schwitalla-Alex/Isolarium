@@ -1942,12 +1942,12 @@ Cette action est irréversible.</value>
     <value>{vm} - ({date} - {time})</value>
   </data>
   <data name="Adopt_CancelledFilesLeft" xml:space="preserve">
-    <value>La conversion a été annulée. Ces fichiers de destination incomplets n&apos;ont pas pu être supprimés et doivent être retirés manuellement : {files}. La source est inchangée.</value>
+    <value>La conversion a été annulée. Ces fichiers de destination incomplets n'ont pas pu être supprimés et doivent être retirés manuellement : {files}. La source est inchangée.</value>
   </data>
   <data name="Adopt_FailedFilesLeft" xml:space="preserve">
-    <value>{message} Ces fichiers de destination n&apos;ont pas pu être supprimés et doivent être retirés manuellement : {files}. La source est inchangée.</value>
+    <value>{message} Ces fichiers de destination n'ont pas pu être supprimés et doivent être retirés manuellement : {files}. La source est inchangée.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Recommandation : le groupe plutôt que les droits d&apos;administrateur.&lt;/b&gt; Isolarium se trouve dans un dossier que des programmes sans droits d&apos;administrateur peuvent modifier. Lancé en tant qu&apos;administrateur, un fichier modifié à cet endroit s&apos;exécuterait avec tous les droits. Le groupe « Administrateurs Hyper-V » est plus sûr : relancez le programme d&apos;installation d&apos;Isolarium et choisissez d&apos;y rejoindre le groupe, puis déconnectez-vous une fois de Windows et reconnectez-vous.</value>
+    <value>&lt;b&gt;Recommandation : le groupe plutôt que les droits d'administrateur.&lt;/b&gt; Isolarium se trouve dans un dossier que des programmes sans droits d'administrateur peuvent modifier. Lancé en tant qu'administrateur, un fichier modifié à cet endroit s'exécuterait avec tous les droits. Le groupe « Administrateurs Hyper-V » est plus sûr : relancez le programme d'installation d'Isolarium et choisissez d'y rejoindre le groupe, puis déconnectez-vous une fois de Windows et reconnectez-vous. Ou installez Isolarium avec le programme d'installation « Pour tous les utilisateurs » – seuls les administrateurs pourront alors modifier les fichiers du programme.</value>
   </data>
 </root>

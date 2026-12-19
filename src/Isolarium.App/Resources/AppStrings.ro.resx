@@ -1948,6 +1948,6 @@ Acțiunea nu poate fi anulată.</value>
     <value>{message} Aceste fișiere de destinație nu au putut fi șterse și trebuie eliminate manual: {files}. Sursa este neschimbată.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Recomandare: grupul în locul drepturilor de administrator.&lt;/b&gt; Isolarium se află într-un folder pe care programele fără drepturi de administrator îl pot modifica. Pornit ca administrator, un fișier modificat acolo ar rula cu drepturi depline. Mai sigur este grupul „Administratori Hyper-V”: rulați din nou programul de instalare Isolarium și alegeți acolo adăugarea în grup; apoi deconectați-vă o dată de la Windows și conectați-vă din nou.</value>
+    <value>&lt;b&gt;Recomandare: grupul în locul drepturilor de administrator.&lt;/b&gt; Isolarium se află într-un folder pe care programele fără drepturi de administrator îl pot modifica. Pornit ca administrator, un fișier modificat acolo ar rula cu drepturi depline. Mai sigur este grupul „Administratori Hyper-V”: rulați din nou programul de instalare Isolarium și alegeți acolo adăugarea în grup; apoi deconectați-vă o dată de la Windows și conectați-vă din nou. Sau instalați Isolarium cu programul de instalare „Pentru toți utilizatorii” – atunci doar administratorii pot modifica fișierele programului.</value>
   </data>
 </root>

@@ -1,10 +1,19 @@
 namespace Isolarium.Setup.Core;
 
-/// <summary>Pfade und Dateinamen der Installation.</summary>
+/// <summary>Pfade und Dateinamen einer Installationsart.</summary>
 public interface IPathProvider
 {
-    /// <summary>Vorschlag für den Installationsordner: %LOCALAPPDATA%\Programs\Isolarium.</summary>
+    /// <summary>Für wen diese Pfade gelten.</summary>
+    InstallScope Scope { get; }
+
+    /// <summary>
+    /// Installationsordner: für das eigene Konto der Vorschlag %LOCALAPPDATA%\Programs\Isolarium, für alle Benutzer
+    /// fest <see cref="AllUsersInstallDirectory"/>.
+    /// </summary>
     string DefaultInstallDirectory { get; }
+
+    /// <summary>Fester Ordner der Installation für alle Benutzer: %ProgramFiles%\Isolarium.</summary>
+    string AllUsersInstallDirectory { get; }
 
     /// <summary>Datenordner der App (%LOCALAPPDATA%\Isolarium) – bei Installation und Update tabu.</summary>
     string UserDataDirectory { get; }
@@ -33,7 +42,7 @@ public interface IShortcutService
     void RemoveShortcuts(IEnumerable<string> shortcutPaths);
 }
 
-/// <summary>Eintrag unter „Apps“ (Registry-Schlüssel Uninstall unter HKCU).</summary>
+/// <summary>Eintrag unter „Apps“ (Registry-Schlüssel Uninstall unter HKCU bzw. HKLM).</summary>
 public interface IUninstallEntry
 {
     string? ReadInstallLocation();
@@ -41,11 +50,29 @@ public interface IUninstallEntry
     void Remove();
 }
 
+/// <summary>Läuft Isolarium noch – und bei wem?</summary>
+public enum RunningState
+{
+    NotRunning,
+
+    /// <summary>Ein Prozess des eigenen Kontos läuft aus dem Ordner.</summary>
+    CurrentUser,
+
+    /// <summary>Ein Prozess eines anderen Kontos läuft aus dem Ordner.</summary>
+    OtherUser,
+
+    /// <summary>
+    /// Ein Prozess mit passendem Namen, dessen Pfad sich nicht lesen ließ (ohne Administratorrechte typisch für Prozesse
+    /// anderer Benutzer).
+    /// </summary>
+    Unknown,
+}
+
 /// <summary>Prozesse prüfen und starten.</summary>
 public interface IProcessService
 {
     /// <summary>Läuft eines der Programme aus diesem Ordner (außer dem eigenen Prozess)?</summary>
-    bool IsRunningFrom(string installDirectory, IEnumerable<string> executableNames);
+    RunningState FindRunning(string installDirectory, IEnumerable<string> executableNames);
 
     void Start(string executablePath, string workingDirectory);
 
@@ -72,6 +99,24 @@ public enum GroupJoinOutcome
     Joined,
     Cancelled,
     Failed,
+}
+
+/// <summary>
+/// Installation für alle Benutzer aus Sicht der Oberfläche (ohne Administratorrechte): Lesen geht direkt, Installieren
+/// und Entfernen erledigt eine erhöhte Instanz des Setups mit festen Aktionen (<see cref="AllUsersHelper"/>).
+/// </summary>
+public interface IAllUsersSetup
+{
+    /// <summary>Fester Ordner: %ProgramFiles%\Isolarium.</summary>
+    string InstallDirectory { get; }
+
+    ExistingInstallation? FindExisting();
+
+    /// <summary>Installiert oder aktualisiert (UAC-Abfrage). Rückgabe: Rückgabecode (<see cref="SetupExitCodes"/>).</summary>
+    int Install(bool menuShortcut, bool desktopShortcut);
+
+    /// <summary>Entfernt die Installation für alle Benutzer (UAC-Abfrage). Rückgabe: Rückgabecode.</summary>
+    int Uninstall();
 }
 
 /// <summary>Ordnerauswahl (wird im WPF-Fenster umgesetzt).</summary>

@@ -1948,6 +1948,6 @@ Esta acción no se puede deshacer.</value>
     <value>{message} Estos archivos de destino no se pudieron eliminar y deben quitarse manualmente: {files}. El origen no ha cambiado.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Recomendación: el grupo en lugar de derechos de administrador.&lt;/b&gt; Isolarium está en una carpeta que los programas sin derechos de administrador pueden modificar. Si se inicia como administrador, un archivo modificado allí se ejecutaría con todos los derechos. Es más seguro el grupo «Administradores de Hyper-V»: vuelva a ejecutar el instalador de Isolarium y elija allí unirse al grupo; después cierre sesión en Windows una vez y vuelva a iniciarla.</value>
+    <value>&lt;b&gt;Recomendación: el grupo en lugar de derechos de administrador.&lt;/b&gt; Isolarium está en una carpeta que los programas sin derechos de administrador pueden modificar. Si se inicia como administrador, un archivo modificado allí se ejecutaría con todos los derechos. Es más seguro el grupo «Administradores de Hyper-V»: vuelva a ejecutar el instalador de Isolarium y elija allí unirse al grupo; después cierre sesión en Windows una vez y vuelva a iniciarla. O instale Isolarium con el instalador «Para todos los usuarios» – así solo los administradores podrán modificar los archivos del programa.</value>
   </data>
 </root>

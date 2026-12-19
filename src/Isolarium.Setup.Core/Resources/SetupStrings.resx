@@ -85,7 +85,7 @@
     <value>Diese Datei enthält kein Installationspaket. Laden Sie das Setup erneut von der Release-Seite herunter.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Installation nur für Ihr Benutzerkonto, ohne Administratorrechte.</value>
+    <value>Standardmäßig nur für Ihr Benutzerkonto, ohne Administratorrechte – auf Wunsch für alle Benutzer.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Einstellungen und Sandbox-Profile bleiben bei einem Update erhalten.</value>
@@ -175,10 +175,10 @@
     <value>Braucht einmalig Administratorrechte: Nach der Installation fragt die Benutzerkontensteuerung nach. Wirksam nach dem nächsten Abmelden und Anmelden. Mitglieder der Gruppe dürfen alle VMs auf diesem Rechner steuern.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Installationsordner</value>
+    <value>Installationsart und Ordner</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium wird für Ihr Benutzerkonto installiert. Der Standardordner braucht keine Administratorrechte.</value>
+    <value>Wählen Sie, für wen Isolarium installiert wird.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Ordner</value>
@@ -402,5 +402,86 @@
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Einige Dateien von Isolarium ließen sich nicht entfernen. Die Liste steht in {log}; Sie können die Dateien von Hand löschen.</value>
     <comment>Hinweisfenster des Lösch-Skripts nach der Deinstallation; {log} = Pfad der Liste</comment>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Der Ordner {folder} gehört zur Installation für alle Benutzer. Wählen Sie oben „Für alle Benutzer“ oder einen anderen Ordner.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Nur für mich</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Ohne Administratorrechte. Isolarium steht nur Ihrem Benutzerkonto zur Verfügung.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Für alle Benutzer</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Für alle Benutzer dieses Computers, fest im Ordner {folder}. Nur Administratoren können die Programmdateien dort ändern; Windows fragt beim Installieren nach Ihrer Zustimmung.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium ist bereits für alle Benutzer installiert. Das Setup aktualisiert diese Installation.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Meine bisherige Installation in {folder} entfernen – Einstellungen und Sandbox-Profile bleiben erhalten</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Installiert für</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Nur für Sie</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Alle Benutzer (Windows fragt nach Administratorrechten)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Bisherige Installation</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Wird entfernt; Ihre Einstellungen und Sandbox-Profile bleiben erhalten.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Bleibt erhalten, im Startmenü als „Isolarium (nur für mich)“.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Warte auf die Zustimmung für Administratorrechte …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Entferne Ihre bisherige Installation …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} ist für alle Benutzer installiert in {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium wurde für alle Benutzer auf Version {version} aktualisiert ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Ihre bisherige Installation nur für Sie ließ sich nicht entfernen: {error} Sie können sie unter „Einstellungen“ › „Apps“ entfernen.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (nur für mich)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium läuft noch bei einem anderen angemeldeten Benutzer. Bitten Sie ihn, Isolarium zu schließen, und versuchen Sie es erneut. Es wurde nichts verändert.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Die Zustimmung für Administratorrechte wurde nicht erteilt. Es wurde nichts verändert.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Ein anderes Setup von Isolarium läuft bereits. Bitte warten Sie, bis es beendet ist.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Der Schritt mit Administratorrechten ist fehlgeschlagen (Code {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} wird für alle Benutzer aus {folder} entfernt, samt Verknüpfungen und Eintrag unter „Apps“. Windows fragt dafür nach Administratorrechten.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Gelöscht werden nur Ihre eigenen Daten; die Daten anderer Benutzer bleiben erhalten.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Unbekannte oder unzulässige Befehlszeilenoptionen.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Für alle Benutzer sind Administratorrechte nötig (als Administrator ausführen).</value>
   </data>
 </root>

@@ -85,7 +85,7 @@
     <value>Denne fil indeholder ingen installationspakke. Download installationsprogrammet igen fra udgivelsessiden.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Installeres kun for din brugerkonto, uden administratorrettigheder.</value>
+    <value>Som standard kun for din brugerkonto, uden administratorrettigheder – efter ønske for alle brugere.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Indstillinger og sandkasseprofiler bevares, når du opdaterer.</value>
@@ -172,10 +172,10 @@
     <value>Kræver administratorrettigheder én gang: Efter installationen beder Kontrol af brugerkonti om dem. Træder i kraft, når du har logget af og på igen. Medlemmer af gruppen kan styre alle VM’er på denne computer.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Installationsmappe</value>
+    <value>Installationstype og mappe</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium installeres for din brugerkonto. Standardmappen kræver ingen administratorrettigheder.</value>
+    <value>Vælg, hvem Isolarium skal installeres for.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Mappe</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Nogle Isolarium-filer kunne ikke fjernes. Listen findes i {log}; du kan slette filerne manuelt.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Mappen {folder} hører til installationen for alle brugere. Vælg »For alle brugere« ovenfor eller en anden mappe.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Kun for mig</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Uden administratorrettigheder. Isolarium er kun tilgængelig for din brugerkonto.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>For alle brugere</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>For alle brugere af denne computer, altid i mappen {folder}. Kun administratorer kan ændre programfilerne der; Windows beder om dit samtykke under installationen.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium er allerede installeret for alle brugere. Installationsprogrammet opdaterer denne installation.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Fjern min hidtidige installation i {folder} – indstillinger og sandkasseprofiler bevares</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Installeret for</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Kun dig</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Alle brugere (Windows beder om administratorrettigheder)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Hidtidig installation</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Fjernes; dine indstillinger og sandkasseprofiler bevares.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Bevares, i menuen Start som »Isolarium (kun for mig)«.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Venter på samtykke til administratorrettigheder …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Fjerner din hidtidige installation …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} er installeret for alle brugere i {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium er opdateret til version {version} for alle brugere ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Din hidtidige installation kun for dig kunne ikke fjernes: {error} Du kan fjerne den under »Indstillinger« › »Apps«.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (kun for mig)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium kører stadig for en anden bruger, der er logget på. Bed vedkommende om at lukke Isolarium, og prøv igen. Intet er blevet ændret.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Der blev ikke givet samtykke til administratorrettigheder. Intet er blevet ændret.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Et andet installationsprogram til Isolarium kører allerede. Vent, til det er færdigt.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Trinnet med administratorrettigheder mislykkedes (kode {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} fjernes for alle brugere fra {folder} sammen med genvejene og posten i »Apps«. Windows beder om administratorrettigheder til dette.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Kun dine egne data slettes; andre brugeres data bevares.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Ukendte eller ugyldige kommandolinjeindstillinger.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Installation for alle brugere kræver administratorrettigheder (kør som administrator).</value>
   </data>
 </root>

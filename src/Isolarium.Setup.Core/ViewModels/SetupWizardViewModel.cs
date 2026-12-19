@@ -18,10 +18,16 @@ public enum WizardStep
 }
 
 /// <summary>
-/// Installationsassistent: Willkommen (mit Sprachauswahl) → Systemprüfung → Ordner → Optionen → Fortschritt → Fertig.
-/// Bei einer vorhandenen Installation wird ein Update in deren Ordner durchgeführt. Die Systemprüfung verhindert die
-/// Installation nie; die Aufnahme in die Gruppe „Hyper-V-Administratoren“ geschieht nur, wenn sie ausdrücklich gewählt
-/// ist (Kästchen standardmäßig aus) – erst dann erscheint die UAC-Abfrage.
+/// Installationsassistent: Willkommen (mit Sprachauswahl) → Systemprüfung → Installationsart und Ordner → Optionen →
+/// Fortschritt → Fertig. Bei einer vorhandenen Installation wird ein Update in deren Ordner durchgeführt. Die
+/// Systemprüfung verhindert die Installation nie; die Aufnahme in die Gruppe „Hyper-V-Administratoren“ geschieht nur,
+/// wenn sie ausdrücklich gewählt ist (Kästchen standardmäßig aus) – erst dann erscheint die UAC-Abfrage.
+///
+/// Installationsart: Standard bleibt „nur für mich“ (ohne Administratorrechte). „Für alle Benutzer“ erledigt eine
+/// erhöhte Instanz (<see cref="IAllUsersSetup"/>); alles, was zum angemeldeten Benutzer gehört (Sprache der App,
+/// eigene Installation, Gruppe), bleibt hier. Beide Installationen gleichzeitig werden vermieden: Wer von „nur für
+/// mich“ auf „für alle“ wechselt, bekommt das Entfernen der eigenen angeboten (Daten bleiben); gibt es nur die für
+/// alle, wird diese aktualisiert. Das Setup ändert nie beide Installationen auf einmal.
 /// </summary>
 public sealed partial class SetupWizardViewModel : ObservableObject
 {
@@ -31,15 +37,19 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     private readonly IProcessService _processes;
     private readonly ISystemProbe _probe;
     private readonly IElevationService _elevation;
+    private readonly IAllUsersSetup _allUsers;
     private readonly IFolderPicker _folderPicker;
     private readonly ILicenseViewer _license;
     private readonly string _initialCulture;
     private readonly Action<CultureInfo> _applyCulture;
     private CancellationTokenSource? _cancel;
+    private ExistingInstallation? _personal;
+    private ExistingInstallation? _shared;
+    private string? _personalFolder;
 
     public SetupWizardViewModel(InstallService installService, IPathProvider paths, IPayloadProvider payload,
-        IProcessService processes, ISystemProbe probe, IElevationService elevation, IFolderPicker folderPicker,
-        ILicenseViewer license, IReadOnlyList<string> availableCultures, CultureInfo startCulture,
+        IProcessService processes, ISystemProbe probe, IElevationService elevation, IAllUsersSetup allUsers,
+        IFolderPicker folderPicker, ILicenseViewer license, IReadOnlyList<string> availableCultures, CultureInfo startCulture,
         Action<CultureInfo>? applyCulture = null)
     {
         _installService = installService;
@@ -48,6 +58,7 @@ public sealed partial class SetupWizardViewModel : ObservableObject
         _processes = processes;
         _probe = probe;
         _elevation = elevation;
+        _allUsers = allUsers;
         _folderPicker = folderPicker;
         _license = license;
         _applyCulture = applyCulture ?? UiLanguage.Apply;
@@ -77,7 +88,7 @@ public sealed partial class SetupWizardViewModel : ObservableObject
         _applyCulture(CultureInfo.GetCultureInfo(value.Culture));
         if (CheckResult != null)
             CheckResult = SystemChecker.Evaluate(_probe);
-        FolderError = _installService.ValidateInstallDirectory(InstallDirectory);
+        FolderError = ValidateFolder(InstallDirectory);
         OnPropertyChanged(string.Empty);
         LanguageChanged?.Invoke(this, EventArgs.Empty);
     }
@@ -101,8 +112,73 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     public string UserDataDirectory => _paths.UserDataDirectory;
 
     [ObservableProperty]
-    [NotifyPropertyChangedFor(nameof(IsUpdate), nameof(IsDowngrade), nameof(InstalledVersion), nameof(UpdateText))]
+    [NotifyPropertyChangedFor(nameof(IsUpdate), nameof(IsDowngrade), nameof(InstalledVersion), nameof(UpdateText), nameof(CanChangeFolder))]
     private ExistingInstallation? _existingInstallation;
+
+    // ------------------------------------------------------------------ Installationsart
+
+    /// <summary>Für wen installiert wird. Standard: nur für mich – außer es gibt schon eine Installation für alle.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(IsAllUsers), nameof(IsCurrentUser), nameof(CanChangeFolder), nameof(ShowRemovePersonal),
+        nameof(ScopeSummary), nameof(ShowPersonalSummary), nameof(PersonalSummary))]
+    private InstallScope _selectedScope = InstallScope.CurrentUser;
+
+    partial void OnSelectedScopeChanged(InstallScope oldValue, InstallScope newValue)
+    {
+        if (oldValue == InstallScope.CurrentUser && !string.IsNullOrWhiteSpace(InstallDirectory))
+            _personalFolder = InstallDirectory;
+        ExistingInstallation = newValue == InstallScope.AllUsers ? _shared : _personal;
+        InstallDirectory = newValue == InstallScope.AllUsers
+            ? _allUsers.InstallDirectory
+            : _personal?.InstallDirectory ?? _personalFolder ?? _paths.DefaultInstallDirectory;
+        OnPropertyChanged(nameof(ActionText));
+    }
+
+    /// <summary>Für die Optionsfelder „Für alle Benutzer“.</summary>
+    public bool IsAllUsers
+    {
+        get => SelectedScope == InstallScope.AllUsers;
+        set { if (value) SelectedScope = InstallScope.AllUsers; }
+    }
+
+    /// <summary>Für die Optionsfelder „Nur für mich“.</summary>
+    public bool IsCurrentUser
+    {
+        get => SelectedScope == InstallScope.CurrentUser;
+        set { if (value && CanChooseCurrentUser) SelectedScope = InstallScope.CurrentUser; }
+    }
+
+    /// <summary>Gibt es nur die Installation für alle, wird diese aktualisiert – keine zweite nur für mich daneben.</summary>
+    public bool CanChooseCurrentUser => !(_shared != null && _personal == null);
+
+    /// <summary>Hinweis, warum „Nur für mich“ nicht wählbar ist.</summary>
+    public bool ShowSharedOnlyHint => !CanChooseCurrentUser;
+
+    public string AllUsersFolderText => Loc.Format(SetupStrings.Scope_AllUsersFolder, ("folder", DisplayPath.Format(_allUsers.InstallDirectory)));
+
+    /// <summary>Eigene Installation beim Wechsel auf „für alle“ entfernen (Daten bleiben) – standardmäßig an.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(PersonalSummary))]
+    private bool _removePersonalInstallation = true;
+
+    public bool ShowRemovePersonal => IsAllUsers && _personal != null;
+
+    public string RemovePersonalText => _personal is { } p
+        ? Loc.Format(SetupStrings.Scope_RemovePersonal, ("folder", DisplayPath.Format(p.InstallDirectory)))
+        : string.Empty;
+
+    public string ScopeSummary => IsAllUsers ? SetupStrings.Options_ScopeAllUsers : SetupStrings.Options_ScopeCurrentUser;
+
+    public bool ShowPersonalSummary => ShowRemovePersonal;
+
+    public string PersonalSummary => RemovePersonalInstallation ? SetupStrings.Options_PersonalRemoved : SetupStrings.Options_PersonalKept;
+
+    /// <summary>Hinweis auf der Abschlussseite, wenn sich die eigene Installation nicht entfernen ließ.</summary>
+    [ObservableProperty]
+    [NotifyPropertyChangedFor(nameof(HasFinishNote))]
+    private string? _finishNote;
+
+    public bool HasFinishNote => FinishNote != null;
 
     public bool IsUpdate => ExistingInstallation != null;
     public string? InstalledVersion => ExistingInstallation?.Manifest.Version;
@@ -155,14 +231,18 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     [NotifyCanExecuteChangedFor(nameof(NextCommand))]
     private string _installDirectory = string.Empty;
 
-    partial void OnInstallDirectoryChanged(string value) => FolderError = _installService.ValidateInstallDirectory(value);
+    partial void OnInstallDirectoryChanged(string value) => FolderError = ValidateFolder(value);
+
+    /// <summary>Für alle Benutzer ist der Ordner fest – geprüft wird nur der Ordner für das eigene Konto.</summary>
+    private string? ValidateFolder(string? folder) =>
+        IsAllUsers ? null : _installService.ValidateInstallDirectory(folder);
 
     [ObservableProperty]
     [NotifyPropertyChangedFor(nameof(CanGoNext))]
     [NotifyCanExecuteChangedFor(nameof(NextCommand))]
     private string? _folderError;
 
-    public bool CanChangeFolder => !IsUpdate;
+    public bool CanChangeFolder => !IsUpdate && !IsAllUsers;
 
     [ObservableProperty] private bool _createMenuShortcut = true;
     [ObservableProperty] private bool _createDesktopShortcut = true;
@@ -207,19 +287,40 @@ public sealed partial class SetupWizardViewModel : ObservableObject
         _ => string.Empty,
     };
 
-    public string FinishedText => IsUpdate
-        ? Loc.Format(SetupStrings.Finish_UpdateText, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory)))
-        : Loc.Format(SetupStrings.Finish_InstallText, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory)));
+    public string FinishedText => (IsUpdate, IsAllUsers) switch
+    {
+        (true, false) => Loc.Format(SetupStrings.Finish_UpdateText, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory))),
+        (false, false) => Loc.Format(SetupStrings.Finish_InstallText, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory))),
+        (true, true) => Loc.Format(SetupStrings.Finish_UpdateTextAllUsers, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory))),
+        (false, true) => Loc.Format(SetupStrings.Finish_InstallTextAllUsers, ("version", ShownVersion), ("folder", DisplayPath.Format(InstallDirectory))),
+    };
 
     // ------------------------------------------------------------------ Ablauf
 
-    /// <summary>Vorhandene Installation erkennen, Ordner vorbelegen, System prüfen.</summary>
+    /// <summary>Vorhandene Installationen erkennen, Installationsart und Ordner vorbelegen, System prüfen.</summary>
     public void Initialize()
     {
-        ExistingInstallation = _installService.FindExistingInstallation();
-        InstallDirectory = ExistingInstallation?.InstallDirectory ?? _paths.DefaultInstallDirectory;
+        _personal = _installService.FindExistingInstallation();
+        _shared = _allUsers.FindExisting();
+        _personalFolder = _personal?.InstallDirectory ?? _paths.DefaultInstallDirectory;
+
+        // Gibt es eine Installation für alle, ist sie der Vorschlag (bei beiden lässt sich die eigene wählen)
+        var scope = _shared != null ? InstallScope.AllUsers : InstallScope.CurrentUser;
+        if (scope == SelectedScope)
+        {
+            ExistingInstallation = _personal;
+            InstallDirectory = _personalFolder;
+        }
+        else
+        {
+            SelectedScope = scope;
+        }
+
         CheckResult = SystemChecker.Evaluate(_probe);
         OnPropertyChanged(nameof(CanChangeFolder));
+        OnPropertyChanged(nameof(CanChooseCurrentUser));
+        OnPropertyChanged(nameof(ShowSharedOnlyHint));
+        OnPropertyChanged(nameof(RemovePersonalText));
     }
 
     public bool CanGoNext => CurrentStep switch
@@ -249,11 +350,13 @@ public sealed partial class SetupWizardViewModel : ObservableObject
                 CurrentStep = WizardStep.Folder;
                 break;
             case WizardStep.Folder:
-                FolderError = _installService.ValidateInstallDirectory(InstallDirectory);
+                FolderError = ValidateFolder(InstallDirectory);
                 if (FolderError == null)
                 {
                     OnPropertyChanged(nameof(GroupSummary));
                     OnPropertyChanged(nameof(ActionText));
+                    OnPropertyChanged(nameof(ScopeSummary));
+                    OnPropertyChanged(nameof(PersonalSummary));
                     CurrentStep = WizardStep.Options;
                 }
                 break;
@@ -301,13 +404,23 @@ public sealed partial class SetupWizardViewModel : ObservableObject
 
         try
         {
-            await _installService.InstallAsync(new InstallOptions
+            FinishNote = null;
+            if (IsAllUsers)
             {
-                InstallDirectory = InstallDirectory,
-                CreateMenuShortcut = CreateMenuShortcut,
-                CreateDesktopShortcut = CreateDesktopShortcut,
-                AppLanguage = LanguageForApp,
-            }, progress, _cancel.Token);
+                await InstallForAllUsersAsync();
+            }
+            else
+            {
+                await _installService.InstallAsync(new InstallOptions
+                {
+                    InstallDirectory = InstallDirectory,
+                    CreateMenuShortcut = CreateMenuShortcut,
+                    CreateDesktopShortcut = CreateDesktopShortcut,
+                    AppLanguage = LanguageForApp,
+                    // Neben einer Installation für alle: eigene Verknüpfungen unterscheidbar benennen
+                    ShortcutName = _shared != null ? SetupStrings.Shortcut_PersonalName : null,
+                }, progress, _cancel.Token);
+            }
 
             // Gruppe nur auf ausdrücklichen Wunsch – erst jetzt erscheint die UAC-Abfrage
             if (JoinHyperVGroup && CanJoinGroup && _probe.UserSid is { } sid)
@@ -339,10 +452,60 @@ public sealed partial class SetupWizardViewModel : ObservableObject
         }
     }
 
+    /// <summary>
+    /// Für alle Benutzer: die erhöhte Instanz installiert (UAC-Abfrage), danach hier ohne Administratorrechte die Teile
+    /// des eigenen Kontos – Sprache der App, eigene Installation entfernen oder umbenennen.
+    /// </summary>
+    private async Task InstallForAllUsersAsync()
+    {
+        var personal = _personal;
+        var removePersonal = personal != null && RemovePersonalInstallation;
+
+        // Läuft die eigene Installation noch, gar nicht erst anfangen (nichts halb erledigen)
+        if (removePersonal && _processes.FindRunning(personal!.InstallDirectory, [_paths.AppExecutableName]) == RunningState.CurrentUser)
+            throw new InstallException(SetupStrings.Install_AppRunning, InstallErrorKind.AppRunning);
+
+        ProgressPercent = 10;
+        StatusMessage = SetupStrings.Progress_WaitingForElevation;
+        var wasUpdate = IsUpdate;
+        var code = await Task.Run(() => _allUsers.Install(CreateMenuShortcut, CreateDesktopShortcut));
+        if (code != SetupExitCodes.Success)
+            throw new InstallException(SetupExitCodes.Describe(code));
+
+        ProgressPercent = 80;
+        if (!wasUpdate)
+            _installService.WriteAppLanguageIfNew(LanguageForApp);
+
+        if (personal != null)
+        {
+            if (removePersonal)
+            {
+                StatusMessage = SetupStrings.Progress_RemovingPersonal;
+                try
+                {
+                    await _installService.UninstallAsync(new UninstallOptions { InstallDirectory = personal.InstallDirectory });
+                    _personal = null;
+                }
+                catch (Exception ex) when (ex is InstallException or IOException or UnauthorizedAccessException)
+                {
+                    FinishNote = Loc.Format(SetupStrings.Finish_PersonalNotRemoved, ("error", ex.Message));
+                }
+            }
+            else
+            {
+                _installService.RenameShortcuts(personal, SetupStrings.Shortcut_PersonalName);
+            }
+        }
+
+        _shared = _allUsers.FindExisting();
+        ProgressPercent = 100;
+        StatusMessage = wasUpdate ? SetupStrings.Progress_UpdateDone : SetupStrings.Progress_InstallDone;
+    }
+
     [RelayCommand]
     private void Browse()
     {
-        if (IsUpdate)
+        if (!CanChangeFolder)
             return;
         var picked = _folderPicker.PickFolder(NearestExisting(InstallDirectory));
         if (string.IsNullOrWhiteSpace(picked))
@@ -362,7 +525,7 @@ public sealed partial class SetupWizardViewModel : ObservableObject
     [RelayCommand]
     private void ResetFolder()
     {
-        if (!IsUpdate)
+        if (CanChangeFolder)
             InstallDirectory = _paths.DefaultInstallDirectory;
     }
 

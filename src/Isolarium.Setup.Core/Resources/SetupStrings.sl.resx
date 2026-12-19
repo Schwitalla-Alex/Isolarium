@@ -85,7 +85,7 @@
     <value>Ta datoteka ne vsebuje namestitvenega paketa. Namestitveni program znova prenesite s strani izdaje.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Namestitev samo za vaš uporabniški račun, brez skrbniških pravic.</value>
+    <value>Privzeto samo za vaš uporabniški račun, brez skrbniških pravic – po želji za vse uporabnike.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Nastavitve in profili peskovnika se pri posodobitvi ohranijo.</value>
@@ -172,10 +172,10 @@
     <value>Enkrat so potrebne skrbniške pravice: po namestitvi jih zahteva Nadzor uporabniških računov. Začne veljati, ko se odjavite in znova prijavite. Člani skupine lahko upravljajo vse navidezne računalnike v tem računalniku.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Namestitvena mapa</value>
+    <value>Vrsta namestitve in mapa</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium se namesti za vaš uporabniški račun. Privzeta mapa ne zahteva skrbniških pravic.</value>
+    <value>Izberite, za koga se namesti Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Mapa</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Nekaterih datotek programa Isolarium ni bilo mogoče odstraniti. Seznam je v {log}; datoteke lahko izbrišete ročno.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Mapa {folder} pripada namestitvi za vse uporabnike. Zgoraj izberite „Za vse uporabnike“ ali drugo mapo.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Samo zame</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Brez skrbniških pravic. Isolarium je na voljo samo vašemu uporabniškemu računu.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Za vse uporabnike</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Za vse uporabnike tega računalnika, vedno v mapi {folder}. Programske datoteke v njej lahko spreminjajo samo skrbniki; Windows ob namestitvi zahteva vaše soglasje.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium je že nameščen za vse uporabnike. Namestitveni program posodobi to namestitev.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Odstrani mojo dosedanjo namestitev iz mape {folder} – nastavitve in profili peskovnika se ohranijo</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Nameščeno za</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Samo za vas</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Vse uporabnike (Windows zahteva skrbniške pravice)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Dosedanja namestitev</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Bo odstranjena; vaše nastavitve in profili peskovnika se ohranijo.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Ostane, v meniju Start kot „Isolarium (samo zame)“.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Čakanje na soglasje za skrbniške pravice …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Odstranjevanje vaše dosedanje namestitve …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} je nameščen za vse uporabnike v mapi {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium je za vse uporabnike posodobljen na različico {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Vaše dosedanje namestitve samo za vas ni bilo mogoče odstraniti: {error} Odstranite jo lahko v „Nastavitve“ › „Aplikacije“.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (samo zame)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium se še izvaja pri drugem prijavljenem uporabniku. Prosite tega uporabnika, naj zapre Isolarium, in poskusite znova. Nič ni bilo spremenjeno.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Soglasje za skrbniške pravice ni bilo dano. Nič ni bilo spremenjeno.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Drug namestitveni program za Isolarium se že izvaja. Počakajte, da se konča.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Korak s skrbniškimi pravicami ni uspel (koda {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} bo za vse uporabnike odstranjen iz mape {folder}, skupaj z bližnjicami in vnosom v „Aplikacije“. Windows za to zahteva skrbniške pravice.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Izbrišejo se samo vaši lastni podatki; podatki drugih uporabnikov se ohranijo.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Neznane ali nedovoljene možnosti ukazne vrstice.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Za namestitev za vse uporabnike so potrebne skrbniške pravice (zaženite kot skrbnik).</value>
   </data>
 </root>

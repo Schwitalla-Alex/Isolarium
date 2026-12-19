@@ -16,10 +16,16 @@ public enum UninstallStep
 /// <summary>
 /// Deinstallation: Bestätigung (optional mit Löschen der Daten von Isolarium – standardmäßig aus, mit
 /// Sicherheitsabfrage) → Fortschritt → Fertig. Virtuelle Maschinen, Festplatten und die Mitgliedschaft in der Gruppe
-/// „Hyper-V-Administratoren“ bleiben immer unberührt.
+/// „Hyper-V-Administratoren“ bleiben immer unberührt. Für alle Benutzer entfernt eine erhöhte Instanz die
+/// Programmdateien (UAC-Abfrage); die eigenen Daten löscht auf Wunsch diese Instanz ohne Administratorrechte – die
+/// Daten anderer Benutzer bleiben.
 /// </summary>
-public sealed partial class UninstallViewModel(InstallService installService, IPathProvider paths) : ObservableObject
+public sealed partial class UninstallViewModel(InstallService installService, IPathProvider paths,
+    IAllUsersSetup? allUsers = null, bool forAllUsers = false) : ObservableObject
 {
+    /// <summary>Wird die Installation für alle Benutzer entfernt?</summary>
+    public bool IsAllUsers { get; } = forAllUsers && allUsers != null;
+
     public event EventHandler? CloseRequested;
 
     [ObservableProperty]
@@ -39,7 +45,8 @@ public sealed partial class UninstallViewModel(InstallService installService, IP
     public string UserDataDirectory => paths.UserDataDirectory;
 
     public string ConfirmText => ExistingInstallation is { } e
-        ? Loc.Format(SetupStrings.Uninstall_ConfirmText, ("version", ScreenshotValues.Version(e.Manifest.Version)), ("folder", DisplayPath.Format(e.InstallDirectory)))
+        ? Loc.Format(IsAllUsers ? SetupStrings.Uninstall_ConfirmTextAllUsers : SetupStrings.Uninstall_ConfirmText,
+            ("version", ScreenshotValues.Version(e.Manifest.Version)), ("folder", DisplayPath.Format(e.InstallDirectory)))
         : SetupStrings.Uninstall_NotFound;
 
     public string DeleteDataText => Loc.Format(SetupStrings.Uninstall_DeleteData, ("folder", DisplayPath.Format(UserDataDirectory)));
@@ -78,7 +85,7 @@ public sealed partial class UninstallViewModel(InstallService installService, IP
     public IReadOnlyList<string> KeptDiskFiles => Result?.KeptDiskFiles ?? [];
     public bool HasKeptDiskFiles => KeptDiskFiles.Count > 0;
 
-    public void Initialize() => ExistingInstallation = installService.FindExistingInstallation();
+    public void Initialize() => ExistingInstallation = IsAllUsers ? allUsers!.FindExisting() : installService.FindExistingInstallation();
 
     private bool CanUninstall => IsInstalled && !IsRunning && !IsDeleteConfirmationVisible;
 
@@ -122,11 +129,13 @@ public sealed partial class UninstallViewModel(InstallService installService, IP
 
         try
         {
-            Result = await installService.UninstallAsync(new UninstallOptions
-            {
-                InstallDirectory = InstallDirectory,
-                DeleteUserData = deleteUserData,
-            }, progress);
+            Result = IsAllUsers
+                ? await UninstallForAllUsersAsync(deleteUserData)
+                : await installService.UninstallAsync(new UninstallOptions
+                {
+                    InstallDirectory = InstallDirectory,
+                    DeleteUserData = deleteUserData,
+                }, progress);
             CurrentStep = UninstallStep.Finished;
         }
         catch (InstallException ex)
@@ -143,6 +152,27 @@ public sealed partial class UninstallViewModel(InstallService installService, IP
         {
             IsRunning = false;
         }
+    }
+
+    /// <summary>Programmdateien über die erhöhte Instanz, danach die eigenen Daten ohne Administratorrechte.</summary>
+    private async Task<UninstallResult> UninstallForAllUsersAsync(bool deleteUserData)
+    {
+        ProgressPercent = 10;
+        StatusMessage = SetupStrings.Progress_WaitingForElevation;
+        var code = await Task.Run(() => allUsers!.Uninstall());
+        if (code != SetupExitCodes.Success)
+            throw new InstallException(SetupExitCodes.Describe(code));
+
+        IReadOnlyList<string> keptDisks = [];
+        if (deleteUserData)
+        {
+            ProgressPercent = 90;
+            StatusMessage = SetupStrings.Progress_RemovingUserData;
+            keptDisks = await Task.Run(() => UserDataCleaner.Delete(paths.UserDataDirectory).KeptDiskFiles);
+        }
+        ProgressPercent = 100;
+        StatusMessage = SetupStrings.Progress_Removed;
+        return new UninstallResult { UserDataDeleted = deleteUserData, KeptDiskFiles = keptDisks };
     }
 
     private bool CanClose => !IsRunning;

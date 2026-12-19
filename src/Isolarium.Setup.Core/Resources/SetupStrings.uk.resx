@@ -85,7 +85,7 @@
     <value>Цей файл не містить інсталяційного пакета. Завантажте інсталятор ще раз зі сторінки випуску.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Інсталюється лише для вашого облікового запису, без прав адміністратора.</value>
+    <value>За замовчуванням – лише для вашого облікового запису, без прав адміністратора; за бажанням – для всіх користувачів.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Під час оновлення налаштування та профілі пісочниці зберігаються.</value>
@@ -172,10 +172,10 @@
     <value>Один раз потрібні права адміністратора: після інсталяції їх запитає «Контроль облікових записів користувачів». Діє після виходу з системи й повторного входу. Члени групи можуть керувати всіма віртуальними машинами на цьому комп’ютері.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Папка інсталяції</value>
+    <value>Тип інсталяції та папка</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium інсталюється для вашого облікового запису. Для папки за замовчуванням права адміністратора не потрібні.</value>
+    <value>Виберіть, для кого інсталювати Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Папка</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Деякі файли Isolarium не вдалося видалити. Їх список міститься в {log}; ви можете видалити файли вручну.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Папка {folder} належить до інсталяції для всіх користувачів. Виберіть вище «Для всіх користувачів» або іншу папку.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Лише для мене</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Без прав адміністратора. Isolarium буде доступний лише вашому обліковому запису.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Для всіх користувачів</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Для всіх користувачів цього комп’ютера, завжди в папці {folder}. Змінювати файли програми там можуть лише адміністратори; під час інсталяції Windows запитає вашу згоду.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium уже інстальовано для всіх користувачів. Інсталятор оновить цю інсталяцію.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Видалити мою попередню інсталяцію в папці {folder} – налаштування та профілі пісочниці збережуться</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Інстальовано для</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Лише для вас</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Усі користувачі (Windows запитає права адміністратора)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Попередня інсталяція</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Буде видалено; ваші налаштування та профілі пісочниці збережуться.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Залишається, у меню «Пуск» як «Isolarium (лише для мене)».</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Очікування згоди на права адміністратора …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Видалення вашої попередньої інсталяції …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} інстальовано для всіх користувачів у папці {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium оновлено для всіх користувачів до версії {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Не вдалося видалити вашу попередню інсталяцію лише для вас: {error} Ви можете видалити її в розділі «Параметри» › «Програми».</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (лише для мене)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium ще працює в іншого користувача, який увійшов у систему. Попросіть його закрити Isolarium і спробуйте ще раз. Нічого не змінено.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Згоду на права адміністратора не надано. Нічого не змінено.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Інший інсталятор Isolarium уже працює. Зачекайте, доки він завершиться.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Крок із правами адміністратора завершився помилкою (код {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} буде видалено для всіх користувачів з папки {folder} разом з ярликами та записом у розділі «Програми». Для цього Windows запитає права адміністратора.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Видаляються лише ваші власні дані; дані інших користувачів зберігаються.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Невідомі або неприпустимі параметри командного рядка.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Інсталяція для всіх користувачів потребує прав адміністратора (запустіть від імені адміністратора).</value>
   </data>
 </root>

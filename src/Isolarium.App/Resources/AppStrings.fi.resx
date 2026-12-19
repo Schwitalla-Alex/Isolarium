@@ -1948,6 +1948,6 @@ Tätä ei voi kumota.</value>
     <value>{message} Näitä kohdetiedostoja ei voitu poistaa, ja ne on poistettava käsin: {files}. Lähde on ennallaan.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Suositus: ryhmä järjestelmänvalvojan oikeuksien sijaan.&lt;/b&gt; Isolarium on kansiossa, jota ohjelmat voivat muuttaa ilman järjestelmänvalvojan oikeuksia. Järjestelmänvalvojana käynnistettynä siellä muutettu tiedosto suoritettaisiin täysin oikeuksin. Turvallisempi on ryhmä ”Hyper-V-järjestelmänvalvojat”: suorita Isolariumin asennusohjelma uudelleen ja valitse siinä ryhmään liittyminen; kirjaudu sen jälkeen kerran ulos Windowsista ja takaisin sisään.</value>
+    <value>&lt;b&gt;Suositus: ryhmä järjestelmänvalvojan oikeuksien sijaan.&lt;/b&gt; Isolarium on kansiossa, jota ohjelmat voivat muuttaa ilman järjestelmänvalvojan oikeuksia. Järjestelmänvalvojana käynnistettynä siellä muutettu tiedosto suoritettaisiin täysin oikeuksin. Turvallisempi on ryhmä ”Hyper-V-järjestelmänvalvojat”: suorita Isolariumin asennusohjelma uudelleen ja valitse siinä ryhmään liittyminen; kirjaudu sen jälkeen kerran ulos Windowsista ja takaisin sisään. Tai asenna Isolarium asennusohjelman vaihtoehdolla ”Kaikille käyttäjille” – silloin vain järjestelmänvalvojat voivat muuttaa ohjelmatiedostoja.</value>
   </data>
 </root>

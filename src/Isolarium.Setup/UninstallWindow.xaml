@@ -45,6 +45,8 @@
                             <TextBlock Text="{Binding DeleteDataText}" TextWrapping="Wrap" />
                         </CheckBox>
                         <TextBlock Text="{x:Static res:SetupStrings.Uninstall_DeleteDataHint}" Style="{StaticResource SecondaryText}" Margin="28,4,0,12" />
+                        <TextBlock Text="{x:Static res:SetupStrings.Uninstall_AllUsersDataHint}" Style="{StaticResource SecondaryText}" Margin="28,-8,0,12"
+                                   Visibility="{Binding IsAllUsers, Converter={StaticResource BoolToVisibility}}" />
                     </StackPanel>
 
                     <!-- Sicherheitsabfrage vor dem Löschen der Daten -->

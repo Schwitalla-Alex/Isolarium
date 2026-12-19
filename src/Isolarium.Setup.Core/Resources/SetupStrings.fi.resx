@@ -85,7 +85,7 @@
     <value>Tämä tiedosto ei sisällä asennuspakettia. Lataa asennusohjelma uudelleen julkaisusivulta.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Asennetaan vain käyttäjätilillesi ilman järjestelmänvalvojan oikeuksia.</value>
+    <value>Oletuksena vain käyttäjätilillesi ilman järjestelmänvalvojan oikeuksia – halutessasi kaikille käyttäjille.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Asetukset ja hiekkalaatikkoprofiilit säilyvät päivitettäessä.</value>
@@ -172,10 +172,10 @@
     <value>Vaatii kerran järjestelmänvalvojan oikeudet: asennuksen jälkeen Käyttäjätilien valvonta pyytää niitä. Tulee voimaan, kun olet kirjautunut ulos ja takaisin sisään. Ryhmän jäsenet voivat hallita kaikkia tämän tietokoneen virtuaalikoneita.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Asennuskansio</value>
+    <value>Asennustapa ja kansio</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium asennetaan käyttäjätilillesi. Oletuskansio ei vaadi järjestelmänvalvojan oikeuksia.</value>
+    <value>Valitse, kenelle Isolarium asennetaan.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Kansio</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Joitakin Isolariumin tiedostoja ei voitu poistaa. Luettelo on tiedostossa {log}; voit poistaa tiedostot käsin.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Kansio {folder} kuuluu kaikkien käyttäjien asennukseen. Valitse yllä ”Kaikille käyttäjille” tai jokin toinen kansio.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Vain minulle</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Ei vaadi järjestelmänvalvojan oikeuksia. Isolarium on käytettävissä vain käyttäjätililläsi.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Kaikille käyttäjille</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Kaikille tämän tietokoneen käyttäjille, aina kansioon {folder}. Vain järjestelmänvalvojat voivat muuttaa siellä olevia ohjelmatiedostoja; Windows pyytää suostumustasi asennuksen aikana.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium on jo asennettu kaikille käyttäjille. Asennusohjelma päivittää tämän asennuksen.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Poista aiempi asennukseni kansiosta {folder} – asetukset ja hiekkalaatikkoprofiilit säilyvät</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Asennetaan</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Vain sinulle</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Kaikille käyttäjille (Windows pyytää järjestelmänvalvojan oikeuksia)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Aiempi asennus</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Poistetaan; asetuksesi ja hiekkalaatikkoprofiilisi säilyvät.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Säilyy, Käynnistä-valikossa nimellä ”Isolarium (vain minulle)”.</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Odotetaan suostumusta järjestelmänvalvojan oikeuksiin …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Poistetaan aiempaa asennustasi …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} on asennettu kaikille käyttäjille kansioon {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium on päivitetty kaikille käyttäjille versioon {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Aiempaa, vain sinulle tehtyä asennustasi ei voitu poistaa: {error} Voit poistaa sen kohdassa ”Asetukset” › ”Sovellukset”.</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (vain minulle)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium on yhä käynnissä toisella sisäänkirjautuneella käyttäjällä. Pyydä häntä sulkemaan Isolarium ja yritä uudelleen. Mitään ei muutettu.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Suostumusta järjestelmänvalvojan oikeuksiin ei annettu. Mitään ei muutettu.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Toinen Isolariumin asennusohjelma on jo käynnissä. Odota, kunnes se on valmis.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Järjestelmänvalvojan oikeuksia vaativa vaihe epäonnistui (koodi {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} poistetaan kaikilta käyttäjiltä kansiosta {folder} yhdessä pikakuvakkeiden ja ”Sovellukset”-merkinnän kanssa. Windows pyytää tähän järjestelmänvalvojan oikeuksia.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Vain omat tietosi poistetaan; muiden käyttäjien tiedot säilyvät.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Tuntemattomia tai virheellisiä komentorivin asetuksia.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Asennus kaikille käyttäjille vaatii järjestelmänvalvojan oikeudet (suorita järjestelmänvalvojana).</value>
   </data>
 </root>

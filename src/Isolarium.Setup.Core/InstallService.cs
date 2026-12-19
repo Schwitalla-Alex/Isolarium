@@ -7,13 +7,18 @@ using Isolarium.Setup.Core.Resources;
 namespace Isolarium.Setup.Core;
 
 /// <summary>
-/// Installation, Update und Deinstallation (übernommen aus StudyScope, nur Windows).
+/// Installation, Update und Deinstallation (übernommen aus StudyScope, nur Windows) – für eine Installationsart
+/// (<see cref="IPathProvider.Scope"/>): für das eigene Konto oder, im erhöhten Helfer, für alle Benutzer.
 ///
 /// Sicherheitsregeln:
 /// - Geschrieben wird nur in den Installationsordner; ZIP-Einträge mit „..“ oder absoluten Pfaden werden abgelehnt.
+///   Für alle Benutzer ist der Ordner fest (%ProgramFiles%\Isolarium), ein anderer wird abgelehnt.
 /// - Der Datenordner wird bei Installation und Update nicht angefasst und darf nicht im Installationsordner liegen.
-///   Einzige Ausnahme: Bei einer Neuinstallation wird die im Setup gewählte Sprache in die Einstellungen geschrieben,
-///   wenn es noch keine Einstellungen gibt.
+///   Einzige Ausnahme: Bei einer Neuinstallation für das eigene Konto wird die im Setup gewählte Sprache in die
+///   Einstellungen geschrieben, wenn es noch keine gibt.
+/// - Läuft Isolarium noch (auch bei einem anderen Benutzer), wird nichts verändert. Ein Update entpackt erst alles in
+///   einen Zwischenordner und tauscht dann die Dateien; scheitert der Tausch, kommen die alten Dateien zurück – nie
+///   halb aktualisiert.
 /// - Die Deinstallation löscht nur Dateien aus dem Manifest, den Datenordner nur auf ausdrücklichen Wunsch – und auch
 ///   dann nur bekannte Dateien von Isolarium, nie virtuelle Festplatten (<see cref="UserDataCleaner"/>).
 /// - Hyper-V wird nie aufgerufen.
@@ -28,22 +33,36 @@ public sealed class InstallService(
 {
     public const string ManifestFileName = "install.json";
 
+    /// <summary>Zwischenordner im Installationsordner: neue Dateien vor dem Tausch.</summary>
+    internal const string StagingFolderName = ".setup-neu";
+
+    /// <summary>Zwischenordner im Installationsordner: alte Dateien bis zum erfolgreichen Abschluss.</summary>
+    internal const string BackupFolderName = ".setup-alt";
+
     private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true };
     private static readonly StringComparison PathComparison = StringComparison.OrdinalIgnoreCase;
 
     private IEnumerable<string> ProgramNames => [paths.AppExecutableName, paths.UninstallerExecutableName];
 
+    public InstallScope Scope => paths.Scope;
+
+    /// <summary>Vorschlag (eigenes Konto) bzw. fester Ordner (für alle Benutzer).</summary>
+    public string DefaultInstallDirectory => paths.DefaultInstallDirectory;
+
     // ------------------------------------------------------------------ Vorhandene Installation
 
     public ExistingInstallation? FindExistingInstallation()
     {
-        var candidates = new[] { uninstallEntry.ReadInstallLocation(), paths.DefaultInstallDirectory }
-            .Where(d => !string.IsNullOrWhiteSpace(d))
-            .Select(d => d!)
-            .Distinct(StringComparer.OrdinalIgnoreCase);
+        // Für alle Benutzer zählt nur der feste Ordner – kein Pfad aus der Registry
+        IEnumerable<string?> candidates = paths.Scope == InstallScope.AllUsers
+            ? [paths.AllUsersInstallDirectory]
+            : [uninstallEntry.ReadInstallLocation(), paths.DefaultInstallDirectory];
 
-        foreach (var dir in candidates)
+        foreach (var dir in candidates.Where(d => !string.IsNullOrWhiteSpace(d)).Select(d => d!).Distinct(StringComparer.OrdinalIgnoreCase))
         {
+            // Eine Installation für das eigene Konto liegt nie im Ordner für alle Benutzer
+            if (paths.Scope == InstallScope.CurrentUser && IsSameOrInside(dir, paths.AllUsersInstallDirectory))
+                continue;
             if (TryReadManifest(dir) is { } manifest)
                 return new ExistingInstallation(dir, manifest);
         }
@@ -83,6 +102,18 @@ public sealed class InstallService(
         catch (Exception ex) when (ex is ArgumentException or NotSupportedException or PathTooLongException)
         {
             return SetupStrings.Folder_Invalid;
+        }
+
+        var allUsers = Path.TrimEndingDirectorySeparator(Path.GetFullPath(paths.AllUsersInstallDirectory));
+        if (paths.Scope == InstallScope.AllUsers)
+        {
+            // Für alle Benutzer gibt es nur den festen Ordner (der Helfer nimmt keinen Pfad entgegen)
+            if (!string.Equals(full, allUsers, PathComparison))
+                return SetupStrings.Folder_Invalid;
+        }
+        else if (IsSameOrInside(full, allUsers))
+        {
+            return Loc.Format(SetupStrings.Folder_IsAllUsersFolder, ("folder", DisplayPath.Format(allUsers)));
         }
 
         var root = Path.GetPathRoot(full);
@@ -134,33 +165,103 @@ public sealed class InstallService(
         return full.StartsWith(root + Path.DirectorySeparatorChar, PathComparison) ? full : null;
     }
 
+    // ------------------------------------------------------------------ Läuft Isolarium noch?
+
+    /// <summary>
+    /// Bricht ab, wenn Isolarium aus dem Ordner läuft – beim eigenen oder einem anderen Konto. Zwei Prüfungen: die
+    /// Prozessliste (für eine genaue Meldung) und die Dateien selbst (ein laufendes Programm lässt sich nicht zum
+    /// Schreiben öffnen – das erkennt auch Prozesse, deren Pfad ohne Administratorrechte nicht lesbar ist).
+    /// </summary>
+    private void EnsureNotRunning(string dir, IEnumerable<string> executableNames, IEnumerable<string> filesToCheck)
+    {
+        var state = processes.FindRunning(dir, executableNames);
+        // Ohne lesbaren Pfad: Mit Administratorrechten (für alle Benutzer) ist das ein fremder Prozess, sonst entscheidet
+        // die Dateiprüfung (Isolarium eines anderen Benutzers aus dessen eigenem Ordner stört hier nicht).
+        if (state == RunningState.Unknown && paths.Scope == InstallScope.AllUsers)
+            state = RunningState.OtherUser;
+
+        switch (state)
+        {
+            case RunningState.CurrentUser:
+                throw new InstallException(SetupStrings.Install_AppRunning, InstallErrorKind.AppRunning);
+            case RunningState.OtherUser:
+                throw new InstallException(SetupStrings.Install_AppRunningOtherUser, InstallErrorKind.AppRunningOtherUser);
+        }
+
+        if (FindLockedFiles(filesToCheck).Count > 0)
+        {
+            throw state == RunningState.Unknown
+                ? new InstallException(SetupStrings.Install_AppRunningOtherUser, InstallErrorKind.AppRunningOtherUser)
+                : new InstallException(SetupStrings.Install_AppRunning, InstallErrorKind.AppRunning);
+        }
+    }
+
+    /// <summary>
+    /// Dateien, die sich nicht zum Schreiben öffnen lassen, weil ein anderer Prozess sie benutzt (laufendes Programm,
+    /// geladene DLL). Kurz gesperrte Dateien (Virenscanner) werden nach einer Pause erneut geprüft.
+    /// </summary>
+    internal static IReadOnlyList<string> FindLockedFiles(IEnumerable<string> files)
+    {
+        var candidates = files.Where(File.Exists).ToList();
+        for (var attempt = 0; ; attempt++)
+        {
+            var locked = candidates.Where(IsLocked).ToList();
+            if (locked.Count == 0 || attempt >= 2)
+                return locked;
+            Thread.Sleep(300);
+            candidates = locked;
+        }
+    }
+
+    private static bool IsLocked(string file)
+    {
+        try
+        {
+            using var _ = new FileStream(file, FileMode.Open, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete);
+            return false;
+        }
+        catch (UnauthorizedAccessException)
+        {
+            return false;   // keine Schreibrechte: meldet der Tausch selbst (und rollt zurück)
+        }
+        catch (IOException)
+        {
+            return true;
+        }
+    }
+
     // ------------------------------------------------------------------ Installation / Update
 
     public Task<InstallManifest> InstallAsync(InstallOptions options, IProgress<InstallProgress>? progress = null, CancellationToken cancellationToken = default)
         => Task.Run(() => Install(options, progress, cancellationToken), cancellationToken);
 
-    private InstallManifest Install(InstallOptions options, IProgress<InstallProgress>? progress, CancellationToken ct)
+    public InstallManifest Install(InstallOptions options, IProgress<InstallProgress>? progress, CancellationToken ct)
     {
         if (ValidateInstallDirectory(options.InstallDirectory) is { } error)
-            throw new InstallException(error);
+            throw new InstallException(error, InstallErrorKind.InvalidFolder);
 
         var dir = Path.TrimEndingDirectorySeparator(Path.GetFullPath(options.InstallDirectory.Trim()));
 
         if (!payload.IsAvailable)
-            throw new InstallException(SetupStrings.Install_NoPayload);
-
-        if (processes.IsRunningFrom(dir, ProgramNames))
-            throw new InstallException(SetupStrings.Install_AppRunning);
-
-        progress?.Report(new InstallProgress(0, SetupStrings.Progress_Preparing));
+            throw new InstallException(SetupStrings.Install_NoPayload, InstallErrorKind.PackageMissing);
 
         var previous = TryReadManifest(dir);
         var isUpdate = previous != null;
-        var written = new List<string>();
+
+        progress?.Report(new InstallProgress(0, SetupStrings.Progress_Preparing));
+        EnsureNotRunning(dir, ProgramNames,
+            (previous?.Files ?? []).Select(f => SafeCombine(dir, f)).OfType<string>());
+
+        var dirExisted = Directory.Exists(dir);
+        var staging = Path.Combine(dir, StagingFolderName);
+        var backup = Path.Combine(dir, BackupFolderName);
+        var swap = new FileSwap(dir, staging, backup);
 
         try
         {
             Directory.CreateDirectory(dir);
+            DeleteOwnFolder(staging);   // Reste eines abgebrochenen Laufs
+            DeleteOwnFolder(backup);
 
             using var stream = payload.OpenPayload();
             using var zip = new ZipArchive(stream, ZipArchiveMode.Read);
@@ -169,59 +270,66 @@ public sealed class InstallService(
             var entries = zip.Entries.Where(e => !string.IsNullOrEmpty(e.Name)).ToList();
             foreach (var entry in entries)
             {
+                var relative = NormalizeRelative(entry.FullName);
                 if (SafeCombine(dir, entry.FullName) == null
-                    || string.Equals(NormalizeRelative(entry.FullName), ManifestFileName, PathComparison))
-                    throw new InstallException(Loc.Format(SetupStrings.Install_InvalidPackagePath, ("path", DisplayPath.Format(entry.FullName))));
+                    || string.Equals(relative, ManifestFileName, PathComparison)
+                    || relative.StartsWith(StagingFolderName + "/", PathComparison)
+                    || relative.StartsWith(BackupFolderName + "/", PathComparison))
+                    throw new InstallException(Loc.Format(SetupStrings.Install_InvalidPackagePath, ("path", DisplayPath.Format(entry.FullName))), InstallErrorKind.PackageCorrupt);
             }
             if (!entries.Any(e => string.Equals(NormalizeRelative(e.FullName), paths.AppExecutableName, PathComparison)))
-                throw new InstallException(SetupStrings.Error_PackageCorrupt);
+                throw new InstallException(SetupStrings.Error_PackageCorrupt, InstallErrorKind.PackageCorrupt);
 
+            // 1. Alles in den Zwischenordner entpacken – die vorhandene Installation bleibt dabei unberührt
             var files = new List<string>();
             for (var i = 0; i < entries.Count; i++)
             {
                 ct.ThrowIfCancellationRequested();
                 var entry = entries[i];
-                var target = SafeCombine(dir, entry.FullName)!;
-
+                var target = SafeCombine(staging, entry.FullName)!;
                 Directory.CreateDirectory(Path.GetDirectoryName(target)!);
-                var existedBefore = File.Exists(target);
                 entry.ExtractToFile(target, overwrite: true);
-                if (!existedBefore)
-                    written.Add(target);
-
                 files.Add(NormalizeRelative(entry.FullName));
-                progress?.Report(new InstallProgress(5 + (int)(75.0 * (i + 1) / entries.Count),
+                progress?.Report(new InstallProgress(5 + (int)(65.0 * (i + 1) / entries.Count),
                     Loc.Format(SetupStrings.Progress_Copying, ("file", DisplayPath.Format(entry.FullName)))));
             }
+            files = files.Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+            ct.ThrowIfCancellationRequested();
 
-            // Update: Dateien der alten Version entfernen, die es nicht mehr gibt (nur aus dem alten Manifest)
+            // 2. Tauschen: alte Dateien (auch nicht mehr benötigte und das Manifest) in den Sicherungsordner, neue an
+            //    ihren Platz. Ab hier kein Abbruch mehr – nur noch der Rücktausch bei einem Fehler.
+            progress?.Report(new InstallProgress(72, SetupStrings.Progress_RemovingObsolete));
             if (previous != null)
             {
-                progress?.Report(new InstallProgress(82, SetupStrings.Progress_RemovingObsolete));
                 var current = new HashSet<string>(files, StringComparer.OrdinalIgnoreCase);
                 foreach (var old in previous.Files.Where(f => !current.Contains(f)))
-                    TryDeleteFile(SafeCombine(dir, old));
-                DeleteEmptyDirectories(dir);
+                    swap.MoveAway(old);
             }
+            swap.MoveAway(ManifestFileName);
+            foreach (var file in files)
+                swap.MoveIn(file);
 
             var manifest = new InstallManifest
             {
                 Version = payload.Version,
                 InstallDirectory = dir,
                 InstalledAtUtc = DateTime.UtcNow,
-                Files = files.Distinct(StringComparer.OrdinalIgnoreCase).ToList(),
+                Files = files,
             };
 
             progress?.Report(new InstallProgress(88, SetupStrings.Progress_CreatingShortcuts));
-            if (previous != null)
-                shortcuts.RemoveShortcuts(previous.Shortcuts);
+            // Erst die neuen anlegen, dann die nicht mehr gewünschten alten entfernen – scheitert das Anlegen, bleiben
+            // die alten (sie zeigen auf dieselbe Exe und funktionieren nach dem Rücktausch weiter)
             manifest.Shortcuts = shortcuts.CreateShortcuts(new ShortcutRequest
             {
                 InstallDirectory = dir,
                 AppExecutablePath = Path.Combine(dir, paths.AppExecutableName),
                 CreateDesktopShortcut = options.CreateDesktopShortcut,
                 CreateMenuShortcut = options.CreateMenuShortcut,
+                Name = options.ShortcutName,
             }).ToList();
+            if (previous != null)
+                shortcuts.RemoveShortcuts(previous.Shortcuts.Except(manifest.Shortcuts, StringComparer.OrdinalIgnoreCase));
 
             File.WriteAllText(Path.Combine(dir, ManifestFileName), JsonSerializer.Serialize(manifest, JsonOptions));
 
@@ -234,35 +342,36 @@ public sealed class InstallService(
                 Path.Combine(dir, paths.UninstallerExecutableName),
                 Path.Combine(dir, paths.AppExecutableName));
 
-            if (!isUpdate)
-                WriteAppLanguage(options.AppLanguage);
+            // 3. Erfolgreich: Sicherung und Zwischenordner weg
+            swap.Commit();
+            DeleteEmptyDirectories(dir);
+
+            if (!isUpdate && paths.Scope == InstallScope.CurrentUser)
+                WriteAppLanguageIfNew(options.AppLanguage);
 
             progress?.Report(new InstallProgress(100, isUpdate ? SetupStrings.Progress_UpdateDone : SetupStrings.Progress_InstallDone));
             return manifest;
         }
         catch (Exception ex)
         {
-            // Bei einer Neuinstallation alles wieder entfernen, was dieses Setup angelegt hat
-            if (!isUpdate)
-            {
-                foreach (var file in written)
-                    TryDeleteFile(file);
-                TryDeleteFile(Path.Combine(dir, ManifestFileName));
-                DeleteEmptyDirectories(dir);
+            // Alte Dateien zurück, neue weg; bei einer Neuinstallation auch der Ordner
+            swap.Rollback();
+            DeleteEmptyDirectories(dir);
+            if (!dirExisted)
                 TryDeleteEmptyDirectory(dir);
-            }
 
             if (ex is OperationCanceledException or InstallException)
                 throw;
-            throw new InstallException(DescribeError(ex, isUpdate), ex);
+            throw new InstallException(DescribeError(ex, isUpdate), ex, ErrorKindOf(ex));
         }
     }
 
     /// <summary>
     /// Sprache aus dem Setup an die App weitergeben – nur, wenn es noch keine Einstellungen gibt (Neuinstallation nach
     /// einer früheren Deinstallation behält die alten Einstellungen). Ein Fehler hier bricht die Installation nicht ab.
+    /// Bei „für alle Benutzer“ ruft die Oberfläche das ohne Administratorrechte für das eigene Konto auf.
     /// </summary>
-    private void WriteAppLanguage(string? language)
+    public void WriteAppLanguageIfNew(string? language)
     {
         if (string.IsNullOrWhiteSpace(language))
             return;
@@ -277,6 +386,48 @@ public sealed class InstallService(
             // Die App startet dann in der Windows-Sprache; die Sprache lässt sich dort jederzeit ändern.
         }
     }
+
+    /// <summary>
+    /// Benennt die Verknüpfungen einer Installation für das eigene Konto um (z. B. „Isolarium (nur für mich)“, wenn es
+    /// daneben eine Installation für alle Benutzer gibt) und trägt die neuen Pfade ins Manifest ein.
+    /// </summary>
+    public void RenameShortcuts(ExistingInstallation installation, string name)
+    {
+        var manifest = installation.Manifest;
+        var renamed = new List<string>();
+        foreach (var link in manifest.Shortcuts)
+        {
+            var folder = Path.GetDirectoryName(link);
+            var target = folder == null ? link : Path.Combine(folder, WindowsShortcutService.SafeFileName(name) + ".lnk");
+            try
+            {
+                if (File.Exists(link) && !string.Equals(link, target, PathComparison))
+                    File.Move(link, target, overwrite: true);
+                renamed.Add(File.Exists(target) ? target : link);
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+            {
+                renamed.Add(link);
+            }
+        }
+        manifest.Shortcuts = renamed;
+        try
+        {
+            File.WriteAllText(Path.Combine(installation.InstallDirectory, ManifestFileName), JsonSerializer.Serialize(manifest, JsonOptions));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            // Die alten Pfade im Manifest stören nur beim späteren Entfernen der Verknüpfungen
+        }
+    }
+
+    private static InstallErrorKind ErrorKindOf(Exception ex) => ex switch
+    {
+        UnauthorizedAccessException => InstallErrorKind.NoWriteAccess,
+        InvalidDataException => InstallErrorKind.PackageCorrupt,
+        IOException io when io.HResult == unchecked((int)0x80070020) => InstallErrorKind.AppRunning,
+        _ => InstallErrorKind.Other,
+    };
 
     private static string DescribeError(Exception ex, bool isUpdate) => ex switch
     {
@@ -293,14 +444,20 @@ public sealed class InstallService(
     public Task<UninstallResult> UninstallAsync(UninstallOptions options, IProgress<InstallProgress>? progress = null, CancellationToken cancellationToken = default)
         => Task.Run(() => Uninstall(options, progress, cancellationToken), cancellationToken);
 
-    private UninstallResult Uninstall(UninstallOptions options, IProgress<InstallProgress>? progress, CancellationToken ct)
+    public UninstallResult Uninstall(UninstallOptions options, IProgress<InstallProgress>? progress, CancellationToken ct)
     {
         var dir = Path.TrimEndingDirectorySeparator(Path.GetFullPath(options.InstallDirectory));
-        var manifest = TryReadManifest(dir)
-            ?? throw new InstallException(SetupStrings.Uninstall_NotFound);
+        if (paths.Scope == InstallScope.AllUsers
+            && !string.Equals(dir, Path.TrimEndingDirectorySeparator(Path.GetFullPath(paths.AllUsersInstallDirectory)), PathComparison))
+            throw new InstallException(SetupStrings.Uninstall_NotFound, InstallErrorKind.NotInstalled);
 
-        if (processes.IsRunningFrom(dir, ProgramNames))
-            throw new InstallException(SetupStrings.Install_AppRunning);
+        var manifest = TryReadManifest(dir)
+            ?? throw new InstallException(SetupStrings.Uninstall_NotFound, InstallErrorKind.NotInstalled);
+
+        // Nur das Programm selbst prüfen: Das Deinstallationsprogramm (und ggf. seine erhöhte zweite Instanz) läuft
+        // aus demselben Ordner und nutzt dieselben Laufzeitdateien.
+        var app = Path.Combine(dir, paths.AppExecutableName);
+        EnsureNotRunning(dir, [paths.AppExecutableName], [app, Path.ChangeExtension(app, ".dll")]);
 
         progress?.Report(new InstallProgress(5, SetupStrings.Progress_RemovingShortcuts));
         shortcuts.RemoveShortcuts(manifest.Shortcuts);
@@ -360,6 +517,20 @@ public sealed class InstallService(
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { return false; }
     }
 
+    /// <summary>Löscht einen eigenen Zwischenordner samt Inhalt (folgt keinen Verknüpfungen).</summary>
+    private static void DeleteOwnFolder(string path)
+    {
+        var info = new DirectoryInfo(path);
+        if (!info.Exists)
+            return;
+        if (info.LinkTarget != null || info.Attributes.HasFlag(FileAttributes.ReparsePoint))
+        {
+            info.Delete();   // nur die Verknüpfung selbst
+            return;
+        }
+        info.Delete(recursive: true);
+    }
+
     internal static void TryDeleteEmptyDirectory(string path)
     {
         try
@@ -377,5 +548,73 @@ public sealed class InstallService(
             return;
         foreach (var sub in Directory.GetDirectories(root, "*", SearchOption.AllDirectories).OrderByDescending(d => d.Length))
             TryDeleteEmptyDirectory(sub);
+    }
+
+    /// <summary>
+    /// Tausch der Dateien mit Rücktausch: Jede Datei wird nur verschoben (im selben Laufwerk, sofort), nie halb
+    /// geschrieben. <see cref="Rollback"/> stellt den Zustand vor dem Tausch wieder her.
+    /// </summary>
+    private sealed class FileSwap(string dir, string staging, string backup)
+    {
+        private readonly List<(string Target, string Saved)> _movedAway = [];
+        private readonly List<string> _movedIn = [];
+
+        public bool Touched => _movedAway.Count > 0 || _movedIn.Count > 0;
+
+        /// <summary>Alte Datei in den Sicherungsordner (falls vorhanden).</summary>
+        public void MoveAway(string relative)
+        {
+            var target = SafeCombine(dir, relative);
+            if (target == null || !File.Exists(target))
+                return;
+            var saved = SafeCombine(backup, relative)!;
+            Directory.CreateDirectory(Path.GetDirectoryName(saved)!);
+            File.Move(target, saved);
+            _movedAway.Add((target, saved));
+        }
+
+        /// <summary>Neue Datei aus dem Zwischenordner an ihren Platz; eine alte vorher in die Sicherung.</summary>
+        public void MoveIn(string relative)
+        {
+            MoveAway(relative);
+            var target = SafeCombine(dir, relative)!;
+            Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+            File.Move(SafeCombine(staging, relative)!, target);
+            _movedIn.Add(target);
+        }
+
+        public void Commit()
+        {
+            TryDeleteFolder(backup);
+            TryDeleteFolder(staging);
+        }
+
+        public void Rollback()
+        {
+            // Vor dem Tausch liegt nur der Zwischenordner im Installationsordner – das Manifest bleibt dann unberührt
+            if (Touched)
+            {
+                foreach (var file in _movedIn.AsEnumerable().Reverse())
+                    TryDeleteFile(file);
+                TryDeleteFile(Path.Combine(dir, ManifestFileName));
+            }
+            foreach (var (target, saved) in _movedAway.AsEnumerable().Reverse())
+            {
+                try
+                {
+                    Directory.CreateDirectory(Path.GetDirectoryName(target)!);
+                    File.Move(saved, target, overwrite: true);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+            }
+            TryDeleteFolder(backup);
+            TryDeleteFolder(staging);
+        }
+
+        private static void TryDeleteFolder(string path)
+        {
+            try { DeleteOwnFolder(path); }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { }
+        }
     }
 }

@@ -11,11 +11,12 @@ using Isolarium.Setup.Core.ViewModels;
 namespace Isolarium.Setup;
 
 /// <summary>
-/// Startpunkt des Installationsprogramms. Aufrufe:
+/// Oberfläche des Installationsprogramms (Einstieg: <see cref="Program.Main"/>). Aufrufe:
 /// <list type="bullet">
 /// <item><c>Isolarium-…-Setup.exe</c> – Installation oder Update (Assistent).</item>
-/// <item><c>Isolarium.Setup.exe --uninstall</c> – Deinstallation (Eintrag unter „Apps“).</item>
-/// <item><c>Isolarium.Setup.exe --hyperv-gruppe &lt;SID&gt;</c> – nur als Helfer mit Administratorrechten, ohne Fenster.</item>
+/// <item><c>Isolarium.Setup.exe --uninstall [--all-users]</c> – Deinstallation (Eintrag unter „Apps“).</item>
+/// <item><c>--hyperv-gruppe &lt;SID&gt;</c>, <c>--alle-benutzer …</c> – nur als Helfer mit Administratorrechten, ohne
+/// Fenster; <c>--silent …</c> – stille Installation. Beides erledigt <see cref="Program"/> ohne WPF.</item>
 /// </list>
 /// </summary>
 public partial class App : Application
@@ -33,16 +34,13 @@ public partial class App : Application
     {
         base.OnStartup(e);
 
-        // Helfer für die Gruppe „Hyper-V-Administratoren“: genau Schalter und SID, sonst nichts
-        if (e.Args.Length > 0 && e.Args[0].Equals(HyperVAdminGroup.HelperSwitch, StringComparison.OrdinalIgnoreCase))
-        {
-            var sid = HyperVAdminGroup.ParseHelperArguments(e.Args);
-            Shutdown(sid == null ? HyperVAdminGroup.ExitInvalidArguments : HyperVAdminGroup.AddMember(sid));
-            return;
-        }
-
-        var uninstall = e.Args.Any(a => a.Equals("--uninstall", StringComparison.OrdinalIgnoreCase));
+        var uninstall = e.Args.Any(a => a.Equals(SilentSetup.UninstallSwitch, StringComparison.OrdinalIgnoreCase));
         var services = SetupServices.Create();
+
+        // Deinstallation für alle Benutzer: ausdrücklich (Eintrag unter HKLM) oder weil dieses Programm dort liegt
+        var forAllUsers = uninstall
+            && (e.Args.Any(a => a.Equals(SilentSetup.AllUsersSwitch, StringComparison.OrdinalIgnoreCase))
+                || IsInFolder(Environment.ProcessPath, services.AllUsers.InstallDirectory));
 
         // Sprache vor dem ersten Text: Vorgabe für Prüfungen, bei der Deinstallation die Sprache der App, sonst Windows
         var available = SetupLanguage.Available();
@@ -68,7 +66,7 @@ public partial class App : Application
 
         if (uninstall)
         {
-            var vm = new UninstallViewModel(services.InstallService, services.Paths);
+            var vm = new UninstallViewModel(services.InstallService, services.Paths, services.AllUsers, forAllUsers);
             vm.Initialize();
             var window = new UninstallWindow(vm);
             vm.CloseRequested += (_, _) => window.Close();
@@ -79,7 +77,7 @@ public partial class App : Application
         }
 
         var wizard = new SetupWizardViewModel(services.InstallService, services.Paths, services.Payload, services.Processes,
-            services.Probe, services.Elevation, new FolderPicker(), new LicenseViewer(), available, culture);
+            services.Probe, services.Elevation, services.AllUsers, new FolderPicker(), new LicenseViewer(), available, culture);
         wizard.Initialize();
         wizard.CloseRequested += (_, _) => _setupWindow?.Close();
         wizard.LanguageChanged += (_, _) => Dispatcher.BeginInvoke(() => RebuildSetupWindow(wizard));
@@ -121,6 +119,14 @@ public partial class App : Application
         window.LanguageBox.Focus();
     }
 
+    private static bool IsInFolder(string? file, string folder)
+    {
+        if (string.IsNullOrEmpty(file))
+            return false;
+        var dir = Path.GetDirectoryName(Path.GetFullPath(file));
+        return dir != null && string.Equals(Path.TrimEndingDirectorySeparator(dir), Path.TrimEndingDirectorySeparator(Path.GetFullPath(folder)), StringComparison.OrdinalIgnoreCase);
+    }
+
     /// <summary>Sprache aus den Einstellungen der App (nur lesen), damit die Deinstallation dieselbe Sprache spricht.</summary>
     private static string? ReadAppLanguage(string userDataDirectory)
     {
@@ -151,6 +157,7 @@ internal sealed class SetupServices
     public required IProcessService Processes { get; init; }
     public required ISystemProbe Probe { get; init; }
     public required IElevationService Elevation { get; init; }
+    public required IAllUsersSetup AllUsers { get; init; }
     public required InstallService InstallService { get; init; }
 
     public static SetupServices Create()
@@ -160,18 +167,29 @@ internal sealed class SetupServices
         IShortcutService shortcuts = new WindowsShortcutService();
         IUninstallEntry entry = new RegistryUninstallEntry();
         IElevationService elevation = new ElevationService();
+        var processes = new ProcessService();
+
+        // Für alle Benutzer: lesen ohne Administratorrechte, schreiben über die erhöhte Instanz
+        var allUsersPaths = new WindowsPathProvider(InstallScope.AllUsers);
+        IAllUsersSetup allUsers = new ElevatedAllUsersSetup(new InstallService(allUsersPaths, payload, WindowsShortcutService.ForAllUsers(),
+            processes, new RegistryUninstallEntry(RegistryUninstallEntry.DefaultKeyPath, InstallScope.AllUsers), new ElevatedDeferredDeleter()));
 
 #if DEBUG
         var sandbox = Environment.GetEnvironmentVariable("ISOLARIUM_SETUP_SANDBOX");
         if (!string.IsNullOrWhiteSpace(sandbox))
         {
             var root = Path.GetFullPath(sandbox);
-            paths = new SandboxPaths(root);
+            paths = new SandboxPaths(root, InstallScope.CurrentUser);
             shortcuts = new WindowsShortcutService(Path.Combine(root, "Startmenue"), Path.Combine(root, "Desktop"));
             entry = new RegistryUninstallEntry(@"Software\Isolarium.Sandbox\Uninstall\Isolarium");
             elevation = new NoElevation();
             if (Environment.GetEnvironmentVariable("ISOLARIUM_SETUP_PAYLOAD") is { Length: > 0 } zip)
                 payload = new FilePayloadProvider(zip);
+
+            // „Für alle Benutzer“ im Testordner ohne UAC (eigener Testschlüssel unter HKCU, nie Program Files)
+            allUsers = new SandboxAllUsers(new InstallService(new SandboxPaths(root, InstallScope.AllUsers), payload,
+                new WindowsShortcutService(Path.Combine(root, "StartmenueAlle"), Path.Combine(root, "DesktopAlle")), processes,
+                new RegistryUninstallEntry(@"Software\Isolarium.Sandbox\Uninstall\IsolariumAlle"), new DeferredDeleter()));
         }
 #endif
 
@@ -182,7 +200,6 @@ internal sealed class SetupServices
             probe = new WarningProbe();
 #endif
 
-        var processes = new ProcessService();
         return new SetupServices
         {
             Paths = paths,
@@ -190,17 +207,30 @@ internal sealed class SetupServices
             Processes = processes,
             Probe = probe,
             Elevation = elevation,
+            AllUsers = allUsers,
             InstallService = new InstallService(paths, payload, shortcuts, processes, entry, new DeferredDeleter()),
         };
     }
 
 #if DEBUG
-    private sealed class SandboxPaths(string root) : IPathProvider
+    private sealed class SandboxPaths(string root, InstallScope scope) : IPathProvider
     {
-        public string DefaultInstallDirectory { get; } = Path.Combine(root, "Programme", "Isolarium");
+        public InstallScope Scope { get; } = scope;
+        public string DefaultInstallDirectory => Scope == InstallScope.AllUsers ? AllUsersInstallDirectory : Path.Combine(root, "Programme", "Isolarium");
+        public string AllUsersInstallDirectory { get; } = Path.Combine(root, "ProgrammeAlle", "Isolarium");
         public string UserDataDirectory { get; } = Path.Combine(root, "Daten", "Isolarium");
         public string AppExecutableName => WindowsPathProvider.AppExe;
         public string UninstallerExecutableName => WindowsPathProvider.UninstallerExe;
+    }
+
+    /// <summary>„Für alle Benutzer“ im Testordner, im selben Prozess (dieselbe Ausführung wie der erhöhte Helfer).</summary>
+    private sealed class SandboxAllUsers(InstallService service) : IAllUsersSetup
+    {
+        public string InstallDirectory => service.DefaultInstallDirectory;
+        public ExistingInstallation? FindExisting() => service.FindExistingInstallation();
+        public int Install(bool menuShortcut, bool desktopShortcut) =>
+            AllUsersHelper.Execute(service, new AllUsersRequest(Install: true, menuShortcut, desktopShortcut));
+        public int Uninstall() => AllUsersHelper.Execute(service, new AllUsersRequest(Install: false));
     }
 
     private sealed class WarningProbe : ISystemProbe

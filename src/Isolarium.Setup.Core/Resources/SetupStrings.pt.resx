@@ -85,7 +85,7 @@
     <value>Este ficheiro não contém um pacote de instalação. Transfira novamente o programa de instalação a partir da página de versões.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Instalação apenas para a sua conta de utilizador, sem direitos de administrador.</value>
+    <value>Por predefinição, apenas para a sua conta de utilizador, sem direitos de administrador – se pretender, para todos os utilizadores.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>As definições e os perfis de sandbox são mantidos ao atualizar.</value>
@@ -172,10 +172,10 @@
     <value>Requer direitos de administrador uma única vez: após a instalação, o Controlo de Conta de Utilizador pede-os. Entra em vigor depois de terminar sessão e iniciar sessão novamente. Os membros do grupo podem controlar todas as VMs neste computador.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Pasta de instalação</value>
+    <value>Tipo de instalação e pasta</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>O Isolarium é instalado para a sua conta de utilizador. A pasta predefinida não requer direitos de administrador.</value>
+    <value>Escolha para quem o Isolarium é instalado.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Pasta</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Não foi possível remover alguns ficheiros do Isolarium. A lista encontra-se em {log}; pode eliminá-los manualmente.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>A pasta {folder} pertence à instalação para todos os utilizadores. Escolha «Para todos os utilizadores» acima ou outra pasta.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Apenas para mim</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Sem direitos de administrador. O Isolarium fica disponível apenas para a sua conta de utilizador.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Para todos os utilizadores</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Para todos os utilizadores deste computador, sempre na pasta {folder}. Apenas os administradores podem alterar aí os ficheiros do programa; o Windows pede o seu consentimento durante a instalação.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>O Isolarium já está instalado para todos os utilizadores. O programa de instalação atualiza esta instalação.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Remover a minha instalação anterior em {folder} – as definições e os perfis de sandbox são mantidos</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Instalado para</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Apenas para si</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Todos os utilizadores (o Windows pede direitos de administrador)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Instalação anterior</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Será removida; as suas definições e perfis de sandbox são mantidos.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>É mantida, no menu Iniciar como «Isolarium (apenas para mim)».</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>A aguardar o consentimento para direitos de administrador …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>A remover a sua instalação anterior …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>O Isolarium {version} está instalado para todos os utilizadores em {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>O Isolarium foi atualizado para a versão {version} para todos os utilizadores ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Não foi possível remover a sua instalação anterior apenas para si: {error} Pode removê-la em «Definições» › «Aplicações».</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (apenas para mim)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>O Isolarium ainda está em execução para outro utilizador com sessão iniciada. Peça-lhe que feche o Isolarium e tente novamente. Nada foi alterado.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>O consentimento para direitos de administrador não foi dado. Nada foi alterado.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Já está em execução outro programa de instalação do Isolarium. Aguarde até que termine.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>O passo com direitos de administrador falhou (código {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>O Isolarium {version} será removido de {folder} para todos os utilizadores, juntamente com os atalhos e a entrada em «Aplicações». Para isso, o Windows pede direitos de administrador.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Apenas os seus próprios dados são eliminados; os dados dos outros utilizadores são mantidos.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Opções da linha de comandos desconhecidas ou inválidas.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>A instalação para todos os utilizadores requer direitos de administrador (executar como administrador).</value>
   </data>
 </root>

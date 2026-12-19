@@ -85,7 +85,7 @@
     <value>此文件不包含安装包。请从发布页面重新下载安装程序。</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>仅为你的用户帐户安装，无需管理员权限。</value>
+    <value>默认仅为你的用户帐户安装，无需管理员权限；也可以选择为所有用户安装。</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>更新时将保留设置和沙盒配置文件。</value>
@@ -172,10 +172,10 @@
     <value>需要一次管理员权限：安装后，用户帐户控制（UAC）会请求该权限。注销并重新登录后生效。该组的成员可以控制此计算机上的所有虚拟机。</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>安装文件夹</value>
+    <value>安装类型和文件夹</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium 将为你的用户帐户安装。默认文件夹无需管理员权限。</value>
+    <value>选择要为谁安装 Isolarium。</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>文件夹</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>无法删除部分 Isolarium 文件。列表位于 {log}；您可以手动删除这些文件。</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>文件夹 {folder} 属于为所有用户的安装。请在上方选择“为所有用户”或选择其他文件夹。</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>仅为我</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>无需管理员权限。Isolarium 仅供你的用户帐户使用。</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>为所有用户</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>为此计算机的所有用户安装，固定位于文件夹 {folder} 中。只有管理员才能更改其中的程序文件；安装时 Windows 会征求你的同意。</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium 已为所有用户安装。安装程序将更新此安装。</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>删除我之前在 {folder} 中的安装，设置和沙盒配置文件将保留</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>安装对象</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>仅为你</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>所有用户（Windows 会请求管理员权限）</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>之前的安装</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>将被删除；你的设置和沙盒配置文件将保留。</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>将保留，在“开始”菜单中显示为“Isolarium（仅为我）”。</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>正在等待同意授予管理员权限…</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>正在删除你之前的安装…</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} 已为所有用户安装到 {folder}。</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium 已为所有用户更新到版本 {version}（{folder}）。</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>无法删除你之前仅为你自己的安装：{error} 你可以在“设置”›“应用”中将其删除。</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium（仅为我）</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium 仍在另一位已登录用户的会话中运行。请让该用户关闭 Isolarium，然后重试。未进行任何更改。</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>未同意授予管理员权限。未进行任何更改。</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>另一个 Isolarium 安装程序已在运行。请等待其完成。</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>需要管理员权限的步骤失败（代码 {code}）。</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>将为所有用户从 {folder} 中删除 Isolarium {version}，包括其快捷方式和“应用”中的条目。为此 Windows 会请求管理员权限。</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>只会删除你自己的数据；其他用户的数据将保留。</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>未知或无效的命令行选项。</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>为所有用户安装需要管理员权限（请以管理员身份运行）。</value>
   </data>
 </root>

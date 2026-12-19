@@ -85,7 +85,7 @@
     <value>Ce fichier ne contient pas de package d’installation. Téléchargez à nouveau le programme d’installation depuis la page des versions.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Installation pour votre compte d’utilisateur uniquement, sans droits d’administrateur.</value>
+    <value>Par défaut pour votre compte d’utilisateur uniquement, sans droits d’administrateur – pour tous les utilisateurs si vous le souhaitez.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Les paramètres et les profils de bac à sable sont conservés lors d’une mise à jour.</value>
@@ -172,10 +172,10 @@
     <value>Nécessite une seule fois des droits d’administrateur : après l’installation, le Contrôle de compte d’utilisateur les demande. Prend effet après une déconnexion puis une reconnexion. Les membres du groupe peuvent contrôler toutes les VM de cet ordinateur.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Dossier d’installation</value>
+    <value>Type d’installation et dossier</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Isolarium est installé pour votre compte d’utilisateur. Le dossier par défaut ne nécessite pas de droits d’administrateur.</value>
+    <value>Choisissez pour qui Isolarium est installé.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Dossier</value>
@@ -397,6 +397,87 @@
     <value>Licence</value>
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
-    <value>Certains fichiers d&apos;Isolarium n&apos;ont pas pu être supprimés. La liste se trouve dans {log} ; vous pouvez les supprimer manuellement.</value>
+    <value>Certains fichiers d'Isolarium n'ont pas pu être supprimés. La liste se trouve dans {log} ; vous pouvez les supprimer manuellement.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Le dossier {folder} appartient à l’installation pour tous les utilisateurs. Choisissez « Pour tous les utilisateurs » ci-dessus ou un autre dossier.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Pour moi uniquement</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Sans droits d’administrateur. Isolarium n’est disponible que pour votre compte d’utilisateur.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Pour tous les utilisateurs</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Pour tous les utilisateurs de cet ordinateur, toujours dans le dossier {folder}. Seuls les administrateurs peuvent y modifier les fichiers du programme ; Windows demande votre accord lors de l’installation.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Isolarium est déjà installé pour tous les utilisateurs. Le programme d’installation met à jour cette installation.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Supprimer mon installation précédente dans {folder} – les paramètres et les profils de bac à sable sont conservés</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Installé pour</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Vous uniquement</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Tous les utilisateurs (Windows demande des droits d’administrateur)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Installation précédente</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Sera supprimée ; vos paramètres et profils de bac à sable sont conservés.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Est conservée, dans le menu Démarrer sous « Isolarium (pour moi uniquement) ».</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>En attente de l’accord pour les droits d’administrateur …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Suppression de votre installation précédente …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} est installé pour tous les utilisateurs dans {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Isolarium a été mis à jour vers la version {version} pour tous les utilisateurs ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Votre installation précédente pour vous uniquement n’a pas pu être supprimée : {error} Vous pouvez la supprimer via « Paramètres » › « Applications ».</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (pour moi uniquement)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Isolarium est encore en cours d’exécution pour un autre utilisateur connecté. Demandez-lui de fermer Isolarium, puis réessayez. Rien n’a été modifié.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>L’accord pour les droits d’administrateur n’a pas été donné. Rien n’a été modifié.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Un autre programme d’installation d’Isolarium est déjà en cours d’exécution. Veuillez attendre qu’il soit terminé.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>L’étape avec droits d’administrateur a échoué (code {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Isolarium {version} sera supprimé de {folder} pour tous les utilisateurs, ainsi que ses raccourcis et son entrée dans « Applications ». Windows demande pour cela des droits d’administrateur.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Seules vos propres données sont supprimées ; les données des autres utilisateurs sont conservées.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Options de ligne de commande inconnues ou non valides.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>L’installation pour tous les utilisateurs nécessite des droits d’administrateur (exécuter en tant qu’administrateur).</value>
   </data>
 </root>

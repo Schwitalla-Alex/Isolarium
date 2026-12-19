@@ -85,7 +85,7 @@
     <value>Αυτό το αρχείο δεν περιέχει πακέτο εγκατάστασης. Κατεβάστε ξανά το πρόγραμμα εγκατάστασης από τη σελίδα της έκδοσης.</value>
   </data>
   <data name="Welcome_PerUser" xml:space="preserve">
-    <value>Εγκαθίσταται μόνο για τον λογαριασμό χρήστη σας, χωρίς δικαιώματα διαχειριστή.</value>
+    <value>Από προεπιλογή μόνο για τον λογαριασμό χρήστη σας, χωρίς δικαιώματα διαχειριστή – αν θέλετε, για όλους τους χρήστες.</value>
   </data>
   <data name="Welcome_KeepsData" xml:space="preserve">
     <value>Οι ρυθμίσεις και τα προφίλ sandbox διατηρούνται κατά την ενημέρωση.</value>
@@ -172,10 +172,10 @@
     <value>Απαιτούνται δικαιώματα διαχειριστή μία φορά: μετά την εγκατάσταση, ο Έλεγχος λογαριασμού χρήστη θα τα ζητήσει. Ισχύει αφού αποσυνδεθείτε και συνδεθείτε ξανά. Τα μέλη της ομάδας μπορούν να ελέγχουν όλες τις εικονικές μηχανές σε αυτόν τον υπολογιστή.</value>
   </data>
   <data name="Folder_Title" xml:space="preserve">
-    <value>Φάκελος εγκατάστασης</value>
+    <value>Τύπος εγκατάστασης και φάκελος</value>
   </data>
   <data name="Folder_Lead" xml:space="preserve">
-    <value>Το Isolarium εγκαθίσταται για τον λογαριασμό χρήστη σας. Ο προεπιλεγμένος φάκελος δεν απαιτεί δικαιώματα διαχειριστή.</value>
+    <value>Επιλέξτε για ποιους θα εγκατασταθεί το Isolarium.</value>
   </data>
   <data name="Folder_Label" xml:space="preserve">
     <value>Φάκελος</value>
@@ -398,5 +398,86 @@
   </data>
   <data name="Uninstall_LeftoverFiles" xml:space="preserve">
     <value>Ορισμένα αρχεία του Isolarium δεν ήταν δυνατό να καταργηθούν. Η λίστα βρίσκεται στο {log}· μπορείτε να διαγράψετε τα αρχεία χειροκίνητα.</value>
+  </data>
+  <data name="Folder_IsAllUsersFolder" xml:space="preserve">
+    <value>Ο φάκελος {folder} ανήκει στην εγκατάσταση για όλους τους χρήστες. Επιλέξτε παραπάνω «Για όλους τους χρήστες» ή άλλον φάκελο.</value>
+  </data>
+  <data name="Scope_CurrentUser" xml:space="preserve">
+    <value>Μόνο για εμένα</value>
+  </data>
+  <data name="Scope_CurrentUserHint" xml:space="preserve">
+    <value>Χωρίς δικαιώματα διαχειριστή. Το Isolarium είναι διαθέσιμο μόνο για τον λογαριασμό χρήστη σας.</value>
+  </data>
+  <data name="Scope_AllUsers" xml:space="preserve">
+    <value>Για όλους τους χρήστες</value>
+  </data>
+  <data name="Scope_AllUsersFolder" xml:space="preserve">
+    <value>Για όλους τους χρήστες αυτού του υπολογιστή, πάντα στον φάκελο {folder}. Μόνο οι διαχειριστές μπορούν να αλλάξουν τα αρχεία προγράμματος εκεί· τα Windows ζητούν τη συγκατάθεσή σας κατά την εγκατάσταση.</value>
+  </data>
+  <data name="Scope_SharedOnly" xml:space="preserve">
+    <value>Το Isolarium είναι ήδη εγκατεστημένο για όλους τους χρήστες. Το πρόγραμμα εγκατάστασης ενημερώνει αυτήν την εγκατάσταση.</value>
+  </data>
+  <data name="Scope_RemovePersonal" xml:space="preserve">
+    <value>Κατάργηση της προηγούμενης εγκατάστασής μου στον φάκελο {folder} – οι ρυθμίσεις και τα προφίλ sandbox διατηρούνται</value>
+  </data>
+  <data name="Options_Scope" xml:space="preserve">
+    <value>Εγκατάσταση για</value>
+  </data>
+  <data name="Options_ScopeCurrentUser" xml:space="preserve">
+    <value>Μόνο εσάς</value>
+  </data>
+  <data name="Options_ScopeAllUsers" xml:space="preserve">
+    <value>Όλους τους χρήστες (τα Windows ζητούν δικαιώματα διαχειριστή)</value>
+  </data>
+  <data name="Options_Personal" xml:space="preserve">
+    <value>Προηγούμενη εγκατάσταση</value>
+  </data>
+  <data name="Options_PersonalRemoved" xml:space="preserve">
+    <value>Θα καταργηθεί· οι ρυθμίσεις και τα προφίλ sandbox σας διατηρούνται.</value>
+  </data>
+  <data name="Options_PersonalKept" xml:space="preserve">
+    <value>Διατηρείται, στο μενού «Έναρξη» ως «Isolarium (μόνο για εμένα)».</value>
+  </data>
+  <data name="Progress_WaitingForElevation" xml:space="preserve">
+    <value>Αναμονή συγκατάθεσης για δικαιώματα διαχειριστή …</value>
+  </data>
+  <data name="Progress_RemovingPersonal" xml:space="preserve">
+    <value>Κατάργηση της προηγούμενης εγκατάστασής σας …</value>
+  </data>
+  <data name="Finish_InstallTextAllUsers" xml:space="preserve">
+    <value>Το Isolarium {version} εγκαταστάθηκε για όλους τους χρήστες στον φάκελο {folder}.</value>
+  </data>
+  <data name="Finish_UpdateTextAllUsers" xml:space="preserve">
+    <value>Το Isolarium ενημερώθηκε για όλους τους χρήστες στην έκδοση {version} ({folder}).</value>
+  </data>
+  <data name="Finish_PersonalNotRemoved" xml:space="preserve">
+    <value>Δεν ήταν δυνατή η κατάργηση της προηγούμενης εγκατάστασής σας μόνο για εσάς: {error} Μπορείτε να την καταργήσετε από τις «Ρυθμίσεις» › «Εφαρμογές».</value>
+  </data>
+  <data name="Shortcut_PersonalName" xml:space="preserve">
+    <value>Isolarium (μόνο για εμένα)</value>
+  </data>
+  <data name="Install_AppRunningOtherUser" xml:space="preserve">
+    <value>Το Isolarium εκτελείται ακόμα για έναν άλλο συνδεδεμένο χρήστη. Ζητήστε του να κλείσει το Isolarium και δοκιμάστε ξανά. Δεν άλλαξε τίποτα.</value>
+  </data>
+  <data name="Error_ElevationCancelled" xml:space="preserve">
+    <value>Δεν δόθηκε συγκατάθεση για δικαιώματα διαχειριστή. Δεν άλλαξε τίποτα.</value>
+  </data>
+  <data name="Error_AnotherSetupRunning" xml:space="preserve">
+    <value>Ένα άλλο πρόγραμμα εγκατάστασης του Isolarium εκτελείται ήδη. Περιμένετε μέχρι να ολοκληρωθεί.</value>
+  </data>
+  <data name="Error_HelperFailed" xml:space="preserve">
+    <value>Το βήμα με δικαιώματα διαχειριστή απέτυχε (κωδικός {code}).</value>
+  </data>
+  <data name="Uninstall_ConfirmTextAllUsers" xml:space="preserve">
+    <value>Το Isolarium {version} θα καταργηθεί για όλους τους χρήστες από τον φάκελο {folder}, μαζί με τις συντομεύσεις και την καταχώρησή του στις «Εφαρμογές». Τα Windows θα ζητήσουν δικαιώματα διαχειριστή γι’ αυτό.</value>
+  </data>
+  <data name="Uninstall_AllUsersDataHint" xml:space="preserve">
+    <value>Διαγράφονται μόνο τα δικά σας δεδομένα· τα δεδομένα των άλλων χρηστών διατηρούνται.</value>
+  </data>
+  <data name="Silent_InvalidArguments" xml:space="preserve">
+    <value>Άγνωστες ή μη έγκυρες επιλογές γραμμής εντολών.</value>
+  </data>
+  <data name="Silent_ElevationRequired" xml:space="preserve">
+    <value>Η εγκατάσταση για όλους τους χρήστες απαιτεί δικαιώματα διαχειριστή (εκτέλεση ως διαχειριστής).</value>
   </data>
 </root>

@@ -1948,6 +1948,6 @@ Tega ni mogoče razveljaviti.</value>
     <value>{message} Teh ciljnih datotek ni bilo mogoče izbrisati in jih je treba odstraniti ročno: {files}. Vir je nespremenjen.</value>
   </data>
   <data name="Privilege_FolderWritable" xml:space="preserve">
-    <value>&lt;b&gt;Priporočilo: skupina namesto skrbniških pravic.&lt;/b&gt; Isolarium je v mapi, ki jo lahko spreminjajo programi brez skrbniških pravic. Če bi ga zagnali kot skrbnik, bi se tam spremenjena datoteka izvajala s polnimi pravicami. Varnejša je skupina „Skrbniki za Hyper-V“: znova zaženite namestitveni program za Isolarium in v njem izberite pridružitev skupini; nato se enkrat odjavite iz sistema Windows in se znova prijavite.</value>
+    <value>&lt;b&gt;Priporočilo: skupina namesto skrbniških pravic.&lt;/b&gt; Isolarium je v mapi, ki jo lahko spreminjajo programi brez skrbniških pravic. Če bi ga zagnali kot skrbnik, bi se tam spremenjena datoteka izvajala s polnimi pravicami. Varnejša je skupina „Skrbniki za Hyper-V“: znova zaženite namestitveni program za Isolarium in v njem izberite pridružitev skupini; nato se enkrat odjavite iz sistema Windows in se znova prijavite. Ali pa namestite Isolarium z namestitvenim programom z možnostjo „Za vse uporabnike“ – takrat lahko programske datoteke spreminjajo samo skrbniki.</value>
   </data>
 </root>
