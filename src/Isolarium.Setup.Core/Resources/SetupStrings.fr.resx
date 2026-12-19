@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>L’installation pour tous les utilisateurs nécessite des droits d’administrateur (exécuter en tant qu’administrateur).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Le fichier d’installation a été modifié pendant que Windows demandait les droits d’administrateur. Pour des raisons de sécurité, rien n’a été installé. Téléchargez à nouveau le programme d’installation et vérifiez sa somme de contrôle.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows va maintenant demander les droits d’administrateur pour Windows PowerShell : c’est la méthode de démarrage sécurisée d’Isolarium.</value>
+  </data>
 </root>

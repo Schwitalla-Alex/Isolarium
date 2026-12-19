@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Installing for all users requires administrator rights (run as administrator).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>The setup file was changed while Windows was asking for administrator rights. For security reasons, nothing was installed. Download the setup again and verify its checksum.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows will now ask for administrator rights for “Windows PowerShell” – this is the secure way Isolarium starts its elevated steps.</value>
+  </data>
 </root>

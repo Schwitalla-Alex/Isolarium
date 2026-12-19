@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Za instalaciju za sve korisnike potrebna su administratorska prava (pokrenite kao administrator).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Instalacijska datoteka promijenjena je dok je Windows tražio administratorska prava. Iz sigurnosnih razloga ništa nije instalirano. Ponovno preuzmite instalacijski program i provjerite njegov kontrolni zbroj.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows će sada zatražiti administratorska prava za Windows PowerShell – to je siguran način na koji Isolarium pokreće ove korake.</value>
+  </data>
 </root>

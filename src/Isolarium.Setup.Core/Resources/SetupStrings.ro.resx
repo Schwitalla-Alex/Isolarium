@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Instalarea pentru toți utilizatorii necesită drepturi de administrator (rulați ca administrator).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Fișierul de instalare a fost modificat în timp ce Windows solicita drepturi de administrator. Din motive de securitate, nu s-a instalat nimic. Descărcați din nou programul de instalare și verificați suma de control.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows va solicita acum drepturi de administrator pentru Windows PowerShell – aceasta este modalitatea sigură prin care Isolarium pornește acești pași.</value>
+  </data>
 </root>

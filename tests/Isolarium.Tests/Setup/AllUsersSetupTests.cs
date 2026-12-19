@@ -385,6 +385,153 @@ public sealed class AllUsersSetupTests : IDisposable
         System.Xml.Linq.XDocument.Load(file).Root!.Elements("data")
             .Single(d => (string?)d.Attribute("name") == key).Element("value")!.Value;
 
+    // ------------------------------------------------------------ Erhöhter Start ohne DLLs aus Benutzerordnern
+
+    private const string ZeroHash = "0000000000000000000000000000000000000000000000000000000000000000";
+
+    [Fact]
+    public void ErhoehterStart_Skript_KopiertInGesperrtenOrdnerUndEntpacktDort()
+    {
+        var script = ElevatedSetupLauncher.BuildScript(@"C:\Users\O'Brien\Downloads\Isolarium-Setup.exe", "--alle-benutzer installieren --startmenue", ZeroHash);
+
+        Assert.Contains(@"$src = 'C:\Users\O''Brien\Downloads\Isolarium-Setup.exe'", script);
+        Assert.Contains("$arguments = '--alle-benutzer installieren --startmenue'", script);
+        Assert.Contains($"$expected = '{ZeroHash}'", script);
+        Assert.Contains($"'{ElevatedSetupLauncher.StageFolderPrefix}'", script);
+        Assert.Contains("Combine([Environment]::GetFolderPath('ProgramFiles')", script);
+        Assert.Contains("SetAccessRuleProtection($true, $false)", script);   // keine geerbten Rechte
+        Assert.Contains("foreach ($sid in 'S-1-5-32-544', 'S-1-5-18')", script);   // nur Administratoren und SYSTEM
+        Assert.Contains("DOTNET_BUNDLE_EXTRACT_BASE_DIR", script);
+        Assert.Contains("[IO.Directory]::Delete($dir, $true)", script);
+        Assert.Contains($"$code = {SetupExitCodes.SetupFileChanged}", script);
+        Assert.DoesNotContain("__", script);                                  // alle Platzhalter ersetzt
+    }
+
+    [Theory]
+    [InlineData("abc")]
+    [InlineData("zz00000000000000000000000000000000000000000000000000000000000000")]
+    public void ErhoehterStart_OhneGueltigePruefsumme_WirdNichtGebaut(string hash) =>
+        Assert.Throws<ArgumentException>(() => ElevatedSetupLauncher.BuildScript(@"C:\D\Isolarium-Setup.exe", "--x", hash));
+
+    [Fact]
+    public void ErhoehterStart_PowerShellAusSystem32_SkriptNurInDerBefehlszeile()
+    {
+        var args = ElevatedSetupLauncher.BuildPowerShellArguments(@"C:\D\Isolarium-Setup.exe", "--hyperv-gruppe S-1-5-21-1-2-3-1001", ZeroHash);
+
+        Assert.StartsWith(Environment.GetFolderPath(Environment.SpecialFolder.System), ElevatedSetupLauncher.PowerShellPath, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("-NoProfile", args);
+        Assert.Equal("-EncodedCommand", args[^2]);
+        var script = Encoding.Unicode.GetString(Convert.FromBase64String(args[^1]));
+        Assert.Equal(ElevatedSetupLauncher.BuildScript(@"C:\D\Isolarium-Setup.exe", "--hyperv-gruppe S-1-5-21-1-2-3-1001", ZeroHash), script);
+    }
+
+    [Fact]
+    public void ErhoehterStart_TestlaufIstKeinEinzeldateiBundle()
+    {
+        // Im Testlauf (und im installierten Deinstallationsprogramm) haben die Assemblies einen Pfad: direkter Start
+        Assert.False(ElevatedSetupLauncher.IsSingleFileBundle);
+    }
+
+    /// <summary>
+    /// Assembly.Location ist im Einzeldatei-Bundle leer. Er darf deshalb nur für die Erkennung „Einzeldatei ja/nein“
+    /// dienen; Pfad und Prüfsumme der eigenen Datei kommen aus Environment.ProcessPath.
+    /// </summary>
+    [Fact]
+    public void ErhoehterStart_EigenerPfadAusProcessPath_LocationNurFuerBundleErkennung()
+    {
+        var src = Path.Combine(RepositoryRoot.Path, "src");
+        var fundstellen = Directory.EnumerateFiles(src, "*.cs", SearchOption.AllDirectories)
+            .Where(f => !f.Contains($"{Path.DirectorySeparatorChar}obj{Path.DirectorySeparatorChar}"))
+            .SelectMany(f => File.ReadLines(f).Select(l => (Datei: Path.GetFileName(f), Zeile: l.Trim())))
+            .Where(x => x.Zeile.Contains(".Location") && x.Zeile.Contains("Assembly"))
+            .ToList();
+        var einzige = Assert.Single(fundstellen);
+        Assert.Equal("ElevatedSetupLauncher.cs", einzige.Datei);
+        Assert.StartsWith("public static bool IsSingleFileBundle", einzige.Zeile);
+
+        var setupCore = Path.Combine(src, "Isolarium.Setup.Core");
+        foreach (var datei in new[] { "AllUsersHelper.cs", "HyperVAdminGroup.cs" })
+        {
+            var text = File.ReadAllText(Path.Combine(setupCore, datei));
+            Assert.Contains("executablePath ?? Environment.ProcessPath", text);
+            Assert.Contains("ElevatedSetupLauncher.Run(exe,", text);
+        }
+
+        // Die Prüfsumme wird von genau der Datei gebildet, die gestartet werden soll
+        var launcher = File.ReadAllText(Path.Combine(setupCore, "ElevatedSetupLauncher.cs"));
+        Assert.Contains("BuildPowerShellArguments(setupExe, arguments, ComputeSha256(setupExe))", launcher);
+    }
+
+    [Fact]
+    public void ErhoehterStart_PruefsummeDerUebergebenenDatei()
+    {
+        var datei = Path.Combine(Path.GetTempPath(), $"isolarium-hash-{Guid.NewGuid():N}.bin");
+        try
+        {
+            File.WriteAllBytes(datei, "abc"u8.ToArray());
+            Assert.Equal("BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD",
+                ElevatedSetupLauncher.ComputeSha256(datei));
+        }
+        finally
+        {
+            File.Delete(datei);
+        }
+    }
+
+    /// <summary>
+    /// Echter Lauf des Skripts mit Windows PowerShell, ohne Administratorrechte: Arbeitsordner im Testordner statt unter
+    /// Program Files, das eigene Konto bekommt zusätzlich Zugriff. Als „Setup“ dient eine Kopie von cmd.exe.
+    /// </summary>
+    private (int Code, string Stage) RunLauncherScript(string expectedHash, string fakeSetup)
+    {
+        var stage = Path.Combine(_box.Root, "Stage");
+        Directory.CreateDirectory(stage);
+        var sid = System.Security.Principal.WindowsIdentity.GetCurrent().User!.Value;
+        var args = ElevatedSetupLauncher.BuildPowerShellArguments(fakeSetup, "/c exit 7", expectedHash, stage, sid);
+        var psi = new System.Diagnostics.ProcessStartInfo(ElevatedSetupLauncher.PowerShellPath) { UseShellExecute = false, CreateNoWindow = true };
+        foreach (var a in args)
+            psi.ArgumentList.Add(a);
+        using var p = System.Diagnostics.Process.Start(psi)!;
+        Assert.True(p.WaitForExit(120_000));
+        return (p.ExitCode, stage);
+    }
+
+    private string FakeSetup()
+    {
+        var fake = Path.Combine(_box.Root, "Downloads", "Isolarium-Setup.exe");
+        Directory.CreateDirectory(Path.GetDirectoryName(fake)!);
+        File.Copy(Path.Combine(Environment.SystemDirectory, "cmd.exe"), fake);
+        return fake;
+    }
+
+    [Fact]
+    public void ErhoehterStart_PruefsummePasst_StartetKopieUndRaeumtAuf()
+    {
+        var fake = FakeSetup();
+
+        var (code, stage) = RunLauncherScript(ElevatedSetupLauncher.ComputeSha256(fake), fake);
+
+        Assert.Equal(7, code);                                   // Rückgabecode der Kopie kommt durch
+        Assert.Empty(Directory.GetFileSystemEntries(stage));     // Arbeitsordner samt Kopie entfernt
+    }
+
+    [Fact]
+    public void ErhoehterStart_DateiNachDerPruefsummeAusgetauscht_BrichtAbUndRaeumtAuf()
+    {
+        var fake = FakeSetup();
+        var hash = ElevatedSetupLauncher.ComputeSha256(fake);
+        File.AppendAllText(fake, "verändert");                  // Austausch zwischen Abfrage und Kopie
+
+        var (code, stage) = RunLauncherScript(hash, fake);
+
+        Assert.Equal(SetupExitCodes.SetupFileChanged, code);     // nicht gestartet (sonst 7)
+        Assert.Empty(Directory.GetFileSystemEntries(stage));
+    }
+
+    [Fact]
+    public void Rueckgabecode_SetupDateiVeraendert_HatEigeneMeldung() =>
+        Assert.Equal(Isolarium.Setup.Core.Resources.SetupStrings.Error_SetupFileChanged, SetupExitCodes.Describe(SetupExitCodes.SetupFileChanged));
+
     // ------------------------------------------------------------ Löschen nach dem Ende (erhöht)
 
     [Fact]

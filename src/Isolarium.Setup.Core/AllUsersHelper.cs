@@ -141,17 +141,8 @@ public sealed class ElevatedAllUsersSetup(InstallService readOnlyService, string
             return SetupExitCodes.Failed;
         try
         {
-            using var process = Process.Start(new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,
-                Verb = "runas",
-                Arguments = AllUsersHelper.BuildArguments(request),
-                WindowStyle = ProcessWindowStyle.Hidden,
-            });
-            if (process == null)
-                return SetupExitCodes.Failed;
-            process.WaitForExit();
-            return process.ExitCode;
+            // Nicht direkt erhöht starten: siehe ElevatedSetupLauncher (kein erhöhter Start aus Ordnern des Benutzers)
+            return ElevatedSetupLauncher.Run(exe, AllUsersHelper.BuildArguments(request));
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == ErrorCancelled)
         {

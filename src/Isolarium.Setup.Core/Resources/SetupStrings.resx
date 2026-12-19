@@ -484,4 +484,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Für alle Benutzer sind Administratorrechte nötig (als Administrator ausführen).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Die Setup-Datei wurde verändert, während Windows nach Administratorrechten gefragt hat. Aus Sicherheitsgründen wurde nichts installiert. Laden Sie das Setup erneut herunter und prüfen Sie die Prüfsumme.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows fragt gleich nach Administratorrechten für „Windows PowerShell“ – das ist der sichere Startweg von Isolarium.</value>
+  </data>
 </root>

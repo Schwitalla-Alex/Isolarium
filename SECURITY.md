@@ -76,11 +76,35 @@ only administrators can modify – this closes the gap described above. Details:
 - Uninstalling for all users runs elevated from `C:\Program Files\Isolarium`. Files that are still in use are
   removed by Windows PowerShell from `System32` with a script passed on the command line
   (`-EncodedCommand`, never a file in `%TEMP%`); the list of files lies in the program folder itself.
-- **Remaining risk:** during *installation*, the elevated instance is the setup file you downloaded, usually in
-  a user-writable folder (e.g. *Downloads*). Malware running under your account could replace that file before
-  you start it, and Windows may load some DLLs from the folder of the executable. The setup is not code-signed,
-  so the UAC prompt shows “Unknown publisher” either way. Check the SHA-256 checksum and start the setup right
-  after downloading it.
+- **Uncontrolled DLL search path in elevated setup steps (fixed in 0.3.0; affects 0.2.0–0.2.5).**
+  *Type:* CWE-427 (uncontrolled search path element). *Affected:* the elevated step of the setup that adds your
+  account to “Hyper-V Administrators” in versions 0.2.0 to 0.2.5. The app itself, the portable ZIP and
+  per-user uninstall do not run elevated and are not affected. *Preconditions:* an attacker must already be
+  able to write files as your user account (for example malware running under your account), and you must
+  then run the setup and approve the UAC prompt for the group membership. Then a library placed in a folder
+  your account can write to could be loaded by the elevated step and run with administrator rights.
+  *Fix:* since 0.3.0 no elevated step runs from a user-writable folder. The UAC prompt starts **Windows
+  PowerShell from `System32`** with a fixed script on the command line (`-EncodedCommand`, no file). It copies
+  the setup into a new folder under `C:\Program Files` that only Administrators and SYSTEM can access (no
+  inherited permissions), verifies the copy against the SHA-256 hash the non-elevated setup computed of its own
+  file before the prompt (exit code 16 and nothing installed if they differ – this detects a file swapped
+  between the UAC prompt and the copy), keeps everything the copy unpacks inside that folder, runs it with the
+  fixed arguments and deletes the folder afterwards. This applies to both elevated helpers (all-users
+  install/uninstall and “Hyper-V Administrators”); we verified it in a Windows Sandbox before and after the
+  change. The elevated uninstall runs from `C:\Program Files\Isolarium` and was not affected. As a consequence
+  the UAC prompt names **Windows PowerShell** (Microsoft Windows) as the program.
+  *Workaround for older versions:* do not use the setup's group option; add the account to the group yourself
+  in an administrator PowerShell (`Add-LocalGroupMember -SID S-1-5-32-578 -Member <account>`).
+- **Remaining risks:**
+  - Malware already running under your account could replace the downloaded setup before you start it (a swap
+    after the start is detected by the hash check). That requires code running as you – it can then also wait for any
+    other elevation. The setup is not code-signed (“Unknown publisher”). Check the SHA-256 checksum.
+  - **Silent installation for all users** (`--silent --all-users`) is started elevated by an administrator or a
+    deployment tool and runs from wherever it is started. Start it only from a folder that only administrators
+    can write to (deployment tools running as SYSTEM normally do; `%TEMP%` of SYSTEM is protected as well), not
+    from *Downloads* of a user account.
+  - If Windows PowerShell is blocked or limited to Constrained Language Mode (e.g. by WDAC/AppLocker), the
+    elevated helpers fail instead of falling back to the unsafe direct start.
 
 Users who keep the per-user installation or the portable ZIP should extract or install Isolarium only on
 machines where they trust the software running under their account, and prefer membership in “Hyper-V

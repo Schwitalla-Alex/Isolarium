@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>A minden felhasználónak szóló telepítéshez rendszergazdai jogosultság kell (futtatás rendszergazdaként).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>A telepítőfájl megváltozott, miközben a Windows rendszergazdai jogosultságot kért. Biztonsági okokból semmi sem lett telepítve. Töltse le újra a telepítőt, és ellenőrizze az ellenőrzőösszegét.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>A Windows most rendszergazdai jogosultságot kér a Windows PowerShell számára – ez az Isolarium biztonságos indítási módja ezekhez a lépésekhez.</value>
+  </data>
 </root>

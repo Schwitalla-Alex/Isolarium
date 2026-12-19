@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>为所有用户安装需要管理员权限（请以管理员身份运行）。</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>在 Windows 请求管理员权限期间，安装文件被更改。出于安全原因，未安装任何内容。请重新下载安装程序并核对其校验和。</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows 即将为 Windows PowerShell 请求管理员权限——这是 Isolarium 启动这些步骤的安全方式。</value>
+  </data>
 </root>

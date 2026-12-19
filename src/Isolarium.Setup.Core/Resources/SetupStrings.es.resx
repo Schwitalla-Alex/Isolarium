@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>La instalación para todos los usuarios requiere derechos de administrador (ejecutar como administrador).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>El archivo de instalación se modificó mientras Windows pedía permisos de administrador. Por motivos de seguridad, no se ha instalado nada. Vuelve a descargar el programa de instalación y comprueba su suma de comprobación.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Ahora Windows pedirá permisos de administrador para Windows PowerShell: es la forma segura en que Isolarium inicia estos pasos.</value>
+  </data>
 </root>

@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Inštalácia pre všetkých používateľov vyžaduje oprávnenia správcu (spustite ako správca).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Inštalačný súbor bol zmenený, kým Windows žiadal o oprávnenia správcu. Z bezpečnostných dôvodov sa nič nenainštalovalo. Stiahnite inštalačný program znova a overte jeho kontrolný súčet.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows teraz požiada o oprávnenia správcu pre Windows PowerShell – to je bezpečný spôsob, akým Isolarium tieto kroky spúšťa.</value>
+  </data>
 </root>

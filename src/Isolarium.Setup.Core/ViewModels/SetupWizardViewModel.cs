@@ -256,6 +256,9 @@ public sealed partial class SetupWizardViewModel : ObservableObject
 
     public string GroupSummary => JoinHyperVGroup && CanJoinGroup ? SetupStrings.Options_GroupYes : SetupStrings.Options_GroupNo;
 
+    /// <summary>Hinweis vor der UAC-Abfrage: Sie nennt Windows PowerShell (siehe ElevatedSetupLauncher).</summary>
+    public bool ShowElevationNotice => IsAllUsers || (JoinHyperVGroup && CanJoinGroup);
+
     // ------------------------------------------------------------------ Fortschritt
 
     [ObservableProperty] private int _progressPercent;
@@ -354,6 +357,7 @@ public sealed partial class SetupWizardViewModel : ObservableObject
                 if (FolderError == null)
                 {
                     OnPropertyChanged(nameof(GroupSummary));
+                    OnPropertyChanged(nameof(ShowElevationNotice));
                     OnPropertyChanged(nameof(ActionText));
                     OnPropertyChanged(nameof(ScopeSummary));
                     OnPropertyChanged(nameof(PersonalSummary));

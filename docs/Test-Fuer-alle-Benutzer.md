@@ -15,8 +15,12 @@ TEST-VM mit Windows 11 ergänzt `scripts\Test-SetupSandbox.ps1`. Dauer etwa 20 M
 
 1. Als TEST-Standard das neue Setup starten. Seite „Installationsart und Ordner“: „Nur für mich“ ist vorgewählt.
 2. „Für alle Benutzer“ wählen: Der Ordner zeigt `C:\Program Files\Isolarium` und lässt sich nicht ändern.
-3. Weiter bis „Installieren“: **Die UAC-Abfrage verlangt Anmeldedaten** (gelber oder grauer Dialog, Herausgeber
-   „Unbekannt“, Programm `Isolarium-…-Setup.exe`). Mit TEST-Admin bestätigen.
+3. Weiter bis „Optionen“: Unter der Zusammenfassung steht der Hinweis „Windows fragt gleich nach Administratorrechten
+   für „Windows PowerShell“ …“ (auch nur mit dem Häkchen für die Gruppe, nicht bei „Nur für mich“ ohne Häkchen).
+   „Installieren“: **Die UAC-Abfrage verlangt Anmeldedaten** (Dialog „Windows PowerShell“, Herausgeber
+   „Microsoft Windows“ – seit der DLL-Absicherung startet PowerShell aus System32 die geschützte Kopie des Setups;
+   unter „Weitere Details“ steht `-EncodedCommand …`). Mit TEST-Admin bestätigen. Danach darf unter
+   `C:\Program Files` kein Ordner `Isolarium-Setup-…` übrig sein.
 4. Erwartet: „Isolarium … ist für alle Benutzer installiert in C:\Program Files\Isolarium.“
 5. Prüfen:
    - Startmenü (alle Programme) und Desktop: „Isolarium“.
@@ -32,6 +36,11 @@ TEST-VM mit Windows 11 ergänzt `scripts\Test-SetupSandbox.ps1`. Dauer etwa 20 M
 2. In der UAC-Abfrage **Nein** wählen.
 3. Erwartet: verständliche Meldung („Die Zustimmung für Administratorrechte wurde nicht erteilt. Es wurde nichts verändert.“), „Erneut versuchen“ möglich,
    installierte Version unverändert.
+4. **Austausch während der Abfrage:** Setup (in *Downloads*) erneut starten, „Für alle Benutzer“, Installieren. Solange
+   die UAC-Abfrage offen ist, im Explorer die Setup-Datei umbenennen (geht trotz laufendem Setup) und eine andere
+   Exe unter dem alten Namen ablegen (z. B. eine Kopie von `notepad.exe`). Dann UAC bestätigen.
+   Erwartet: Meldung „Die Setup-Datei wurde verändert … Aus Sicherheitsgründen wurde nichts installiert …“
+   (Rückgabecode 16), kein Notepad startet, unter `C:\Program Files` kein Ordner `Isolarium-Setup-…`.
 
 ## 3. Wechsel von „Nur für mich“
 

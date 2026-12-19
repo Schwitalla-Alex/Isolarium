@@ -166,18 +166,10 @@ public sealed class ElevationService(string? executablePath = null) : IElevation
 
         try
         {
-            using var process = Process.Start(new ProcessStartInfo(exe)
-            {
-                UseShellExecute = true,
-                Verb = "runas",
-                // Die SID ist geprüft (nur Ziffern und Bindestriche) – Anführungszeichen sind nicht nötig
-                Arguments = HyperVAdminGroup.HelperSwitch + " " + userSid,
-                WindowStyle = ProcessWindowStyle.Hidden,
-            });
-            if (process == null)
-                return GroupJoinOutcome.Failed;
-            process.WaitForExit();
-            return process.ExitCode == HyperVAdminGroup.ExitJoined ? GroupJoinOutcome.Joined : GroupJoinOutcome.Failed;
+            // Die SID ist geprüft (nur Ziffern und Bindestriche) – Anführungszeichen sind nicht nötig. Nicht direkt
+            // erhöht starten: siehe ElevatedSetupLauncher (kein erhöhter Start aus Ordnern des Benutzers)
+            var exitCode = ElevatedSetupLauncher.Run(exe, HyperVAdminGroup.HelperSwitch + " " + userSid);
+            return exitCode == HyperVAdminGroup.ExitJoined ? GroupJoinOutcome.Joined : GroupJoinOutcome.Failed;
         }
         catch (Win32Exception ex) when (ex.NativeErrorCode == ErrorCancelled)
         {

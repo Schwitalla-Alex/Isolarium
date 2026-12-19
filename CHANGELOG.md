@@ -4,7 +4,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 <!-- Der Abschnitt einer Version beginnt mit „## [x.y.z] – JJJJ-MM-TT“ und reicht bis zum nächsten „## [“.
      Neue Änderungen sammeln sich unter „## [Unveröffentlicht]“; beim Release wird daraus der Abschnitt der Version.
-     Gliederung: „### Neu“, „### Geändert“, „### Behoben“, darüber ein Satz und eine kurze englische Zusammenfassung.
+     Gliederung: „### Neu“, „### Geändert“, „### Sicherheit“, „### Behoben“, darüber ein Satz und eine kurze englische Zusammenfassung.
      Der Workflow „Release“ übernimmt den Abschnitt der Version als Text des GitHub-Releases. -->
 
 ## [Unveröffentlicht]
@@ -24,6 +24,15 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 - **Läuft Isolarium noch** – auch bei einem anderen angemeldeten Benutzer –, ändern Update und Deinstallation nichts
   und sagen, woran es liegt. Zwei Setups gleichzeitig sind nicht mehr möglich.
 - Der Hinweis im Rechte-Fenster nennt jetzt auch die Installation für alle Benutzer als sicheren Weg.
+
+### Sicherheit
+- **Unsicherer DLL-Suchpfad im Setup (CWE-427, betrifft 0.2.0 bis 0.2.5):** Der Schritt mit Administratorrechten,
+  der das eigene Konto in die Gruppe „Hyper-V-Administratoren“ aufnimmt, lief aus Ordnern, die das Benutzerkonto
+  ändern kann. Konnte ein Angreifer dort bereits Dateien ablegen (zum Beispiel Schadsoftware unter demselben Konto),
+  hätte er nach Bestätigung der Abfrage Code mit Administratorrechten ausführen können. Jetzt startet
+  Windows PowerShell aus System32 eine Kopie des Setups in einem Ordner, den nur Administratoren ändern können, und
+  prüft vorher deren SHA-256-Prüfsumme; das gilt auch für die neue Installation für alle Benutzer. Die Abfrage der
+  Benutzerkontensteuerung nennt deshalb „Windows PowerShell“; das Setup weist vorher darauf hin.
 
 ### Behoben
 - **Deinstallation:** Das Deinstallationsprogramm konnte beim Schließen abstürzen, weil es Teile der .NET-Laufzeit

@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Installation för alla användare kräver administratörsbehörighet (kör som administratör).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Installationsfilen ändrades medan Windows bad om administratörsbehörighet. Av säkerhetsskäl har ingenting installerats. Ladda ned installationsprogrammet igen och kontrollera kontrollsumman.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows ber nu om administratörsbehörighet för Windows PowerShell – det är det säkra sätt som Isolarium startar dessa steg på.</value>
+  </data>
 </root>

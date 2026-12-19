@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>すべてのユーザー用のインストールには管理者権限が必要です (管理者として実行してください)。</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Windows が管理者権限を求めている間にセットアップ ファイルが変更されました。セキュリティ上の理由から、何もインストールされていません。セットアップをもう一度ダウンロードし、チェックサムを確認してください。</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>このあと Windows が Windows PowerShell の管理者権限を求めます。これは Isolarium がこの手順を安全に開始するための方法です。</value>
+  </data>
 </root>

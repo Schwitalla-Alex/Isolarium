@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Η εγκατάσταση για όλους τους χρήστες απαιτεί δικαιώματα διαχειριστή (εκτέλεση ως διαχειριστής).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Το αρχείο εγκατάστασης τροποποιήθηκε ενώ τα Windows ζητούσαν δικαιώματα διαχειριστή. Για λόγους ασφαλείας δεν εγκαταστάθηκε τίποτα. Κατεβάστε ξανά το πρόγραμμα εγκατάστασης και ελέγξτε το άθροισμα ελέγχου.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Τα Windows θα ζητήσουν τώρα δικαιώματα διαχειριστή για το Windows PowerShell – αυτός είναι ο ασφαλής τρόπος με τον οποίο το Isolarium ξεκινά αυτά τα βήματα.</value>
+  </data>
 </root>

@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Za namestitev za vse uporabnike so potrebne skrbniške pravice (zaženite kot skrbnik).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Namestitvena datoteka je bila spremenjena, medtem ko je Windows zahteval skrbniške pravice. Iz varnostnih razlogov ni bilo nič nameščeno. Znova prenesite namestitveni program in preverite njegovo kontrolno vsoto.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows bo zdaj zahteval skrbniške pravice za Windows PowerShell – to je varen način, kako Isolarium zažene te korake.</value>
+  </data>
 </root>

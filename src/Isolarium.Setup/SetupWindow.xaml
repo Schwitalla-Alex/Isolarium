@@ -172,6 +172,8 @@
                                        Visibility="{Binding CanJoinGroup, Converter={StaticResource BoolToVisibility}}" />
                         </Grid>
                     </Border>
+                    <TextBlock Text="{x:Static res:SetupStrings.Install_ElevationNotice}" Style="{StaticResource SecondaryText}" TextWrapping="Wrap" Margin="0,8,0,0"
+                               Visibility="{Binding ShowElevationNotice, Converter={StaticResource BoolToVisibility}}" />
                 </StackPanel>
 
                 <!-- 5 Fortschritt -->

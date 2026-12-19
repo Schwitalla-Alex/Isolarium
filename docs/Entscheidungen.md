@@ -1826,12 +1826,47 @@ es sofort nur Verknüpfungen, Eintrag und Manifest; alle Programmdateien löscht
   Die Dateiliste steht in `.setup-entfernen.txt` **im Programmordner** (nur Administratoren können ihn ändern) – mit
   rund 330 Dateien wäre die Befehlszeile (32 767 Zeichen) zu kurz. Das Skript nimmt nur relative Pfade ohne `..`.
 
+**Unsicherer DLL-Suchpfad der erhöhten Instanzen (CWE-427, gemessen, behoben):**
+- **Befund:** Direkt erhöht gestartet, lud das Einzeldatei-Setup native Bibliotheken auch aus Ordnern, die dem
+  Benutzerkonto gehören. Betroffen in veröffentlichten Versionen: der Gruppen-Helfer in 0.2.0 bis 0.2.5. Gemessen in
+  der Windows Sandbox vor und nach der Änderung; Messmethode und Einzelheiten stehen bewusst nicht im Repository
+  (keine Anleitung zum Ausnutzen), sondern in den privaten Notizen des Entwicklers.
+- Abhilfen innerhalb des Prozesses (`SetDefaultDllDirectories`, `DefaultDllImportSearchPaths`) reichen **nicht**: Ein
+  Teil wird von der Laufzeit geladen, bevor eigener Code läuft. Entpacken abschalten geht nicht: WPF braucht seine
+  nativen DLLs als Datei. Deshalb muss schon der Prozessstart aus einem geschützten Ordner erfolgen.
+- **Lösung `ElevatedSetupLauncher`:** UAC startet Windows PowerShell aus System32 (Arbeitsordner System32) mit festem
+  Skript in `-EncodedCommand`. Es legt `C:\Program Files\Isolarium-Setup-<GUID>` mit Rechten nur für Administratoren
+  und SYSTEM (ohne Vererbung) an, kopiert das Setup hinein, lässt auch das Entpacken in diesem Ordner stattfinden
+  (`DOTNET_BUNDLE_EXTRACT_BASE_DIR`), startet die Kopie mit den festen Argumenten, gibt den Rückgabecode weiter
+  (Fehler: 1603) und löscht den Ordner. Gilt für beide Helfer (alle Benutzer, Hyper-V-Gruppe). Kein
+  Einzeldatei-Bundle (installiertes Deinstallationsprogramm, Debug) → direkter Start wie bisher.
+- **Prüfsumme der Kopie:** Das Setup bildet vor der UAC-Abfrage SHA-256 der eigenen Datei und schreibt sie als Literal
+  ins Skript; das Skript vergleicht die Kopie (im gesperrten Ordner, danach unveränderlich) und gibt bei Abweichung 16
+  (`SetupFileChanged`) zurück, ohne sie zu starten. Grund: Eine laufende Exe lässt sich zwar nicht überschreiben, aber
+  umbenennen und durch eine andere Datei gleichen Namens ersetzen. Test ohne Administratorrechte: `BuildScript` hat
+  dafür `stageParent` (Testordner statt Program Files) und `testUserSid` (eigenes Konto zusätzlich in der ACL, sonst
+  könnte das Testkonto die Kopie nicht anlegen); als „Setup“ dient eine Kopie von `cmd.exe` mit `/c exit 7`.
+- **Hinweis vor der Abfrage:** Weil die UAC-Abfrage „Windows PowerShell“ nennt, steht unter der Zusammenfassung des
+  Setups ein Satz dazu (`Install_ElevationNotice`, sichtbar bei „Für alle Benutzer“ oder Häkchen für die Gruppe).
+- **Befund nachher:** Der Helfer lädt außer der eigenen Exe im gesperrten Ordner nur noch Module aus `C:\Windows`; der
+  Arbeitsordner ist danach weg. Die erhöhte Deinstallation aus Program Files war schon vorher nicht betroffen.
+- Folge für die Bedienung: Der UAC-Dialog nennt jetzt „Windows PowerShell“ (Microsoft Windows) statt der Setup-Datei.
+- Veröffentlichung: Push, Release 0.3.0 und GitHub Security Advisory am selben Tag, damit die Lücke nicht vor der
+  behobenen Version öffentlich beschrieben ist.
+
 **Restrisiken (bewusst):**
-- Der erhöhte Helfer der **Installation** läuft aus dem heruntergeladenen Setup im Download-Ordner. Schadsoftware
-  unter demselben Konto könnte dieses Setup vorher austauschen; ohne Code-Signatur ist das im UAC-Dialog nicht zu
-  erkennen (dort steht „Unbekannter Herausgeber“). Die Deinstallation für alle läuft dagegen aus Program Files.
-- DLL-Suchreihenfolge: Windows lädt manche DLLs auch aus dem Ordner der Exe (Download-Ordner). Gleiches Risiko wie oben.
+- Schadsoftware unter demselben Konto könnte das heruntergeladene Setup vor dem Start austauschen (ein Austausch danach
+  fällt durch die Prüfsumme auf). Dafür muss schon Code unter dem Konto laufen; ohne Code-Signatur ist das im UAC-Dialog nicht zu erkennen.
+- Die **stille Installation für alle** (`--silent --all-users`) startet ein Administrator bzw. die Softwareverteilung
+  direkt erhöht aus ihrem eigenen Ordner; dort gilt die Lücke weiter. Nur aus einem Ordner starten, den nur
+  Administratoren ändern können (Softwareverteilung als SYSTEM: `C:\Windows\SystemTemp` bzw. eigener Cache) – steht in
+  SECURITY.md und im Handbuch.
+- Ist Windows PowerShell gesperrt oder im Constrained Language Mode (WDAC/AppLocker), scheitern die Helfer (1603) –
+  gewollt kein Rückfall auf den direkten Start.
 - Die echte UAC-Abfrage (Standardbenutzer mit Administratorkonto) gibt es in der Sandbox nicht – Prüfliste für eine VM.
+
+**Für später:** Kostenlose Code-Signierung für Open-Source-Projekte prüfen (z. B. SignPath Foundation): würde
+„Unbekannter Herausgeber“ und SmartScreen-Warnungen beseitigen und das Austauschen des Setups erkennbar machen.
 
 **Tests:** Unit-Tests mit Attrappen (`AllUsersSetupTests`, `SetupViewModelTests`: Helfer-Argumente, stille Optionen,
 Rückgabecodes, Tausch mit Rückfall, Sperren, Wechsel, UAC abgelehnt). Echt in der Windows Sandbox:

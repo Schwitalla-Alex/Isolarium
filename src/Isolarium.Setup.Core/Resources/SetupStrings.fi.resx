@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Asennus kaikille käyttäjille vaatii järjestelmänvalvojan oikeudet (suorita järjestelmänvalvojana).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Asennustiedostoa muutettiin, kun Windows pyysi järjestelmänvalvojan oikeuksia. Turvallisuussyistä mitään ei asennettu. Lataa asennusohjelma uudelleen ja tarkista sen tarkistussumma.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>Windows pyytää nyt järjestelmänvalvojan oikeuksia Windows PowerShellille – se on Isolariumin turvallinen tapa käynnistää nämä vaiheet.</value>
+  </data>
 </root>

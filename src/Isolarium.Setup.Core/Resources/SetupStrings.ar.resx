@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>يتطلب التثبيت لجميع المستخدمين حقوق المسؤول (التشغيل كمسؤول).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>تم تغيير ملف الإعداد أثناء طلب Windows لصلاحيات المسؤول. لأسباب أمنية لم يتم تثبيت أي شيء. يرجى تنزيل برنامج الإعداد مرة أخرى والتحقق من المجموع الاختباري.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>سيطلب Windows الآن صلاحيات المسؤول لـ Windows PowerShell – وهذه هي الطريقة الآمنة التي يبدأ بها Isolarium هذه الخطوات.</value>
+  </data>
 </root>

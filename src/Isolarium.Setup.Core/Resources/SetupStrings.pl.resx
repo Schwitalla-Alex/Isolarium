@@ -480,4 +480,10 @@
   <data name="Silent_ElevationRequired" xml:space="preserve">
     <value>Instalacja dla wszystkich użytkowników wymaga uprawnień administratora (uruchom jako administrator).</value>
   </data>
+  <data name="Error_SetupFileChanged" xml:space="preserve">
+    <value>Plik instalatora został zmieniony, gdy system Windows prosił o uprawnienia administratora. Ze względów bezpieczeństwa nic nie zostało zainstalowane. Pobierz instalator ponownie i sprawdź jego sumę kontrolną.</value>
+  </data>
+  <data name="Install_ElevationNotice" xml:space="preserve">
+    <value>System Windows poprosi teraz o uprawnienia administratora dla programu Windows PowerShell – to bezpieczny sposób, w jaki Isolarium uruchamia te kroki.</value>
+  </data>
 </root>

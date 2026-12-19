@@ -30,6 +30,8 @@ public static class SetupExitCodes
     /// <summary>Der Installationsordner ist nicht verwendbar (z. B. fremder, nicht leerer Ordner).</summary>
     public const int InvalidFolder = 15;
 
+    /// <summary>Die Setup-Datei hat sich zwischen UAC-Abfrage und Kopie verändert (Prüfsumme weicht ab).</summary>
+    public const int SetupFileChanged = 16;
     /// <summary>ERROR_INVALID_PARAMETER: unbekannte oder unzulässige Befehlszeilenoptionen.</summary>
     public const int InvalidArguments = 87;
 
@@ -65,6 +67,7 @@ public static class SetupExitCodes
         PackageMissing => SetupStrings.Install_NoPayload,
         NoWriteAccess => SetupStrings.Error_NoWriteAccess,
         InvalidFolder => SetupStrings.Folder_NotEmpty,
+        SetupFileChanged => SetupStrings.Error_SetupFileChanged,
         Cancelled => SetupStrings.Error_ElevationCancelled,
         ElevationRequired => SetupStrings.Error_ElevationCancelled,
         AnotherSetupRunning => SetupStrings.Error_AnotherSetupRunning,
