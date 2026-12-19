@@ -9,6 +9,12 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
+## [0.3.0] – 2026-12-19
+
+Neue Installationsart „Für alle Benutzer“ nach `C:\Program Files`, stille Installation für IT-Abteilungen, Update ohne halben Zustand und eine Sicherheitskorrektur im Setup (betrifft 0.2.0 bis 0.2.5).
+
+*English summary:* **New:** the setup can install Isolarium for all users into `C:\Program Files\Isolarium`, where only administrators can change the program files; silent installation for IT departments (`--silent` with `--all-users`, shortcut, language and log options, `--uninstall --silent`) with documented exit codes. **Changed:** updates unpack the new version completely before swapping files and restore the old version if the swap fails; update and uninstall change nothing while Isolarium is still running, also in another signed-in account. **Security:** uncontrolled search path (CWE-427) in the elevated setup step that adds the account to “Hyper-V Administrators” (affects 0.2.0–0.2.5): an attacker who could already write files as the user could have gained administrator rights once the UAC prompt was approved. Elevated setup steps now run from a copy in a folder only administrators can change, after a SHA-256 check; the UAC prompt therefore names Windows PowerShell. **Fixed:** the uninstaller could crash on exit.
+
 ### Neu
 - **Für alle Benutzer installieren:** Das Setup bietet neben „Nur für mich“ (Standard, ohne Administratorrechte) die
   Installation für alle Benutzer nach `C:\Program Files\Isolarium` an – nur Administratoren können die
