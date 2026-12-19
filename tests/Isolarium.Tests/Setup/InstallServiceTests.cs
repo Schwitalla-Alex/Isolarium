@@ -170,7 +170,22 @@ public sealed class InstallServiceTests : IDisposable
 
         await _box.CreateService().UninstallAsync(new UninstallOptions { InstallDirectory = Dir });
 
-        Assert.Equal([Path.Combine(Dir, "Isolarium.Setup.exe")], _box.Deleter.Scheduled);
+        // Es läuft aus dem Ordner und lädt noch Laufzeitdateien nach: alles erst nach seinem Ende löschen
+        Assert.Contains(Path.Combine(Dir, "Isolarium.Setup.exe"), _box.Deleter.Scheduled);
+        Assert.Contains(Path.Combine(Dir, "Isolarium.exe"), _box.Deleter.Scheduled);
+        Assert.True(File.Exists(Path.Combine(Dir, "Isolarium.exe")));
+        Assert.Null(InstallService.TryReadManifest(Dir));
+    }
+
+    [Fact]
+    public async Task Deinstallation_DeinstallationsprogrammAusAnderemOrdner_LoeschtSofort()
+    {
+        await Install();
+        _box.Processes.CurrentExecutablePath = Path.Combine(_box.Root, "Downloads", "Isolarium-Setup.exe");
+
+        await _box.CreateService().UninstallAsync(new UninstallOptions { InstallDirectory = Dir });
+
+        Assert.Empty(_box.Deleter.Scheduled);
         Assert.False(File.Exists(Path.Combine(Dir, "Isolarium.exe")));
     }
 

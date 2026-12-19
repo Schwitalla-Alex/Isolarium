@@ -25,6 +25,10 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
   und sagen, woran es liegt. Zwei Setups gleichzeitig sind nicht mehr möglich.
 - Der Hinweis im Rechte-Fenster nennt jetzt auch die Installation für alle Benutzer als sicheren Weg.
 
+### Behoben
+- **Deinstallation:** Das Deinstallationsprogramm konnte beim Schließen abstürzen, weil es Teile der .NET-Laufzeit
+  schon gelöscht hatte, die es noch brauchte. Die Programmdateien werden jetzt erst nach seinem Ende entfernt.
+
 ## [0.2.5] – 2026-12-18
 
 Fehlerbehebungen: Isolarium beendet sich ohne Hyper-V wieder sauber; Übernahme aus und in Ordner mit arabischen, chinesischen, japanischen oder kyrillischen Namen; flüssigere Handbücher in elf Sprachen.

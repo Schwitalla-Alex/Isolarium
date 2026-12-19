@@ -113,6 +113,10 @@ public static class SilentSetup
             return SetupExitCodes.InvalidArguments;
         }
 
+        // Wie im Assistenten: Die gewählte Sprache gilt auch für das Setup selbst (Name der Verknüpfung, Protokoll)
+        if (request.Language != null)
+            Isolarium.Core.Localization.UiLanguage.Apply(SetupLanguage.Resolve(request.Language, CultureInfo.InstalledUICulture, availableLanguages));
+
         var (code, message) = Execute(request, payloadAssembly);
         if (request.LogFile != null)
             Log(request.LogFile, code, message);

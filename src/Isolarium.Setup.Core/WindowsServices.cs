@@ -370,17 +370,26 @@ public sealed class DeferredDeleter : IDeferredDeleter
 /// </summary>
 public sealed class ElevatedDeferredDeleter : IDeferredDeleter
 {
-    /// <summary>Obergrenze der Befehlszeile von Windows (32 767 Zeichen) mit Reserve.</summary>
-    internal const int MaxEncodedLength = 30000;
+    /// <summary>
+    /// Liste der zu löschenden Dateien (relativ, eine je Zeile) im Programmordner selbst: Den können nur Administratoren
+    /// ändern, und mit ein paar hundert Dateien wäre die Befehlszeile (höchstens 32 767 Zeichen) zu kurz.
+    /// </summary>
+    public const string RemovalListName = ".setup-entfernen.txt";
 
     public void ScheduleAfterExit(IReadOnlyList<string> files, string directory)
     {
-        var encoded = Encode(BuildScript(files, directory));
-        if (encoded.Length > MaxEncodedLength)
+        var root = Path.TrimEndingDirectorySeparator(Path.GetFullPath(directory));
+        try
+        {
+            WriteRemovalList(files, root);
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
         {
             DeleteOnReboot(files, directory);
             return;
         }
+
+        var encoded = Encode(BuildScript(root));
 
         var system = Environment.GetFolderPath(Environment.SpecialFolder.System);
         var powershell = Path.Combine(system, "WindowsPowerShell", "v1.0", "powershell.exe");
@@ -393,13 +402,20 @@ public sealed class ElevatedDeferredDeleter : IDeferredDeleter
         })?.Dispose();
     }
 
+    /// <summary>Schreibt die Dateien relativ zum Ordner in <see cref="RemovalListName"/>; fremde Pfade bleiben draußen.</summary>
+    internal static void WriteRemovalList(IReadOnlyList<string> files, string root)
+    {
+        var relative = files.Select(f => RelativeTo(root, f)).Where(r => !Path.IsPathRooted(r) && !r.Contains("..", StringComparison.Ordinal));
+        File.WriteAllLines(Path.Combine(root, RemovalListName), relative, new UTF8Encoding(true));
+    }
+
     internal static string Encode(string script) => Convert.ToBase64String(Encoding.Unicode.GetBytes(script));
 
     /// <summary>
     /// Skript: warten (höchstens 5 Minuten), bis kein Prozess mehr aus dem Ordner läuft; dann die Dateien, leere Ordner
     /// und den Ordner löschen. Was sich nicht löschen lässt, wird für den nächsten Neustart vorgemerkt.
     /// </summary>
-    public static string BuildScript(IReadOnlyList<string> files, string directory)
+    public static string BuildScript(string directory)
     {
         var root = Path.TrimEndingDirectorySeparator(directory);
         var sb = new StringBuilder();
@@ -411,11 +427,13 @@ public sealed class ElevatedDeferredDeleter : IDeferredDeleter
         sb.AppendLine("  Start-Sleep -Milliseconds 500");
         sb.AppendLine("  $busy = @(Get-Process | Where-Object { $_.Id -ne $PID -and $_.Path -and $_.Path.StartsWith($prefix, [StringComparison]::OrdinalIgnoreCase) })");
         sb.AppendLine("} while ($busy.Count -gt 0 -and (Get-Date) -lt $deadline)");
-        sb.AppendLine("$files = @(");
-        sb.AppendLine(string.Join(",\r\n", files.Select(f => "  " + DeferredDeleter.Quote(RelativeTo(root, f)))));
-        sb.AppendLine(")");
+        sb.AppendLine($"$list = Join-Path $dir {DeferredDeleter.Quote(RemovalListName)}");
+        sb.AppendLine("$files = @(Get-Content -LiteralPath $list -Encoding UTF8)");
+        sb.AppendLine("Remove-Item -LiteralPath $list -Force");
         sb.AppendLine("$sig = '[DllImport(\"kernel32.dll\", CharSet = CharSet.Unicode)] public static extern bool MoveFileEx(string a, string b, int f);'");
         sb.AppendLine("foreach ($f in $files) {");
+        // Nur Pfade innerhalb des Ordners (die Liste schreibt das Setup selbst; trotzdem nichts außerhalb anfassen)
+        sb.AppendLine("  if (-not $f -or $f.Contains('..') -or $f.Contains(':') -or $f.StartsWith('\\')) { continue }");
         sb.AppendLine("  $p = Join-Path $dir $f");
         sb.AppendLine("  for ($i = 0; $i -lt 20 -and (Test-Path -LiteralPath $p); $i++) {");
         sb.AppendLine("    Remove-Item -LiteralPath $p -Force");

@@ -362,31 +362,89 @@ public sealed class AllUsersSetupTests : IDisposable
             Assert.Contains(option, text);
     }
 
+    [Fact]
+    public void RechteFenster_NenntFuerAlleBenutzer_InJederSprache_WieImSetup()
+    {
+        // Der Hinweis im Rechte-Fenster (App) muss die Option genau so nennen, wie das Setup sie zeigt
+        var setupDir = Path.Combine(RepositoryRoot.Path, "src", "Isolarium.Setup.Core", "Resources");
+        var appDir = Path.Combine(RepositoryRoot.Path, "src", "Isolarium.App", "Resources");
+        var files = Directory.GetFiles(setupDir, "SetupStrings*.resx");
+        Assert.Equal(25, files.Length);
+        foreach (var setupFile in files)
+        {
+            var suffix = Path.GetFileName(setupFile)["SetupStrings".Length..];
+            var option = ResxValue(setupFile, "Scope_AllUsers");
+            var hint = ResxValue(Path.Combine(appDir, "AppStrings" + suffix), "Privilege_FolderWritable");
+            Assert.True(hint.Contains(option, StringComparison.Ordinal), $"{suffix}: „{option}“ fehlt in Privilege_FolderWritable");
+            Assert.Contains(ResxValue(setupFile, "Shortcut_PersonalName"), ResxValue(setupFile, "Options_PersonalKept"));
+            Assert.Equal(WindowsShortcutService.SafeFileName(ResxValue(setupFile, "Shortcut_PersonalName")), ResxValue(setupFile, "Shortcut_PersonalName"));
+        }
+    }
+
+    private static string ResxValue(string file, string key) =>
+        System.Xml.Linq.XDocument.Load(file).Root!.Elements("data")
+            .Single(d => (string?)d.Attribute("name") == key).Element("value")!.Value;
+
     // ------------------------------------------------------------ Löschen nach dem Ende (erhöht)
 
     [Fact]
     public void ErhoehtesLoeschskript_OhneDatei_WartetAufProzesseImOrdner()
     {
-        var dir = @"C:\Program Files\Isolarium";
-        var script = ElevatedDeferredDeleter.BuildScript([dir + @"\Isolarium.Setup.exe", dir + @"\de\Isolarium.Setup.resources.dll"], dir);
+        var script = ElevatedDeferredDeleter.BuildScript(@"C:\Program Files\Isolarium");
 
-        Assert.Contains("'Isolarium.Setup.exe'", script);
-        Assert.Contains(@"'de\Isolarium.Setup.resources.dll'", script);
+        Assert.Contains(@"$dir = 'C:\Program Files\Isolarium'", script);
+        Assert.Contains($"'{ElevatedDeferredDeleter.RemovalListName}'", script);
         Assert.Contains("StartsWith($prefix", script);
+        Assert.Contains("Contains('..')", script);                // nichts außerhalb des Ordners
         Assert.Contains("MoveFileEx", script);
         Assert.DoesNotContain("PSCommandPath", script);            // keine Skriptdatei
         Assert.DoesNotContain("MessageBox", script);
 
+        // Auch mit sehr vielen Dateien bleibt die Befehlszeile kurz – die Liste liegt im Programmordner
         var encoded = ElevatedDeferredDeleter.Encode(script);
         Assert.Equal(script, Encoding.Unicode.GetString(Convert.FromBase64String(encoded)));
-        Assert.True(encoded.Length < ElevatedDeferredDeleter.MaxEncodedLength);
+        Assert.True(encoded.Length < 8000);
+    }
+
+    [Fact]
+    public void ErhoehtesLoeschen_SchreibtRelativeListeInDenOrdner()
+    {
+        var dir = Path.Combine(_box.Root, "Programme");
+        Directory.CreateDirectory(dir);
+        var files = Enumerable.Range(0, 400).Select(i => Path.Combine(dir, "runtimes", $"Datei-{i}.dll"))
+            .Append(Path.Combine(_box.Root, "Fremd", "a.dll")).ToList();
+
+        ElevatedDeferredDeleter.WriteRemovalList(files, dir);
+
+        var lines = File.ReadAllLines(Path.Combine(dir, ElevatedDeferredDeleter.RemovalListName));
+        Assert.Equal(400, lines.Length);                                   // der Pfad außerhalb fehlt
+        Assert.All(lines, l => Assert.StartsWith(@"runtimes\Datei-", l));
     }
 
     [Fact]
     public void ErhoehtesLoeschskript_TypografischeApostrophe_SindMaskiert()
     {
-        var script = ElevatedDeferredDeleter.BuildScript([@"C:\P\O’Brien\a.dll"], @"C:\P\O’Brien");
+        var script = ElevatedDeferredDeleter.BuildScript(@"C:\P\O’Brien");
         Assert.Contains("O’’Brien", script);
+    }
+
+    [Fact]
+    public void Deinstallation_AusDemEigenenOrdner_LoeschtProgrammdateienErstNachDemEnde()
+    {
+        var service = _box.CreateService();
+        var dir = _box.Paths.DefaultInstallDirectory;
+        service.Install(new InstallOptions { InstallDirectory = dir }, null, CancellationToken.None);
+        var files = InstallService.TryReadManifest(dir)!.Files;
+        _box.Processes.CurrentExecutablePath = Path.Combine(dir, "Isolarium.Setup.exe");
+
+        service.Uninstall(new UninstallOptions { InstallDirectory = dir }, null, CancellationToken.None);
+
+        // Alles bleibt liegen, bis das laufende Deinstallationsprogramm beendet ist (es lädt noch Laufzeitdateien nach)
+        Assert.All(files, f => Assert.True(File.Exists(Path.Combine(dir, f.Replace('/', '\\')))));
+        Assert.Equal(files.Count, _box.Deleter.Scheduled.Count);
+        Assert.Null(InstallService.TryReadManifest(dir));
+        Assert.Empty(_box.Shortcuts.Existing);
+        Assert.Null(_box.Entry.Location);
     }
 
     [Fact]

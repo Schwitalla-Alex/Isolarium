@@ -464,6 +464,10 @@ public sealed class InstallService(
         uninstallEntry.Remove();
 
         var running = processes.CurrentExecutablePath is { } p ? Path.GetFullPath(p) : null;
+        // Läuft das Deinstallationsprogramm selbst aus diesem Ordner (auf der Laufzeit der App), lädt es Teile davon erst
+        // später nach – WPF z. B. System.Diagnostics.Tracing beim Beenden. Dann alle Programmdateien erst nach seinem
+        // Ende löschen; Verknüpfungen, Eintrag und Manifest sind schon jetzt weg.
+        var selfHosted = running != null && running.StartsWith(dir + Path.DirectorySeparatorChar, PathComparison);
         var locked = new List<string>();
         for (var i = 0; i < manifest.Files.Count; i++)
         {
@@ -472,7 +476,7 @@ public sealed class InstallService(
             if (file == null)
                 continue;
 
-            if (running != null && string.Equals(file, running, PathComparison))
+            if (selfHosted || (running != null && string.Equals(file, running, PathComparison)))
                 locked.Add(file);
             else if (!TryDeleteFile(file) && File.Exists(file))
                 locked.Add(file);
