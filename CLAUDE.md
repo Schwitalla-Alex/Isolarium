@@ -78,6 +78,32 @@ docs\       Entscheidungen und Notizen, docs\images\ für Screenshots
   lokal dasselbe Paket mit `scripts\Publish-Release.ps1`. Neue Sprache der Oberfläche auch in
   `SatelliteResourceLanguages` (`Directory.Build.props`) eintragen.
 
+### Ablauf einer Veröffentlichung
+
+Jeder Schritt nach außen (Push, Tag, Release, Sicherheitshinweis) nur mit Freigabe des Benutzers.
+
+1. `dotnet sdk check`, Release-Build mit `-warnaserror`, alle Tests; Datum des Abschnitts in `CHANGELOG.md` prüfen.
+2. Wurde das Setup geändert: `scripts\Test-SetupSandbox.ps1` ausführen. Betrifft es die Schritte mit
+   Administratorrechten, prüft der Benutzer zusätzlich nach `docs\Test-Fuer-alle-Benutzer.md` in einer TEST-VM
+   (die Sandbox hat keine echte UAC-Abfrage). Vor dem Push nachfragen, ob das erledigt ist.
+3. Nur `main` pushen (nie `--all`) und die CI abwarten. Erst wenn sie grün ist, den Tag `v<Version>` setzen und pushen.
+4. Entwurf prüfen (Text, Setup, ZIP, Prüfsummen, Handbücher in allen Sprachen), dann
+   `gh release edit v<Version> --draft=false --latest`.
+5. Schließt die Version eine Sicherheitslücke: Push, Release und GitHub Security Advisory am selben Tag, das Advisory
+   erst nach dem Release. Vorher nichts dazu öffentlich machen.
+6. Homepage nachziehen (siehe unten).
+
+Rotes Release: Tag nur nach Rückfrage löschen oder neu setzen.
+
+### Homepage des Entwicklers
+
+- Sie beschreibt Isolarium und verlinkt auf `releases/latest/download/`. **Diese Dateinamen nicht ändern**, sonst brechen
+  die Links: `Isolarium-Setup.exe`, `Isolarium-Setup.exe.sha256`, `Isolarium-Manual-<Sprache>.pdf` und
+  `Isolarium-<Version>-win-x64.zip`.
+- Die Versionsnummer holt sie selbst von GitHub. Nach einem Release prüfen, ob Funktionen, Voraussetzungen, Installation
+  und Bilder dort noch stimmen, und den Ersatzwert `Ersatzversionen` in ihrer `appsettings.json` anheben.
+- Sie ist ein eigenes Projekt: von hier aus nur lesen und nötige Änderungen dem Benutzer nennen.
+
 ## Dokumentation pflegen
 
 - Vor größeren Änderungen `docs\Entscheidungen.md` lesen (Entscheidungen und Stolperfallen).
