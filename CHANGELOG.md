@@ -9,7 +9,7 @@ Hier steht, was sich in den einzelnen Versionen von Isolarium geändert hat. Fer
 
 ## [Unveröffentlicht]
 
-## [0.3.0] – 2026-12-19
+## [0.3.0] – 2026-12-26
 
 Neue Installationsart „Für alle Benutzer“ nach `C:\Program Files`, stille Installation für IT-Abteilungen, Update ohne halben Zustand und eine Sicherheitskorrektur im Setup (betrifft 0.2.0 bis 0.2.5).
 
