@@ -1659,6 +1659,12 @@ Schleife (`CheckAsync`, eine Prüfung zur Zeit, danach ggf. noch eine) und war n
   Umbruch nach „\“ und an Bindestrichen). LibreOffice brach `Isolarium-<Version>-Setup.exe` nach „<“ um. Längste
   Codestelle im Text gut 30 Zeichen, passt immer. Prüfung: Jede Codestelle steht in der PDF so oft innerhalb einer Zeile
   wie im ganzen Text.
+- **Nachtrag 0.3.0 (Trockenlauf rot):** Die Prüfung zählte Zufallstreffer über Zeilengrenzen mit (Seitenzahl „31“ + Kapitel
+  „10“ = Code `11`, „und“ + „einer“ = `de`) und Befehle in Codeblöcken. Jetzt nur ganze Codestellen im Fließtext, ohne
+  reine Zahlen. Umbruch an einem Leerzeichen im Code („C:\Program“ / „Files\…“) ist erlaubt: Ein geschütztes Leerzeichen
+  käme beim Kopieren mit. Echter Fund: `%LOCALAPPDATA%\Programs\Isolarium` passte nicht in die Tabelle der
+  Installationsarten – Spaltenbreiten dort über die Zahl der Striche (5:12:8). Nach Änderungen am Handbuch vor dem Push
+  `scripts\New-Handbuch.ps1` für alle Sprachen ausführen; die Unit-Tests bauen keine PDF.
 - **Französisch, vom Filter erzeugte Texte:** Bildunterschrift „Figure 1 :“ mit U+202F; der Hinweis „maschinell
   übersetzt“ läuft durch dieselbe Typografie. Die Prüfung sucht zusätzlich im PDF nach ; : ! ? direkt am Wort (die alte
   Prüfung fand nur normale Leerzeichen, nicht fehlende).

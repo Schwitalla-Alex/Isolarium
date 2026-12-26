@@ -47,7 +47,7 @@ Selve installasjonsprogrammet kjører uten administratorrettigheter. Det endrer 
 ### Bare for meg eller for alle brukere? {#just-for-me-or-for-all-users}
 
 | Installasjonstype | Mappe | Hva det betyr |
-|---|---|---|
+|-----|------------|--------|
 | **Bare for meg** (forhåndsvalgt) | `%LOCALAPPDATA%\Programs\Isolarium` (i brukerprofilen din, kan endres) | Krever ingen administratorrettigheter. Isolarium er bare tilgjengelig for brukerkontoen din. |
 | **For alle brukere** | `C:\Program Files\Isolarium` (fast) | Isolarium er tilgjengelig for alle brukerkontoer på datamaskinen. Bare administratorer kan endre programfilene. Windows ber én gang om administratorrettigheter under installasjonen. |
 

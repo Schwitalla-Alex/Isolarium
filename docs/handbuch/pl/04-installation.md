@@ -47,7 +47,7 @@ Sam instalator działa bez uprawnień administratora. Nie zmienia on żadnych ma
 ### Tylko dla mnie czy dla wszystkich użytkowników? {#just-for-me-or-for-all-users}
 
 | Typ instalacji | Folder | Co to oznacza |
-|---|---|---|
+|-----|------------|--------|
 | **Tylko dla mnie** (wybrane domyślnie) | `%LOCALAPPDATA%\Programs\Isolarium` (w twoim profilu użytkownika, można zmienić) | Uprawnienia administratora nie są potrzebne. Isolarium jest dostępne tylko dla twojego konta użytkownika. |
 | **Dla wszystkich użytkowników** | `C:\Program Files\Isolarium` (stały) | Isolarium jest dostępne dla wszystkich kont użytkowników komputera. Tylko administratorzy mogą zmieniać pliki programu. Podczas instalacji system Windows jednorazowo prosi o uprawnienia administratora. |
 

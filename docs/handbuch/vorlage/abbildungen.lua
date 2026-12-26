@@ -65,7 +65,7 @@ end
 
 -- Umbrüche (nur für die PDF – Handbuch-Export.py entfernt das Zeichen vor dem Speichern von .docx und .odt, damit
 -- kopierte Pfade dort sauber sind; in der PDF zeichnet LibreOffice es nicht, beim Kopieren kommt es nicht mit):
--- Code im Text bricht nie um – weder in Pfaden („C:“ / „Tools\…“) noch an Bindestrich, Leerzeichen oder „<“
+-- Code im Text bricht nie um – weder in Pfaden („C:“ / „Tools\…“) noch an Bindestrich oder „<“, nur am Leerzeichen
 -- (polnisch stand „Isolarium-<“ / „Version>-Setup.exe“ auf zwei Zeilen). Dafür steht zwischen allen Zeichen ein
 -- WORD JOINER. Die längste Codestelle im Text hat gut 30 Zeichen und passt in jede Zeile; das Skript prüft, dass
 -- jede Codestelle in der PDF auf einer Zeile steht. Ebenso bricht „Hyper-V“ nie am Bindestrich um. Die Schriften haben

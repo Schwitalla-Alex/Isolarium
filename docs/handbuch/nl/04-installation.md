@@ -47,7 +47,7 @@ De setup zelf draait zonder administratorrechten. De setup wijzigt geen virtuele
 ### Alleen voor mij of voor alle gebruikers? {#just-for-me-or-for-all-users}
 
 | Installatietype | Map | Wat dit betekent |
-|---|---|---|
+|-----|------------|--------|
 | **Alleen voor mij** (vooraf geselecteerd) | `%LOCALAPPDATA%\Programs\Isolarium` (in je gebruikersprofiel, te wijzigen) | Geen administratorrechten nodig. Isolarium is alleen beschikbaar voor je gebruikersaccount. |
 | **Voor alle gebruikers** | `C:\Program Files\Isolarium` (vast) | Isolarium is beschikbaar voor alle gebruikersaccounts van de computer. Alleen administrators kunnen de programmabestanden wijzigen. Windows vraagt bij het installeren één keer om administratorrechten. |
 

@@ -47,7 +47,7 @@ Le programme d’installation lui-même s’exécute sans droits d’administrat
 ### Pour moi uniquement ou pour tous les utilisateurs ? {#just-for-me-or-for-all-users}
 
 | Type d’installation | Dossier | Ce que cela signifie |
-|---|---|---|
+|-----|------------|--------|
 | **Pour moi uniquement** (présélectionné) | `%LOCALAPPDATA%\Programs\Isolarium` (dans votre profil d’utilisateur, modifiable) | Aucun droit d’administrateur nécessaire. Isolarium n’est disponible que pour votre compte d’utilisateur. |
 | **Pour tous les utilisateurs** | `C:\Program Files\Isolarium` (fixe) | Isolarium est disponible pour tous les comptes d’utilisateur de l’ordinateur. Seuls les administrateurs peuvent modifier les fichiers du programme. Windows demande une fois des droits d’administrateur lors de l’installation. |
 

@@ -47,7 +47,7 @@ Samotný inštalátor beží bez práv správcu. Nemení žiadne virtuálne poč
 ### Iba pre mňa, alebo pre všetkých používateľov? {#just-for-me-or-for-all-users}
 
 | Typ inštalácie | Priečinok | Čo to znamená |
-|---|---|---|
+|-----|------------|--------|
 | **Iba pre mňa** (predvolené) | `%LOCALAPPDATA%\Programs\Isolarium` (vo vašom používateľskom profile, dá sa zmeniť) | Nie sú potrebné práva správcu. Isolarium je k dispozícii iba pre vaše používateľské konto. |
 | **Pre všetkých používateľov** | `C:\Program Files\Isolarium` (pevne daný) | Isolarium je k dispozícii pre všetky používateľské kontá počítača. Programové súbory môžu meniť iba správcovia. Windows si pri inštalácii raz vyžiada práva správcu. |
 

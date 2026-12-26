@@ -47,7 +47,7 @@ Själva installationsprogrammet körs utan administratörsbehörighet. Det ändr
 ### Endast för mig eller för alla användare? {#just-for-me-or-for-all-users}
 
 | Installationstyp | Mapp | Vad det innebär |
-|---|---|---|
+|-----|------------|--------|
 | **Endast för mig** (förvalt) | `%LOCALAPPDATA%\Programs\Isolarium` (i din användarprofil, kan ändras) | Ingen administratörsbehörighet krävs. Isolarium är endast tillgängligt för ditt användarkonto. |
 | **För alla användare** | `C:\Program Files\Isolarium` (fast) | Isolarium är tillgängligt för alla användarkonton på datorn. Endast administratörer kan ändra programfilerna. Windows ber en gång om administratörsbehörighet vid installationen. |
 

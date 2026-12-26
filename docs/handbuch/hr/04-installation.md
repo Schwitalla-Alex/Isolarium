@@ -47,7 +47,7 @@ Sam instalacijski program radi bez administratorskih prava. Ne mijenja virtualne
 ### Samo za mene ili za sve korisnike? {#just-for-me-or-for-all-users}
 
 | Vrsta instalacije | Mapa | Što to znači |
-|---|---|---|
+|-----|------------|--------|
 | **Samo za mene** (unaprijed odabrano) | `%LOCALAPPDATA%\Programs\Isolarium` (u vašem korisničkom profilu, može se promijeniti) | Administratorska prava nisu potrebna. Isolarium je dostupan samo vašem korisničkom računu. |
 | **Za sve korisnike** | `C:\Program Files\Isolarium` (fiksna) | Isolarium je dostupan svim korisničkim računima na računalu. Programske datoteke mogu mijenjati samo administratori. Windows tijekom instalacije jednom traži administratorska prava. |
 

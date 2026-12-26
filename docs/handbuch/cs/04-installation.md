@@ -47,7 +47,7 @@ Samotný instalační program běží bez práv správce. Nemění žádné virt
 ### Jen pro mě, nebo pro všechny uživatele? {#just-for-me-or-for-all-users}
 
 | Typ instalace | Složka | Co to znamená |
-|---|---|---|
+|-----|------------|--------|
 | **Jen pro mě** (předvoleno) | `%LOCALAPPDATA%\Programs\Isolarium` (ve vašem uživatelském profilu, lze změnit) | Nejsou potřeba práva správce. Isolarium je k dispozici jen vašemu uživatelskému účtu. |
 | **Pro všechny uživatele** | `C:\Program Files\Isolarium` (pevně daná) | Isolarium je k dispozici všem uživatelským účtům počítače. Programové soubory mohou měnit jen správci. Windows si při instalaci jednou vyžádá práva správce. |
 

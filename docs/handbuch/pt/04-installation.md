@@ -47,7 +47,7 @@ A própria configuração é executada sem direitos de administrador. Não alter
 ### Apenas para mim ou para todos os utilizadores? {#just-for-me-or-for-all-users}
 
 | Tipo de instalação | Pasta | O que significa |
-|---|---|---|
+|-----|------------|--------|
 | **Apenas para mim** (pré-selecionado) | `%LOCALAPPDATA%\Programs\Isolarium` (no seu perfil de utilizador, pode ser alterada) | Não são necessários direitos de administrador. O Isolarium fica disponível apenas para a sua conta de utilizador. |
 | **Para todos os utilizadores** | `C:\Program Files\Isolarium` (fixa) | O Isolarium fica disponível para todas as contas de utilizador do computador. Apenas os administradores podem alterar os ficheiros do programa. O Windows pede uma vez direitos de administrador durante a instalação. |
 

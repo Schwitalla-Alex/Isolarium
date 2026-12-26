@@ -47,7 +47,7 @@ Maga a telepítő rendszergazdai jogok nélkül fut. Nem módosít virtuális g�
 ### Csak nekem vagy minden felhasználónak? {#just-for-me-or-for-all-users}
 
 | Telepítés típusa | Mappa | Mit jelent |
-|---|---|---|
+|-----|------------|--------|
 | **Csak nekem** (előre kiválasztva) | `%LOCALAPPDATA%\Programs\Isolarium` (a felhasználói profiljában, módosítható) | Nincs szükség rendszergazdai jogokra. Az Isolarium csak az Ön felhasználói fiókja számára érhető el. |
 | **Minden felhasználónak** | `C:\Program Files\Isolarium` (rögzített) | Az Isolarium a számítógép minden felhasználói fiókja számára elérhető. A programfájlokat csak rendszergazdák módosíthatják. A Windows a telepítéskor egyszer rendszergazdai jogokat kér. |
 

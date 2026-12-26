@@ -47,7 +47,7 @@ Programul de instalare în sine rulează fără drepturi de administrator. Nu mo
 ### Doar pentru mine sau pentru toți utilizatorii? {#just-for-me-or-for-all-users}
 
 | Tip de instalare | Folder | Ce înseamnă |
-|---|---|---|
+|-----|------------|--------|
 | **Doar pentru mine** (preselectat) | `%LOCALAPPDATA%\Programs\Isolarium` (în profilul dvs. de utilizator, se poate modifica) | Nu sunt necesare drepturi de administrator. Isolarium este disponibil doar pentru contul dvs. de utilizator. |
 | **Pentru toți utilizatorii** | `C:\Program Files\Isolarium` (fix) | Isolarium este disponibil pentru toate conturile de utilizator ale computerului. Doar administratorii pot modifica fișierele programului. Windows solicită o dată drepturi de administrator la instalare. |
 

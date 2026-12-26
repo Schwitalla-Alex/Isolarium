@@ -47,7 +47,7 @@ Sam namestitveni program se izvaja brez skrbniških pravic. Ne spreminja navidez
 ### Samo zame ali za vse uporabnike? {#just-for-me-or-for-all-users}
 
 | Vrsta namestitve | Mapa | Kaj to pomeni |
-|---|---|---|
+|-----|------------|--------|
 | **Samo zame** (privzeto izbrano) | `%LOCALAPPDATA%\Programs\Isolarium` (v vašem uporabniškem profilu, mogoče spremeniti) | Skrbniške pravice niso potrebne. Isolarium je na voljo samo vašemu uporabniškemu računu. |
 | **Za vse uporabnike** | `C:\Program Files\Isolarium` (fiksna) | Isolarium je na voljo vsem uporabniškim računom v računalniku. Programske datoteke lahko spreminjajo samo skrbniki. Windows med namestitvijo enkrat zahteva skrbniške pravice. |
 

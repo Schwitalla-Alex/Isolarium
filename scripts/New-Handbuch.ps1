@@ -389,17 +389,22 @@ function Test-ManualOutput([string]$lang, $cfg, [string]$base) {
         if ($num.Success -and $unit.Success) { $problems.Add(('PDF: Zahl und Einheit getrennt („{0}“ / „{1}“).' -f $num.Value, $unit.Value)) }
     }
 
-    # Code im Text bricht nie um: Jede Codestelle steht in der PDF so oft innerhalb einer Zeile wie im ganzen Text
-    # (sonst ist ein Vorkommen auf zwei Zeilen verteilt, z. B. „Isolarium-<“ / „Version>-Setup.exe“)
-    $lineFlat = @($lines | ForEach-Object { $_ -replace '\s+', '' })
-    $pdfJoined = ($lines -join '') -replace '\s+', ''
-    foreach ($s in @(Get-CodeSnippets $lang -InlineOnly)) {
-        $needle = $s -replace '\s+', ''
-        if (-not $needle) { continue }
-        $whole = ([regex]::Matches($pdfJoined, [regex]::Escape($needle))).Count
-        $inLines = 0
-        foreach ($l in $lineFlat) { if ($l.Contains($needle)) { $inLines += ([regex]::Matches($l, [regex]::Escape($needle))).Count } }
-        if ($inLines -lt $whole) { $problems.Add("PDF: Code [$s] am Zeilenende umbrochen.") }
+    # Code im Text bricht nie mitten in der Zeichenfolge um (z. B. „Isolarium-<“ / „Version>-Setup.exe“). Erlaubt ist nur
+    # der Umbruch an einem Leerzeichen, das der Code selbst enthält („C:\Program“ / „Files\…“): Ein geschütztes Leerzeichen
+    # käme beim Kopieren aus der PDF mit und machte den Pfad unbrauchbar. Nicht geprüft werden Codeblöcke (ihre Zeilen
+    # dürfen umbrechen) und reine Zahlen (Rückgabecodes; sonst zählt „31“ am Zeilenende + Kapitel „10“ als „11“).
+    $inline = @(Get-CodeSnippets $lang -InlineOnly)
+    $pattern = { param($s) (($s -split '\s+' | ForEach-Object { ($_.ToCharArray() | ForEach-Object { [regex]::Escape([string]$_) }) -join '(?<gap>\s*)' }) -join '\s+') }
+    $flowText = $pdfText
+    foreach ($s in $snippets | Where-Object { $_ -notin $inline } | Sort-Object Length -Descending) {
+        $flowText = [regex]::Replace($flowText, (& $pattern $s), "`n")
+    }
+    foreach ($s in $inline | Where-Object { $_ -and $_ -notmatch '^\d+$' }) {
+        foreach ($m in [regex]::Matches($flowText, "(?<!$wordChar)$(& $pattern $s)(?!$wordChar)")) {
+            if (@($m.Groups['gap'].Captures | Where-Object { $_.Value.Contains("`n") }).Count) {
+                $problems.Add("PDF: Code [$s] am Zeilenende umbrochen."); break
+            }
+        }
     }
 
     # Jeder Code muss als genau diese Zeichenfolge im Text stehen (Leerraum und Zeilenumbrüche zählen nicht: Zeilen in

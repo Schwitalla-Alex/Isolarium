@@ -47,7 +47,7 @@ Das Setup selbst läuft ohne Administratorrechte. Es ändert keine virtuellen Ma
 ### Nur für mich oder für alle Benutzer?
 
 | Installationsart | Ordner | Was das bedeutet |
-|---|---|---|
+|-----|------------|--------|
 | **Nur für mich** (vorgewählt) | `%LOCALAPPDATA%\Programs\Isolarium` (in Ihrem Benutzerprofil, änderbar) | Keine Administratorrechte nötig. Isolarium steht nur Ihrem Benutzerkonto zur Verfügung. |
 | **Für alle Benutzer** | `C:\Program Files\Isolarium` (fest) | Isolarium steht allen Benutzerkonten des Computers zur Verfügung. Nur Administratoren können die Programmdateien ändern. Windows fragt beim Installieren einmal nach Administratorrechten. |
 

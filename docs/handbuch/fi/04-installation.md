@@ -47,7 +47,7 @@ Itse asennusohjelma toimii ilman järjestelmänvalvojan oikeuksia. Se ei muuta v
 ### Vain minulle vai kaikille käyttäjille? {#just-for-me-or-for-all-users}
 
 | Asennustapa | Kansio | Mitä se tarkoittaa |
-|---|---|---|
+|-----|------------|--------|
 | **Vain minulle** (oletus) | `%LOCALAPPDATA%\Programs\Isolarium` (käyttäjäprofiilissasi, voi muuttaa) | Järjestelmänvalvojan oikeuksia ei tarvita. Isolarium on käytettävissä vain käyttäjätililläsi. |
 | **Kaikille käyttäjille** | `C:\Program Files\Isolarium` (kiinteä) | Isolarium on käytettävissä kaikilla tietokoneen käyttäjätileillä. Vain järjestelmänvalvojat voivat muuttaa ohjelmatiedostoja. Windows pyytää asennuksen aikana kerran järjestelmänvalvojan oikeuksia. |
 

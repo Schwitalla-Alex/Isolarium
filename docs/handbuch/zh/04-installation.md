@@ -47,7 +47,7 @@ Isolarium 有两种形式，都可以在项目的发布页面上找到：
 ### 仅为我还是为所有用户？ {#just-for-me-or-for-all-users}
 
 | 安装类型 | 文件夹 | 含义 |
-|---|---|---|
+|-----|------------|--------|
 | **仅为我**（默认选中） | `%LOCALAPPDATA%\Programs\Isolarium`（位于你的用户配置文件中，可以更改） | 无需管理员权限。Isolarium 仅供你的用户帐户使用。 |
 | **为所有用户** | `C:\Program Files\Isolarium`（固定） | Isolarium 可供这台电脑的所有用户帐户使用。只有管理员才能更改程序文件。安装时 Windows 会请求一次管理员权限。 |
 

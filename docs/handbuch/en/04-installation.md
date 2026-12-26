@@ -47,7 +47,7 @@ The setup itself runs without administrator rights. It does not change any virtu
 ### Just for me or for all users?
 
 | Installation type | Folder | What it means |
-|---|---|---|
+|-----|------------|--------|
 | **Just for me** (preselected) | `%LOCALAPPDATA%\Programs\Isolarium` (in your user profile, can be changed) | No administrator rights needed. Isolarium is available to your user account only. |
 | **For all users** | `C:\Program Files\Isolarium` (fixed) | Isolarium is available to all user accounts of the computer. Only administrators can change the program files. Windows asks once for administrator rights during installation. |
 
