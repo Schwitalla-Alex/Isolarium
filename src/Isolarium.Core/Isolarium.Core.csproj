@@ -7,7 +7,7 @@
 
   <ItemGroup>
     <!-- ICU-MessageFormat mit CLDR-Pluralregeln für Texte mit Platzhaltern (Loc.Format), MIT -->
-    <PackageReference Include="MessageFormat" Version="8.0.0" />
+    <PackageReference Include="MessageFormat" Version="8.0.1" />
   </ItemGroup>
 
   <!-- Spendenwege für „Isolarium unterstützen“ (wie in StudyScope; Ausnahme für persönliche Daten, siehe CLAUDE.md) -->
